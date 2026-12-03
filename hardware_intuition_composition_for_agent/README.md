@@ -8,8 +8,11 @@
 - `specified_skill_accelerator/references/`：研究背景、架构评审、项目模板和论文阅读地图。
 - `specified_skill_accelerator/config/literature_monitor.json`：监测 venue、主题和检索参数。
 - `specified_skill_accelerator/scripts/literature_monitor.py`：基于 OpenAlex 和 Crossref 的元数据检索脚本，仅使用 Python 标准库。
+- `specified_skill_writing/SKILL.md`：技术论文、产品 spec 和研究报告的直白写作技能。
+- `src/academic/`：用户明确授权公开的学术论文参考 PDF。
+- `src/industrial/`：用户明确授权公开的工业架构参考 PDF。
 
-`src/` 是本地原始材料目录，不纳入公开快照。个人答辩材料、未公开稿件、工业资料和带再分发限制的论文只能按授权用于本地分析；公开输出应保留可公开的研究结论、引用链接和自行撰写的总结，不复制原始敏感内容。
+`academic/` 和 `industrial/` 是本次明确授权的公开范围；新增其他个人材料、未公开稿件或工业资料时仍需单独确认授权。其他本地内容不纳入公开范围。
 
 ## 作为本地 skill 使用
 
@@ -19,6 +22,9 @@
 mkdir -p ~/.agents/skills/hardware-intuition-composition
 cp -R hardware_intuition_composition_for_agent/specified_skill_accelerator/. \
   ~/.agents/skills/hardware-intuition-composition/
+mkdir -p ~/.agents/skills/direct-technical-writing
+cp -R hardware_intuition_composition_for_agent/specified_skill_writing/. \
+  ~/.agents/skills/direct-technical-writing/
 ```
 
 技能的 `description` 用于触发领域任务；实际工作时仍需读取当前项目代码、配置和证据，不能只依赖研究背景摘要。

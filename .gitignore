@@ -68,5 +68,5 @@ venv/
 # Repeated ASAP7 Liberty input copies are inputs, not experiment results.
 **/asap7_R_TT_nldm.lib
 
-# Local research source material; only curated public summaries are published.
-/hardware_intuition_composition_for_agent/src/
+# Private local research documents are never published.
+/hardware_intuition_composition_for_agent/src/phd_doc/
