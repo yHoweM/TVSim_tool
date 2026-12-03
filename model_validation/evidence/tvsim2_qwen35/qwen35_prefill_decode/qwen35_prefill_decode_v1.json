@@ -1,0 +1,204 @@
+{
+  "schema": "tvsim.qwen35_prefill_decode.v1",
+  "scope": {
+    "workload": "B=8, Lin=1024, one cached Decode step at history=1024; no full-Lout integration",
+    "timeline": "sequential Prefill then first Decode; phase boundaries are continuous and no overlap is assumed within one request",
+    "prefill": "8P full-H, dual input groups, broadcast, 64 GB/s, P39 energy",
+    "decode": "P47 explicit shared-activation D4/D8, 1RW, 7-cycle II=1 D-tree, or same-hardware P-only P42 baseline",
+    "idle": "D SRAM+D-tree static leakage during Prefill and P-only Decode; 8P SRAM leakage during D-tree Decode",
+    "time_unit": "cycles; seconds explicitly at 500 MHz"
+  },
+  "results": [
+    {
+      "configuration": "8p_d4_p_only_b8_lin1024_first_decode",
+      "batch": 8,
+      "input_tokens": 1024,
+      "history_tokens_at_decode": 1024,
+      "decode_steps": 1,
+      "d_cores": 4,
+      "trees_per_d_core": 16,
+      "decode_mode": "p_only",
+      "timeline_cycles": {
+        "prefill_start": 0,
+        "prefill_end": 527554089,
+        "decode_start": 527554089,
+        "decode_end": 598786226,
+        "total": 598786226
+      },
+      "prefill_cycles": 527554089,
+      "first_cached_decode_cycles": 71232137,
+      "total_cycles": 598786226,
+      "ttft_proxy_s": 1.055108178,
+      "first_cached_decode_time_s": 0.142464274,
+      "time_to_second_token_s": 1.197572452,
+      "d_idle_sram_and_tree_power_w": 0.26906550092588805,
+      "energy_breakdown_j": {
+        "prefill_p_active": 19.849662421394097,
+        "prefill_d_idle_sram_and_tree": 0.28389321044457105,
+        "decode_p_active": 0.9575465520103645,
+        "decode_d_idle_sram_and_tree": 0.03833222124785297
+      },
+      "energy_j": 21.129434405096884,
+      "energy_per_batch_j": 2.6411793006371105,
+      "edp_j_s": 25.304028569885034,
+      "edp_per_batch_j_s": 3.1630035712356293,
+      "d_area_mm2": 2.0747501305669807,
+      "sources": {
+        "prefill": "8p_full_h_broadcast_64GBps_2group",
+        "decode": "8p_broadcast_64GBps"
+      },
+      "scope": "phase-composed audited event results, not a merged operation-level multi-request scheduler"
+    },
+    {
+      "configuration": "8p_d4_dtree_b8_lin1024_first_decode",
+      "batch": 8,
+      "input_tokens": 1024,
+      "history_tokens_at_decode": 1024,
+      "decode_steps": 1,
+      "d_cores": 4,
+      "trees_per_d_core": 16,
+      "decode_mode": "dtree",
+      "timeline_cycles": {
+        "prefill_start": 0,
+        "prefill_end": 527554089,
+        "decode_start": 527554089,
+        "decode_end": 602305632,
+        "total": 602305632
+      },
+      "prefill_cycles": 527554089,
+      "first_cached_decode_cycles": 74751543,
+      "total_cycles": 602305632,
+      "ttft_proxy_s": 1.055108178,
+      "first_cached_decode_time_s": 0.149503086,
+      "time_to_second_token_s": 1.204611264,
+      "d_idle_sram_and_tree_power_w": 0.26906550092588805,
+      "energy_breakdown_j": {
+        "prefill_p_active": 19.849662421394097,
+        "prefill_d_idle_sram_and_tree": 0.28389321044457105,
+        "decode_active_with_p8_idle_sram": 0.6269473768873579,
+        "decode_d_idle_sram_and_tree": 0.0
+      },
+      "energy_j": 20.760503008726026,
+      "energy_per_batch_j": 2.5950628760907533,
+      "edp_j_s": 25.00833577061726,
+      "edp_per_batch_j_s": 3.1260419713271577,
+      "d_area_mm2": 2.0747501305669807,
+      "sources": {
+        "prefill": "8p_full_h_broadcast_64GBps_2group",
+        "decode": "d4_b8_t16_explicit_64GBps"
+      },
+      "scope": "phase-composed audited event results, not a merged operation-level multi-request scheduler",
+      "comparison_vs_same_hardware_p_only": {
+        "configuration": "8p_d4_p_only_b8_lin1024_first_decode",
+        "cycle_reduction_percent": -0.5877566729465711,
+        "decode_cycle_change_percent": 4.940755883822501,
+        "energy_reduction_percent": 1.7460542923092293,
+        "edp_reduction_percent": 1.1685601699789605,
+        "energy_per_batch_reduction_percent": 1.7460542923092293,
+        "edp_per_batch_reduction_percent": 1.1685601699789605
+      }
+    },
+    {
+      "configuration": "8p_d8_p_only_b8_lin1024_first_decode",
+      "batch": 8,
+      "input_tokens": 1024,
+      "history_tokens_at_decode": 1024,
+      "decode_steps": 1,
+      "d_cores": 8,
+      "trees_per_d_core": 16,
+      "decode_mode": "p_only",
+      "timeline_cycles": {
+        "prefill_start": 0,
+        "prefill_end": 527554089,
+        "decode_start": 527554089,
+        "decode_end": 598786226,
+        "total": 598786226
+      },
+      "prefill_cycles": 527554089,
+      "first_cached_decode_cycles": 71232137,
+      "total_cycles": 598786226,
+      "ttft_proxy_s": 1.055108178,
+      "first_cached_decode_time_s": 0.142464274,
+      "time_to_second_token_s": 1.197572452,
+      "d_idle_sram_and_tree_power_w": 0.291805801851776,
+      "energy_breakdown_j": {
+        "prefill_p_active": 19.849662421394097,
+        "prefill_d_idle_sram_and_tree": 0.3078866879216564,
+        "decode_p_active": 0.9575465520103645,
+        "decode_d_idle_sram_and_tree": 0.04157190170980113
+      },
+      "energy_j": 21.156667563035917,
+      "energy_per_batch_j": 2.6445834453794896,
+      "edp_j_s": 25.336642249613785,
+      "edp_per_batch_j_s": 3.167080281201723,
+      "d_area_mm2": 3.1816454265875618,
+      "sources": {
+        "prefill": "8p_full_h_broadcast_64GBps_2group",
+        "decode": "8p_broadcast_64GBps"
+      },
+      "scope": "phase-composed audited event results, not a merged operation-level multi-request scheduler"
+    },
+    {
+      "configuration": "8p_d8_dtree_b8_lin1024_first_decode",
+      "batch": 8,
+      "input_tokens": 1024,
+      "history_tokens_at_decode": 1024,
+      "decode_steps": 1,
+      "d_cores": 8,
+      "trees_per_d_core": 16,
+      "decode_mode": "dtree",
+      "timeline_cycles": {
+        "prefill_start": 0,
+        "prefill_end": 527554089,
+        "decode_start": 527554089,
+        "decode_end": 599962170,
+        "total": 599962170
+      },
+      "prefill_cycles": 527554089,
+      "first_cached_decode_cycles": 72408081,
+      "total_cycles": 599962170,
+      "ttft_proxy_s": 1.055108178,
+      "first_cached_decode_time_s": 0.144816162,
+      "time_to_second_token_s": 1.19992434,
+      "d_idle_sram_and_tree_power_w": 0.291805801851776,
+      "energy_breakdown_j": {
+        "prefill_p_active": 19.849662421394097,
+        "prefill_d_idle_sram_and_tree": 0.3078866879216564,
+        "decode_active_with_p8_idle_sram": 0.6149154500830573,
+        "decode_d_idle_sram_and_tree": 0.0
+      },
+      "energy_j": 20.77246455939881,
+      "energy_per_batch_j": 2.596558069924851,
+      "edp_j_s": 24.925385826610004,
+      "edp_per_batch_j_s": 3.1156732283262505,
+      "d_area_mm2": 3.1816454265875618,
+      "sources": {
+        "prefill": "8p_full_h_broadcast_64GBps_2group",
+        "decode": "d8_b8_t16_explicit_64GBps"
+      },
+      "scope": "phase-composed audited event results, not a merged operation-level multi-request scheduler",
+      "comparison_vs_same_hardware_p_only": {
+        "configuration": "8p_d8_p_only_b8_lin1024_first_decode",
+        "cycle_reduction_percent": -0.1963879509813582,
+        "decode_cycle_change_percent": 1.6508616047838043,
+        "energy_reduction_percent": 1.8159901718566074,
+        "edp_reduction_percent": 1.6231686067637918,
+        "energy_per_batch_reduction_percent": 1.8159901718566074,
+        "edp_per_batch_reduction_percent": 1.6231686067637918
+      }
+    }
+  ],
+  "summary": {
+    "configurations": 4,
+    "lowest_energy_configuration": "8p_d4_dtree_b8_lin1024_first_decode",
+    "lowest_edp_configuration": "8p_d8_dtree_b8_lin1024_first_decode",
+    "lowest_cycles_configuration": "8p_d4_p_only_b8_lin1024_first_decode"
+  },
+  "limitations": [
+    "This is a phase-composed single-request timeline, not a merged operation-level or multi-request mixed-service event graph",
+    "Only the first cached Decode step is included; full Lout, average TPOT, throughput and tail latency are not reported",
+    "Idle power includes SRAM and D-tree static leakage only; SA/vector/SFU/clock/NoC idle power and power gating remain open",
+    "P-only and D-tree energies inherit their respective P42/P47 coefficients and are not silicon measurements",
+    "Prefill remains 1R1W P38/P39 timing while the D-side local banks are 1RW; these are different physical core types"
+  ]
+}

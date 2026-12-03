@@ -1,0 +1,236 @@
+{
+  "evidence_status": "apples_to_apples_simulator_comparison_summary",
+  "status": "complete",
+  "generated_at": "2026-09-18T09:36:09+00:00",
+  "run_contract": {
+    "comparison": "TVSim vs SCALE-Sim v2.0.2 on the identical GEMM operator sequence of one Wan2.1-1.3B transformer block",
+    "workload_scope": {
+      "visual_tokens": 1024,
+      "gemm_op_sites": 14,
+      "scalesim_layers_after_head_expansion": 58,
+      "total_macs": 53955526656,
+      "non_gemm_ops_excluded": [
+        "layer_norm x3",
+        "softmax x2",
+        "vmul gate x2",
+        "vadd residual x2",
+        "gelu x1"
+      ],
+      "gemm_only_projection": "removed non-GEMM ops are replaced by transitive GEMM-ancestor edges; per-head attention GEMMs are expanded into separate SCALE-Sim layers (SCALE-Sim v2 GEMM mode has no batch dim)"
+    },
+    "tvsim": {
+      "version": "in-repo TVSim (JSA submission simulator)",
+      "pe": "64x64 output-stationary event-driven PE, INT8, 1 GHz",
+      "cores": 1,
+      "memory_timing_mode": "tile_events",
+      "attention_mode": "materialized (QK^T and PV as plain GEMMs)",
+      "memory": "dual off-chip: LPDDR5 6.4 GB/s (activations/outputs) + HB-WMEM 100 GB/s (static weights); 38 MiB global SRAM, 128 KiB local SRAM; cluster weight buffer disabled (weights stage through global SRAM, matching SCALE-Sim's filter scratchpad role)",
+      "transaction_aggregation_bytes": 4096,
+      "precision_contract": "INT8 GEMM/attention compute, BF16 weight storage and BF16 GEMM outputs (norm/residual dtype)"
+    },
+    "scalesim": {
+      "version": "2.0.2",
+      "array": "64x64 output-stationary, 1 word = 1 byte",
+      "sram_per_operand_buffer_kib": 12970,
+      "sram_total_note": "three dedicated per-operand buffers sum to 38 MiB, matching TVSim's shared global SRAM; TVSim's local SRAM and weight buffers are not credited to SCALE-Sim",
+      "execution": "layers run sequentially (single array)",
+      "bandwidth_modes": {
+        "calc": "InterfaceBandwidth=CALC: stall-free estimate mode (best case)",
+        "user": "InterfaceBandwidth=USER with Bandwidth = effective external bandwidth of the TVSim dual-memory system at the same token count"
+      }
+    },
+    "alignment": [
+      "same GEMM sequence, same operator order, same 64x64 OS array",
+      "single TVSim core vs single SCALE-Sim array (both serialize GEMMs)",
+      "matched total scratchpad SRAM (38 MiB)",
+      "both count full tile/fold overheads (no sparsity, no skipping)"
+    ],
+    "known_divergences": [
+      "SCALE-Sim word size is 1 byte for all operands; TVSim applies the paper precision contract (INT8 operands, BF16 outputs/weights), so byte-level traffic differs by dtype while element counts match",
+      "SCALE-Sim always drains OFMAP to DRAM and re-reads operands per fold when they exceed its dedicated buffers; TVSim keeps intermediates in a shared 38 MiB SRAM pool with LRU residency",
+      "TVSim's per-tile event pipeline overlaps memory of one operator with compute of another within a dependency wave; SCALE-Sim layers are strictly sequential",
+      "SCALE-Sim CALC mode is stall-free (reported as its best case); the USER mode applies one shared interface bandwidth",
+      "TVSim's cluster weight buffer (2x512 KiB) is disabled for this study: at tile-event granularity its 1 MiB pool holds too few aligned regions to feed the five concurrent first-wave projections (a TVSim scheduling limitation, not a SCALE-Sim advantage); weights instead stage through the shared 38 MiB global SRAM, the same role as SCALE-Sim's filter buffer"
+    ],
+    "event_volume_definitions": {
+      "tvsim": "events_processed = EventKernel.schedule() calls during the run (the kernel queue always drains to empty, so scheduled == processed); independently cross-checked on every leg by a counting trace sink on the processed-event path",
+      "scalesim": "trace_rows = total row count of the six per-layer trace matrices (IFMAP/FILTER/OFMAP x SRAM/DRAM) that SCALE-Sim writes as CSVs; SRAM traces carry one row per simulated cycle per buffer, DRAM traces one row per burst transaction"
+    }
+  },
+  "cases": {
+    "scalesim_calc_t1024": {
+      "file": "scalesim_calc_t1024.json",
+      "tokens": 1024,
+      "config": "scalesim_calc",
+      "makespan_cycles": 14519366,
+      "wall_clock_s": 5213.229627687018,
+      "peak_rss_kb": 23495140,
+      "gemm_macs": 53955526656
+    },
+    "scalesim_calc_t256": {
+      "file": "scalesim_calc_t256.json",
+      "tokens": 256,
+      "config": "scalesim_calc",
+      "makespan_cycles": 4625702,
+      "wall_clock_s": 1343.364802531025,
+      "peak_rss_kb": 6142648,
+      "gemm_macs": 17716740096
+    },
+    "scalesim_user_t1024": {
+      "file": "scalesim_user_t1024.json",
+      "tokens": 1024,
+      "config": "scalesim_user",
+      "makespan_cycles": 29826633,
+      "wall_clock_s": 7265.057366975001,
+      "peak_rss_kb": 27815728,
+      "gemm_macs": 53955526656
+    },
+    "scalesim_user_t256": {
+      "file": "scalesim_user_t256.json",
+      "tokens": 256,
+      "config": "scalesim_user",
+      "makespan_cycles": 5614062,
+      "wall_clock_s": 1079.0406525570434,
+      "peak_rss_kb": 8068152,
+      "gemm_macs": 17716740096
+    },
+    "tvsim_single_core_tile_events_t1024": {
+      "file": "tvsim_single_core_tile_events_t1024.json",
+      "tokens": 1024,
+      "config": "tvsim_single_core_tile_events",
+      "makespan_cycles": 616982379,
+      "wall_clock_s": 3766.5211241460056,
+      "peak_rss_kb": 32876,
+      "gemm_macs": 53955526656
+    },
+    "tvsim_single_core_tile_events_t256": {
+      "file": "tvsim_single_core_tile_events_t256.json",
+      "tokens": 256,
+      "config": "tvsim_single_core_tile_events",
+      "makespan_cycles": 209522443,
+      "wall_clock_s": 1312.4043760019704,
+      "peak_rss_kb": 32816,
+      "gemm_macs": 17716740096
+    }
+  },
+  "complete_token_counts": [
+    256,
+    1024
+  ],
+  "partial_token_counts": [],
+  "dry_run_checks": {
+    "tokens": 256,
+    "mac_parity": {
+      "by_config": {
+        "scalesim_calc": 17716740096,
+        "scalesim_user": 17716740096,
+        "tvsim_single_core_tile_events": 17716740096
+      },
+      "match": true
+    },
+    "tvsim_event_crosscheck": {
+      "events_processed": 180281678,
+      "trace_records": 180281678,
+      "match": true
+    },
+    "user_makespan_ge_calc": true,
+    "all_gates_pass": true
+  },
+  "scaling": {
+    "scalesim_calc": [
+      {
+        "tokens": 256,
+        "wall_clock_s": 1343.364802531025,
+        "peak_rss_kb": 6142648,
+        "makespan_cycles": 4625702
+      },
+      {
+        "tokens": 1024,
+        "wall_clock_s": 5213.229627687018,
+        "peak_rss_kb": 23495140,
+        "makespan_cycles": 14519366
+      }
+    ],
+    "scalesim_user": [
+      {
+        "tokens": 256,
+        "wall_clock_s": 1079.0406525570434,
+        "peak_rss_kb": 8068152,
+        "makespan_cycles": 5614062
+      },
+      {
+        "tokens": 1024,
+        "wall_clock_s": 7265.057366975001,
+        "peak_rss_kb": 27815728,
+        "makespan_cycles": 29826633
+      }
+    ],
+    "tvsim_single_core_tile_events": [
+      {
+        "tokens": 256,
+        "wall_clock_s": 1312.4043760019704,
+        "peak_rss_kb": 32816,
+        "makespan_cycles": 209522443
+      },
+      {
+        "tokens": 1024,
+        "wall_clock_s": 3766.5211241460056,
+        "peak_rss_kb": 32876,
+        "makespan_cycles": 616982379
+      }
+    ]
+  },
+  "headline": {
+    "tokens": 1024,
+    "makespan_cycles": {
+      "tvsim": 616982379,
+      "scalesim_calc": 14519366,
+      "scalesim_user": 29826633,
+      "tvsim_vs_calc_ratio": 42.49375482372991,
+      "user_vs_calc_stall_overhead": 2.0542655237150163,
+      "tvsim_pe_busy_cycles": 39106560
+    },
+    "offchip_traffic": {
+      "tvsim_bytes": {
+        "lpddr5": 428867584,
+        "hb_wmem": 1535115264,
+        "total": 1963982848
+      },
+      "scalesim_calc_words": {
+        "note": "SCALE-Sim word = 1 byte",
+        "dram_read": 317181792,
+        "dram_write": 43778111,
+        "dram_total": 360959903,
+        "sram_read": 1686110208,
+        "sram_write": 45146112
+      },
+      "scalesim_user_words": {
+        "note": "SCALE-Sim word = 1 byte",
+        "dram_read": 712825829,
+        "dram_write": 43778048,
+        "dram_total": 756603877,
+        "sram_read": 1686110208,
+        "sram_write": 45146112
+      }
+    },
+    "wall_clock_s": {
+      "tvsim": 3766.5211241460056,
+      "scalesim_calc": 5213.229627687018,
+      "scalesim_user": 7265.057366975001,
+      "speedup_calc": 1.3840967449423316,
+      "speedup_user": 1.9288508221554788
+    },
+    "peak_rss": {
+      "tvsim_kb": 32876,
+      "scalesim_calc_kb": 23495140,
+      "scalesim_user_kb": 27815728
+    },
+    "event_volume": {
+      "tvsim_events_processed": 541999886,
+      "scalesim_calc_trace_rows": 63593218,
+      "scalesim_user_trace_rows": 69648076,
+      "ratio_calc": 0.11733068519501497
+    },
+    "effective_external_bandwidth_gbs": 29.308557457212714
+  }
+}

@@ -1,0 +1,25 @@
+# GEMM problem shape: C[M,N] += A[M,K] * B[K,N].
+# 256, 1536, 1536 are substituted per shape by run_timeloop_gemm_crosscheck.py.
+problem:
+  version: 0.4
+  shape:
+    name: GEMM
+    dimensions: [M, N, K]
+    data_spaces:
+    - name: A
+      projection:
+      - [ [M] ]
+      - [ [K] ]
+    - name: B
+      projection:
+      - [ [K] ]
+      - [ [N] ]
+    - name: C
+      projection:
+      - [ [M] ]
+      - [ [N] ]
+      read_write: True
+  instance:
+    M: 256
+    N: 1536
+    K: 1536

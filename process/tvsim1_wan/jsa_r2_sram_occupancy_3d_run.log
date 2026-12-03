@@ -1,0 +1,16 @@
+[tokens512/3d] full-event occupancy run start
+[tokens512/3d] wall=311.0s global_peak=1024B local_peak_max=9728B wbuf_peak=16384
+[tokens1024/3d] full-event occupancy run start
+[tokens1024/3d] wall=1831.8s global_peak=1024B local_peak_max=9728B wbuf_peak=16384
+{
+  "tokens512": {
+    "global_peak_bytes": 1024,
+    "local_peak_max_bytes": 9728,
+    "weight_buffer_peak_bytes": 16384
+  },
+  "tokens1024": {
+    "global_peak_bytes": 1024,
+    "local_peak_max_bytes": 9728,
+    "weight_buffer_peak_bytes": 16384
+  }
+}

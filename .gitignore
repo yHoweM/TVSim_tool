@@ -1,0 +1,69 @@
+# Project files: keep source, documents and experiment evidence.
+# Exclude reproducible toolchains, upstream clones and build intermediates.
+
+# Local environments and caches
+.tools/
+.pytest_cache/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Native build intermediates
+/model_validation/runners/.build/
+**/.libs/
+**/CMakeFiles/
+**/.deps/
+**/obj/
+*.o
+*.a
+*.so
+*.so.*
+*.gch
+*.dirstamp
+
+# Quarantined root-level CUDD configure/build tree
+/third_party/cudd_build_tree/
+
+# LaTeX byproducts (keep .tex, .bib, figures and PDFs)
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.spl
+/papers/*.log
+/papers/*.out
+
+# Unmodified upstream clones: restore from their documented upstream commits.
+# Local LLMCompass/Ramulator/Timeloop changes are stored in third_party/patches/.
+/third_party/.tools/
+/third_party/asap7/pdk/
+/third_party/asap7/sc7p5t_28/
+/third_party/booksim2/
+/third_party/cudd/
+/third_party/opensta/
+/third_party/hotspot/HotSpot/
+/third_party/llmcompass/LLMCompass/
+/third_party/ramulator/ramulator2/
+/third_party/timeloop/accelergy/
+/third_party/timeloop/accelergy-cacti-plug-in/
+/third_party/timeloop/accelergy-table-based-plug-ins/
+/third_party/timeloop/accelergy-timeloop-infrastructure/
+/third_party/timeloop/timeloop/
+/third_party/timeloop/timeloop-accelergy-exercises/
+/third_party/timeloop/timeloopfe/
+
+# Downloaded or compiled Timeloop dependencies; keep custom build scripts and runs/.
+/third_party/timeloop/bin/
+/third_party/timeloop/boost-conda/
+/third_party/timeloop/build-logs/
+/third_party/timeloop/cacti/
+/third_party/timeloop/local/
+/third_party/timeloop/src-deps/
+
+# HotSpot run directories contain reproducible ptrace/steady intermediates.
+/third_party/hotspot/runs/
+
+# Repeated ASAP7 Liberty input copies are inputs, not experiment results.
+**/asap7_R_TT_nldm.lib

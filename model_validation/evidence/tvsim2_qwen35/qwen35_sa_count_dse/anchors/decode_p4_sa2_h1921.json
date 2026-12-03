@@ -1,0 +1,60 @@
+{
+  "p_cores": 4,
+  "sa_count": 2,
+  "history_tokens": 1921,
+  "cycles": 68863097,
+  "dynamic_energy_j": 0.29097573184805997,
+  "active_energy_j": 0.49761245574927354,
+  "dram_total_bytes": 8470069248.0,
+  "noc_leaf_bytes": 29225582592.0,
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 5240782848,
+      "gdn_recurrent": 37748736,
+      "gqa_linear": 1677721600,
+      "gqa_attention": 125960192,
+      "lm_head_padded": 1017118720,
+      "body": 7082213376,
+      "total_padded": 8099332096
+    },
+    "independent": {
+      "gdn_linear_per_layer": 218365952,
+      "gdn_recurrent_per_layer": 1572864,
+      "gqa_linear_per_layer": 209715200,
+      "gqa_attention_per_layer": 15745024,
+      "body": 7082213376,
+      "lm_head_padded": 1017118720,
+      "total_padded": 8099332096,
+      "lm_head_logical_all_cores": 4068474880
+    }
+  },
+  "energy_breakdown_j": {
+    "sa_linear_fp8": 0.0061991288832,
+    "sa_lm_head_fp8": 0.0008950644736,
+    "sa_gdn_recurrence": 3.321888768e-05,
+    "fp32_vector": 2.555904e-05,
+    "fp32_exp_sfu": 6.144e-09,
+    "bf16_add": 6.999871999999999e-07,
+    "bf16_mul": 2.7228364799999998e-06,
+    "bf16_compare": 1.32482048e-07,
+    "bf16_exp_recip_sfu": 4.0869696e-06,
+    "bf16_narrow": 4.0652799999999997e-07,
+    "sram_read": 0.001966805387096,
+    "sram_write": 0.0033212738637160002,
+    "dram_body_weight": 0.036529703485440004,
+    "dram_lm_head_weight": 0.0053703868416,
+    "dram_activation_read": 3.11427072e-06,
+    "dram_gdn_state_read": 0.00107546148864,
+    "dram_gqa_kv_read": 0.00066472378368,
+    "dram_write_gdn_state_store": 0.00107546148864,
+    "dram_write_x_store": 2.76824064e-06,
+    "dram_write_kv_store": 3.4603008e-07,
+    "noc_body_weight": 0.221392142336,
+    "noc_lm_head_weight": 0.00813694976,
+    "noc_activation": 8.912896e-06,
+    "noc_gdn_state": 0.003258974208,
+    "noc_gqa_kv": 0.0010076815359999999,
+    "sram_leakage": 0.20663672390121357
+  },
+  "source": "new P63 operation-level event replay with two SA slots and shared banks"
+}

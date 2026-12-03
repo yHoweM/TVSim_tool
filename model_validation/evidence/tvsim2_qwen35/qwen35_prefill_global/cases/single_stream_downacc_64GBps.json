@@ -1,0 +1,101 @@
+{
+  "configuration": "single_stream_downacc_64GBps",
+  "body_layers": 32,
+  "ffn_mode": "stream_downacc",
+  "input_group_buffers": 1,
+  "physical_capacity": {
+    "group_buffers": 1,
+    "ffn_mode": "stream_downacc",
+    "banks": 64,
+    "capacity_kib": 4096,
+    "capacity_mib": 4.0,
+    "full_h_live_set_kib": null,
+    "stream_downacc_live_set_kib": 3792
+  },
+  "makespan_cycles_per_gdn_layer": 720576427,
+  "core_count": 1,
+  "delivery": "broadcast",
+  "dram_bytes_per_cycle": 128,
+  "aggregate_dram_gbps": 256,
+  "noc_bytes_per_cycle_per_core": 256,
+  "dma_bytes_per_cycle_per_core": 256,
+  "leaf_fifo_kib_per_core": 32,
+  "leaf_fifo_slots": 2,
+  "port_model": "1r1w",
+  "dram_arbitration": "round_robin",
+  "operation_count": 1107200,
+  "shared_weight_operations": 867520,
+  "unicast_weight_operations": 0,
+  "dram_weight_bytes": 55475437568,
+  "dram_x_bytes": 134250496,
+  "dram_write_bytes": 201916416,
+  "write_bytes_by_kind": {
+    "x_store": 134217728,
+    "gdn_state_store": 50921472,
+    "kv_store": 16777216
+  },
+  "dram_read_bytes": 55609688064,
+  "dram_total_bytes": 55811604480,
+  "noc_leaf_bytes": 55811604480,
+  "dram_busy_cycles": 656791730,
+  "dram_utilization": 0.911481010743639,
+  "fifo_throttle_cycles": 393216,
+  "stall_cycles_total": {
+    "vec_input_group_port": 1560576,
+    "vec_job_credit": 39505920,
+    "vec_job_port": 2221056,
+    "sa_job_port": 393216,
+    "vec_out_staging_port": 34521600,
+    "vec_ffn_control_port": 211584000,
+    "vec_ffn_h_port": 297287680,
+    "vec_ffn_downacc_port": 1196544,
+    "sa_dram": 390600,
+    "dma_dram": 556800,
+    "vec_lm_head_port": 1023660
+  },
+  "per_core": [
+    {
+      "core": 0,
+      "completion_cycle": 720576427,
+      "sa_busy_cycles": 686790067,
+      "vector_busy_cycles": 70262576,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 656791730,
+      "dma_stream_busy_cycles": 656791730,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 39505920,
+        "vec_job_port": 2221056,
+        "sa_job_port": 393216,
+        "vec_out_staging_port": 34521600,
+        "vec_ffn_control_port": 211584000,
+        "vec_ffn_h_port": 297287680,
+        "vec_ffn_downacc_port": 1196544,
+        "sa_dram": 390600,
+        "dma_dram": 556800,
+        "vec_lm_head_port": 1023660
+      }
+    }
+  ],
+  "modeled_first_token_cycles": 720576427,
+  "modeled_first_token_time_s": 1.441152854,
+  "traffic_contract_per_core": {
+    "body_weight_kib": 54050816,
+    "lm_head_weight_kib": 124416,
+    "activation_read_kib": 131104,
+    "checkpoint_write_kib": 131072,
+    "kv_write_kib": 16384,
+    "gdn_state_write_kib": 49728,
+    "noc_leaf_per_core_kib": 54503520
+  },
+  "completion_spread_cycles": 0,
+  "traffic_audit": {
+    "expected_dram_weight_bytes": 55475437568,
+    "expected_activation_read_bytes": 134250496,
+    "expected_write_bytes": 201916416,
+    "expected_noc_leaf_bytes": 55811604480
+  }
+}

@@ -1,0 +1,5 @@
+PASS 65536 vectors
+- /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/tb.sv:31: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 655us; walltime 0.059 s; speed 10.221 ms/s
+- Verilator: cpu 0.064 s on 1 threads; alloced 4089 MB

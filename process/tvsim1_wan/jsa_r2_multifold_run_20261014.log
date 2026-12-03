@@ -1,0 +1,160 @@
+os array=16x16 M=64 N=64 K=256 folds=16 APE=157.399% d_meas=7201 d_pred=7200
+os array=16x16 M=64 N=64 K=512 folds=32 APE=171.618% d_meas=14881 d_pred=14880
+os array=16x16 M=64 N=64 K=1024 folds=64 APE=179.333% d_meas=30241 d_pred=30240
+os array=16x16 M=64 N=64 K=4096 folds=256 APE=185.414% d_meas=122401 d_pred=122400
+os array=16x16 M=64 N=64 K=8960 folds=560 APE=186.543% d_meas=268321 d_pred=268320
+os array=16x16 M=64 N=128 K=256 folds=16 APE=157.371% d_meas=14401 d_pred=14400
+os array=16x16 M=64 N=128 K=512 folds=32 APE=171.602% d_meas=29761 d_pred=29760
+os array=16x16 M=64 N=128 K=1024 folds=64 APE=179.325% d_meas=60481 d_pred=60480
+os array=16x16 M=64 N=128 K=4096 folds=256 APE=185.412% d_meas=244801 d_pred=244800
+os array=16x16 M=64 N=128 K=8960 folds=560 APE=186.542% d_meas=536641 d_pred=536640
+os array=16x16 M=160 N=64 K=256 folds=16 APE=157.365% d_meas=18001 d_pred=18000
+os array=16x16 M=160 N=64 K=512 folds=32 APE=171.599% d_meas=37201 d_pred=37200
+os array=16x16 M=160 N=64 K=1024 folds=64 APE=179.324% d_meas=75601 d_pred=75600
+os array=16x16 M=160 N=64 K=4096 folds=256 APE=185.411% d_meas=306001 d_pred=306000
+os array=16x16 M=160 N=64 K=8960 folds=560 APE=186.541% d_meas=670801 d_pred=670800
+os array=16x16 M=160 N=128 K=256 folds=16 APE=157.354% d_meas=36001 d_pred=36000
+os array=16x16 M=160 N=128 K=512 folds=32 APE=171.593% d_meas=74401 d_pred=74400
+os array=16x16 M=160 N=128 K=1024 folds=64 APE=179.320% d_meas=151201 d_pred=151200
+os array=16x16 M=160 N=128 K=4096 folds=256 APE=185.410% d_meas=612001 d_pred=612000
+os array=16x16 M=160 N=128 K=8960 folds=560 APE=186.541% d_meas=1341601 d_pred=1341600
+os array=32x32 M=64 N=64 K=256 folds=8 APE=136.664% d_meas=1737 d_pred=1736
+os array=32x32 M=64 N=64 K=512 folds=16 APE=162.135% d_meas=3721 d_pred=3720
+os array=32x32 M=64 N=64 K=1024 folds=32 APE=177.044% d_meas=7689 d_pred=7688
+os array=32x32 M=64 N=64 K=4096 folds=128 APE=189.387% d_meas=31497 d_pred=31496
+os array=32x32 M=64 N=64 K=8960 folds=280 APE=191.739% d_meas=69193 d_pred=69192
+os array=32x32 M=64 N=128 K=256 folds=8 APE=136.571% d_meas=3473 d_pred=3472
+os array=32x32 M=64 N=128 K=512 folds=16 APE=162.078% d_meas=7441 d_pred=7440
+os array=32x32 M=64 N=128 K=1024 folds=32 APE=177.012% d_meas=15377 d_pred=15376
+os array=32x32 M=64 N=128 K=4096 folds=128 APE=189.379% d_meas=62993 d_pred=62992
+os array=32x32 M=64 N=128 K=8960 folds=280 APE=191.735% d_meas=138385 d_pred=138384
+os array=32x32 M=160 N=64 K=256 folds=8 APE=136.552% d_meas=4341 d_pred=4340
+os array=32x32 M=160 N=64 K=512 folds=16 APE=162.067% d_meas=9301 d_pred=9300
+os array=32x32 M=160 N=64 K=1024 folds=32 APE=177.005% d_meas=19221 d_pred=19220
+os array=32x32 M=160 N=64 K=4096 folds=128 APE=189.377% d_meas=78741 d_pred=78740
+os array=32x32 M=160 N=64 K=8960 folds=280 APE=191.735% d_meas=172981 d_pred=172980
+os array=32x32 M=160 N=128 K=256 folds=8 APE=136.515% d_meas=8681 d_pred=8680
+os array=32x32 M=160 N=128 K=512 folds=16 APE=162.044% d_meas=18601 d_pred=18600
+os array=32x32 M=160 N=128 K=1024 folds=32 APE=176.992% d_meas=38441 d_pred=38440
+os array=32x32 M=160 N=128 K=4096 folds=128 APE=189.373% d_meas=157481 d_pred=157480
+os array=32x32 M=160 N=128 K=8960 folds=280 APE=191.733% d_meas=345961 d_pred=345960
+os array=64x64 M=64 N=64 K=256 folds=4 APE=99.475% d_meas=379 d_pred=378
+os array=64x64 M=64 N=64 K=512 folds=8 APE=138.619% d_meas=883 d_pred=882
+os array=64x64 M=64 N=64 K=1024 folds=16 APE=164.578% d_meas=1891 d_pred=1890
+os array=64x64 M=64 N=64 K=4096 folds=64 APE=188.083% d_meas=7939 d_pred=7938
+os array=64x64 M=64 N=64 K=8960 folds=140 APE=192.790% d_meas=17515 d_pred=17514
+os array=64x64 M=64 N=128 K=256 folds=4 APE=99.214% d_meas=757 d_pred=756
+os array=64x64 M=64 N=128 K=512 folds=8 APE=138.431% d_meas=1765 d_pred=1764
+os array=64x64 M=64 N=128 K=1024 folds=16 APE=164.463% d_meas=3781 d_pred=3780
+os array=64x64 M=64 N=128 K=4096 folds=64 APE=188.049% d_meas=15877 d_pred=15876
+os array=64x64 M=64 N=128 K=8960 folds=140 APE=192.774% d_meas=35029 d_pred=35028
+os array=64x64 M=160 N=64 K=256 folds=4 APE=99.127% d_meas=1135 d_pred=1134
+os array=64x64 M=160 N=64 K=512 folds=8 APE=138.369% d_meas=2647 d_pred=2646
+os array=64x64 M=160 N=64 K=1024 folds=16 APE=164.424% d_meas=5671 d_pred=5670
+os array=64x64 M=160 N=64 K=4096 folds=64 APE=188.038% d_meas=23815 d_pred=23814
+os array=64x64 M=160 N=64 K=8960 folds=140 APE=192.769% d_meas=52543 d_pred=52542
+os array=64x64 M=160 N=128 K=256 folds=4 APE=99.040% d_meas=2269 d_pred=2268
+os array=64x64 M=160 N=128 K=512 folds=8 APE=138.307% d_meas=5293 d_pred=5292
+os array=64x64 M=160 N=128 K=1024 folds=16 APE=164.386% d_meas=11341 d_pred=11340
+os array=64x64 M=160 N=128 K=4096 folds=64 APE=188.027% d_meas=47629 d_pred=47628
+os array=64x64 M=160 N=128 K=8960 folds=140 APE=192.763% d_meas=105085 d_pred=105084
+os array=128x128 M=64 N=64 K=256 folds=2 APE=50.098% d_meas=255 d_pred=254
+os array=128x128 M=64 N=64 K=512 folds=4 APE=99.739% d_meas=763 d_pred=762
+os array=128x128 M=64 N=64 K=1024 folds=8 APE=139.311% d_meas=1779 d_pred=1778
+os array=128x128 M=64 N=64 K=4096 folds=32 APE=181.076% d_meas=7875 d_pred=7874
+os array=128x128 M=64 N=64 K=8960 folds=70 APE=190.242% d_meas=17527 d_pred=17526
+os array=128x128 M=64 N=128 K=256 folds=2 APE=50.098% d_meas=255 d_pred=254
+os array=128x128 M=64 N=128 K=512 folds=4 APE=99.739% d_meas=763 d_pred=762
+os array=128x128 M=64 N=128 K=1024 folds=8 APE=139.311% d_meas=1779 d_pred=1778
+os array=128x128 M=64 N=128 K=4096 folds=32 APE=181.076% d_meas=7875 d_pred=7874
+os array=128x128 M=64 N=128 K=8960 folds=70 APE=190.242% d_meas=17527 d_pred=17526
+os array=128x128 M=160 N=64 K=256 folds=2 APE=49.951% d_meas=509 d_pred=508
+os array=128x128 M=160 N=64 K=512 folds=4 APE=99.608% d_meas=1525 d_pred=1524
+os array=128x128 M=160 N=64 K=1024 folds=8 APE=139.217% d_meas=3557 d_pred=3556
+os array=128x128 M=160 N=64 K=4096 folds=32 APE=181.044% d_meas=15749 d_pred=15748
+os array=128x128 M=160 N=64 K=8960 folds=70 APE=190.226% d_meas=35053 d_pred=35052
+os array=128x128 M=160 N=128 K=256 folds=2 APE=49.951% d_meas=509 d_pred=508
+os array=128x128 M=160 N=128 K=512 folds=4 APE=99.608% d_meas=1525 d_pred=1524
+os array=128x128 M=160 N=128 K=1024 folds=8 APE=139.217% d_meas=3557 d_pred=3556
+os array=128x128 M=160 N=128 K=4096 folds=32 APE=181.044% d_meas=15749 d_pred=15748
+os array=128x128 M=160 N=128 K=8960 folds=70 APE=190.226% d_meas=35053 d_pred=35052
+ws array=16x16 M=64 N=64 K=256 tiles=64 APE=0.895% d_meas=-63
+ws array=16x16 M=64 N=64 K=512 tiles=128 APE=0.902% d_meas=-127
+ws array=16x16 M=64 N=64 K=1024 tiles=256 APE=0.906% d_meas=-255
+ws array=16x16 M=64 N=64 K=4096 tiles=1024 APE=0.908% d_meas=-1023
+ws array=16x16 M=64 N=64 K=8960 tiles=2240 APE=0.909% d_meas=-2239
+ws array=16x16 M=64 N=128 K=256 tiles=128 APE=0.902% d_meas=-127
+ws array=16x16 M=64 N=128 K=512 tiles=256 APE=0.906% d_meas=-255
+ws array=16x16 M=64 N=128 K=1024 tiles=512 APE=0.907% d_meas=-511
+ws array=16x16 M=64 N=128 K=4096 tiles=2048 APE=0.909% d_meas=-2047
+ws array=16x16 M=64 N=128 K=8960 tiles=4480 APE=0.909% d_meas=-4479
+ws array=16x16 M=160 N=64 K=256 tiles=64 APE=0.478% d_meas=-63
+ws array=16x16 M=160 N=64 K=512 tiles=128 APE=0.482% d_meas=-127
+ws array=16x16 M=160 N=64 K=1024 tiles=256 APE=0.484% d_meas=-255
+ws array=16x16 M=160 N=64 K=4096 tiles=1024 APE=0.485% d_meas=-1023
+ws array=16x16 M=160 N=64 K=8960 tiles=2240 APE=0.485% d_meas=-2239
+ws array=16x16 M=160 N=128 K=256 tiles=128 APE=0.482% d_meas=-127
+ws array=16x16 M=160 N=128 K=512 tiles=256 APE=0.484% d_meas=-255
+ws array=16x16 M=160 N=128 K=1024 tiles=512 APE=0.484% d_meas=-511
+ws array=16x16 M=160 N=128 K=4096 tiles=2048 APE=0.485% d_meas=-2047
+ws array=16x16 M=160 N=128 K=8960 tiles=4480 APE=0.485% d_meas=-4479
+ws array=32x32 M=64 N=64 K=256 tiles=16 APE=0.594% d_meas=-15
+ws array=32x32 M=64 N=64 K=512 tiles=32 APE=0.613% d_meas=-31
+ws array=32x32 M=64 N=64 K=1024 tiles=64 APE=0.623% d_meas=-63
+ws array=32x32 M=64 N=64 K=4096 tiles=256 APE=0.630% d_meas=-255
+ws array=32x32 M=64 N=64 K=8960 tiles=560 APE=0.632% d_meas=-559
+ws array=32x32 M=64 N=128 K=256 tiles=32 APE=0.613% d_meas=-31
+ws array=32x32 M=64 N=128 K=512 tiles=64 APE=0.623% d_meas=-63
+ws array=32x32 M=64 N=128 K=1024 tiles=128 APE=0.628% d_meas=-127
+ws array=32x32 M=64 N=128 K=4096 tiles=512 APE=0.632% d_meas=-511
+ws array=32x32 M=64 N=128 K=8960 tiles=1120 APE=0.632% d_meas=-1119
+ws array=32x32 M=160 N=64 K=256 tiles=16 APE=0.369% d_meas=-15
+ws array=32x32 M=160 N=64 K=512 tiles=32 APE=0.381% d_meas=-31
+ws array=32x32 M=160 N=64 K=1024 tiles=64 APE=0.388% d_meas=-63
+ws array=32x32 M=160 N=64 K=4096 tiles=256 APE=0.392% d_meas=-255
+ws array=32x32 M=160 N=64 K=8960 tiles=560 APE=0.393% d_meas=-559
+ws array=32x32 M=160 N=128 K=256 tiles=32 APE=0.381% d_meas=-31
+ws array=32x32 M=160 N=128 K=512 tiles=64 APE=0.388% d_meas=-63
+ws array=32x32 M=160 N=128 K=1024 tiles=128 APE=0.391% d_meas=-127
+ws array=32x32 M=160 N=128 K=4096 tiles=512 APE=0.393% d_meas=-511
+ws array=32x32 M=160 N=128 K=8960 tiles=1120 APE=0.393% d_meas=-1119
+ws array=64x64 M=64 N=64 K=256 tiles=4 APE=0.296% d_meas=-3
+ws array=64x64 M=64 N=64 K=512 tiles=8 APE=0.345% d_meas=-7
+ws array=64x64 M=64 N=64 K=1024 tiles=16 APE=0.369% d_meas=-15
+ws array=64x64 M=64 N=64 K=4096 tiles=64 APE=0.388% d_meas=-63
+ws array=64x64 M=64 N=64 K=8960 tiles=140 APE=0.391% d_meas=-139
+ws array=64x64 M=64 N=128 K=256 tiles=8 APE=0.345% d_meas=-7
+ws array=64x64 M=64 N=128 K=512 tiles=16 APE=0.369% d_meas=-15
+ws array=64x64 M=64 N=128 K=1024 tiles=32 APE=0.381% d_meas=-31
+ws array=64x64 M=64 N=128 K=4096 tiles=128 APE=0.391% d_meas=-127
+ws array=64x64 M=64 N=128 K=8960 tiles=280 APE=0.392% d_meas=-279
+ws array=64x64 M=160 N=64 K=256 tiles=4 APE=0.214% d_meas=-3
+ws array=64x64 M=160 N=64 K=512 tiles=8 APE=0.250% d_meas=-7
+ws array=64x64 M=160 N=64 K=1024 tiles=16 APE=0.268% d_meas=-15
+ws array=64x64 M=160 N=64 K=4096 tiles=64 APE=0.281% d_meas=-63
+ws array=64x64 M=160 N=64 K=8960 tiles=140 APE=0.284% d_meas=-139
+ws array=64x64 M=160 N=128 K=256 tiles=8 APE=0.250% d_meas=-7
+ws array=64x64 M=160 N=128 K=512 tiles=16 APE=0.268% d_meas=-15
+ws array=64x64 M=160 N=128 K=1024 tiles=32 APE=0.277% d_meas=-31
+ws array=64x64 M=160 N=128 K=4096 tiles=128 APE=0.283% d_meas=-127
+ws array=64x64 M=160 N=128 K=8960 tiles=280 APE=0.285% d_meas=-279
+ws array=128x128 M=64 N=64 K=256 tiles=2 APE=0.112% d_meas=-1
+ws array=128x128 M=64 N=64 K=512 tiles=4 APE=0.168% d_meas=-3
+ws array=128x128 M=64 N=64 K=1024 tiles=8 APE=0.196% d_meas=-7
+ws array=128x128 M=64 N=64 K=4096 tiles=32 APE=0.217% d_meas=-31
+ws array=128x128 M=64 N=64 K=8960 tiles=70 APE=0.221% d_meas=-69
+ws array=128x128 M=64 N=128 K=256 tiles=2 APE=0.112% d_meas=-1
+ws array=128x128 M=64 N=128 K=512 tiles=4 APE=0.168% d_meas=-3
+ws array=128x128 M=64 N=128 K=1024 tiles=8 APE=0.196% d_meas=-7
+ws array=128x128 M=64 N=128 K=4096 tiles=32 APE=0.217% d_meas=-31
+ws array=128x128 M=64 N=128 K=8960 tiles=70 APE=0.221% d_meas=-69
+ws array=128x128 M=160 N=64 K=256 tiles=2 APE=0.092% d_meas=-1
+ws array=128x128 M=160 N=64 K=512 tiles=4 APE=0.138% d_meas=-3
+ws array=128x128 M=160 N=64 K=1024 tiles=8 APE=0.161% d_meas=-7
+ws array=128x128 M=160 N=64 K=4096 tiles=32 APE=0.179% d_meas=-31
+ws array=128x128 M=160 N=64 K=8960 tiles=70 APE=0.182% d_meas=-69
+ws array=128x128 M=160 N=128 K=256 tiles=2 APE=0.092% d_meas=-1
+ws array=128x128 M=160 N=128 K=512 tiles=4 APE=0.138% d_meas=-3
+ws array=128x128 M=160 N=128 K=1024 tiles=8 APE=0.161% d_meas=-7
+ws array=128x128 M=160 N=128 K=4096 tiles=32 APE=0.179% d_meas=-31
+ws array=128x128 M=160 N=128 K=8960 tiles=70 APE=0.182% d_meas=-69

@@ -1,0 +1,630 @@
+{
+  "evidence_status": "operator_memory_envelope_sensitivity_not_backend_error_bar",
+  "model": "1.3b",
+  "simulation_scope": "one_full_compute_warmup_step",
+  "sweep_design": "focused_one_at_a_time",
+  "baseline": {
+    "lpddr5_bandwidth_gbs": 51.2,
+    "hbf_bandwidth_gbs": 100.0,
+    "lpddr5_capacity_gb": 32.0,
+    "global_sram_capacity_mb": 38.0
+  },
+  "pairing_contract": {
+    "same_workload": true,
+    "same_compute": true,
+    "same_round_robin_scheduler": true,
+    "placement_difference": "2D routes static weights to LPDDR5; 3D routes them to HB-WMEM",
+    "capacity_unit": "decimal_GB",
+    "bandwidth_unit": "decimal_GB_per_s",
+    "memory_timing_scope": "operator_level_envelope_without_tile_memory_overlap"
+  },
+  "points": [
+    {
+      "point_key": "lpddr5=6.4,hbf=100,capacity=32,sram=38MB",
+      "lpddr5_bandwidth_gbs": 6.4,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 103973040987540,
+        "3d": 101506802359420
+      },
+      "speedup_3d_over_2d": 1.024296289221952,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 94.11673786900064
+    },
+    {
+      "point_key": "lpddr5=12.8,hbf=100,capacity=32,sram=38MB",
+      "lpddr5_bandwidth_gbs": 12.8,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 65903106387540,
+        "3d": 64657439159420
+      },
+      "speedup_3d_over_2d": 1.0192656443607158,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 96.97809654199227
+    },
+    {
+      "point_key": "lpddr5=25.6,hbf=100,capacity=32,sram=38MB",
+      "lpddr5_bandwidth_gbs": 25.6,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 46868139087540,
+        "3d": 46232757559420
+      },
+      "speedup_3d_over_2d": 1.0137431025459251,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 91.01255068401224
+    },
+    {
+      "point_key": "lpddr5=51.2,hbf=50,capacity=32,sram=38MB",
+      "lpddr5_bandwidth_gbs": 51.2,
+      "hbf_bandwidth_gbs": 50.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 37350655437540,
+        "3d": 37020416759420
+      },
+      "speedup_3d_over_2d": 1.008920447337643,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 99.14382902000216
+    },
+    {
+      "point_key": "lpddr5=51.2,hbf=100,capacity=24,sram=38MB",
+      "lpddr5_bandwidth_gbs": 51.2,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 24.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 37506905437540,
+        "3d": 37176666759420
+      },
+      "speedup_3d_over_2d": 1.0088829555445908,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 95.274347382001
+    },
+    {
+      "point_key": "lpddr5=51.2,hbf=100,capacity=32,sram=19MB",
+      "lpddr5_bandwidth_gbs": 51.2,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 19.0,
+      "makespan_ps": {
+        "2d": 37350655437540,
+        "3d": 37020416759420
+      },
+      "speedup_3d_over_2d": 1.008920447337643,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 94.31062254299468
+    },
+    {
+      "point_key": "lpddr5=51.2,hbf=100,capacity=32,sram=38MB",
+      "lpddr5_bandwidth_gbs": 51.2,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 37350655437540,
+        "3d": 37020416759420
+      },
+      "speedup_3d_over_2d": 1.008920447337643,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 97.75611100898823
+    },
+    {
+      "point_key": "lpddr5=51.2,hbf=100,capacity=32,sram=76MB",
+      "lpddr5_bandwidth_gbs": 51.2,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 76.0,
+      "makespan_ps": {
+        "2d": 37350655437540,
+        "3d": 37020416759420
+      },
+      "speedup_3d_over_2d": 1.008920447337643,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 94.44984626100631
+    },
+    {
+      "point_key": "lpddr5=51.2,hbf=100,capacity=40,sram=38MB",
+      "lpddr5_bandwidth_gbs": 51.2,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 40.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 37194405437540,
+        "3d": 36864166759420
+      },
+      "speedup_3d_over_2d": 1.0089582569511248,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 94.749860765005
+    },
+    {
+      "point_key": "lpddr5=51.2,hbf=200,capacity=32,sram=38MB",
+      "lpddr5_bandwidth_gbs": 51.2,
+      "hbf_bandwidth_gbs": 200.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 37350655437540,
+        "3d": 37020416759420
+      },
+      "speedup_3d_over_2d": 1.008920447337643,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 93.94730014000379
+    },
+    {
+      "point_key": "lpddr5=102.4,hbf=100,capacity=32,sram=38MB",
+      "lpddr5_bandwidth_gbs": 102.4,
+      "hbf_bandwidth_gbs": 100.0,
+      "lpddr5_capacity_gb": 32.0,
+      "global_sram_capacity_mb": 38.0,
+      "makespan_ps": {
+        "2d": 32591913612540,
+        "3d": 32414246359420
+      },
+      "speedup_3d_over_2d": 1.005481147121237,
+      "paired_invariants": {
+        "gemm_macs_equal": true,
+        "vector_elements_equal": true
+      },
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "wall_s": 93.59986807900714
+    }
+  ],
+  "summary": {
+    "point_count": 11,
+    "speedup_min": 1.005481147121237,
+    "speedup_median": 1.008920447337643,
+    "speedup_max": 1.024296289221952,
+    "all_points_favor_3d": true,
+    "conclusion_flip_points": [],
+    "focused_cuts": {
+      "lpddr5_bandwidth": {
+        "parameter": "lpddr5_bandwidth_gbs",
+        "fixed": {
+          "hbf_bandwidth_gbs": 100.0,
+          "lpddr5_capacity_gb": 32.0,
+          "global_sram_capacity_mb": 38.0
+        },
+        "values": [
+          6.4,
+          12.8,
+          25.6,
+          51.2,
+          102.4
+        ],
+        "speedups": [
+          1.024296289221952,
+          1.0192656443607158,
+          1.0137431025459251,
+          1.008920447337643,
+          1.005481147121237
+        ],
+        "monotonicity": "nonincreasing"
+      },
+      "hbf_bandwidth": {
+        "parameter": "hbf_bandwidth_gbs",
+        "fixed": {
+          "lpddr5_bandwidth_gbs": 51.2,
+          "lpddr5_capacity_gb": 32.0,
+          "global_sram_capacity_mb": 38.0
+        },
+        "values": [
+          50.0,
+          100.0,
+          200.0
+        ],
+        "speedups": [
+          1.008920447337643,
+          1.008920447337643,
+          1.008920447337643
+        ],
+        "monotonicity": "constant"
+      },
+      "lpddr5_capacity": {
+        "parameter": "lpddr5_capacity_gb",
+        "fixed": {
+          "lpddr5_bandwidth_gbs": 51.2,
+          "hbf_bandwidth_gbs": 100.0,
+          "global_sram_capacity_mb": 38.0
+        },
+        "values": [
+          24.0,
+          32.0,
+          40.0
+        ],
+        "speedups": [
+          1.0088829555445908,
+          1.008920447337643,
+          1.0089582569511248
+        ],
+        "monotonicity": "nondecreasing"
+      },
+      "global_sram_capacity": {
+        "parameter": "global_sram_capacity_mb",
+        "fixed": {
+          "lpddr5_bandwidth_gbs": 51.2,
+          "hbf_bandwidth_gbs": 100.0,
+          "lpddr5_capacity_gb": 32.0
+        },
+        "values": [
+          19.0,
+          38.0,
+          76.0
+        ],
+        "speedups": [
+          1.008920447337643,
+          1.008920447337643,
+          1.008920447337643
+        ],
+        "monotonicity": "constant"
+      }
+    }
+  }
+}

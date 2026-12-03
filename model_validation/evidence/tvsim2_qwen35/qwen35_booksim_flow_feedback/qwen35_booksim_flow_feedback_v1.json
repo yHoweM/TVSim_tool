@@ -1,0 +1,498 @@
+{
+  "schema": "tvsim.qwen35_booksim_flow_feedback.v1",
+  "scope": {
+    "candidate": "P4/SA1/D12/T16, same seven whole P72 flows as P73",
+    "pacing": "packet k starts at start + floor(k * leaf_occupancy / packet_count), one packet per source per cycle",
+    "completion": "BookSim2 writes one CSV row per numeric flow after all packets retire",
+    "feedback": "one-pass per-operation extra completion delay into the real D12 event scheduler; no updated-trace reinjection",
+    "status": "paced prefix and per-flow TVSim feedback smoke, not full-trace or cross-candidate ranking"
+  },
+  "input_sha256": {
+    "P71": "46f4d22932921458603530c24192941076445388e1e2f67793590f7b71500c1b",
+    "P72": "bfcbf90d2d68bfa1b4986ea351b873050cfbbeec1528b5c4044a6eb23734d59f",
+    "P72_flows": "3a5ffbd650bfffa0e21bc9d1462f43d5553c5d194b5f09622c5ede1d2b382b2e",
+    "P73": "16ab88a942341512094744962a5a01f2e5ef78563a485a77a1e07462db34d3eb"
+  },
+  "directed_pacing_check": {
+    "label": "directed_paced",
+    "flow_count": 3,
+    "scheduled_packets": 4,
+    "injected_packets_derived": 4,
+    "accepted_packets_derived": 4,
+    "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+    "sample_period_cycles": 64,
+    "last_scheduled_start_cycle": 3,
+    "packet_latency_average_cycles": 26.0,
+    "network_latency_average_cycles": 26.0,
+    "injected_packet_rate_average": 0.00347222,
+    "accepted_packet_rate_average": 0.00347222,
+    "hops_average": 6.0,
+    "return_code": 255,
+    "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/directed_paced.trace",
+    "trace_sha256": "64459cf22162c00d059bf3d7297c430e1e3e6fd514ad4f6f03199e5bf17d5d88",
+    "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/directed_paced.cfg",
+    "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/directed_paced.log",
+    "injection_events_source_pid_cycle": [
+      [
+        17,
+        0,
+        0
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        17,
+        2,
+        4
+      ],
+      [
+        17,
+        3,
+        5
+      ]
+    ],
+    "watch_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/directed_paced.watch",
+    "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/directed_paced_completions.csv"
+  },
+  "booksim": {
+    "label": "d12_paced_prefix",
+    "flow_count": 7,
+    "scheduled_packets": 3872,
+    "injected_packets_derived": 3872,
+    "accepted_packets_derived": 3872,
+    "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+    "sample_period_cycles": 12608,
+    "last_scheduled_start_cycle": 6176,
+    "packet_latency_average_cycles": 498.417,
+    "network_latency_average_cycles": 22.8616,
+    "injected_packet_rate_average": 0.0170615,
+    "accepted_packet_rate_average": 0.0170615,
+    "hops_average": 4.21901,
+    "return_code": 255,
+    "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/d12_paced_prefix.trace",
+    "trace_sha256": "b7cb8246900ece0cc8146ceed8c6953301597801d4e319aec524769a28aff62c",
+    "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/d12_paced_prefix.cfg",
+    "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/d12_paced_prefix.log",
+    "trace_format": "start source destination packets leaf_occupancy_cycles numeric_flow_id",
+    "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_flow_feedback/artifacts/d12_paced_prefix_completions.csv",
+    "completion_sha256": "a1a25e33388d3e0d3d4494b17abed305354d255ad14a02c16dea4daf2e6585b6",
+    "flow_results": [
+      {
+        "flow_index": 0,
+        "flow_id": "f00000000",
+        "op_id": 0,
+        "op_name": "L0_XLoad_b0",
+        "scheduled_packets": 16,
+        "start_cycle": 0,
+        "baseline_finish_cycle": 32,
+        "leaf_occupancy_cycles": 32,
+        "booksim_first_injection_cycle": 0,
+        "booksim_completion_cycle": 59,
+        "extra_completion_delay_cycles": 27
+      },
+      {
+        "flow_index": 1,
+        "flow_id": "f00000001",
+        "op_id": 9,
+        "op_name": "L0_StateLoad_b0_d1",
+        "scheduled_packets": 768,
+        "start_cycle": 32,
+        "baseline_finish_cycle": 1568,
+        "leaf_occupancy_cycles": 1536,
+        "booksim_first_injection_cycle": 32,
+        "booksim_completion_cycle": 1783,
+        "extra_completion_delay_cycles": 215
+      },
+      {
+        "flow_index": 2,
+        "flow_id": "f00000002",
+        "op_id": 145774,
+        "op_name": "L0_XLoad_b0_SharedWrite",
+        "scheduled_packets": 16,
+        "start_cycle": 32,
+        "baseline_finish_cycle": 64,
+        "leaf_occupancy_cycles": 16,
+        "booksim_first_injection_cycle": 32,
+        "booksim_completion_cycle": 92,
+        "extra_completion_delay_cycles": 28
+      },
+      {
+        "flow_index": 3,
+        "flow_id": "f00000003",
+        "op_id": 10,
+        "op_name": "L0_StateLoad_b0_d2",
+        "scheduled_packets": 768,
+        "start_cycle": 1568,
+        "baseline_finish_cycle": 3104,
+        "leaf_occupancy_cycles": 1536,
+        "booksim_first_injection_cycle": 1568,
+        "booksim_completion_cycle": 3507,
+        "extra_completion_delay_cycles": 403
+      },
+      {
+        "flow_index": 4,
+        "flow_id": "f00000004",
+        "op_id": 11,
+        "op_name": "L0_StateLoad_b0_d3",
+        "scheduled_packets": 768,
+        "start_cycle": 3104,
+        "baseline_finish_cycle": 4640,
+        "leaf_occupancy_cycles": 1536,
+        "booksim_first_injection_cycle": 3104,
+        "booksim_completion_cycle": 5231,
+        "extra_completion_delay_cycles": 591
+      },
+      {
+        "flow_index": 5,
+        "flow_id": "f00000005",
+        "op_id": 12,
+        "op_name": "L0_StateLoad_b0_d4",
+        "scheduled_packets": 768,
+        "start_cycle": 4640,
+        "baseline_finish_cycle": 6176,
+        "leaf_occupancy_cycles": 1536,
+        "booksim_first_injection_cycle": 4640,
+        "booksim_completion_cycle": 6963,
+        "extra_completion_delay_cycles": 787
+      },
+      {
+        "flow_index": 6,
+        "flow_id": "f00000006",
+        "op_id": 13,
+        "op_name": "L0_StateLoad_b0_d5",
+        "scheduled_packets": 768,
+        "start_cycle": 6176,
+        "baseline_finish_cycle": 7712,
+        "leaf_occupancy_cycles": 1536,
+        "booksim_first_injection_cycle": 6176,
+        "booksim_completion_cycle": 8695,
+        "extra_completion_delay_cycles": 983
+      }
+    ],
+    "unpaced_p73_packet_latency_average_cycles": 877.285
+  },
+  "tvsim_feedback": {
+    "method": "extra_delay = max(0, BookSim completion - P72 baseline finish); only seven selected op IDs receive delay",
+    "delayed_operation_count": 7,
+    "delays_by_op": {
+      "0": 27,
+      "9": 215,
+      "145774": 28,
+      "10": 403,
+      "11": 591,
+      "12": 787,
+      "13": 983
+    },
+    "baseline_cycles": 71940033,
+    "feedback_cycles": 71940060,
+    "cycle_change": 27,
+    "cycle_change_percent": 3.753125885630482e-05,
+    "bytes_and_operation_count_conserved": true,
+    "event": {
+      "makespan_cycles_per_gdn_layer": 71940060,
+      "core_count": 12,
+      "delivery": "n_head_partition",
+      "dram_bytes_per_cycle": 128,
+      "aggregate_dram_gbps": 64.0,
+      "noc_bytes_per_cycle_per_core": 256,
+      "dma_bytes_per_cycle_per_core": 256,
+      "activation_bytes_per_cycle_shared": 256,
+      "leaf_fifo_kib_per_core": 32,
+      "port_model": "1rw",
+      "noc_completion_latency_cycles": 0,
+      "noc_completion_latency_by_op": {
+        "0": 27,
+        "9": 215,
+        "10": 403,
+        "11": 591,
+        "12": 787,
+        "13": 983,
+        "145774": 28
+      },
+      "trace_events": [],
+      "operation_count": 180015,
+      "dram_weight_bytes": 7935623168,
+      "dram_x_bytes": 1081344,
+      "dram_state_read_bytes": 407371776,
+      "dram_kv_read_bytes": 134217728,
+      "dram_write_bytes": 408551424,
+      "write_bytes_by_kind": {
+        "gdn_state_store": 407371776,
+        "x_store": 1048576,
+        "kv_store": 131072
+      },
+      "dram_read_bytes": 8478294016,
+      "dram_total_bytes": 8886845440,
+      "noc_external_bytes": 8886845440,
+      "noc_activation_bytes": 502693888,
+      "noc_leaf_bytes": 9389539328,
+      "shared_activation_read_bytes": 496369664,
+      "shared_activation_write_bytes": 6324224,
+      "shared_activation_bank_read_bytes": {
+        "0": 124092416,
+        "1": 124092416,
+        "2": 124092416,
+        "3": 124092416
+      },
+      "shared_activation_bank_write_bytes": {
+        "0": 1581056,
+        "1": 1581056,
+        "2": 1581056,
+        "3": 1581056
+      },
+      "dram_busy_cycles": 69428480,
+      "dram_utilization": 0.9650878801046315,
+      "activation_noc_busy_cycles": 1980032,
+      "activation_noc_utilization": 0.027523357639679478,
+      "fifo_throttle_cycles": 0,
+      "stall_cycles_total": {
+        "dma_dram": 77443202,
+        "dma_activation_noc": 13365402,
+        "sa_dram": 449499776,
+        "vec_local_bank": 33518502,
+        "dma_local_bank": 1071826,
+        "dma_noc": 364864
+      },
+      "completion_spread_cycles": 46416,
+      "per_core": [
+        {
+          "core": 0,
+          "completion_cycle": 71914668,
+          "sa_busy_cycles": 12022913,
+          "vector_busy_cycles": 763792,
+          "dma_busy_cycles": 1283543,
+          "noc_leaf_busy_cycles": 6271664,
+          "dma_stream_busy_cycles": 6100224,
+          "operation_count": 18989,
+          "mac_count": 5376114688,
+          "stall_cycles": {
+            "dma_dram": 6584782,
+            "dma_activation_noc": 1157902,
+            "sa_dram": 38710016,
+            "vec_local_bank": 3024896,
+            "dma_local_bank": 34920,
+            "dma_noc": 8704
+          }
+        },
+        {
+          "core": 1,
+          "completion_cycle": 71910572,
+          "sa_busy_cycles": 12055680,
+          "vector_busy_cycles": 652368,
+          "dma_busy_cycles": 1178743,
+          "noc_leaf_busy_cycles": 6189856,
+          "dma_stream_busy_cycles": 6025216,
+          "operation_count": 17114,
+          "mac_count": 5392891904,
+          "stall_cycles": {
+            "dma_activation_noc": 1189966,
+            "dma_noc": 21760,
+            "dma_local_bank": 82494,
+            "sa_dram": 38337920,
+            "vec_local_bank": 3119104,
+            "dma_dram": 7344756
+          }
+        },
+        {
+          "core": 2,
+          "completion_cycle": 71923132,
+          "sa_busy_cycles": 12055680,
+          "vector_busy_cycles": 652416,
+          "dma_busy_cycles": 1178947,
+          "noc_leaf_busy_cycles": 6189872,
+          "dma_stream_busy_cycles": 6025216,
+          "operation_count": 17146,
+          "mac_count": 5392891904,
+          "stall_cycles": {
+            "dma_dram": 9629786,
+            "dma_activation_noc": 1082232,
+            "sa_dram": 39502464,
+            "vec_local_bank": 2742272,
+            "dma_local_bank": 143208,
+            "dma_noc": 26112
+          }
+        },
+        {
+          "core": 3,
+          "completion_cycle": 71919036,
+          "sa_busy_cycles": 12022912,
+          "vector_busy_cycles": 652368,
+          "dma_busy_cycles": 1178111,
+          "noc_leaf_busy_cycles": 6172976,
+          "dma_stream_busy_cycles": 6008832,
+          "operation_count": 17130,
+          "mac_count": 5376114688,
+          "stall_cycles": {
+            "dma_dram": 9789352,
+            "dma_activation_noc": 1134724,
+            "sa_dram": 39147520,
+            "dma_noc": 92416,
+            "dma_local_bank": 287198,
+            "vec_local_bank": 2627584
+          }
+        },
+        {
+          "core": 4,
+          "completion_cycle": 71931596,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 917043,
+          "noc_leaf_busy_cycles": 5927648,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14170,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 4503540,
+            "dma_activation_noc": 984064,
+            "sa_dram": 38095680,
+            "vec_local_bank": 2717696,
+            "dma_local_bank": 28204,
+            "dma_noc": 5888
+          }
+        },
+        {
+          "core": 5,
+          "completion_cycle": 71927500,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636288,
+          "dma_busy_cycles": 917255,
+          "noc_leaf_busy_cycles": 5927664,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14202,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 7402574,
+            "dma_activation_noc": 1075072,
+            "sa_dram": 34967808,
+            "vec_local_bank": 3110912,
+            "dma_local_bank": 106248,
+            "dma_noc": 53248
+          }
+        },
+        {
+          "core": 6,
+          "completion_cycle": 71940060,
+          "sa_busy_cycles": 11758144,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 915248,
+          "noc_leaf_busy_cycles": 5910768,
+          "dma_stream_busy_cycles": 5746688,
+          "operation_count": 14186,
+          "mac_count": 5342527488,
+          "stall_cycles": {
+            "dma_dram": 7239916,
+            "dma_activation_noc": 1108098,
+            "sa_dram": 35861312,
+            "vec_local_bank": 2750464,
+            "dma_noc": 80384,
+            "dma_local_bank": 86762
+          }
+        },
+        {
+          "core": 7,
+          "completion_cycle": 71935964,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 916256,
+          "noc_leaf_busy_cycles": 5927648,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14170,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 5234524,
+            "dma_activation_noc": 1112000,
+            "sa_dram": 37623040,
+            "vec_local_bank": 2718720,
+            "dma_local_bank": 50190,
+            "dma_noc": 14592
+          }
+        },
+        {
+          "core": 8,
+          "completion_cycle": 71897740,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437936,
+          "dma_busy_cycles": 719408,
+          "noc_leaf_busy_cycles": 5726832,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13239,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 3045428,
+            "dma_activation_noc": 1082880,
+            "sa_dram": 37109888,
+            "vec_local_bank": 2506722,
+            "dma_local_bank": 24250,
+            "dma_noc": 2560
+          }
+        },
+        {
+          "core": 9,
+          "completion_cycle": 71893644,
+          "sa_busy_cycles": 11356736,
+          "vector_busy_cycles": 437888,
+          "dma_busy_cycles": 718384,
+          "noc_leaf_busy_cycles": 5709936,
+          "dma_stream_busy_cycles": 5545984,
+          "operation_count": 13223,
+          "mac_count": 5328896000,
+          "stall_cycles": {
+            "dma_dram": 4787388,
+            "dma_activation_noc": 1130048,
+            "sa_dram": 36461056,
+            "vec_local_bank": 2793442,
+            "dma_local_bank": 76666,
+            "dma_noc": 26176
+          }
+        },
+        {
+          "core": 10,
+          "completion_cycle": 71906204,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437888,
+          "dma_busy_cycles": 719392,
+          "noc_leaf_busy_cycles": 5726816,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13207,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 5999566,
+            "dma_activation_noc": 1153920,
+            "sa_dram": 36667136,
+            "vec_local_bank": 2670562,
+            "dma_local_bank": 50714,
+            "dma_noc": 13824
+          }
+        },
+        {
+          "core": 11,
+          "completion_cycle": 71902108,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437936,
+          "dma_busy_cycles": 719408,
+          "noc_leaf_busy_cycles": 5726832,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13239,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 5881590,
+            "dma_activation_noc": 1154496,
+            "sa_dram": 37015936,
+            "dma_noc": 19200,
+            "dma_local_bank": 100972,
+            "vec_local_bank": 2736128
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Only seven early flows and 3,872 packets are simulated; full-trace traffic and runtime remain open",
+    "Feedback is one-pass and changes TVSim timing without regenerating/reinjecting the dependent downstream BookSim trace",
+    "The original P72 service/leaf occupancy remains unchanged; only completion timing receives extra delay",
+    "No Ramulator2, energy, area, thermal, sustained-service or final-candidate conclusion is produced"
+  ]
+}

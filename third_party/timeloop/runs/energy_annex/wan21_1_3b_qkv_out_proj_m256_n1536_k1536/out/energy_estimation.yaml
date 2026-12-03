@@ -1,0 +1,10 @@
+energy_estimation:
+    version: '0.4'
+    components:
+      - name: xcheck.GlobalBuffer
+        energy: 12482809.036799999
+      - name: xcheck.RF
+        energy: 41874585.15763201
+      - name: xcheck.MACC
+        energy: 46506442.752
+    Total: 100863836.946432

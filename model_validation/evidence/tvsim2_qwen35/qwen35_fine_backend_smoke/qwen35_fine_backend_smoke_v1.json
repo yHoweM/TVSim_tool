@@ -1,0 +1,687 @@
+{
+  "schema": "tvsim.qwen35_fine_backend_smoke.v1",
+  "scope": {
+    "candidate": "P4/SA1/D12/T16; 16-endpoint 4x4 mesh sensitivity",
+    "booksim": "stochastic transpose at event-derived mean offered rate; not a per-operation trace or final topology",
+    "feedback": "ceil(BookSim2 mean packet latency) extends operation completion only; link/DRAM occupancy and bytes are unchanged",
+    "ramulator": "32 real LPDDR5-6400 transactions through RamulatorMemory and TVSim EventKernel"
+  },
+  "input_sha256": {
+    "P66": "4a3c191ede6b1c0096ef96009725b37883db039603f4d1fe63bc0b61af40a087",
+    "D12_anchor": "c25efac92f4c909d1e718296bcbb6e14faa79766a3b278783be9c6f2414f5305"
+  },
+  "booksim2": {
+    "executable": "third_party/booksim2/src/booksim",
+    "channel_width_bits": 2048,
+    "flit_bytes": 256,
+    "packet_flits": 1,
+    "event_noc_bytes": 9389539328,
+    "event_cycles": 71940033,
+    "offered_packets_per_node_cycle": 0.0318649839929876,
+    "results": [
+      {
+        "label": "1x",
+        "requested_injection_packets_per_node_cycle": 0.0318649839929876,
+        "packet_latency_average_cycles": 16.0227,
+        "accepted_packet_rate_average": 0.0320417,
+        "hops_average": 3.49919,
+        "return_code": 255,
+        "config": "model_validation/evidence/tvsim2_qwen35/qwen35_fine_backend_smoke/artifacts/booksim2_4x4_1x.cfg",
+        "log": "model_validation/evidence/tvsim2_qwen35/qwen35_fine_backend_smoke/artifacts/booksim2_4x4_1x.log",
+        "command": [
+          "/home/yunhao.ma/ISA/simulator/JSA/third_party/booksim2/src/booksim",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/tvsim2_qwen35/qwen35_fine_backend_smoke/artifacts/booksim2_4x4_1x.cfg"
+        ]
+      },
+      {
+        "label": "2x",
+        "requested_injection_packets_per_node_cycle": 0.0637299679859752,
+        "packet_latency_average_cycles": 16.052,
+        "accepted_packet_rate_average": 0.0633021,
+        "hops_average": 3.48437,
+        "return_code": 255,
+        "config": "model_validation/evidence/tvsim2_qwen35/qwen35_fine_backend_smoke/artifacts/booksim2_4x4_2x.cfg",
+        "log": "model_validation/evidence/tvsim2_qwen35/qwen35_fine_backend_smoke/artifacts/booksim2_4x4_2x.log",
+        "command": [
+          "/home/yunhao.ma/ISA/simulator/JSA/third_party/booksim2/src/booksim",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/tvsim2_qwen35/qwen35_fine_backend_smoke/artifacts/booksim2_4x4_2x.cfg"
+        ]
+      }
+    ]
+  },
+  "tvsim_feedback": {
+    "applied_completion_latency_cycles": 17,
+    "baseline_cycles": 71940033,
+    "feedback_cycles": 71940612,
+    "cycle_change_percent": 0.0008048369952717849,
+    "baseline_event": {
+      "makespan_cycles_per_gdn_layer": 71940033,
+      "core_count": 12,
+      "delivery": "n_head_partition",
+      "dram_bytes_per_cycle": 128,
+      "aggregate_dram_gbps": 64.0,
+      "noc_bytes_per_cycle_per_core": 256,
+      "dma_bytes_per_cycle_per_core": 256,
+      "activation_bytes_per_cycle_shared": 256,
+      "leaf_fifo_kib_per_core": 32,
+      "port_model": "1rw",
+      "noc_completion_latency_cycles": 0,
+      "operation_count": 180015,
+      "dram_weight_bytes": 7935623168,
+      "dram_x_bytes": 1081344,
+      "dram_state_read_bytes": 407371776,
+      "dram_kv_read_bytes": 134217728,
+      "dram_write_bytes": 408551424,
+      "write_bytes_by_kind": {
+        "gdn_state_store": 407371776,
+        "x_store": 1048576,
+        "kv_store": 131072
+      },
+      "dram_read_bytes": 8478294016,
+      "dram_total_bytes": 8886845440,
+      "noc_external_bytes": 8886845440,
+      "noc_activation_bytes": 502693888,
+      "noc_leaf_bytes": 9389539328,
+      "shared_activation_read_bytes": 496369664,
+      "shared_activation_write_bytes": 6324224,
+      "shared_activation_bank_read_bytes": {
+        "0": 124092416,
+        "1": 124092416,
+        "2": 124092416,
+        "3": 124092416
+      },
+      "shared_activation_bank_write_bytes": {
+        "0": 1581056,
+        "1": 1581056,
+        "2": 1581056,
+        "3": 1581056
+      },
+      "dram_busy_cycles": 69428480,
+      "dram_utilization": 0.9650882423142619,
+      "activation_noc_busy_cycles": 1980032,
+      "activation_noc_utilization": 0.027523367969542075,
+      "fifo_throttle_cycles": 0,
+      "stall_cycles_total": {
+        "dma_dram": 77443214,
+        "dma_activation_noc": 13365402,
+        "sa_dram": 449499776,
+        "vec_local_bank": 33518502,
+        "dma_local_bank": 1071826,
+        "dma_noc": 364864
+      },
+      "completion_spread_cycles": 46416,
+      "per_core": [
+        {
+          "core": 0,
+          "completion_cycle": 71914641,
+          "sa_busy_cycles": 12022913,
+          "vector_busy_cycles": 763792,
+          "dma_busy_cycles": 1283504,
+          "noc_leaf_busy_cycles": 6271664,
+          "dma_stream_busy_cycles": 6100224,
+          "operation_count": 18989,
+          "mac_count": 5376114688,
+          "stall_cycles": {
+            "dma_dram": 6584794,
+            "dma_activation_noc": 1157902,
+            "sa_dram": 38710016,
+            "vec_local_bank": 3024896,
+            "dma_local_bank": 34920,
+            "dma_noc": 8704
+          }
+        },
+        {
+          "core": 1,
+          "completion_cycle": 71910545,
+          "sa_busy_cycles": 12055680,
+          "vector_busy_cycles": 652368,
+          "dma_busy_cycles": 1178528,
+          "noc_leaf_busy_cycles": 6189856,
+          "dma_stream_busy_cycles": 6025216,
+          "operation_count": 17114,
+          "mac_count": 5392891904,
+          "stall_cycles": {
+            "dma_activation_noc": 1189966,
+            "dma_noc": 21760,
+            "dma_local_bank": 82494,
+            "sa_dram": 38337920,
+            "vec_local_bank": 3119104,
+            "dma_dram": 7344756
+          }
+        },
+        {
+          "core": 2,
+          "completion_cycle": 71923105,
+          "sa_busy_cycles": 12055680,
+          "vector_busy_cycles": 652416,
+          "dma_busy_cycles": 1178544,
+          "noc_leaf_busy_cycles": 6189872,
+          "dma_stream_busy_cycles": 6025216,
+          "operation_count": 17146,
+          "mac_count": 5392891904,
+          "stall_cycles": {
+            "dma_dram": 9629786,
+            "dma_activation_noc": 1082232,
+            "sa_dram": 39502464,
+            "vec_local_bank": 2742272,
+            "dma_local_bank": 143208,
+            "dma_noc": 26112
+          }
+        },
+        {
+          "core": 3,
+          "completion_cycle": 71919009,
+          "sa_busy_cycles": 12022912,
+          "vector_busy_cycles": 652368,
+          "dma_busy_cycles": 1177520,
+          "noc_leaf_busy_cycles": 6172976,
+          "dma_stream_busy_cycles": 6008832,
+          "operation_count": 17130,
+          "mac_count": 5376114688,
+          "stall_cycles": {
+            "dma_dram": 9789352,
+            "dma_activation_noc": 1134724,
+            "sa_dram": 39147520,
+            "dma_noc": 92416,
+            "dma_local_bank": 287198,
+            "vec_local_bank": 2627584
+          }
+        },
+        {
+          "core": 4,
+          "completion_cycle": 71931569,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 916256,
+          "noc_leaf_busy_cycles": 5927648,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14170,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 4503540,
+            "dma_activation_noc": 984064,
+            "sa_dram": 38095680,
+            "vec_local_bank": 2717696,
+            "dma_local_bank": 28204,
+            "dma_noc": 5888
+          }
+        },
+        {
+          "core": 5,
+          "completion_cycle": 71927473,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636288,
+          "dma_busy_cycles": 916272,
+          "noc_leaf_busy_cycles": 5927664,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14202,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 7402574,
+            "dma_activation_noc": 1075072,
+            "sa_dram": 34967808,
+            "vec_local_bank": 3110912,
+            "dma_local_bank": 106248,
+            "dma_noc": 53248
+          }
+        },
+        {
+          "core": 6,
+          "completion_cycle": 71940033,
+          "sa_busy_cycles": 11758144,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 915248,
+          "noc_leaf_busy_cycles": 5910768,
+          "dma_stream_busy_cycles": 5746688,
+          "operation_count": 14186,
+          "mac_count": 5342527488,
+          "stall_cycles": {
+            "dma_dram": 7239916,
+            "dma_activation_noc": 1108098,
+            "sa_dram": 35861312,
+            "vec_local_bank": 2750464,
+            "dma_noc": 80384,
+            "dma_local_bank": 86762
+          }
+        },
+        {
+          "core": 7,
+          "completion_cycle": 71935937,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 916256,
+          "noc_leaf_busy_cycles": 5927648,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14170,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 5234524,
+            "dma_activation_noc": 1112000,
+            "sa_dram": 37623040,
+            "vec_local_bank": 2718720,
+            "dma_local_bank": 50190,
+            "dma_noc": 14592
+          }
+        },
+        {
+          "core": 8,
+          "completion_cycle": 71897713,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437936,
+          "dma_busy_cycles": 719408,
+          "noc_leaf_busy_cycles": 5726832,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13239,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 3045428,
+            "dma_activation_noc": 1082880,
+            "sa_dram": 37109888,
+            "vec_local_bank": 2506722,
+            "dma_local_bank": 24250,
+            "dma_noc": 2560
+          }
+        },
+        {
+          "core": 9,
+          "completion_cycle": 71893617,
+          "sa_busy_cycles": 11356736,
+          "vector_busy_cycles": 437888,
+          "dma_busy_cycles": 718384,
+          "noc_leaf_busy_cycles": 5709936,
+          "dma_stream_busy_cycles": 5545984,
+          "operation_count": 13223,
+          "mac_count": 5328896000,
+          "stall_cycles": {
+            "dma_dram": 4787388,
+            "dma_activation_noc": 1130048,
+            "sa_dram": 36461056,
+            "vec_local_bank": 2793442,
+            "dma_local_bank": 76666,
+            "dma_noc": 26176
+          }
+        },
+        {
+          "core": 10,
+          "completion_cycle": 71906177,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437888,
+          "dma_busy_cycles": 719392,
+          "noc_leaf_busy_cycles": 5726816,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13207,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 5999566,
+            "dma_activation_noc": 1153920,
+            "sa_dram": 36667136,
+            "vec_local_bank": 2670562,
+            "dma_local_bank": 50714,
+            "dma_noc": 13824
+          }
+        },
+        {
+          "core": 11,
+          "completion_cycle": 71902081,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437936,
+          "dma_busy_cycles": 719408,
+          "noc_leaf_busy_cycles": 5726832,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13239,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 5881590,
+            "dma_activation_noc": 1154496,
+            "sa_dram": 37015936,
+            "dma_noc": 19200,
+            "dma_local_bank": 100972,
+            "vec_local_bank": 2736128
+          }
+        }
+      ]
+    },
+    "feedback_event": {
+      "makespan_cycles_per_gdn_layer": 71940612,
+      "core_count": 12,
+      "delivery": "n_head_partition",
+      "dram_bytes_per_cycle": 128,
+      "aggregate_dram_gbps": 64.0,
+      "noc_bytes_per_cycle_per_core": 256,
+      "dma_bytes_per_cycle_per_core": 256,
+      "activation_bytes_per_cycle_shared": 256,
+      "leaf_fifo_kib_per_core": 32,
+      "port_model": "1rw",
+      "noc_completion_latency_cycles": 17,
+      "operation_count": 180015,
+      "dram_weight_bytes": 7935623168,
+      "dram_x_bytes": 1081344,
+      "dram_state_read_bytes": 407371776,
+      "dram_kv_read_bytes": 134217728,
+      "dram_write_bytes": 408551424,
+      "write_bytes_by_kind": {
+        "gdn_state_store": 407371776,
+        "x_store": 1048576,
+        "kv_store": 131072
+      },
+      "dram_read_bytes": 8478294016,
+      "dram_total_bytes": 8886845440,
+      "noc_external_bytes": 8886845440,
+      "noc_activation_bytes": 502693888,
+      "noc_leaf_bytes": 9389539328,
+      "shared_activation_read_bytes": 496369664,
+      "shared_activation_write_bytes": 6324224,
+      "shared_activation_bank_read_bytes": {
+        "0": 124092416,
+        "1": 124092416,
+        "2": 124092416,
+        "3": 124092416
+      },
+      "shared_activation_bank_write_bytes": {
+        "0": 1581056,
+        "1": 1581056,
+        "2": 1581056,
+        "3": 1581056
+      },
+      "dram_busy_cycles": 69428480,
+      "dram_utilization": 0.965080474989565,
+      "activation_noc_busy_cycles": 1980032,
+      "activation_noc_utilization": 0.027523146453077157,
+      "fifo_throttle_cycles": 0,
+      "stall_cycles_total": {
+        "dma_dram": 77727122,
+        "dma_activation_noc": 13313906,
+        "sa_dram": 448490544,
+        "vec_local_bank": 33473758,
+        "dma_local_bank": 1036490,
+        "dma_noc": 363240
+      },
+      "completion_spread_cycles": 46416,
+      "per_core": [
+        {
+          "core": 0,
+          "completion_cycle": 71915220,
+          "sa_busy_cycles": 12022913,
+          "vector_busy_cycles": 763792,
+          "dma_busy_cycles": 1357553,
+          "noc_leaf_busy_cycles": 6271664,
+          "dma_stream_busy_cycles": 6100224,
+          "operation_count": 18989,
+          "mac_count": 5376114688,
+          "stall_cycles": {
+            "dma_dram": 6723536,
+            "dma_activation_noc": 1126884,
+            "sa_dram": 38553720,
+            "vec_local_bank": 3105870,
+            "dma_local_bank": 28002,
+            "dma_noc": 6144
+          }
+        },
+        {
+          "core": 1,
+          "completion_cycle": 71911124,
+          "sa_busy_cycles": 12055680,
+          "vector_busy_cycles": 652368,
+          "dma_busy_cycles": 1242048,
+          "noc_leaf_busy_cycles": 6189856,
+          "dma_stream_busy_cycles": 6025216,
+          "operation_count": 17114,
+          "mac_count": 5392891904,
+          "stall_cycles": {
+            "dma_activation_noc": 1182698,
+            "dma_noc": 21760,
+            "dma_local_bank": 78648,
+            "sa_dram": 37965432,
+            "vec_local_bank": 3019854,
+            "dma_dram": 7645016
+          }
+        },
+        {
+          "core": 2,
+          "completion_cycle": 71923684,
+          "sa_busy_cycles": 12055680,
+          "vector_busy_cycles": 652416,
+          "dma_busy_cycles": 1242336,
+          "noc_leaf_busy_cycles": 6189872,
+          "dma_stream_busy_cycles": 6025216,
+          "operation_count": 17146,
+          "mac_count": 5392891904,
+          "stall_cycles": {
+            "dma_dram": 9329864,
+            "dma_activation_noc": 1079398,
+            "sa_dram": 38789240,
+            "vec_local_bank": 2937934,
+            "dma_local_bank": 119872,
+            "dma_noc": 22528
+          }
+        },
+        {
+          "core": 3,
+          "completion_cycle": 71919588,
+          "sa_busy_cycles": 12022912,
+          "vector_busy_cycles": 652368,
+          "dma_busy_cycles": 1241312,
+          "noc_leaf_busy_cycles": 6172976,
+          "dma_stream_busy_cycles": 6008832,
+          "operation_count": 17130,
+          "mac_count": 5376114688,
+          "stall_cycles": {
+            "dma_dram": 8621818,
+            "dma_activation_noc": 1127250,
+            "sa_dram": 39060088,
+            "dma_noc": 85760,
+            "dma_local_bank": 247270,
+            "vec_local_bank": 2577486
+          }
+        },
+        {
+          "core": 4,
+          "completion_cycle": 71932148,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 970048,
+          "noc_leaf_busy_cycles": 5927648,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14170,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 4700960,
+            "dma_activation_noc": 1004716,
+            "sa_dram": 38081960,
+            "vec_local_bank": 2816000,
+            "dma_local_bank": 40642,
+            "dma_noc": 6912
+          }
+        },
+        {
+          "core": 5,
+          "completion_cycle": 71928052,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636288,
+          "dma_busy_cycles": 970336,
+          "noc_leaf_busy_cycles": 5927664,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14202,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 7623846,
+            "dma_activation_noc": 1080896,
+            "sa_dram": 35753768,
+            "vec_local_bank": 2930688,
+            "dma_local_bank": 109424,
+            "dma_noc": 54016
+          }
+        },
+        {
+          "core": 6,
+          "completion_cycle": 71940612,
+          "sa_busy_cycles": 11758144,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 969312,
+          "noc_leaf_busy_cycles": 5910768,
+          "dma_stream_busy_cycles": 5746688,
+          "operation_count": 14186,
+          "mac_count": 5342527488,
+          "stall_cycles": {
+            "dma_dram": 7356226,
+            "dma_activation_noc": 1098338,
+            "sa_dram": 35849080,
+            "vec_local_bank": 2865152,
+            "dma_noc": 76776,
+            "dma_local_bank": 66194
+          }
+        },
+        {
+          "core": 7,
+          "completion_cycle": 71936516,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 970048,
+          "noc_leaf_busy_cycles": 5927648,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14170,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 5369012,
+            "dma_activation_noc": 1130146,
+            "sa_dram": 37790712,
+            "vec_local_bank": 2604032,
+            "dma_local_bank": 80356,
+            "dma_noc": 21504
+          }
+        },
+        {
+          "core": 8,
+          "completion_cycle": 71898292,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437936,
+          "dma_busy_cycles": 773472,
+          "noc_leaf_busy_cycles": 5726832,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13239,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 3552114,
+            "dma_activation_noc": 1084896,
+            "sa_dram": 37149688,
+            "vec_local_bank": 2555874,
+            "dma_local_bank": 21988,
+            "dma_noc": 3584
+          }
+        },
+        {
+          "core": 9,
+          "completion_cycle": 71894196,
+          "sa_busy_cycles": 11356736,
+          "vector_busy_cycles": 437888,
+          "dma_busy_cycles": 772448,
+          "noc_leaf_busy_cycles": 5709936,
+          "dma_stream_busy_cycles": 5545984,
+          "operation_count": 13223,
+          "mac_count": 5328896000,
+          "stall_cycles": {
+            "dma_dram": 5143288,
+            "dma_activation_noc": 1106684,
+            "sa_dram": 36499368,
+            "vec_local_bank": 2670562,
+            "dma_local_bank": 73114,
+            "dma_noc": 24576
+          }
+        },
+        {
+          "core": 10,
+          "completion_cycle": 71906756,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437888,
+          "dma_busy_cycles": 773184,
+          "noc_leaf_busy_cycles": 5726816,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13207,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 5621210,
+            "dma_activation_noc": 1147232,
+            "sa_dram": 36915960,
+            "vec_local_bank": 2719714,
+            "dma_local_bank": 73448,
+            "dma_noc": 18432
+          }
+        },
+        {
+          "core": 11,
+          "completion_cycle": 71902660,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437936,
+          "dma_busy_cycles": 773472,
+          "noc_leaf_busy_cycles": 5726832,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13239,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 6040232,
+            "dma_activation_noc": 1144768,
+            "sa_dram": 36081528,
+            "dma_noc": 21248,
+            "dma_local_bank": 97532,
+            "vec_local_bank": 2670592
+          }
+        }
+      ]
+    }
+  },
+  "ramulator2": {
+    "transaction_bytes": 32,
+    "requests": 32,
+    "reads": 24,
+    "writes": 8,
+    "queue_retries": 0,
+    "completed_callbacks": 32,
+    "kernel_time_ps": 186250,
+    "latency_cycles_min": 36,
+    "latency_cycles_mean": 82.0,
+    "latency_cycles_max": 128,
+    "read_latency_scope": "type_id=0 reads only; write callbacks use Ramulator depart=-1",
+    "command_stats": {
+      "act2_deadline_forced": 0,
+      "act2_deferred": 1,
+      "cas_issued": 1,
+      "cas_skipped": 31,
+      "cycles": 149,
+      "num_maintenance_reqs": 0,
+      "num_maintenance_reqs_served": 0,
+      "num_read_reqs": 24,
+      "num_read_reqs_served": 24,
+      "num_write_reqs": 8,
+      "num_write_reqs_served": 8,
+      "read_row_conflicts": 0,
+      "read_row_hits": 23,
+      "read_row_misses": 1,
+      "row_conflicts": 0,
+      "row_hits": 31,
+      "row_misses": 1,
+      "total_num_read_requests": 24,
+      "total_num_write_requests": 8,
+      "write_row_conflicts": 0,
+      "write_row_hits": 8,
+      "write_row_misses": 0
+    },
+    "command_metrics": {
+      "avg_read_latency": 82.0,
+      "queue_len_avg": 17.288591,
+      "read_latency": 1968.0,
+      "read_queue_len_avg": 10.040269,
+      "read_throughput_MBps": 4123.489746,
+      "total_throughput_MBps": 5497.986328,
+      "write_queue_len_avg": 7.248322,
+      "write_throughput_MBps": 1374.496704
+    },
+    "scope": "real LPDDR5 command timing through TVSim EventKernel; not yet fed into the D12 scheduler"
+  },
+  "limitations": [
+    "BookSim2 transpose traffic is only an offered-load proxy; destination traces, multicast and actual P/D topology are not closed",
+    "The 4x4 mesh is selected only because P4+D12 has 16 endpoints; it must not be reused as a cross-candidate ranking fabric or interpreted as freezing P4/D12",
+    "One average NoC latency is applied uniformly to macro transfers; this is not per-packet backpressure or BookSim2 cycle coupling",
+    "Ramulator2 completes real command-timed requests but its latency is not yet fed into the D12 operation scheduler",
+    "No full-Lout, service, energy, area, thermal or global-optimum conclusion is produced"
+  ]
+}

@@ -1,0 +1,4599 @@
+{
+  "schema": "tvsim.qwen35_gdn_job_bank_ports.v1",
+  "scope": {
+    "one_p_core_one_gdn_layer": true,
+    "input_policy": "last_use",
+    "job_scratch_reservation_kib": {
+      "six_bank": 321,
+      "five_bank": 289
+    },
+    "job_bank_organization": "six-bank P32-compatible reservation and five-bank sensitivity; 64 KiB per job bank; dynamic first-fit addresses",
+    "job_bank_bits_per_cycle": 1024,
+    "configurations": {
+      "off": "P31 timing with job-address audit only",
+      "shared_1rw/shared_1r1w": "P32 shared QK/state ports with job-address audit only",
+      "all_1rw/all_1r1w": "six job banks; shared QK/state ports plus all modeled job-local reads/writes",
+      "all_1rw_5bank/all_1r1w_5bank": "five job banks and 289-KiB scratch reservation; otherwise identical to all_1rw/all_1r1w"
+    },
+    "control_lifetime": "released only after both solve and Qd/Kd scale complete",
+    "local_output_writes_kib": {
+      "kv_scale": 64,
+      "t_gemm": 16,
+      "t_decay": 16,
+      "decayed_kbeta": 32,
+      "solve": 64,
+      "a_decay": 16,
+      "qd_kd_scale": 64,
+      "kc_state": 32,
+      "qd_state": 32,
+      "vnew": 32,
+      "intra": 32,
+      "state_gemm": 64
+    },
+    "local_read_contract": {
+      "kv_scale": "K 32 + V 32 + control 1 KiB",
+      "t_gemm": "K-beta 32 KiB",
+      "t_decay": "T 16 + pairwise decay 16 KiB",
+      "decayed_kbeta": "K-beta 32 + control 1 KiB",
+      "solve": "T-decay 16 + decayed K-beta 32 + V-beta 32 + control 1 KiB; staging 32-KiB read and 32-KiB write",
+      "a_decay": "pairwise decay 16 KiB; raw QK is charged to the shared QK bank",
+      "qd_kd_scale": "Q 32 + K 32 + control 1 KiB",
+      "kc_state/qd_state": "32-KiB job input; recurrent state is charged to its per-head state bank",
+      "vnew": "solve 32 + KcS 32 KiB",
+      "intra": "A-decay 16 + Vnew 32 KiB",
+      "state_gemm": "Kd 32 + Vnew 32 KiB",
+      "state_epilogue": "state-GEMM result 64 KiB; recurrent state is charged separately",
+      "output_add": "QdS 32 + intra 32 KiB"
+    },
+    "port_service": "per bank: 1RW=(read+write)/128 B/cycle; 1R1W=max(read,write)/128 B/cycle; service=max(compute,all touched banks)",
+    "port_occupancy": "each operation owns all touched banks for its complete service interval",
+    "p24_partial_baseline_cycles": 486461362
+  },
+  "results": [
+    {
+      "configuration": "off",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 2894974,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 2456576,
+      "sa_qk_credit_backpressure_cycles": 2069212,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 437542,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "off",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 0,
+            "offset_kib": 48,
+            "size_kib": 16
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "solve_staging",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 32
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.2810277398000811,
+      "vector_utilization": 0.8485658247707925,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 534854530
+    },
+    {
+      "configuration": "off",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 2747394,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 2456576,
+      "sa_qk_credit_backpressure_cycles": 1918586,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 289582,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "off",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "QdS_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 16
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "solve_staging",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 5,
+            "offset_kib": 32,
+            "size_kib": 32
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.2961235265127608,
+      "vector_utilization": 0.8941476905023451,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "QdS_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 531312610
+    },
+    {
+      "configuration": "off",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 1772734,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 1260544,
+      "sa_qk_credit_backpressure_cycles": 953484,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 511190,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "off",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.45893405327590037,
+      "vector_utilization": 0.7110734041316972,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 507920770
+    },
+    {
+      "configuration": "off",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 1545018,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 1260544,
+      "sa_qk_credit_backpressure_cycles": 722316,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 283190,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "off",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.526575094917988,
+      "vector_utilization": 0.8158765787841954,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 502455586
+    },
+    {
+      "configuration": "off",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 1219806,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 670720,
+      "sa_qk_credit_backpressure_cycles": 403764,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 548014,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "off",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.6669650747741854,
+      "vector_utilization": 0.5498579282279313,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 494650498
+    },
+    {
+      "configuration": "off",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 1032986,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 670720,
+      "sa_qk_credit_backpressure_cycles": 216316,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 360766,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "off",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.7875886023624715,
+      "vector_utilization": 0.6493021202610684,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 490166818
+    },
+    {
+      "configuration": "shared_1rw",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 3486780,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 2964480,
+      "sa_qk_credit_backpressure_cycles": 2460058,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 521280,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 0,
+            "offset_kib": 48,
+            "size_kib": 16
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "solve_staging",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 32
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.29030337446010357,
+      "vector_utilization": 0.8502056338512898,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 549057874
+    },
+    {
+      "configuration": "shared_1rw",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 3046782,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 2964480,
+      "sa_qk_credit_backpressure_cycles": 2012888,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 81222,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.3322272482901632,
+      "vector_utilization": 0.9729872370258194,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 538497922
+    },
+    {
+      "configuration": "shared_1rw",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 2363582,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 1809408,
+      "sa_qk_credit_backpressure_cycles": 1343378,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 553092,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.42825846532931794,
+      "vector_utilization": 0.7655363765674302,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 522101122
+    },
+    {
+      "configuration": "shared_1rw",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 2054340,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 1809408,
+      "sa_qk_credit_backpressure_cycles": 1030512,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 243628,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.4927246706971582,
+      "vector_utilization": 0.8807733870732206,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 514679314
+    },
+    {
+      "configuration": "shared_1rw",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 1827038,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 1240064,
+      "sa_qk_credit_backpressure_cycles": 809946,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 585828,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.5540246015682213,
+      "vector_utilization": 0.6787291780466526,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 509224066
+    },
+    {
+      "configuration": "shared_1rw",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 1533894,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 1240064,
+      "sa_qk_credit_backpressure_cycles": 515146,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 292414,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.6599047913349945,
+      "vector_utilization": 0.8084417828089816,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 502188610
+    },
+    {
+      "configuration": "shared_1r1w",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 3224636,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 2702336,
+      "sa_qk_credit_backpressure_cycles": 2199450,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 521280,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 0,
+            "offset_kib": 48,
+            "size_kib": 16
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "solve_staging",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 32
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.3139033366866834,
+      "vector_utilization": 0.8380282301630324,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 542766418
+    },
+    {
+      "configuration": "shared_1r1w",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 2784698,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 2702336,
+      "sa_qk_credit_backpressure_cycles": 1753876,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 81282,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.36349507199703524,
+      "vector_utilization": 0.970423363682525,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 532207906
+    },
+    {
+      "configuration": "shared_1r1w",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 2101438,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 1547264,
+      "sa_qk_credit_backpressure_cycles": 1082770,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 553092,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.48168159136743505,
+      "vector_utilization": 0.7362881988428875,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 515809666
+    },
+    {
+      "configuration": "shared_1r1w",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 1792098,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 1547264,
+      "sa_qk_credit_backpressure_cycles": 771342,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 243530,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.5648262539213815,
+      "vector_utilization": 0.8633813552607056,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 508385506
+    },
+    {
+      "configuration": "shared_1r1w",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 1564894,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 977920,
+      "sa_qk_credit_backpressure_cycles": 549338,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 585828,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.6468323094088162,
+      "vector_utilization": 0.6249113358476677,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 502932610
+    },
+    {
+      "configuration": "shared_1r1w",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 1271890,
+      "sa_busy_cycles_per_gdn_layer": 1012224,
+      "vector_busy_cycles_per_gdn_layer": 977920,
+      "sa_qk_credit_backpressure_cycles": 256214,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 292554,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 0,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "audit",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 321,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "output:a_decay",
+            "bank": 0,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "output:qd_state",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 1,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:qd_kd_scale",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 16
+          },
+          {
+            "object": "solve_staging",
+            "bank": 4,
+            "offset_kib": 16,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 5,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.7958424077553876,
+      "vector_utilization": 0.7688715219083412,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 288,
+      "job_live_peak_kib_including_staging": 321,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 495900514
+    },
+    {
+      "configuration": "all_1rw",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 4881408,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 3832832,
+      "sa_qk_credit_backpressure_cycles": 3751042,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.22813089993706734,
+      "vector_utilization": 0.7851898468638556,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 582528946
+    },
+    {
+      "configuration": "all_1rw",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 3930372,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 3832832,
+      "sa_qk_credit_backpressure_cycles": 2793228,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 97284,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 256,
+      "vec_job_port_backpressure_cycles": 256,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.2833319594175818,
+      "vector_utilization": 0.9751830106666748,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 559704082
+    },
+    {
+      "configuration": "all_1rw",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 3849216,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2800640,
+      "sa_qk_credit_backpressure_cycles": 2722882,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.2893056664006385,
+      "vector_utilization": 0.7275871242351689,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 557756338
+    },
+    {
+      "configuration": "all_1rw",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 2898180,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2800640,
+      "sa_qk_credit_backpressure_cycles": 1769100,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 97284,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 256,
+      "vec_job_port_backpressure_cycles": 256,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.38424114444237417,
+      "vector_utilization": 0.9663443954481779,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 534931474
+    },
+    {
+      "configuration": "all_1rw",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 3341312,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2292736,
+      "sa_qk_credit_backpressure_cycles": 2216962,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.33328225559301256,
+      "vector_utilization": 0.6861783634692001,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 545566642
+    },
+    {
+      "configuration": "all_1rw",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 2390276,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2292736,
+      "sa_qk_credit_backpressure_cycles": 1265164,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 97284,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 256,
+      "vec_job_port_backpressure_cycles": 256,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.46588762134581946,
+      "vector_utilization": 0.9591929969593469,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 522741778
+    },
+    {
+      "configuration": "all_1r1w",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 4553728,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 3505152,
+      "sa_qk_credit_backpressure_cycles": 3425154,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.24454688554081402,
+      "vector_utilization": 0.7697324038677761,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 574664626
+    },
+    {
+      "configuration": "all_1r1w",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 3506814,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 3505152,
+      "sa_qk_credit_backpressure_cycles": 2372740,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 382,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1024,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.3175531978599378,
+      "vector_utilization": 0.9995260655398319,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 549538690
+    },
+    {
+      "configuration": "all_1r1w",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 3521536,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2472960,
+      "sa_qk_credit_backpressure_cycles": 2396994,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.3162256469904042,
+      "vector_utilization": 0.7022390229717941,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 549892018
+    },
+    {
+      "configuration": "all_1r1w",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 2474622,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2472960,
+      "sa_qk_credit_backpressure_cycles": 1348612,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 382,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1024,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.45000812245264127,
+      "vector_utilization": 0.9993283822741412,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 524766082
+    },
+    {
+      "configuration": "all_1r1w",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 3013632,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 1965056,
+      "sa_qk_credit_backpressure_cycles": 1891074,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.36952089704383284,
+      "vector_utilization": 0.6520557254502208,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 337,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 337,
+      "scratch_peak_copack_bank_kib": 384,
+      "scratch_peak_dedicated_bank_kib": 448,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 537702322
+    },
+    {
+      "configuration": "all_1r1w",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 1966718,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 1965056,
+      "sa_qk_credit_backpressure_cycles": 844676,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 382,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1024,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 6,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.5662225087684152,
+      "vector_utilization": 0.9991549373118057,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 674,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 674,
+      "scratch_peak_copack_bank_kib": 704,
+      "scratch_peak_dedicated_bank_kib": 832,
+      "input_policy": "last_use",
+      "job_scratch_kib": 321,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 512576386
+    },
+    {
+      "configuration": "all_1rw_5bank",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 4881408,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 3832832,
+      "sa_qk_credit_backpressure_cycles": 3751042,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.22813089993706734,
+      "vector_utilization": 0.7851898468638556,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 305,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 305,
+      "scratch_peak_copack_bank_kib": 320,
+      "scratch_peak_dedicated_bank_kib": 384,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 582528946
+    },
+    {
+      "configuration": "all_1rw_5bank",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 3930372,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 3832832,
+      "sa_qk_credit_backpressure_cycles": 2793228,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 97284,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 256,
+      "vec_job_port_backpressure_cycles": 256,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.2833319594175818,
+      "vector_utilization": 0.9751830106666748,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 610,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 610,
+      "scratch_peak_copack_bank_kib": 640,
+      "scratch_peak_dedicated_bank_kib": 704,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 559704082
+    },
+    {
+      "configuration": "all_1rw_5bank",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 3849216,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2800640,
+      "sa_qk_credit_backpressure_cycles": 2722882,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.2893056664006385,
+      "vector_utilization": 0.7275871242351689,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 305,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 305,
+      "scratch_peak_copack_bank_kib": 320,
+      "scratch_peak_dedicated_bank_kib": 384,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 557756338
+    },
+    {
+      "configuration": "all_1rw_5bank",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 2898180,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2800640,
+      "sa_qk_credit_backpressure_cycles": 1769100,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 97284,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 256,
+      "vec_job_port_backpressure_cycles": 256,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.38424114444237417,
+      "vector_utilization": 0.9663443954481779,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 610,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 610,
+      "scratch_peak_copack_bank_kib": 640,
+      "scratch_peak_dedicated_bank_kib": 704,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 534931474
+    },
+    {
+      "configuration": "all_1rw_5bank",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 3341312,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2292736,
+      "sa_qk_credit_backpressure_cycles": 2216962,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.33328225559301256,
+      "vector_utilization": 0.6861783634692001,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 305,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 305,
+      "scratch_peak_copack_bank_kib": 320,
+      "scratch_peak_dedicated_bank_kib": 384,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 545566642
+    },
+    {
+      "configuration": "all_1rw_5bank",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 2390276,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2292736,
+      "sa_qk_credit_backpressure_cycles": 1265164,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 97284,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 256,
+      "vec_job_port_backpressure_cycles": 256,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1rw",
+      "job_port_model": "1rw",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.46588762134581946,
+      "vector_utilization": 0.9591929969593469,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 610,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 610,
+      "scratch_peak_copack_bank_kib": 640,
+      "scratch_peak_dedicated_bank_kib": 704,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 522741778
+    },
+    {
+      "configuration": "all_1r1w_5bank",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 4553728,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 3505152,
+      "sa_qk_credit_backpressure_cycles": 3425154,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.24454688554081402,
+      "vector_utilization": 0.7697324038677761,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 305,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 305,
+      "scratch_peak_copack_bank_kib": 320,
+      "scratch_peak_dedicated_bank_kib": 384,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 574664626
+    },
+    {
+      "configuration": "all_1r1w_5bank",
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 3506814,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 3505152,
+      "sa_qk_credit_backpressure_cycles": 2372740,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 382,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1024,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.3175531978599378,
+      "vector_utilization": 0.9995260655398319,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 610,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 610,
+      "scratch_peak_copack_bank_kib": 640,
+      "scratch_peak_dedicated_bank_kib": 704,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 549538690
+    },
+    {
+      "configuration": "all_1r1w_5bank",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 3521536,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2472960,
+      "sa_qk_credit_backpressure_cycles": 2396994,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.3162256469904042,
+      "vector_utilization": 0.7022390229717941,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 305,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 305,
+      "scratch_peak_copack_bank_kib": 320,
+      "scratch_peak_dedicated_bank_kib": 384,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 549892018
+    },
+    {
+      "configuration": "all_1r1w_5bank",
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 2474622,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 2472960,
+      "sa_qk_credit_backpressure_cycles": 1348612,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 382,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1024,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.45000812245264127,
+      "vector_utilization": 0.9993283822741412,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 610,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 610,
+      "scratch_peak_copack_bank_kib": 640,
+      "scratch_peak_dedicated_bank_kib": 704,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 524766082
+    },
+    {
+      "configuration": "all_1r1w_5bank",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 3013632,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 1965056,
+      "sa_qk_credit_backpressure_cycles": 1891074,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 1046528,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1792,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.36952089704383284,
+      "vector_utilization": 0.6520557254502208,
+      "job_capacity": 1,
+      "qk_capacity_tiles": 1,
+      "nominal_capacity_kib": 305,
+      "peak_jobs": 1,
+      "qk_buffer_peak_tiles": 1,
+      "scratch_peak_kib": 305,
+      "scratch_peak_copack_bank_kib": 320,
+      "scratch_peak_dedicated_bank_kib": 384,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 537702322
+    },
+    {
+      "configuration": "all_1r1w_5bank",
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 1966718,
+      "sa_busy_cycles_per_gdn_layer": 1113600,
+      "vector_busy_cycles_per_gdn_layer": 1965056,
+      "sa_qk_credit_backpressure_cycles": 844676,
+      "sa_job_credit_backpressure_cycles": 0,
+      "vec_job_credit_backpressure_cycles": 382,
+      "sa_qk_port_backpressure_cycles": 0,
+      "vec_qk_port_backpressure_cycles": 0,
+      "sa_state_port_backpressure_cycles": 0,
+      "vec_state_port_backpressure_cycles": 0,
+      "sa_job_port_backpressure_cycles": 0,
+      "vec_job_port_backpressure_cycles": 1024,
+      "sa_job_bank_capacity_backpressure_cycles": 0,
+      "vec_job_bank_capacity_backpressure_cycles": 0,
+      "port_model": "1r1w",
+      "job_port_model": "1r1w",
+      "job_address": {
+        "job_bank_count": 5,
+        "job_bank_kib": 64,
+        "job_address_live_peak_kib": 289,
+        "job_address_peak_operation": "Solve_h0_c0",
+        "job_address_peak_job": [
+          0,
+          0
+        ],
+        "job_address_peak_map": [
+          {
+            "object": "input:Q",
+            "bank": 0,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "input:K",
+            "bank": 0,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:t_decay",
+            "bank": 1,
+            "offset_kib": 16,
+            "size_kib": 16
+          },
+          {
+            "object": "input:control",
+            "bank": 1,
+            "offset_kib": 32,
+            "size_kib": 1
+          },
+          {
+            "object": "pairwise_decay",
+            "bank": 1,
+            "offset_kib": 33,
+            "size_kib": 16
+          },
+          {
+            "object": "output:kv_scale",
+            "bank": 2,
+            "offset_kib": 0,
+            "size_kib": 64
+          },
+          {
+            "object": "output:decayed_kbeta",
+            "bank": 3,
+            "offset_kib": 0,
+            "size_kib": 32
+          },
+          {
+            "object": "solve_staging",
+            "bank": 3,
+            "offset_kib": 32,
+            "size_kib": 32
+          },
+          {
+            "object": "output:solve",
+            "bank": 4,
+            "offset_kib": 0,
+            "size_kib": 64
+          }
+        ],
+        "job_address_max_bank_end_kib": 64
+      },
+      "bank_bytes_per_cycle": 128,
+      "sa_utilization": 0.5662225087684152,
+      "vector_utilization": 0.9991549373118057,
+      "job_capacity": 2,
+      "qk_capacity_tiles": 2,
+      "nominal_capacity_kib": 610,
+      "peak_jobs": 2,
+      "qk_buffer_peak_tiles": 2,
+      "scratch_peak_kib": 610,
+      "scratch_peak_copack_bank_kib": 640,
+      "scratch_peak_dedicated_bank_kib": 704,
+      "input_policy": "last_use",
+      "job_scratch_kib": 289,
+      "job_initial_input_kib": 97,
+      "job_transient_peak_kib": 240,
+      "job_live_peak_kib_including_staging": 289,
+      "job_live_peak_operation": "Solve_h0_c0",
+      "job_live_exceeds_417kib": false,
+      "job_live_exceeds_static_candidate": false,
+      "operation_count": 7424,
+      "p24_replaced_partial_path_cycles": 512576386
+    }
+  ],
+  "limitations": [
+    "First-fit addresses prove capacity for the replayed schedule, not a minimum-capacity or timing-optimal layout",
+    "The address peak is measured on each configuration's own schedule and can be below the 321-KiB static reservation",
+    "Weight, Yg, external projection, raw-QK contents and fixed-pool local ports remain outside the job-private model",
+    "The traffic contract is operation-level and conservative; it is not beat-level SRAM or RTL verification",
+    "DRAM/NoC, SFU, normalization/Z gating, FFN and thermal timing remain outside the recurrence graph",
+    "FP32 SA implementation and mixed-precision numerical correctness remain unvalidated",
+    "P24 replacement remains a partial path, not final TTFT"
+  ]
+}

@@ -1,0 +1,179 @@
+2026-10-19 17:15:19 INFO            _                _                      
+2026-10-19 17:15:19 INFO           / \   ___ ___ ___| | ___ _ __ __ _ _   _ 
+2026-10-19 17:15:19 INFO          / _ \ / __/ __/ _ \ |/ _ \ '__/ _` | | | |
+2026-10-19 17:15:19 INFO         / ___ \ (_| (_|  __/ |  __/ | | (_| | |_| |
+2026-10-19 17:15:19 INFO        /_/   \_\___\___\___|_|\___|_|  \__, |\__, |
+2026-10-19 17:15:19 INFO                                        |___/ |___/ 
+2026-10-19 17:15:19 INFO        generating outputs according to the following specified output flags... 
+2026-10-19 17:15:19 INFO         Please use the -f flag to update the preference (default to all output files)
+2026-10-19 17:15:19 INFO        {'ERT': 1, 'ERT_summary': 1, 'ART': 1, 'ART_summary': 1, 'energy_estimation': 1, 'flattened_arch': 1}
+2026-10-19 17:15:19 INFO        Located config file at /home/yunhao.ma/.config/accelergy/accelergy_config.yaml.
+2026-10-19 17:15:19 INFO        config file located:
+2026-10-19 17:15:19 INFO        /home/yunhao.ma/.config/accelergy/accelergy_config.yaml
+2026-10-19 17:15:19 INFO        Parsing file /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/arch.yaml for architecture info
+2026-10-19 17:15:19 WARNING     File /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/arch.yaml is outdated. File version is 0.3, while the latest version is 0.4. 
+2026-10-19 17:15:19 WARNING      Please update the file to the latest version.
+2026-10-19 17:15:19 INFO        Parsing file /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/action_counts.yaml for action_counts info
+2026-10-19 17:15:19 WARNING     File /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/action_counts.yaml is outdated. File version is 0.2, while the latest version is 0.4. 
+2026-10-19 17:15:19 WARNING      Please update the file to the latest version.
+2026-10-19 17:15:19 INFO        primitive component file parsed: 
+2026-10-19 17:15:19 INFO        /home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/timeloop_xcheck/primitive_component_libs/tvsim_xcheck.lib.yaml
+2026-10-19 17:15:19 WARNING     No compound component classes specified, architecture can only contain primitive components
+2026-10-19 17:15:19 INFO        Estimator plug-in identified by: /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-table-based-plug-ins/table.estimator.yaml
+2026-10-19 17:15:19 INFO        Estimator plug-in identified by: /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/dummy_tables/dummy.estimator.yaml
+2026-10-19 17:15:19 INFO        Estimator plug-in identified by: /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti.estimator.yaml
+2026-10-19 17:15:19 INFO        Loading Python plug-in: /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_wrapper.py. Errors below are likely due to plug-in, not Accelergy.
+2026-10-19 17:15:19 INFO        Getting all estimators in module <module 'python_plug_in0' from '/home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_wrapper.py'>
+2026-10-19 17:15:19 INFO        Added estimator CactiCache that estimates cache with actions idle, read, read_access, update, update_access, write, write_access, leak
+2026-10-19 17:15:19 INFO        Added estimator CactiDRAM that estimates ['DRAM', 'dram'] with actions idle, read, update, write, leak
+2026-10-19 17:15:19 INFO        Added estimator CactiSRAM that estimates ['SRAM', 'sram'] with actions idle, read, update, write, leak
+2026-10-19 17:15:19 INFO        Done loading Python plug-ins.
+2026-10-19 17:15:19 INFO        Found estimator plug-in: DEPRECATED table-based-plug-ins. Use the Library plug-in instead. (<SetsOfTables.SetsOfTables object at 0x72ad14dc8c50>)
+2026-10-19 17:15:19 INFO        Found estimator plug-in: dummy (<DummyTable.DummyTable object at 0x72ad14de8bc0>)
+2026-10-19 17:15:19 INFO        Found estimator plug-in: CactiCache (<accelergy.plug_in_interface.estimator_wrapper.EstimatorWrapper object at 0x72ad14fe16a0>)
+2026-10-19 17:15:19 INFO        Found estimator plug-in: CactiDRAM (<accelergy.plug_in_interface.estimator_wrapper.EstimatorWrapper object at 0x72ad14dcadb0>)
+2026-10-19 17:15:19 INFO        Found estimator plug-in: CactiSRAM (<accelergy.plug_in_interface.estimator_wrapper.EstimatorWrapper object at 0x72ad14c47170>)
+2026-10-19 17:15:19 INFO        
+2026-10-19 17:15:19 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).read(data_delta=0, address_delta=0, global_cycle_seconds=1e-9)
+2026-10-19 17:15:19 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 35.4876p with accuracy 100%. 
+2026-10-19 17:15:19 INFO        
+2026-10-19 17:15:19 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).read(data_delta=1, address_delta=0, global_cycle_seconds=1e-9)
+2026-10-19 17:15:20 INFO        CactiSRAM estimated 5.0748909114419755e-11 with accuracy 80%. Messages:
+2026-10-19 17:15:20 INFO        | Unused arguments (n_rd_ports, n_wr_ports, n_rdwr_ports, latency, global_cycle_seconds) provided for ['SRAM', 'sram'].__init__. Arguments used: (width, depth, n_banks, technology)
+2026-10-19 17:15:20 INFO        | Unused arguments (global_cycle_seconds) provided for ['SRAM', 'sram'].read. Arguments used: (data_delta, address_delta)
+2026-10-19 17:15:20 INFO        | Calling CACTI with cache_size=1228800 n_rw_ports=1 block_size=64 tech_node_um=0.022 n_banks=1 tag_size=0 associativity=1
+2026-10-19 17:15:20 INFO        | Calling CACTI with input path /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpp3qnrp4f
+2026-10-19 17:15:20 INFO        | CACTI output will be written to /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmp83ivial_
+2026-10-19 17:15:20 INFO        | CACTI executable not found at /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti/cacti
+2026-10-19 17:15:20 INFO        | Calling: cd /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in ; ./cacti -infile /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpp3qnrp4f >> /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmp83ivial_ 2>&1
+2026-10-19 17:15:20 INFO        | Cache bandwidth: 64.0 bytes/cycle
+2026-10-19 17:15:20 INFO        | Cache bandwidth: 223861345878.89624 bits/second
+2026-10-19 17:15:20 INFO        
+2026-10-19 17:15:20 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).read(data_delta=0, address_delta=1, global_cycle_seconds=1e-9)
+2026-10-19 17:15:21 INFO        CactiSRAM estimated 2.1749532477608467e-11 with accuracy 80%. Messages:
+2026-10-19 17:15:21 INFO        | Unused arguments (n_rd_ports, n_wr_ports, n_rdwr_ports, latency, global_cycle_seconds) provided for ['SRAM', 'sram'].__init__. Arguments used: (width, depth, n_banks, technology)
+2026-10-19 17:15:21 INFO        | Unused arguments (global_cycle_seconds) provided for ['SRAM', 'sram'].read. Arguments used: (data_delta, address_delta)
+2026-10-19 17:15:21 INFO        | Calling CACTI with cache_size=1228800 n_rw_ports=1 block_size=64 tech_node_um=0.022 n_banks=1 tag_size=0 associativity=1
+2026-10-19 17:15:21 INFO        | Calling CACTI with input path /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpah6t6azw
+2026-10-19 17:15:21 INFO        | CACTI output will be written to /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpe68jgjzt
+2026-10-19 17:15:21 INFO        | CACTI executable not found at /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti/cacti
+2026-10-19 17:15:21 INFO        | Calling: cd /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in ; ./cacti -infile /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpah6t6azw >> /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpe68jgjzt 2>&1
+2026-10-19 17:15:21 INFO        | Cache bandwidth: 64.0 bytes/cycle
+2026-10-19 17:15:21 INFO        | Cache bandwidth: 223861345878.89624 bits/second
+2026-10-19 17:15:21 INFO        
+2026-10-19 17:15:21 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).read(data_delta=1, address_delta=1, global_cycle_seconds=1e-9)
+2026-10-19 17:15:21 INFO        CactiSRAM estimated 7.249844159202823e-11 with accuracy 80%. Messages:
+2026-10-19 17:15:21 INFO        | Unused arguments (n_rd_ports, n_wr_ports, n_rdwr_ports, latency, global_cycle_seconds) provided for ['SRAM', 'sram'].__init__. Arguments used: (width, depth, n_banks, technology)
+2026-10-19 17:15:21 INFO        | Unused arguments (global_cycle_seconds) provided for ['SRAM', 'sram'].read. Arguments used: (data_delta, address_delta)
+2026-10-19 17:15:21 INFO        | Calling CACTI with cache_size=1228800 n_rw_ports=1 block_size=64 tech_node_um=0.022 n_banks=1 tag_size=0 associativity=1
+2026-10-19 17:15:21 INFO        | Calling CACTI with input path /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpws21q162
+2026-10-19 17:15:21 INFO        | CACTI output will be written to /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpic5dq2zd
+2026-10-19 17:15:21 INFO        | CACTI executable not found at /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti/cacti
+2026-10-19 17:15:21 INFO        | Calling: cd /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in ; ./cacti -infile /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpws21q162 >> /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpic5dq2zd 2>&1
+2026-10-19 17:15:21 INFO        | Cache bandwidth: 64.0 bytes/cycle
+2026-10-19 17:15:21 INFO        | Cache bandwidth: 223861345878.89624 bits/second
+2026-10-19 17:15:21 INFO        
+2026-10-19 17:15:21 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).write(data_delta=0, address_delta=0, global_cycle_seconds=1e-9)
+2026-10-19 17:15:21 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 41.0378p with accuracy 100%. 
+2026-10-19 17:15:21 INFO        
+2026-10-19 17:15:21 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).write(data_delta=1, address_delta=0, global_cycle_seconds=1e-9)
+2026-10-19 17:15:22 INFO        CactiSRAM estimated 5.222171174576894e-11 with accuracy 80%. Messages:
+2026-10-19 17:15:22 INFO        | Unused arguments (n_rd_ports, n_wr_ports, n_rdwr_ports, latency, global_cycle_seconds) provided for ['SRAM', 'sram'].__init__. Arguments used: (width, depth, n_banks, technology)
+2026-10-19 17:15:22 INFO        | Unused arguments (global_cycle_seconds) provided for ['SRAM', 'sram'].write. Arguments used: (data_delta, address_delta)
+2026-10-19 17:15:22 INFO        | Calling CACTI with cache_size=1228800 n_rw_ports=1 block_size=64 tech_node_um=0.022 n_banks=1 tag_size=0 associativity=1
+2026-10-19 17:15:22 INFO        | Calling CACTI with input path /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpv74k_pii
+2026-10-19 17:15:22 INFO        | CACTI output will be written to /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpgykv9a0l
+2026-10-19 17:15:22 INFO        | CACTI executable not found at /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti/cacti
+2026-10-19 17:15:22 INFO        | Calling: cd /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in ; ./cacti -infile /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpv74k_pii >> /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpgykv9a0l 2>&1
+2026-10-19 17:15:22 INFO        | Cache bandwidth: 64.0 bytes/cycle
+2026-10-19 17:15:22 INFO        | Cache bandwidth: 223861345878.89624 bits/second
+2026-10-19 17:15:22 INFO        
+2026-10-19 17:15:22 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).write(data_delta=0, address_delta=1, global_cycle_seconds=1e-9)
+2026-10-19 17:15:22 INFO        CactiSRAM estimated 2.238073360532955e-11 with accuracy 80%. Messages:
+2026-10-19 17:15:22 INFO        | Unused arguments (n_rd_ports, n_wr_ports, n_rdwr_ports, latency, global_cycle_seconds) provided for ['SRAM', 'sram'].__init__. Arguments used: (width, depth, n_banks, technology)
+2026-10-19 17:15:22 INFO        | Unused arguments (global_cycle_seconds) provided for ['SRAM', 'sram'].write. Arguments used: (data_delta, address_delta)
+2026-10-19 17:15:22 INFO        | Calling CACTI with cache_size=1228800 n_rw_ports=1 block_size=64 tech_node_um=0.022 n_banks=1 tag_size=0 associativity=1
+2026-10-19 17:15:22 INFO        | Calling CACTI with input path /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpwmwkgwl_
+2026-10-19 17:15:22 INFO        | CACTI output will be written to /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpdkg_ovst
+2026-10-19 17:15:22 INFO        | CACTI executable not found at /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti/cacti
+2026-10-19 17:15:22 INFO        | Calling: cd /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in ; ./cacti -infile /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpwmwkgwl_ >> /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpdkg_ovst 2>&1
+2026-10-19 17:15:22 INFO        | Cache bandwidth: 64.0 bytes/cycle
+2026-10-19 17:15:22 INFO        | Cache bandwidth: 223861345878.89624 bits/second
+2026-10-19 17:15:22 INFO        
+2026-10-19 17:15:22 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).write(data_delta=1, address_delta=1, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        CactiSRAM estimated 7.460244535109849e-11 with accuracy 80%. Messages:
+2026-10-19 17:15:23 INFO        | Unused arguments (n_rd_ports, n_wr_ports, n_rdwr_ports, latency, global_cycle_seconds) provided for ['SRAM', 'sram'].__init__. Arguments used: (width, depth, n_banks, technology)
+2026-10-19 17:15:23 INFO        | Unused arguments (global_cycle_seconds) provided for ['SRAM', 'sram'].write. Arguments used: (data_delta, address_delta)
+2026-10-19 17:15:23 INFO        | Calling CACTI with cache_size=1228800 n_rw_ports=1 block_size=64 tech_node_um=0.022 n_banks=1 tag_size=0 associativity=1
+2026-10-19 17:15:23 INFO        | Calling CACTI with input path /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpx0_ax7l7
+2026-10-19 17:15:23 INFO        | CACTI output will be written to /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpvfzmi173
+2026-10-19 17:15:23 INFO        | CACTI executable not found at /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti/cacti
+2026-10-19 17:15:23 INFO        | Calling: cd /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in ; ./cacti -infile /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpx0_ax7l7 >> /home/yunhao.ma/.conda/envs/turbodiffusion/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpvfzmi173 2>&1
+2026-10-19 17:15:23 INFO        | Cache bandwidth: 64.0 bytes/cycle
+2026-10-19 17:15:23 INFO        | Cache bandwidth: 223861345878.89624 bits/second
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).idle(global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.0p with accuracy 100%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).read(data_delta=0, address_delta=0, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.028869375p with accuracy 100%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).read(data_delta=1, address_delta=0, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        dummy estimated 1p with accuracy 1%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).read(data_delta=0, address_delta=1, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        dummy estimated 1p with accuracy 1%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).read(data_delta=1, address_delta=1, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        dummy estimated 1p with accuracy 1%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).write(data_delta=0, address_delta=0, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.040480469p with accuracy 100%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).write(data_delta=1, address_delta=0, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        dummy estimated 1p with accuracy 1%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).write(data_delta=0, address_delta=1, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        dummy estimated 1p with accuracy 1%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).write(data_delta=1, address_delta=1, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        dummy estimated 1p with accuracy 1%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).idle(global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.0p with accuracy 100%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for intmac(datawidth=8, num_pipeline_stages=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).mac_random(global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.077p with accuracy 100%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for intmac(datawidth=8, num_pipeline_stages=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).mac_reused(global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.077p with accuracy 100%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for intmac(datawidth=8, num_pipeline_stages=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).mac_gated(global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.077p with accuracy 100%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        ENERGY ESTIMATION for intmac(datawidth=8, num_pipeline_stages=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9).idle(global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.0p with accuracy 100%. 
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        AREA ESTIMATION for SRAM(width=512, depth=19200, n_rd_ports=0, n_wr_ports=0, n_rdwr_ports=2, n_banks=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.0u^2 with accuracy 100%. Messages:
+2026-10-19 17:15:23 INFO        | Multiplying by n_instances 1
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        AREA ESTIMATION for regfile(width=8, depth=4, technology=7nm, latency=1ns, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.0u^2 with accuracy 100%. Messages:
+2026-10-19 17:15:23 INFO        | Multiplying by n_instances 1
+2026-10-19 17:15:23 INFO        
+2026-10-19 17:15:23 INFO        AREA ESTIMATION for intmac(datawidth=8, num_pipeline_stages=1, technology=7nm, latency=1ns, global_cycle_seconds=1e-9)
+2026-10-19 17:15:23 INFO        DEPRECATED table-based-plug-ins. Use the Library plug-in instead. estimated 0.0u^2 with accuracy 100%. Messages:
+2026-10-19 17:15:23 INFO        | Multiplying by n_instances 1
+2026-10-19 17:15:23 INFO        flattened architecture is saved to:
+2026-10-19 17:15:23 INFO        /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/out/flattened_architecture.yaml
+2026-10-19 17:15:23 INFO        energy reference table is saved to:
+2026-10-19 17:15:23 INFO        /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/out/ERT.yaml
+2026-10-19 17:15:23 INFO        energy reference table summary is saved to:
+2026-10-19 17:15:23 INFO        /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/out/ERT_summary.yaml
+2026-10-19 17:15:23 INFO        energy estimations are saved to:
+2026-10-19 17:15:23 INFO        /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/out/energy_estimation.yaml
+2026-10-19 17:15:23 INFO        area reference table is saved to:
+2026-10-19 17:15:23 INFO        /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/out/ART.yaml
+2026-10-19 17:15:23 INFO        area reference table summary is saved to:
+2026-10-19 17:15:23 INFO        /home/yunhao.ma/ISA/simulator/JSA/third_party/timeloop/runs/energy_annex/wan21_1_3b_self_qk_m256_n256_k128/out/ART_summary.yaml

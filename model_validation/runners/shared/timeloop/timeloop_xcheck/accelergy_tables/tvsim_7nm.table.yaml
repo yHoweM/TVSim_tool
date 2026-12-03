@@ -1,0 +1,4 @@
+name: tvsim_7nm
+technology: 7nm
+accuracy: 100
+path_to_data_dir: /home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/shared/timeloop/timeloop_xcheck/accelergy_tables

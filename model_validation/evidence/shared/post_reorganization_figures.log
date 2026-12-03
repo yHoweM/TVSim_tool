@@ -1,0 +1,13 @@
+wrote fig1_bandwidth_calibration.pdf/.png
+wrote fig2_granularity_equivalence.pdf/.png
+wrote fig3_precision_path.pdf/.png
+wrote fig4_hotspot_xval.pdf/.png
+wrote fig5_decode_breakdown.pdf/.png
+wrote fig6_perdie_traffic.pdf/.png
+wrote fig7_fullmodel_trace.pdf/.png
+wrote fig8_sustained_thermal.pdf/.png
+wrote fig9_energy_breakdown.pdf/.png
+fig10 skipped: HBM3 sampled summary not available yet
+wrote fig11_sp_capacity_dse.pdf/.png
+wrote fig12_mthreshold_crossover.pdf/.png
+wrote fig13_d_engine_knee.pdf/.png

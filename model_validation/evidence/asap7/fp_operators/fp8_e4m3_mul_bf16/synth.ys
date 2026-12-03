@@ -1,0 +1,13 @@
+read_liberty -lib "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/asap7_R_TT_nldm.lib"
+read_verilog -sv "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/fp8_e4m3_mul_bf16.sv"
+hierarchy -check -top fp8_e4m3_mul_bf16
+synth -top fp8_e4m3_mul_bf16 -flatten -noabc
+setundef -zero
+dfflibmap -liberty "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/asap7_R_TT_nldm.lib"
+abc -liberty "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/asap7_R_TT_nldm.lib" -constr "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/abc.constr"
+hilomap -singleton -hicell TIEHIx1_ASAP7_75t_R H -locell TIELOx1_ASAP7_75t_R L
+opt_clean -purge
+check -assert -mapped
+tee -o "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/stat.rpt" stat -liberty "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/asap7_R_TT_nldm.lib"
+write_verilog -nohex -nodec "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/netlist.v"
+write_json "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/netlist.json"

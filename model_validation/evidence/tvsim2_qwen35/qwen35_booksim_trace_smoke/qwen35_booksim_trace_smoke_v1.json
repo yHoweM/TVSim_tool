@@ -1,0 +1,99 @@
+{
+  "schema": "tvsim.qwen35_booksim_trace_smoke.v1",
+  "scope": {
+    "candidate": "P4/SA1/D12/T16 with P71 shared-activation and DRAM-MC endpoints",
+    "adapter": "BookSim2 traffic=trace and injection_process=trace; per-source qtime calls provide the local cycle counter",
+    "packetization": "one 256-byte flit per packet; at most one injected packet per source per cycle",
+    "real_run": "small whole-flow prefix of the real P72 trace, not the full 36,694,272-packet trace",
+    "status": "explicit source/destination/start-cycle BookSim2 interface smoke; no cross-candidate ranking"
+  },
+  "input_sha256": {
+    "P71": "46f4d22932921458603530c24192941076445388e1e2f67793590f7b71500c1b",
+    "P72": "bfcbf90d2d68bfa1b4986ea351b873050cfbbeec1528b5c4044a6eb23734d59f",
+    "P72_flows": "3a5ffbd650bfffa0e21bc9d1462f43d5553c5d194b5f09622c5ede1d2b382b2e",
+    "P4D12_network": "b139f9befd13c984da407cb9745d1c2dc70a9507319a7e1e21143c6640c71ac3"
+  },
+  "directed_cycle_check": {
+    "label": "directed_4packet",
+    "flow_count": 3,
+    "scheduled_packets": 4,
+    "injected_packets_derived": 4,
+    "accepted_packets_derived": 4,
+    "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+    "sample_period_cycles": 64,
+    "last_scheduled_start_cycle": 3,
+    "packet_latency_average_cycles": 26.0,
+    "network_latency_average_cycles": 26.0,
+    "injected_packet_rate_average": 0.00347222,
+    "accepted_packet_rate_average": 0.00347222,
+    "hops_average": 6.0,
+    "return_code": 255,
+    "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_trace_smoke/artifacts/directed_4packet.trace",
+    "trace_sha256": "5018791a2a7800f7549b875c1aa14cf79e9627b04420d58e50dd1eec9c02afab",
+    "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_trace_smoke/artifacts/directed_4packet.cfg",
+    "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_trace_smoke/artifacts/directed_4packet.log",
+    "injection_events_source_pid_cycle": [
+      [
+        17,
+        0,
+        0
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        17,
+        2,
+        1
+      ],
+      [
+        17,
+        3,
+        3
+      ]
+    ],
+    "watch_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_trace_smoke/artifacts/directed_4packet.watch"
+  },
+  "real_trace_prefix": {
+    "label": "d12_real_prefix",
+    "flow_count": 7,
+    "scheduled_packets": 3872,
+    "injected_packets_derived": 3872,
+    "accepted_packets_derived": 3872,
+    "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+    "sample_period_cycles": 11072,
+    "last_scheduled_start_cycle": 6176,
+    "packet_latency_average_cycles": 877.285,
+    "network_latency_average_cycles": 22.8678,
+    "injected_packet_rate_average": 0.0194284,
+    "accepted_packet_rate_average": 0.0194284,
+    "hops_average": 4.21901,
+    "return_code": 255,
+    "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_trace_smoke/artifacts/d12_real_prefix.trace",
+    "trace_sha256": "b92bf287307a53597e3634ff58485f84c85ec0da94fa958fcc88f67f24256e82",
+    "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_trace_smoke/artifacts/d12_real_prefix.cfg",
+    "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_booksim_trace_smoke/artifacts/d12_real_prefix.log",
+    "selection": "whole-flow P72 prefix, at most 256 flows and 4096 packets; no partial flow",
+    "first_flow_id": "f00000000",
+    "last_flow_id": "f00000006",
+    "selected_bytes": 991232,
+    "flow_types": [
+      "dram_read",
+      "shared_activation_write"
+    ]
+  },
+  "full_trace_context": {
+    "flows": 67674,
+    "packets": 36694272,
+    "prefix_flow_fraction": 0.00010343706593374117,
+    "prefix_packet_fraction": 0.00010552055645088149
+  },
+  "limitations": [
+    "Only the reported whole-flow prefix was simulated; full-trace BookSim2 cost and latency remain open",
+    "Per-flow packets are injected on consecutive source cycles; P72 leaf_occupancy_cycles is not yet used as a pacing envelope",
+    "The per-source cycle counter follows TrafficManager qtime semantics; directed watch events verify this adapter but not beat-level TVSim coupling",
+    "No BookSim2 latency is fed back into TVSim in this phase; no DRAM, energy, area, thermal or full-service conclusion is produced"
+  ]
+}

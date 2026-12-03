@@ -1,0 +1,29 @@
+[tokens512] full-event start
+[tokens512] hierarchical start
+[tokens512] full=6832041255 ps hier=378187698 ps APE=94.464%
+[tokens1024] full-event start
+[tokens1024] hierarchical start
+[tokens1024] full=86220218043 ps hier=1724093743 ps APE=98.000%
+[tokens4096] full-event start
+[tokens4096] hierarchical start
+[tokens4096] full=1533290075341 ps hier=18659010566 ps APE=98.783%
+{
+  "uncalibrated_makespan_mape_percent": 97.08264438026471,
+  "uncalibrated_makespan_max_ape_percent": 98.78307367496329,
+  "all_exact_fields": false,
+  "exact_fields": {
+    "gemm_macs": true,
+    "vector_elements": false,
+    "vector_ops_by_opcode": false,
+    "memory_bytes": true,
+    "traffic_bytes": false,
+    "local_sram_read_bytes": false,
+    "local_sram_write_bytes": false,
+    "rf_read_bytes": false,
+    "rf_write_bytes": false,
+    "weight_buffer_read_bytes": true,
+    "weight_buffer_write_bytes": true,
+    "executed_blocks_by_state": true,
+    "operator_executions": true
+  }
+}

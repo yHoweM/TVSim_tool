@@ -1,0 +1,243 @@
+{
+  "schema": "tvsim.qwen35_noc_trace_export.v1",
+  "scope": {
+    "candidate": "P4/SA1/D12/T16, B8, h=1024, baseline NoC latency",
+    "endpoints": {
+      "P": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "D": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "shared_activation": 16,
+      "dram_mc": 17
+    },
+    "timing": "actual scheduler dispatch start and completion finish cycles; no synthetic uniform injection",
+    "packetization": "one 256-byte flit per BookSim2 packet; Ramulator2 uses separate 32-byte DRAM transactions",
+    "status": "TVSim flow export only; not yet injected into BookSim2"
+  },
+  "input_sha256": {
+    "P71": "46f4d22932921458603530c24192941076445388e1e2f67793590f7b71500c1b"
+  },
+  "event_makespan_cycles": 71940033,
+  "event_noc_leaf_bytes": 9389539328,
+  "operation_count": 180015,
+  "start_finish_event_count": 360030,
+  "flow_count": 67674,
+  "total_packets_256B": 36694272,
+  "by_type": {
+    "dram_read": {
+      "flows": 17709,
+      "bytes": 8478294016,
+      "packets": 33118336
+    },
+    "shared_activation_write": {
+      "flows": 34241,
+      "bytes": 6324224,
+      "packets": 41088
+    },
+    "shared_activation_read": {
+      "flows": 13100,
+      "bytes": 496369664,
+      "packets": 1938944
+    },
+    "dram_write": {
+      "flows": 2624,
+      "bytes": 408551424,
+      "packets": 1595904
+    }
+  },
+  "flow_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_trace_export/artifacts/d12_noc_flows.jsonl",
+  "flow_sha256": "3a5ffbd650bfffa0e21bc9d1462f43d5553c5d194b5f09622c5ede1d2b382b2e",
+  "first_flows": [
+    {
+      "op_id": 0,
+      "op_name": "L0_XLoad_b0",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 4,
+      "bytes": 4096,
+      "packet_count_256B": 16,
+      "start_cycle": 0,
+      "finish_cycle": 32,
+      "leaf_occupancy_cycles": 32,
+      "service_cycles": 32,
+      "flow_id": "f00000000"
+    },
+    {
+      "op_id": 9,
+      "op_name": "L0_StateLoad_b0_d1",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 5,
+      "bytes": 196608,
+      "packet_count_256B": 768,
+      "start_cycle": 32,
+      "finish_cycle": 1568,
+      "leaf_occupancy_cycles": 1536,
+      "service_cycles": 1536,
+      "flow_id": "f00000001"
+    },
+    {
+      "op_id": 145774,
+      "op_name": "L0_XLoad_b0_SharedWrite",
+      "flow_type": "shared_activation_write",
+      "source": 4,
+      "destination": 16,
+      "bytes": 4096,
+      "packet_count_256B": 16,
+      "start_cycle": 32,
+      "finish_cycle": 64,
+      "leaf_occupancy_cycles": 16,
+      "service_cycles": 32,
+      "flow_id": "f00000002"
+    },
+    {
+      "op_id": 10,
+      "op_name": "L0_StateLoad_b0_d2",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 6,
+      "bytes": 196608,
+      "packet_count_256B": 768,
+      "start_cycle": 1568,
+      "finish_cycle": 3104,
+      "leaf_occupancy_cycles": 1536,
+      "service_cycles": 1536,
+      "flow_id": "f00000003"
+    },
+    {
+      "op_id": 11,
+      "op_name": "L0_StateLoad_b0_d3",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 7,
+      "bytes": 196608,
+      "packet_count_256B": 768,
+      "start_cycle": 3104,
+      "finish_cycle": 4640,
+      "leaf_occupancy_cycles": 1536,
+      "service_cycles": 1536,
+      "flow_id": "f00000004"
+    },
+    {
+      "op_id": 12,
+      "op_name": "L0_StateLoad_b0_d4",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 8,
+      "bytes": 196608,
+      "packet_count_256B": 768,
+      "start_cycle": 4640,
+      "finish_cycle": 6176,
+      "leaf_occupancy_cycles": 1536,
+      "service_cycles": 1536,
+      "flow_id": "f00000005"
+    },
+    {
+      "op_id": 13,
+      "op_name": "L0_StateLoad_b0_d5",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 9,
+      "bytes": 196608,
+      "packet_count_256B": 768,
+      "start_cycle": 6176,
+      "finish_cycle": 7712,
+      "leaf_occupancy_cycles": 1536,
+      "service_cycles": 1536,
+      "flow_id": "f00000006"
+    },
+    {
+      "op_id": 14,
+      "op_name": "L0_StateLoad_b0_d6",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 10,
+      "bytes": 196608,
+      "packet_count_256B": 768,
+      "start_cycle": 7712,
+      "finish_cycle": 9248,
+      "leaf_occupancy_cycles": 1536,
+      "service_cycles": 1536,
+      "flow_id": "f00000007"
+    }
+  ],
+  "last_flows": [
+    {
+      "op_id": 145773,
+      "op_name": "DecodeLMHead_n1939_ActivationIn",
+      "flow_type": "shared_activation_read",
+      "source": 16,
+      "destination": 11,
+      "bytes": 32768,
+      "packet_count_256B": 128,
+      "start_cycle": 71927473,
+      "finish_cycle": 71927729,
+      "leaf_occupancy_cycles": 128,
+      "service_cycles": 256,
+      "flow_id": "f00067670"
+    },
+    {
+      "op_id": 132672,
+      "op_name": "DecodeLMHead_n1939",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 11,
+      "bytes": 524288,
+      "packet_count_256B": 2048,
+      "start_cycle": 71927729,
+      "finish_cycle": 71935921,
+      "leaf_occupancy_cycles": 4096,
+      "service_cycles": 8192,
+      "flow_id": "f00067671"
+    },
+    {
+      "op_id": 145772,
+      "op_name": "DecodeLMHead_n1938_ActivationIn",
+      "flow_type": "shared_activation_read",
+      "source": 16,
+      "destination": 10,
+      "bytes": 32768,
+      "packet_count_256B": 128,
+      "start_cycle": 71931569,
+      "finish_cycle": 71931825,
+      "leaf_occupancy_cycles": 128,
+      "service_cycles": 256,
+      "flow_id": "f00067672"
+    },
+    {
+      "op_id": 132670,
+      "op_name": "DecodeLMHead_n1938",
+      "flow_type": "dram_read",
+      "source": 17,
+      "destination": 10,
+      "bytes": 524288,
+      "packet_count_256B": 2048,
+      "start_cycle": 71931825,
+      "finish_cycle": 71940017,
+      "leaf_occupancy_cycles": 4096,
+      "service_cycles": 8192,
+      "flow_id": "f00067673"
+    }
+  ],
+  "limitations": [
+    "This is a real TVSim operation-level trace, not beat-level NoC simulation",
+    "The shared-MC and shared-store endpoints follow P71; physical channel counts and floorplan remain open",
+    "No BookSim2 latency, Ramulator2 latency, full-service, power or thermal result is produced"
+  ]
+}

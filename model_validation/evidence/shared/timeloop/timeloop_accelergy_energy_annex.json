@@ -1,0 +1,148 @@
+{
+  "evidence_status": "energy_accounting_annex_not_silicon_validation",
+  "accelergy_version": "0.4",
+  "coefficient_provenance": {
+    "mac": "TVSim literature coefficient (Horowitz 2014 + TPUv4i) on BOTH sides; accounting-only check",
+    "sram_global": "CACTI 7.0 + TVSim 7nm extension (independent) vs TVSim rounded coefficients from the same CACTI",
+    "register_file": "CACTI 7nm rf_8KB proxy vs TVSim standard-cell vector-RF coefficients (different provenance)",
+    "dram": "identical LPDDR5 21.7/22.0 pJ/B on both sides"
+  },
+  "action_count_source": "timeloop-model stats of the pinned 64x64 OS mapping",
+  "rows": [
+    {
+      "model": "wan21_1_3b",
+      "op": "qkv_out_proj",
+      "m": 256,
+      "n": 1536,
+      "k": 1536,
+      "action_counts": {
+        "macs": 603979776,
+        "gb_read_bytes": 18874368,
+        "gb_write_bytes": 3145728,
+        "rf_read_bytes": 603586560,
+        "rf_write_bytes": 603979776,
+        "dram_read_bytes": 2752512,
+        "dram_write_bytes": 393216,
+        "cycles": 147456
+      },
+      "ledger_pj": {
+        "mac": {
+          "accelergy": 46506442.752,
+          "tvsim": 46506442.752
+        },
+        "sram_global": {
+          "accelergy": 12482809.036799999,
+          "tvsim": 12472811.520000001
+        },
+        "register_file": {
+          "accelergy": 41874585.15763201,
+          "tvsim": 27171225.6
+        },
+        "dram": {
+          "accelergy": 68380262.4,
+          "tvsim": 68380262.4
+        }
+      },
+      "total_pj": {
+        "accelergy": 169244099.346432,
+        "tvsim": 154530742.272
+      },
+      "delta_percent": {
+        "mac": 0.0,
+        "sram_global": 0.08015447667085038,
+        "register_file": 54.11371490593345,
+        "total": 9.521313919876222
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_up",
+      "m": 256,
+      "n": 8960,
+      "k": 1536,
+      "action_counts": {
+        "macs": 3523215360,
+        "gb_read_bytes": 110100480,
+        "gb_write_bytes": 16449536,
+        "rf_read_bytes": 3520921600,
+        "rf_write_bytes": 3523215360,
+        "dram_read_bytes": 14155776,
+        "dram_write_bytes": 2293760,
+        "cycles": 860160
+      },
+      "ledger_pj": {
+        "mac": {
+          "accelergy": 271287582.71999997,
+          "tvsim": 271287582.71999997
+        },
+        "sram_global": {
+          "accelergy": 71597727.5392,
+          "tvsim": 71539818.496
+        },
+        "register_file": {
+          "accelergy": 244268413.41952002,
+          "tvsim": 158498816.0
+        },
+        "dram": {
+          "accelergy": 357643059.2,
+          "tvsim": 357643059.2
+        }
+      },
+      "total_pj": {
+        "accelergy": 944796782.87872,
+        "tvsim": 858969276.416
+      },
+      "delta_percent": {
+        "mac": 0.0,
+        "sram_global": 0.0809465894901929,
+        "register_file": 54.11371490593344,
+        "total": 9.991918083593209
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_qk",
+      "m": 256,
+      "n": 256,
+      "k": 128,
+      "action_counts": {
+        "macs": 8388608,
+        "gb_read_bytes": 262144,
+        "gb_write_bytes": 131072,
+        "rf_read_bytes": 8323072,
+        "rf_write_bytes": 8388608,
+        "dram_read_bytes": 65536,
+        "dram_write_bytes": 65536,
+        "cycles": 2048
+      },
+      "ledger_pj": {
+        "mac": {
+          "accelergy": 645922.816,
+          "tvsim": 645922.816
+        },
+        "sram_global": {
+          "accelergy": 229402.624,
+          "tvsim": 229244.928
+        },
+        "register_file": {
+          "accelergy": 579857.1409408001,
+          "tvsim": 376176.64
+        },
+        "dram": {
+          "accelergy": 2863923.2,
+          "tvsim": 2863923.2
+        }
+      },
+      "total_pj": {
+        "accelergy": 4319105.7809408,
+        "tvsim": 4115267.5840000003
+      },
+      "delta_percent": {
+        "mac": 0.0,
+        "sram_global": 0.068789308176099,
+        "register_file": 54.14490940766552,
+        "total": 4.95321853998789
+      }
+    }
+  ]
+}

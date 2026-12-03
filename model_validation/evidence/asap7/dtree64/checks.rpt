@@ -1,0 +1,59 @@
+Startpoint: _0080_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _0028_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ _0080_/CLK (DFFHQx4_ASAP7_75t_R)
+  66.618614   66.618614 v _0080_/Q (DFFHQx4_ASAP7_75t_R)
+  43.009720  109.628334 ^ reduce5[1].unit/_1200_/Y (NOR4xp75_ASAP7_75t_R)
+  34.764332  144.392670 v reduce5[1].unit/_1219_/Y (AOI31xp67_ASAP7_75t_R)
+  52.860603  197.253265 ^ reduce5[1].unit/_1220_/Y (XOR2x2_ASAP7_75t_R)
+  34.700272  231.953537 ^ reduce5[1].unit/_1234_/Y (AND3x1_ASAP7_75t_R)
+  24.413416  256.366943 v reduce5[1].unit/_1235_/Y (OAI21x1_ASAP7_75t_R)
+  29.005188  285.372131 ^ reduce5[1].unit/_1263_/Y (NAND2x1p5_ASAP7_75t_R)
+  28.808594  314.180725 v reduce5[1].unit/_1291_/Y (AOI211x1_ASAP7_75t_R)
+  33.755028  347.935760 v reduce5[1].unit/_1292_/Y (XNOR2xp5_ASAP7_75t_R)
+  33.931442  381.867218 v reduce5[1].unit/_1293_/Y (BUFx2_ASAP7_75t_R)
+  17.183617  399.050812 ^ reduce5[1].unit/_1502_/Y (NOR2xp33_ASAP7_75t_R)
+  26.209312  425.260132 v reduce5[1].unit/_1503_/Y (A2O1A1Ixp33_ASAP7_75t_R)
+  57.093693  482.353821 v reduce5[1].unit/_1585_/Y (OA211x2_ASAP7_75t_R)
+  56.966156  539.320007 ^ reduce5[1].unit/_1589_/Y (A2O1A1Ixp33_ASAP7_75t_R)
+  27.657265  566.977234 v reduce5[1].unit/_1652_/Y (NOR3x1_ASAP7_75t_R)
+  60.991989  627.969238 ^ reduce5[1].unit/_1692_/Y (OAI211xp5_ASAP7_75t_R)
+  44.879990  672.849243 v reduce5[1].unit/_1739_/Y (NOR2x1_ASAP7_75t_R)
+  30.731417  703.580627 ^ reduce5[1].unit/_1742_/Y (NOR4xp75_ASAP7_75t_R)
+  47.874706  751.455322 v reduce5[1].unit/_1746_/Y (OAI211xp5_ASAP7_75t_R)
+  54.912743  806.368103 ^ reduce5[1].unit/_1763_/Y (OAI211xp5_ASAP7_75t_R)
+  55.098537  861.466614 v reduce5[1].unit/_1838_/Y (A2O1A1O1Ixp25_ASAP7_75t_R)
+  43.415939  904.882568 v reduce5[1].unit/_1843_/Y (OR2x2_ASAP7_75t_R)
+  29.784231  934.666809 v reduce5[1].unit/_1883_/Y (BUFx2_ASAP7_75t_R)
+  31.106672  965.773438 ^ reduce5[1].unit/_1999_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  34.291904 1000.065369 v reduce5[1].unit/_2000_/Y (OAI21xp5_ASAP7_75t_R)
+  33.346882 1033.412231 ^ reduce5[1].unit/_2003_/Y (OAI32xp33_ASAP7_75t_R)
+  47.593487 1081.005737 v reduce5[1].unit/_2004_/Y (XNOR2x2_ASAP7_75t_R)
+  31.781355 1112.787109 ^ reduce5[1].unit/_2125_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  36.379898 1149.166992 ^ reduce5[1].unit/_2131_/Y (OA31x2_ASAP7_75t_R)
+  33.739677 1182.906616 v reduce5[1].unit/_2257_/Y (NAND5xp2_ASAP7_75t_R)
+  39.783955 1222.690674 ^ reduce5[1].unit/_2298_/Y (OAI31xp67_ASAP7_75t_R)
+  23.144375 1245.834961 v reduce5[1].unit/_2306_/Y (NOR2x1_ASAP7_75t_R)
+  19.960699 1265.795654 ^ reduce5[1].unit/_2325_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+   0.000000 1265.795654 ^ _0028_/D (DFFHQx4_ASAP7_75t_R)
+            1265.795654   data arrival time
+
+2000.000000 2000.000000   clock clk (rise edge)
+   0.000000 2000.000000   clock network delay (ideal)
+   0.000000 2000.000000   clock reconvergence pessimism
+            2000.000000 ^ _0028_/CLK (DFFHQx4_ASAP7_75t_R)
+ -18.027693 1981.972168   library setup time
+            1981.972168   data required time
+-----------------------------------------------------------------
+            1981.972168   data required time
+            -1265.795654   data arrival time
+-----------------------------------------------------------------
+             716.176453   slack (MET)
+
+

@@ -1,0 +1,223 @@
+{
+  "evidence_status": "compact_full_event_gemm_cycle_skip_equivalence",
+  "scope": "three repeated 64x64 tile-event GEMM transitions",
+  "cases": [
+    {
+      "tokens": 512,
+      "explicit": {
+        "tokens": 512,
+        "makespan_ps": 32640000,
+        "memory_bytes": 208896,
+        "memory_bytes_by_space": {
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 110592,
+            "write": 98304
+          },
+          "GLOBAL_SRAM": {
+            "read": 294912,
+            "write": 208896
+          }
+        },
+        "gemm_macs": 6291456,
+        "busy_ps": {
+          "pe": 4560000,
+          "vector": 0,
+          "memory": 32640000,
+          "per_core_pe": [
+            2280000,
+            2280000
+          ]
+        },
+        "explicit_transitions": 3,
+        "skipped_transitions": 0,
+        "wall_seconds": 0.9693200609181076
+      },
+      "skipped": {
+        "tokens": 512,
+        "makespan_ps": 32640000,
+        "memory_bytes": 208896,
+        "memory_bytes_by_space": {
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 110592,
+            "write": 98304
+          },
+          "GLOBAL_SRAM": {
+            "read": 294912,
+            "write": 208896
+          }
+        },
+        "gemm_macs": 6291456,
+        "busy_ps": {
+          "pe": 4560000,
+          "vector": 0,
+          "memory": 32640000,
+          "per_core_pe": [
+            2280000,
+            2280000
+          ]
+        },
+        "explicit_transitions": 1,
+        "skipped_transitions": 1,
+        "wall_seconds": 0.6554952901788056
+      },
+      "mismatches": {},
+      "transition_digest": "e9bbced876ccb8440f2c285ab4e1fe6830790f1e0b3a729ae9c3abb74ff60183",
+      "all_checks_pass": true
+    },
+    {
+      "tokens": 1024,
+      "explicit": {
+        "tokens": 1024,
+        "makespan_ps": 63360000,
+        "memory_bytes": 405504,
+        "memory_bytes_by_space": {
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 208896,
+            "write": 196608
+          },
+          "GLOBAL_SRAM": {
+            "read": 589824,
+            "write": 405504
+          }
+        },
+        "gemm_macs": 12582912,
+        "busy_ps": {
+          "pe": 9120000,
+          "vector": 0,
+          "memory": 63360000,
+          "per_core_pe": [
+            4560000,
+            4560000
+          ]
+        },
+        "explicit_transitions": 3,
+        "skipped_transitions": 0,
+        "wall_seconds": 1.9638562321197242
+      },
+      "skipped": {
+        "tokens": 1024,
+        "makespan_ps": 63360000,
+        "memory_bytes": 405504,
+        "memory_bytes_by_space": {
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 208896,
+            "write": 196608
+          },
+          "GLOBAL_SRAM": {
+            "read": 589824,
+            "write": 405504
+          }
+        },
+        "gemm_macs": 12582912,
+        "busy_ps": {
+          "pe": 9120000,
+          "vector": 0,
+          "memory": 63360000,
+          "per_core_pe": [
+            4560000,
+            4560000
+          ]
+        },
+        "explicit_transitions": 1,
+        "skipped_transitions": 1,
+        "wall_seconds": 1.3009653131011873
+      },
+      "mismatches": {},
+      "transition_digest": "b3eca15c03026ca766e37e76e351877eff3b2e5112abb23dac20ab445c777f99",
+      "all_checks_pass": true
+    },
+    {
+      "tokens": 4096,
+      "explicit": {
+        "tokens": 4096,
+        "makespan_ps": 247680000,
+        "memory_bytes": 1585152,
+        "memory_bytes_by_space": {
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 798720,
+            "write": 786432
+          },
+          "GLOBAL_SRAM": {
+            "read": 2359296,
+            "write": 1585152
+          }
+        },
+        "gemm_macs": 50331648,
+        "busy_ps": {
+          "pe": 36480000,
+          "vector": 0,
+          "memory": 247680000,
+          "per_core_pe": [
+            18240000,
+            18240000
+          ]
+        },
+        "explicit_transitions": 3,
+        "skipped_transitions": 0,
+        "wall_seconds": 7.800628533121198
+      },
+      "skipped": {
+        "tokens": 4096,
+        "makespan_ps": 247680000,
+        "memory_bytes": 1585152,
+        "memory_bytes_by_space": {
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 798720,
+            "write": 786432
+          },
+          "GLOBAL_SRAM": {
+            "read": 2359296,
+            "write": 1585152
+          }
+        },
+        "gemm_macs": 50331648,
+        "busy_ps": {
+          "pe": 36480000,
+          "vector": 0,
+          "memory": 247680000,
+          "per_core_pe": [
+            18240000,
+            18240000
+          ]
+        },
+        "explicit_transitions": 1,
+        "skipped_transitions": 1,
+        "wall_seconds": 5.214871687116101
+      },
+      "mismatches": {},
+      "transition_digest": "f7f1c297a5218cd8f4c1617c8d986d9c200396eb37a56f621633e873a1c3a846",
+      "all_checks_pass": true
+    }
+  ],
+  "all_checks_pass": true,
+  "not_established": [
+    "full Wan attention-DAG equivalence",
+    "production Wan 1.3B/14B makespan",
+    "Ramulator-backed paired 2D/3D speedup",
+    "energy or average power"
+  ]
+}

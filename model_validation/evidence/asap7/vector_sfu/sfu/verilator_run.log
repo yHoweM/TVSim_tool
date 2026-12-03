@@ -1,0 +1,5 @@
+PASS 1575 SFU operations at II=1
+- /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/tb.sv:42: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 16us; walltime 0.018 s; speed 662.946 us/s
+- Verilator: cpu 0.024 s on 1 threads; alloced 4089 MB

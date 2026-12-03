@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "wan21-14b-480p-jsa",
+  "model": {
+    "name": "Wan2.1-T2V-14B",
+    "resolution": "480P",
+    "visual_tokens": 32760,
+    "hidden_dim": 5120,
+    "heads": 40,
+    "head_dim": 128,
+    "ffn_dim": 13824,
+    "text_len": 512,
+    "text_dim": 4096,
+    "blocks": 40,
+    "cfg_branches": 2,
+    "denoise_steps": 50,
+    "weight_footprint_gb": 28.0
+  },
+  "precision": {
+    "weight": "int8",
+    "weight_storage": "bf16",
+    "gemm_compute": "int8",
+    "activation": "int8",
+    "kv_cache": "int8",
+    "norm_residual": "bf16",
+    "bytes_per_elem": {
+      "int8": 1,
+      "fp8": 1,
+      "bf16": 2,
+      "fp16": 2,
+      "fp32": 4
+    }
+  },
+  "attention": {
+    "backend": "sageattn2pp",
+    "attn_kv_tile": 64,
+    "qk_dtype": "int8",
+    "pv_dtype": "int8"
+  },
+  "cachedit": {
+    "enabled": true,
+    "cache_threshold": 0.24,
+    "fn_blocks": 2,
+    "warmup_steps": 4,
+    "max_continuous_cached_steps": 6,
+    "schedule_pattern": "WWWWHHHHMHHHMHHHHHHMHHHHHHMHHHHHHMHHHHHHMHHHHMHHMM",
+    "state_storage": {
+      "fn": "LPDDR",
+      "mn": "LPDDR",
+      "rmn": "LPDDR",
+      "compression_ratio": 1.0,
+      "dtype": "bf16"
+    }
+  },
+  "op_templates": {
+    "linear": {
+      "type": "tensor",
+      "description": "Y = X @ W, shape (M,K) x (K,N) -> (M,N)",
+      "params": ["m", "n", "k", "dtype"],
+      "static_weight": true,
+      "weight_source": "HB-WMEM",
+      "activation_source": "Global SRAM or LPDDR",
+      "result_target": "Global SRAM with optional LPDDR spill"
+    },
+    "layernorm": {
+      "type": "vector",
+      "description": "LayerNorm over hidden dimension",
+      "params": ["elements", "dtype"],
+      "instrs": ["vfbredsum", "vfsub", "vfmul", "vfbredsum", "vfpwnl", "vfmul", "vfadd"]
+    },
+    "softmax": {
+      "type": "vector",
+      "description": "Standalone vsoftmax instruction",
+      "params": ["elements", "dtype"],
+      "instrs": ["vsoftmax"]
+    },
+    "ffn": {
+      "type": "composite",
+      "description": "Feed-forward network: layernorm -> up -> GELU -> down with residual",
+      "sub_ops": [
+        {"op": "layernorm", "name": "ln2", "elements": "${l_tokens * hidden_dim}", "dtype": "bf16"},
+        {"op": "linear", "name": "up", "m": "${l_tokens}", "n": "${ffn_dim}", "k": "${hidden_dim}", "dtype": "int8"},
+        {"op": "vector", "name": "gelu", "elements": "${l_tokens * ffn_dim}", "instrs": ["vfmul", "vfpwnl", "vfmul"], "dtype": "bf16"},
+        {"op": "linear", "name": "down", "m": "${l_tokens}", "n": "${hidden_dim}", "k": "${ffn_dim}", "dtype": "int8"},
+        {"op": "vector", "name": "residual", "elements": "${l_tokens * hidden_dim}", "instrs": ["vfadd"], "dtype": "bf16"}
+      ]
+    }
+  },
+  "step_templates": {
+    "W": {
+      "description": "Warmup step: execute all blocks and store Fn/Mn/RMn",
+      "phases": [
+        {"phase": "run_all_blocks", "repeats": "${blocks}", "ops": [{"op": "dit_block", "deps": ["prev"]}]},
+        {"phase": "store_Fn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "Fn", "deps": ["run_all_blocks"]}]},
+        {"phase": "store_Mn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "Mn", "deps": ["run_all_blocks", "store_Fn"]}]},
+        {"phase": "store_RMn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "RMn", "deps": ["store_Mn"]}]}
+      ]
+    },
+    "M": {
+      "description": "Miss step: load cached Fn/Mn, judge miss, run all blocks, update residuals",
+      "phases": [
+        {"phase": "load_Fn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "Fn_cached", "deps": ["branch_start"]}]},
+        {"phase": "load_Mn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "Mn_cached", "deps": ["branch_start"]}]},
+        {"phase": "run_Fn_blocks", "repeats": "${fn_blocks}", "ops": [{"op": "dit_block", "deps": ["prev"]}]},
+        {"phase": "judge", "ops": [{"op": "judge", "deps": ["run_Fn_blocks", "load_Fn", "load_Mn"]}]},
+        {"phase": "run_remaining_blocks", "repeats": "${blocks - fn_blocks}", "ops": [{"op": "dit_block", "deps": ["judge"]}]},
+        {"phase": "store_Fn_update", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "Fn_new", "deps": ["judge"]}]},
+        {"phase": "store_Mn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "Mn_new", "deps": ["run_remaining_blocks"]}]},
+        {"phase": "store_RMn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "RMn_new", "deps": ["store_Mn"]}]}
+      ]
+    },
+    "H": {
+      "description": "Hit step: load cached Fn/Mn, run Fn blocks, judge hit, load RMn and recover",
+      "phases": [
+        {"phase": "load_Fn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "Fn_cached", "deps": ["branch_start"]}]},
+        {"phase": "load_Mn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "Mn_cached", "deps": ["branch_start"]}]},
+        {"phase": "run_Fn_blocks", "repeats": "${fn_blocks}", "ops": [{"op": "dit_block", "deps": ["prev"]}]},
+        {"phase": "judge", "ops": [{"op": "judge", "deps": ["run_Fn_blocks", "load_Fn", "load_Mn"]}]},
+        {"phase": "load_RMn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "RMn_cached", "deps": ["judge"]}]},
+        {"phase": "recover", "ops": [{"op": "hit_recover", "elements": "${l_tokens * hidden_dim}", "dtype": "bf16", "deps": ["load_RMn"]}]}
+      ]
+    }
+  },
+  "notes": [
+    "Wan2.1-T2V-14B at 480P with the paper-contract 32760 visual tokens.",
+    "Cache-DiT schedule uses fn_blocks=2 and max_continuous_cached_steps=6.",
+    "JSA precision contract: INT8 SageAttention2++ and GEMM, BF16 nonlinear/state storage, and conservative BF16 weight residency footprint."
+  ]
+}

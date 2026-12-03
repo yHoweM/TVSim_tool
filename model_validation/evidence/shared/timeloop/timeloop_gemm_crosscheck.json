@@ -1,0 +1,2749 @@
+{
+  "evidence_status": "component_agreement_not_silicon_validation",
+  "timeloop_version": "NVlabs/timeloop master 32370826fdf1aa3c8deb0c93e6b2a2fc7cf053aa 2025-06-09 (built with --with-isl, barvinok 0.41.6)",
+  "dataflow": "output_stationary",
+  "array": "64x64",
+  "pass_criterion": "cycle delta structurally explainable: residual MAPE <= 1% after subtracting the analytic fill/drain offset (126 cycles per 64x64 output tile), and exact buffer access-count match at GlobalBuffer",
+  "n": 32,
+  "raw": {
+    "mape_percent": 41.726175944010414,
+    "p90_ape_percent": 98.4375,
+    "max_ape_percent": 196.875
+  },
+  "offset_analysis": {
+    "expected_offset_model": "tvsim - timeloop = (R-1 + C-1) * M_tiles * N_tiles",
+    "rows_with_exact_expected_offset": 32,
+    "residual_mape_percent": 0.0,
+    "residual_p90_percent": 0.0,
+    "residual_max_percent": 0.0,
+    "regression": {
+      "slope": 1.0197238283630417,
+      "intercept_cycles": 7527.851985530462,
+      "r_squared": 0.9995909057881716
+    }
+  },
+  "counts_all_match": true,
+  "passes": true,
+  "rows": [
+    {
+      "model": "wan21_1_3b",
+      "op": "qkv_out_proj",
+      "m": 64,
+      "n": 1536,
+      "k": 1536,
+      "tvsim_cycles": 39888,
+      "timeloop_cycles": 36864,
+      "ape_percent": 8.203125,
+      "cycle_offset": 3024,
+      "expected_fill_drain_offset": 3024,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 2359296,
+          "timeloop": 2359296
+        },
+        "b_reads": {
+          "tvsim": 2359296,
+          "timeloop": 2359296
+        },
+        "c_writes": {
+          "tvsim": 98304,
+          "timeloop": 98304
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 150896640,
+        "timeloop_updates_total": 150994944,
+        "expected_reads": 150896640,
+        "expected_updates": 150994944
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 36840,
+            "fills": 0,
+            "updates": 36864,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 2359296,
+            "fills": 98304,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 2359296,
+            "fills": 2359296,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 98304,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 98304,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 2359296,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 98304,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_qk",
+      "m": 64,
+      "n": 64,
+      "k": 128,
+      "tvsim_cycles": 254,
+      "timeloop_cycles": 128,
+      "ape_percent": 98.4375,
+      "cycle_offset": 126,
+      "expected_fill_drain_offset": 126,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 8192,
+          "timeloop": 8192
+        },
+        "b_reads": {
+          "tvsim": 8192,
+          "timeloop": 8192
+        },
+        "c_writes": {
+          "tvsim": 4096,
+          "timeloop": 4096
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 520192,
+        "timeloop_updates_total": 524288,
+        "expected_reads": 520192,
+        "expected_updates": 524288
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 127,
+            "fills": 0,
+            "updates": 128,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 8192,
+            "fills": 8192,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 8192,
+            "fills": 8192,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 4096,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 8192,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 8192,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 4096,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_pv",
+      "m": 64,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 380,
+      "timeloop_cycles": 128,
+      "ape_percent": 196.875,
+      "cycle_offset": 252,
+      "expected_fill_drain_offset": 252,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 8192,
+          "timeloop": 8192
+        },
+        "b_reads": {
+          "tvsim": 8192,
+          "timeloop": 8192
+        },
+        "c_writes": {
+          "tvsim": 8192,
+          "timeloop": 8192
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 516096,
+        "timeloop_updates_total": 524288,
+        "expected_reads": 516096,
+        "expected_updates": 524288
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 126,
+            "fills": 0,
+            "updates": 128,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 8192,
+            "fills": 4096,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 8192,
+            "fills": 8192,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 8192,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 4096,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 8192,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 8192,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_qk",
+      "m": 64,
+      "n": 512,
+      "k": 128,
+      "tvsim_cycles": 2032,
+      "timeloop_cycles": 1024,
+      "ape_percent": 98.4375,
+      "cycle_offset": 1008,
+      "expected_fill_drain_offset": 1008,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 65536,
+          "timeloop": 65536
+        },
+        "b_reads": {
+          "tvsim": 65536,
+          "timeloop": 65536
+        },
+        "c_writes": {
+          "tvsim": 32768,
+          "timeloop": 32768
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 4161536,
+        "timeloop_updates_total": 4194304,
+        "expected_reads": 4161536,
+        "expected_updates": 4194304
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 1016,
+            "fills": 0,
+            "updates": 1024,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 65536,
+            "fills": 8192,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 32768,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 8192,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 32768,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_pv",
+      "m": 64,
+      "n": 128,
+      "k": 512,
+      "tvsim_cycles": 1276,
+      "timeloop_cycles": 1024,
+      "ape_percent": 24.609375,
+      "cycle_offset": 252,
+      "expected_fill_drain_offset": 252,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 65536,
+          "timeloop": 65536
+        },
+        "b_reads": {
+          "tvsim": 65536,
+          "timeloop": 65536
+        },
+        "c_writes": {
+          "tvsim": 8192,
+          "timeloop": 8192
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 4186112,
+        "timeloop_updates_total": 4194304,
+        "expected_reads": 4186112,
+        "expected_updates": 4194304
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 1022,
+            "fills": 0,
+            "updates": 1024,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 65536,
+            "fills": 32768,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 8192,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 32768,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 8192,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_up",
+      "m": 64,
+      "n": 8960,
+      "k": 1536,
+      "tvsim_cycles": 232680,
+      "timeloop_cycles": 215040,
+      "ape_percent": 8.203125,
+      "cycle_offset": 17640,
+      "expected_fill_drain_offset": 17640,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 13762560,
+          "timeloop": 13762560
+        },
+        "b_reads": {
+          "tvsim": 13762560,
+          "timeloop": 13762560
+        },
+        "c_writes": {
+          "tvsim": 573440,
+          "timeloop": 573440
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 880230400,
+        "timeloop_updates_total": 880803840,
+        "expected_reads": 880230400,
+        "expected_updates": 880803840
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 214900,
+            "fills": 0,
+            "updates": 215040,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 13762560,
+            "fills": 98304,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 13762560,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 573440,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 98304,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 573440,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_down",
+      "m": 64,
+      "n": 1536,
+      "k": 8960,
+      "tvsim_cycles": 218064,
+      "timeloop_cycles": 215040,
+      "ape_percent": 1.40625,
+      "cycle_offset": 3024,
+      "expected_fill_drain_offset": 3024,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 13762560,
+          "timeloop": 13762560
+        },
+        "b_reads": {
+          "tvsim": 13762560,
+          "timeloop": 13762560
+        },
+        "c_writes": {
+          "tvsim": 98304,
+          "timeloop": 98304
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 880705536,
+        "timeloop_updates_total": 880803840,
+        "expected_reads": 880705536,
+        "expected_updates": 880803840
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 215016,
+            "fills": 0,
+            "updates": 215040,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 13762560,
+            "fills": 573440,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 13762560,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 98304,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 573440,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 98304,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "qkv_out_proj",
+      "m": 128,
+      "n": 1536,
+      "k": 1536,
+      "tvsim_cycles": 79776,
+      "timeloop_cycles": 73728,
+      "ape_percent": 8.203125,
+      "cycle_offset": 6048,
+      "expected_fill_drain_offset": 6048,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 4718592,
+          "timeloop": 4718592
+        },
+        "b_reads": {
+          "tvsim": 4718592,
+          "timeloop": 4718592
+        },
+        "c_writes": {
+          "tvsim": 196608,
+          "timeloop": 196608
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 301793280,
+        "timeloop_updates_total": 301989888,
+        "expected_reads": 301793280,
+        "expected_updates": 301989888
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 73680,
+            "fills": 0,
+            "updates": 73728,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 4718592,
+            "fills": 196608,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 4718592,
+            "fills": 2359296,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 196608,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 196608,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 2359296,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 196608,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_qk",
+      "m": 128,
+      "n": 128,
+      "k": 128,
+      "tvsim_cycles": 1016,
+      "timeloop_cycles": 512,
+      "ape_percent": 98.4375,
+      "cycle_offset": 504,
+      "expected_fill_drain_offset": 504,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 32768,
+          "timeloop": 32768
+        },
+        "b_reads": {
+          "tvsim": 32768,
+          "timeloop": 32768
+        },
+        "c_writes": {
+          "tvsim": 16384,
+          "timeloop": 16384
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 2080768,
+        "timeloop_updates_total": 2097152,
+        "expected_reads": 2080768,
+        "expected_updates": 2097152
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 508,
+            "fills": 0,
+            "updates": 512,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 32768,
+            "fills": 16384,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 32768,
+            "fills": 16384,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 16384,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 16384,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 16384,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 16384,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_pv",
+      "m": 128,
+      "n": 128,
+      "k": 128,
+      "tvsim_cycles": 1016,
+      "timeloop_cycles": 512,
+      "ape_percent": 98.4375,
+      "cycle_offset": 504,
+      "expected_fill_drain_offset": 504,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 32768,
+          "timeloop": 32768
+        },
+        "b_reads": {
+          "tvsim": 32768,
+          "timeloop": 32768
+        },
+        "c_writes": {
+          "tvsim": 16384,
+          "timeloop": 16384
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 2080768,
+        "timeloop_updates_total": 2097152,
+        "expected_reads": 2080768,
+        "expected_updates": 2097152
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 508,
+            "fills": 0,
+            "updates": 512,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 32768,
+            "fills": 16384,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 32768,
+            "fills": 16384,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 16384,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 16384,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 16384,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 16384,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_qk",
+      "m": 128,
+      "n": 512,
+      "k": 128,
+      "tvsim_cycles": 4064,
+      "timeloop_cycles": 2048,
+      "ape_percent": 98.4375,
+      "cycle_offset": 2016,
+      "expected_fill_drain_offset": 2016,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        },
+        "b_reads": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        },
+        "c_writes": {
+          "tvsim": 65536,
+          "timeloop": 65536
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 8323072,
+        "timeloop_updates_total": 8388608,
+        "expected_reads": 8323072,
+        "expected_updates": 8388608
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 2032,
+            "fills": 0,
+            "updates": 2048,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 131072,
+            "fills": 16384,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 131072,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 65536,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 16384,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 65536,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_pv",
+      "m": 128,
+      "n": 128,
+      "k": 512,
+      "tvsim_cycles": 2552,
+      "timeloop_cycles": 2048,
+      "ape_percent": 24.609375,
+      "cycle_offset": 504,
+      "expected_fill_drain_offset": 504,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        },
+        "b_reads": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        },
+        "c_writes": {
+          "tvsim": 16384,
+          "timeloop": 16384
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 8372224,
+        "timeloop_updates_total": 8388608,
+        "expected_reads": 8372224,
+        "expected_updates": 8388608
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 2044,
+            "fills": 0,
+            "updates": 2048,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 131072,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 131072,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 16384,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 16384,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_up",
+      "m": 128,
+      "n": 8960,
+      "k": 1536,
+      "tvsim_cycles": 465360,
+      "timeloop_cycles": 430080,
+      "ape_percent": 8.203125,
+      "cycle_offset": 35280,
+      "expected_fill_drain_offset": 35280,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 27525120,
+          "timeloop": 27525120
+        },
+        "b_reads": {
+          "tvsim": 27525120,
+          "timeloop": 27525120
+        },
+        "c_writes": {
+          "tvsim": 1146880,
+          "timeloop": 1146880
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 1760460800,
+        "timeloop_updates_total": 1761607680,
+        "expected_reads": 1760460800,
+        "expected_updates": 1761607680
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 429800,
+            "fills": 0,
+            "updates": 430080,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 27525120,
+            "fills": 196608,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 27525120,
+            "fills": 13762560,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 1146880,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 196608,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 1146880,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_down",
+      "m": 128,
+      "n": 1536,
+      "k": 8960,
+      "tvsim_cycles": 436128,
+      "timeloop_cycles": 430080,
+      "ape_percent": 1.40625,
+      "cycle_offset": 6048,
+      "expected_fill_drain_offset": 6048,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 27525120,
+          "timeloop": 27525120
+        },
+        "b_reads": {
+          "tvsim": 27525120,
+          "timeloop": 27525120
+        },
+        "c_writes": {
+          "tvsim": 196608,
+          "timeloop": 196608
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 1761411072,
+        "timeloop_updates_total": 1761607680,
+        "expected_reads": 1761411072,
+        "expected_updates": 1761607680
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 430032,
+            "fills": 0,
+            "updates": 430080,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 27525120,
+            "fills": 1146880,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 27525120,
+            "fills": 13762560,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 196608,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 1146880,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 196608,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "qkv_out_proj",
+      "m": 256,
+      "n": 1536,
+      "k": 1536,
+      "tvsim_cycles": 159552,
+      "timeloop_cycles": 147456,
+      "ape_percent": 8.203125,
+      "cycle_offset": 12096,
+      "expected_fill_drain_offset": 12096,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 9437184,
+          "timeloop": 9437184
+        },
+        "b_reads": {
+          "tvsim": 9437184,
+          "timeloop": 9437184
+        },
+        "c_writes": {
+          "tvsim": 393216,
+          "timeloop": 393216
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 603586560,
+        "timeloop_updates_total": 603979776,
+        "expected_reads": 603586560,
+        "expected_updates": 603979776
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 147360,
+            "fills": 0,
+            "updates": 147456,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 9437184,
+            "fills": 393216,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 9437184,
+            "fills": 2359296,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 393216,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 393216,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 2359296,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 393216,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_qk",
+      "m": 256,
+      "n": 256,
+      "k": 128,
+      "tvsim_cycles": 4064,
+      "timeloop_cycles": 2048,
+      "ape_percent": 98.4375,
+      "cycle_offset": 2016,
+      "expected_fill_drain_offset": 2016,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        },
+        "b_reads": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        },
+        "c_writes": {
+          "tvsim": 65536,
+          "timeloop": 65536
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 8323072,
+        "timeloop_updates_total": 8388608,
+        "expected_reads": 8323072,
+        "expected_updates": 8388608
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 2032,
+            "fills": 0,
+            "updates": 2048,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 131072,
+            "fills": 32768,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 131072,
+            "fills": 32768,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 65536,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 32768,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 32768,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 65536,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_pv",
+      "m": 256,
+      "n": 128,
+      "k": 256,
+      "tvsim_cycles": 3056,
+      "timeloop_cycles": 2048,
+      "ape_percent": 49.21875,
+      "cycle_offset": 1008,
+      "expected_fill_drain_offset": 1008,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        },
+        "b_reads": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        },
+        "c_writes": {
+          "tvsim": 32768,
+          "timeloop": 32768
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 8355840,
+        "timeloop_updates_total": 8388608,
+        "expected_reads": 8355840,
+        "expected_updates": 8388608
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 2040,
+            "fills": 0,
+            "updates": 2048,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 131072,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 131072,
+            "fills": 32768,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 32768,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 32768,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 32768,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_qk",
+      "m": 256,
+      "n": 512,
+      "k": 128,
+      "tvsim_cycles": 8128,
+      "timeloop_cycles": 4096,
+      "ape_percent": 98.4375,
+      "cycle_offset": 4032,
+      "expected_fill_drain_offset": 4032,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 262144,
+          "timeloop": 262144
+        },
+        "b_reads": {
+          "tvsim": 262144,
+          "timeloop": 262144
+        },
+        "c_writes": {
+          "tvsim": 131072,
+          "timeloop": 131072
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 16646144,
+        "timeloop_updates_total": 16777216,
+        "expected_reads": 16646144,
+        "expected_updates": 16777216
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 4064,
+            "fills": 0,
+            "updates": 4096,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 262144,
+            "fills": 32768,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 262144,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 131072,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 32768,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 131072,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_pv",
+      "m": 256,
+      "n": 128,
+      "k": 512,
+      "tvsim_cycles": 5104,
+      "timeloop_cycles": 4096,
+      "ape_percent": 24.609375,
+      "cycle_offset": 1008,
+      "expected_fill_drain_offset": 1008,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 262144,
+          "timeloop": 262144
+        },
+        "b_reads": {
+          "tvsim": 262144,
+          "timeloop": 262144
+        },
+        "c_writes": {
+          "tvsim": 32768,
+          "timeloop": 32768
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 16744448,
+        "timeloop_updates_total": 16777216,
+        "expected_reads": 16744448,
+        "expected_updates": 16777216
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 4088,
+            "fills": 0,
+            "updates": 4096,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 262144,
+            "fills": 131072,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 262144,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 32768,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 131072,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 32768,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_up",
+      "m": 256,
+      "n": 8960,
+      "k": 1536,
+      "tvsim_cycles": 930720,
+      "timeloop_cycles": 860160,
+      "ape_percent": 8.203125,
+      "cycle_offset": 70560,
+      "expected_fill_drain_offset": 70560,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 55050240,
+          "timeloop": 55050240
+        },
+        "b_reads": {
+          "tvsim": 55050240,
+          "timeloop": 55050240
+        },
+        "c_writes": {
+          "tvsim": 2293760,
+          "timeloop": 2293760
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 3520921600,
+        "timeloop_updates_total": 3523215360,
+        "expected_reads": 3520921600,
+        "expected_updates": 3523215360
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 859600,
+            "fills": 0,
+            "updates": 860160,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 55050240,
+            "fills": 393216,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 55050240,
+            "fills": 13762560,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 2293760,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 393216,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 2293760,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_down",
+      "m": 256,
+      "n": 1536,
+      "k": 8960,
+      "tvsim_cycles": 872256,
+      "timeloop_cycles": 860160,
+      "ape_percent": 1.40625,
+      "cycle_offset": 12096,
+      "expected_fill_drain_offset": 12096,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 55050240,
+          "timeloop": 55050240
+        },
+        "b_reads": {
+          "tvsim": 55050240,
+          "timeloop": 55050240
+        },
+        "c_writes": {
+          "tvsim": 393216,
+          "timeloop": 393216
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 3522822144,
+        "timeloop_updates_total": 3523215360,
+        "expected_reads": 3522822144,
+        "expected_updates": 3523215360
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 860064,
+            "fills": 0,
+            "updates": 860160,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 55050240,
+            "fills": 2293760,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 55050240,
+            "fills": 13762560,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 393216,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 2293760,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 393216,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "qkv_out_proj",
+      "m": 512,
+      "n": 1536,
+      "k": 1536,
+      "tvsim_cycles": 319104,
+      "timeloop_cycles": 294912,
+      "ape_percent": 8.203125,
+      "cycle_offset": 24192,
+      "expected_fill_drain_offset": 24192,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 18874368,
+          "timeloop": 18874368
+        },
+        "b_reads": {
+          "tvsim": 18874368,
+          "timeloop": 18874368
+        },
+        "c_writes": {
+          "tvsim": 786432,
+          "timeloop": 786432
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 1207173120,
+        "timeloop_updates_total": 1207959552,
+        "expected_reads": 1207173120,
+        "expected_updates": 1207959552
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 294720,
+            "fills": 0,
+            "updates": 294912,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 18874368,
+            "fills": 786432,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 18874368,
+            "fills": 2359296,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 786432,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 786432,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 2359296,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 786432,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_qk",
+      "m": 512,
+      "n": 512,
+      "k": 128,
+      "tvsim_cycles": 16256,
+      "timeloop_cycles": 8192,
+      "ape_percent": 98.4375,
+      "cycle_offset": 8064,
+      "expected_fill_drain_offset": 8064,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 524288,
+          "timeloop": 524288
+        },
+        "b_reads": {
+          "tvsim": 524288,
+          "timeloop": 524288
+        },
+        "c_writes": {
+          "tvsim": 262144,
+          "timeloop": 262144
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 33292288,
+        "timeloop_updates_total": 33554432,
+        "expected_reads": 33292288,
+        "expected_updates": 33554432
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 8128,
+            "fills": 0,
+            "updates": 8192,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 524288,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 524288,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 262144,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 262144,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "self_pv",
+      "m": 512,
+      "n": 128,
+      "k": 512,
+      "tvsim_cycles": 10208,
+      "timeloop_cycles": 8192,
+      "ape_percent": 24.609375,
+      "cycle_offset": 2016,
+      "expected_fill_drain_offset": 2016,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 524288,
+          "timeloop": 524288
+        },
+        "b_reads": {
+          "tvsim": 524288,
+          "timeloop": 524288
+        },
+        "c_writes": {
+          "tvsim": 65536,
+          "timeloop": 65536
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 33488896,
+        "timeloop_updates_total": 33554432,
+        "expected_reads": 33488896,
+        "expected_updates": 33554432
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 8176,
+            "fills": 0,
+            "updates": 8192,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 524288,
+            "fills": 262144,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 524288,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 65536,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 262144,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 65536,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_qk",
+      "m": 512,
+      "n": 512,
+      "k": 128,
+      "tvsim_cycles": 16256,
+      "timeloop_cycles": 8192,
+      "ape_percent": 98.4375,
+      "cycle_offset": 8064,
+      "expected_fill_drain_offset": 8064,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 524288,
+          "timeloop": 524288
+        },
+        "b_reads": {
+          "tvsim": 524288,
+          "timeloop": 524288
+        },
+        "c_writes": {
+          "tvsim": 262144,
+          "timeloop": 262144
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 33292288,
+        "timeloop_updates_total": 33554432,
+        "expected_reads": 33292288,
+        "expected_updates": 33554432
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 8128,
+            "fills": 0,
+            "updates": 8192,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 524288,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 524288,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 262144,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 262144,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_pv",
+      "m": 512,
+      "n": 128,
+      "k": 512,
+      "tvsim_cycles": 10208,
+      "timeloop_cycles": 8192,
+      "ape_percent": 24.609375,
+      "cycle_offset": 2016,
+      "expected_fill_drain_offset": 2016,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 524288,
+          "timeloop": 524288
+        },
+        "b_reads": {
+          "tvsim": 524288,
+          "timeloop": 524288
+        },
+        "c_writes": {
+          "tvsim": 65536,
+          "timeloop": 65536
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 33488896,
+        "timeloop_updates_total": 33554432,
+        "expected_reads": 33488896,
+        "expected_updates": 33554432
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 8176,
+            "fills": 0,
+            "updates": 8192,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 524288,
+            "fills": 262144,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 524288,
+            "fills": 65536,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 65536,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 262144,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 65536,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 65536,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_up",
+      "m": 512,
+      "n": 8960,
+      "k": 1536,
+      "tvsim_cycles": 1861440,
+      "timeloop_cycles": 1720320,
+      "ape_percent": 8.203125,
+      "cycle_offset": 141120,
+      "expected_fill_drain_offset": 141120,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 110100480,
+          "timeloop": 110100480
+        },
+        "b_reads": {
+          "tvsim": 110100480,
+          "timeloop": 110100480
+        },
+        "c_writes": {
+          "tvsim": 4587520,
+          "timeloop": 4587520
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 7041843200,
+        "timeloop_updates_total": 7046430720,
+        "expected_reads": 7041843200,
+        "expected_updates": 7046430720
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 1719200,
+            "fills": 0,
+            "updates": 1720320,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 110100480,
+            "fills": 786432,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 110100480,
+            "fills": 13762560,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 4587520,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 786432,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 4587520,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "ffn_down",
+      "m": 512,
+      "n": 1536,
+      "k": 8960,
+      "tvsim_cycles": 1744512,
+      "timeloop_cycles": 1720320,
+      "ape_percent": 1.40625,
+      "cycle_offset": 24192,
+      "expected_fill_drain_offset": 24192,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 110100480,
+          "timeloop": 110100480
+        },
+        "b_reads": {
+          "tvsim": 110100480,
+          "timeloop": 110100480
+        },
+        "c_writes": {
+          "tvsim": 786432,
+          "timeloop": 786432
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 7045644288,
+        "timeloop_updates_total": 7046430720,
+        "expected_reads": 7045644288,
+        "expected_updates": 7046430720
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 1720128,
+            "fills": 0,
+            "updates": 1720320,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 110100480,
+            "fills": 4587520,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 110100480,
+            "fills": 13762560,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 786432,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 4587520,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 13762560,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 786432,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_1_3b",
+      "op": "cross_kv_proj",
+      "m": 512,
+      "n": 1536,
+      "k": 4096,
+      "tvsim_cycles": 810624,
+      "timeloop_cycles": 786432,
+      "ape_percent": 3.076171875,
+      "cycle_offset": 24192,
+      "expected_fill_drain_offset": 24192,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 50331648,
+          "timeloop": 50331648
+        },
+        "b_reads": {
+          "tvsim": 50331648,
+          "timeloop": 50331648
+        },
+        "c_writes": {
+          "tvsim": 786432,
+          "timeloop": 786432
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 3220439040,
+        "timeloop_updates_total": 3221225472,
+        "expected_reads": 3220439040,
+        "expected_updates": 3221225472
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 786240,
+            "fills": 0,
+            "updates": 786432,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 50331648,
+            "fills": 2097152,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 50331648,
+            "fills": 6291456,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 786432,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 2097152,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 6291456,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 786432,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_14b",
+      "op": "qkv_out_proj",
+      "m": 256,
+      "n": 5120,
+      "k": 5120,
+      "tvsim_cycles": 1678720,
+      "timeloop_cycles": 1638400,
+      "ape_percent": 2.4609375,
+      "cycle_offset": 40320,
+      "expected_fill_drain_offset": 40320,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 104857600,
+          "timeloop": 104857600
+        },
+        "b_reads": {
+          "tvsim": 104857600,
+          "timeloop": 104857600
+        },
+        "c_writes": {
+          "tvsim": 1310720,
+          "timeloop": 1310720
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 6709575680,
+        "timeloop_updates_total": 6710886400,
+        "expected_reads": 6709575680,
+        "expected_updates": 6710886400
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 1638080,
+            "fills": 0,
+            "updates": 1638400,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 104857600,
+            "fills": 1310720,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 104857600,
+            "fills": 26214400,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 1310720,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 1310720,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 26214400,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 1310720,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_14b",
+      "op": "ffn_up",
+      "m": 256,
+      "n": 13824,
+      "k": 5120,
+      "tvsim_cycles": 4532544,
+      "timeloop_cycles": 4423680,
+      "ape_percent": 2.4609375,
+      "cycle_offset": 108864,
+      "expected_fill_drain_offset": 108864,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 283115520,
+          "timeloop": 283115520
+        },
+        "b_reads": {
+          "tvsim": 283115520,
+          "timeloop": 283115520
+        },
+        "c_writes": {
+          "tvsim": 3538944,
+          "timeloop": 3538944
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 18115854336,
+        "timeloop_updates_total": 18119393280,
+        "expected_reads": 18115854336,
+        "expected_updates": 18119393280
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 4422816,
+            "fills": 0,
+            "updates": 4423680,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 283115520,
+            "fills": 1310720,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 283115520,
+            "fills": 70778880,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 3538944,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 1310720,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 70778880,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 3538944,
+            "utilized_instances": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "wan21_14b",
+      "op": "ffn_down",
+      "m": 256,
+      "n": 5120,
+      "k": 13824,
+      "tvsim_cycles": 4464000,
+      "timeloop_cycles": 4423680,
+      "ape_percent": 0.9114583333333334,
+      "cycle_offset": 40320,
+      "expected_fill_drain_offset": 40320,
+      "offset_residual": 0,
+      "residual_ape_percent": 0.0,
+      "counts": {
+        "a_reads": {
+          "tvsim": 283115520,
+          "timeloop": 283115520
+        },
+        "b_reads": {
+          "tvsim": 283115520,
+          "timeloop": 283115520
+        },
+        "c_writes": {
+          "tvsim": 1310720,
+          "timeloop": 1310720
+        }
+      },
+      "counts_match": true,
+      "register_file_c": {
+        "timeloop_reads_total": 18118082560,
+        "timeloop_updates_total": 18119393280,
+        "expected_reads": 18118082560,
+        "expected_updates": 18119393280
+      },
+      "timeloop_levels": {
+        "RegisterFile": {
+          "C": {
+            "reads": 4423360,
+            "fills": 0,
+            "updates": 4423680,
+            "utilized_instances": 4096
+          }
+        },
+        "GlobalBuffer": {
+          "A": {
+            "reads": 283115520,
+            "fills": 3538944,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 283115520,
+            "fills": 70778880,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 1310720,
+            "utilized_instances": 1
+          }
+        },
+        "MainMemory": {
+          "A": {
+            "reads": 3538944,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "B": {
+            "reads": 70778880,
+            "fills": 0,
+            "updates": 0,
+            "utilized_instances": 1
+          },
+          "C": {
+            "reads": 0,
+            "fills": 0,
+            "updates": 1310720,
+            "utilized_instances": 1
+          }
+        }
+      }
+    }
+  ]
+}

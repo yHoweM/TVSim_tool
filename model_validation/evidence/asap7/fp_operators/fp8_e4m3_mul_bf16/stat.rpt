@@ -1,0 +1,67 @@
+
+11. Printing statistics.
+
+=== fp8_e4m3_mul_bf16 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      183        - wires
+      212        - wire bits
+        4        - public wires
+       33        - public wire bits
+        4        - ports
+       33        - port bits
+      195   21.608 cells
+        4     0.35   A2O1A1Ixp33_ASAP7_75t_R
+        3    0.394   A2O1A1O1Ixp25_ASAP7_75t_R
+        6    0.525   AND2x2_ASAP7_75t_R
+        4     0.35   AND3x1_ASAP7_75t_R
+        4    0.408   AND4x1_ASAP7_75t_R
+        1    0.117   AND4x2_ASAP7_75t_R
+        1    0.117   AND5x1_ASAP7_75t_R
+        1    0.087   AO21x1_ASAP7_75t_R
+        1    0.131   AO22x1_ASAP7_75t_R
+        1    0.146   AO22x2_ASAP7_75t_R
+        2    0.175   AOI211xp5_ASAP7_75t_R
+        7     0.51   AOI21xp33_ASAP7_75t_R
+        1    0.073   AOI21xp5_ASAP7_75t_R
+        1    0.146   AOI22x1_ASAP7_75t_R
+        2    0.175   AOI22xp33_ASAP7_75t_R
+        2    0.204   AOI311xp33_ASAP7_75t_R
+        2    0.175   AOI31xp33_ASAP7_75t_R
+        1     0.19   AOI31xp67_ASAP7_75t_R
+        2    0.146   BUFx2_ASAP7_75t_R
+       16    5.832   DFFHQx4_ASAP7_75t_R
+        1    0.058   HB1xp67_ASAP7_75t_R
+        8     0.35   INVxp33_ASAP7_75t_R
+        2    0.204   MAJIxp5_ASAP7_75t_R
+       20    1.166   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+        5    0.365   NAND3xp33_ASAP7_75t_R
+        3    0.262   NAND4xp25_ASAP7_75t_R
+        1    0.204   NAND4xp75_ASAP7_75t_R
+        1    0.087   NOR2x1_ASAP7_75t_R
+       19    1.108   NOR2xp33_ASAP7_75t_R
+        2    0.321   NOR3x1_ASAP7_75t_R
+        7     0.51   NOR3xp33_ASAP7_75t_R
+        2    0.175   NOR4xp25_ASAP7_75t_R
+        1    0.204   NOR4xp75_ASAP7_75t_R
+        1    0.087   O2A1O1Ixp33_ASAP7_75t_R
+        4    0.408   OA21x2_ASAP7_75t_R
+        2    0.175   OAI211xp5_ASAP7_75t_R
+       13    0.948   OAI21xp33_ASAP7_75t_R
+        2    0.146   OAI21xp5_ASAP7_75t_R
+        1    0.087   OAI22xp33_ASAP7_75t_R
+        4     0.35   OAI31xp33_ASAP7_75t_R
+        3    0.262   OR2x2_ASAP7_75t_R
+        3    0.262   OR3x1_ASAP7_75t_R
+        1    0.102   OR4x1_ASAP7_75t_R
+        1    0.117   OR4x2_ASAP7_75t_R
+       12    1.575   XNOR2xp5_ASAP7_75t_R
+        2    0.321   XOR2x2_ASAP7_75t_R
+       11    1.443   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\fp8_e4m3_mul_bf16': 21.607560
+     of which used for sequential elements: 5.832000 (26.99%)
+

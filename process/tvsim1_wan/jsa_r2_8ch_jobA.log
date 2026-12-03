@@ -1,0 +1,543 @@
+=== [A1] warmup paired projections (4 legs parallel) ===
+--- warmup 1.3b 2d ---
+--- warmup 1.3b 3d ---
+--- warmup 14b 2d ---
+--- warmup 14b 3d ---
+Wan2.1-T2V-1.3B 3D-HBF: 37.019499 s -> model_validation/evidence/wan21_1_3b_warmup_step_3d_hierarchical_production.json
+Wan2.1-T2V-1.3B 2D baseline: 37.350076 s -> model_validation/evidence/wan21_1_3b_warmup_step_2d_hierarchical_production.json
+Wan2.1-T2V-14B 2D baseline: 198.683741 s -> model_validation/evidence/wan21_14b_warmup_step_2d_hierarchical_production.json
+Wan2.1-T2V-14B 3D-HBF: 195.793982 s -> model_validation/evidence/wan21_14b_warmup_step_3d_hierarchical_production.json
+=== [A2] full 50-step replays (4 legs parallel) ===
+--- replay 1.3b 2d ---
+--- replay 1.3b 3d ---
+--- replay 14b 2d ---
+--- replay 14b 3d ---
+Wan2.1-T2V-1.3B 3D-HBF: 582.609271 s -> model_validation/evidence/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.json
+Wan2.1-T2V-1.3B 2D baseline: 586.982327 s -> model_validation/evidence/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.json
+Wan2.1-T2V-14B 2D baseline: 2954.850327 s -> model_validation/evidence/wan21_14b_full_50_step_2d_hierarchical_64MiB.json
+Wan2.1-T2V-14B 3D-HBF: 2919.520957 s -> model_validation/evidence/wan21_14b_full_50_step_3d_hierarchical_64MiB.json
+=== [A3] energy for the eight traces ===
+== Wan2.1-T2V-1.3B case
+  mac_int8_J: 21.8081
+  mac_bf16_ref_J: 90.6309
+  vec_J: 1.7036
+  vec_by_opcode_J:
+    vadd: 0.0069 J
+    vdiv: 0.0375 J
+    vexp: 0.8610 J
+    vfmul: 0.1853 J
+    vfsub: 0.0883 J
+    vmax: 0.0526 J
+    vmul: 0.0013 J
+    vquant: 0.3795 J
+    vrecip: 0.0000 J
+    vreduce_max: 0.0001 J
+    vreduce_sum: 0.0002 J
+    vrsqrt: 0.0007 J
+    vsub: 0.0019 J
+    vsum: 0.0883 J
+  lpddr5_read_J: 3.7194
+  lpddr5_write_J: 3.8256
+  hbf_read_J: 0.0000
+  hbf_write_J: 0.0000
+  local_sram_read_J: 2.4766
+  local_sram_write_J: 1.6271
+  rf_read_J: 0.1973
+  rf_write_J: 0.1356
+  weight_buffer_read_J: 0.0000
+  weight_buffer_write_J: 0.0000
+  total_J: 35.4934
+  avg_power_W: 0.9503
+  makespan_s: 37.3501
+  wrote model_validation/evidence/wan21_1_3b_warmup_step_2d_hierarchical_production.energy.json
+== Wan2.1-T2V-1.3B case
+  mac_int8_J: 21.8081
+  mac_bf16_ref_J: 90.6309
+  vec_J: 1.7036
+  vec_by_opcode_J:
+    vadd: 0.0069 J
+    vdiv: 0.0375 J
+    vexp: 0.8610 J
+    vfmul: 0.1853 J
+    vfsub: 0.0883 J
+    vmax: 0.0526 J
+    vmul: 0.0013 J
+    vquant: 0.3795 J
+    vrecip: 0.0000 J
+    vreduce_max: 0.0001 J
+    vreduce_sum: 0.0002 J
+    vrsqrt: 0.0007 J
+    vsub: 0.0019 J
+    vsum: 0.0883 J
+  lpddr5_read_J: 3.5781
+  lpddr5_write_J: 3.8256
+  hbf_read_J: 0.4167
+  hbf_write_J: 0.0000
+  local_sram_read_J: 2.4766
+  local_sram_write_J: 1.6271
+  rf_read_J: 0.1973
+  rf_write_J: 0.1356
+  weight_buffer_read_J: 0.0036
+  weight_buffer_write_J: 0.0042
+  total_J: 35.7766
+  avg_power_W: 0.9664
+  makespan_s: 37.0195
+  wrote model_validation/evidence/wan21_1_3b_warmup_step_3d_hierarchical_production.energy.json
+== Wan2.1-T2V-14B case
+  mac_int8_J: 129.1944
+  mac_bf16_ref_J: 536.9117
+  vec_J: 7.3707
+  vec_by_opcode_J:
+    vadd: 0.0213 J
+    vdiv: 0.1226 J
+    vexp: 3.7385 J
+    vfmul: 0.7883 J
+    vfsub: 0.3925 J
+    vmax: 0.2337 J
+    vmul: 0.0056 J
+    vquant: 1.6673 J
+    vrecip: 0.0002 J
+    vreduce_max: 0.0004 J
+    vreduce_sum: 0.0007 J
+    vrsqrt: 0.0030 J
+    vsub: 0.0040 J
+    vsum: 0.3925 J
+  lpddr5_read_J: 14.3319
+  lpddr5_write_J: 13.2880
+  hbf_read_J: 0.0000
+  hbf_write_J: 0.0000
+  local_sram_read_J: 14.2421
+  local_sram_write_J: 9.1530
+  rf_read_J: 1.1348
+  rf_write_J: 0.7628
+  weight_buffer_read_J: 0.0000
+  weight_buffer_write_J: 0.0000
+  total_J: 189.4776
+  avg_power_W: 0.9537
+  makespan_s: 198.6837
+  wrote model_validation/evidence/wan21_14b_warmup_step_2d_hierarchical_production.energy.json
+== Wan2.1-T2V-14B case
+  mac_int8_J: 129.1944
+  mac_bf16_ref_J: 536.9117
+  vec_J: 7.3707
+  vec_by_opcode_J:
+    vadd: 0.0213 J
+    vdiv: 0.1226 J
+    vexp: 3.7385 J
+    vfmul: 0.7883 J
+    vfsub: 0.3925 J
+    vmax: 0.2337 J
+    vmul: 0.0056 J
+    vquant: 1.6673 J
+    vrecip: 0.0002 J
+    vreduce_max: 0.0004 J
+    vreduce_sum: 0.0007 J
+    vrsqrt: 0.0030 J
+    vsub: 0.0040 J
+    vsum: 0.3925 J
+  lpddr5_read_J: 13.1487
+  lpddr5_write_J: 13.2880
+  hbf_read_J: 3.4897
+  hbf_write_J: 0.0000
+  local_sram_read_J: 14.2421
+  local_sram_write_J: 9.1530
+  rf_read_J: 1.1348
+  rf_write_J: 0.7628
+  weight_buffer_read_J: 0.0302
+  weight_buffer_write_J: 0.0350
+  total_J: 191.8493
+  avg_power_W: 0.9799
+  makespan_s: 195.7940
+  wrote model_validation/evidence/wan21_14b_warmup_step_3d_hierarchical_production.energy.json
+== Wan2.1-T2V-1.3B case
+  mac_int8_J: 337.2981
+  mac_bf16_ref_J: 1401.7581
+  vec_J: 26.3496
+  vec_by_opcode_J:
+    vadd: 0.1062 J
+    vdiv: 0.5802 J
+    vexp: 13.3171 J
+    vfmul: 2.8661 J
+    vfsub: 1.3660 J
+    vmax: 0.8133 J
+    vmul: 0.0196 J
+    vquant: 5.8700 J
+    vrecip: 0.0008 J
+    vreduce_max: 0.0016 J
+    vreduce_sum: 0.0026 J
+    vrsqrt: 0.0104 J
+    vsub: 0.0300 J
+    vsum: 1.3660 J
+  lpddr5_read_J: 58.0905
+  lpddr5_write_J: 59.1366
+  hbf_read_J: 0.0000
+  hbf_write_J: 0.0000
+  local_sram_read_J: 38.3053
+  local_sram_write_J: 25.1659
+  rf_read_J: 3.0522
+  rf_write_J: 2.0972
+  weight_buffer_read_J: 0.0000
+  weight_buffer_write_J: 0.0000
+  total_J: 549.4953
+  avg_power_W: 0.9361
+  makespan_s: 586.9823
+  wrote model_validation/evidence/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.energy.json
+== Wan2.1-T2V-1.3B case
+  mac_int8_J: 337.2981
+  mac_bf16_ref_J: 1401.7581
+  vec_J: 26.3496
+  vec_by_opcode_J:
+    vadd: 0.1062 J
+    vdiv: 0.5802 J
+    vexp: 13.3171 J
+    vfmul: 2.8661 J
+    vfsub: 1.3660 J
+    vmax: 0.8133 J
+    vmul: 0.0196 J
+    vquant: 5.8700 J
+    vrecip: 0.0008 J
+    vreduce_max: 0.0016 J
+    vreduce_sum: 0.0026 J
+    vrsqrt: 0.0104 J
+    vsub: 0.0300 J
+    vsum: 1.3660 J
+  lpddr5_read_J: 55.9050
+  lpddr5_write_J: 59.1366
+  hbf_read_J: 6.4457
+  hbf_write_J: 0.0000
+  local_sram_read_J: 38.3053
+  local_sram_write_J: 25.1659
+  rf_read_J: 3.0522
+  rf_write_J: 2.0972
+  weight_buffer_read_J: 0.0558
+  weight_buffer_write_J: 0.0646
+  total_J: 553.8759
+  avg_power_W: 0.9507
+  makespan_s: 582.6093
+  wrote model_validation/evidence/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.energy.json
+== Wan2.1-T2V-14B case
+  mac_int8_J: 1918.5366
+  mac_bf16_ref_J: 7973.1392
+  vec_J: 109.4543
+  vec_by_opcode_J:
+    vadd: 0.3156 J
+    vdiv: 1.8203 J
+    vexp: 55.5160 J
+    vfmul: 11.7058 J
+    vfsub: 5.8291 J
+    vmax: 3.4704 J
+    vmul: 0.0837 J
+    vquant: 24.7600 J
+    vrecip: 0.0033 J
+    vreduce_max: 0.0067 J
+    vreduce_sum: 0.0110 J
+    vrsqrt: 0.0442 J
+    vsub: 0.0592 J
+    vsum: 5.8291 J
+  lpddr5_read_J: 214.7065
+  lpddr5_write_J: 197.2450
+  hbf_read_J: 0.0000
+  hbf_write_J: 0.0000
+  local_sram_read_J: 211.4954
+  local_sram_write_J: 135.9224
+  rf_read_J: 16.8522
+  rf_write_J: 11.3269
+  weight_buffer_read_J: 0.0000
+  weight_buffer_write_J: 0.0000
+  total_J: 2815.5392
+  avg_power_W: 0.9529
+  makespan_s: 2954.8503
+  wrote model_validation/evidence/wan21_14b_full_50_step_2d_hierarchical_64MiB.energy.json
+== Wan2.1-T2V-14B case
+  mac_int8_J: 1918.5366
+  mac_bf16_ref_J: 7973.1392
+  vec_J: 109.4543
+  vec_by_opcode_J:
+    vadd: 0.3156 J
+    vdiv: 1.8203 J
+    vexp: 55.5160 J
+    vfmul: 11.7058 J
+    vfsub: 5.8291 J
+    vmax: 3.4704 J
+    vmul: 0.0837 J
+    vquant: 24.7600 J
+    vrecip: 0.0033 J
+    vreduce_max: 0.0067 J
+    vreduce_sum: 0.0110 J
+    vrsqrt: 0.0442 J
+    vsub: 0.0592 J
+    vsum: 5.8291 J
+  lpddr5_read_J: 197.1358
+  lpddr5_write_J: 197.2450
+  hbf_read_J: 51.8215
+  hbf_write_J: 0.0000
+  local_sram_read_J: 211.4954
+  local_sram_write_J: 135.9224
+  rf_read_J: 16.8522
+  rf_write_J: 11.3269
+  weight_buffer_read_J: 0.4486
+  weight_buffer_write_J: 0.5190
+  total_J: 2850.7576
+  avg_power_W: 0.9764
+  makespan_s: 2919.5210
+  wrote model_validation/evidence/wan21_14b_full_50_step_3d_hierarchical_64MiB.energy.json
+=== [A4] production projection summary ===
+{
+  "evidence_status": "production_hierarchical_projection_with_audited_fidelity_intervals",
+  "scope": "one full-compute warmup step, both CFG branches",
+  "interval_definition": {
+    "dram_backend": "10.2% maximum analytical-versus-Ramulator discrepancy from the module-level token sweep",
+    "local_full_event": "68.38% makespan gap between runnable fused full-event T=512 and operator envelope",
+    "interpretation": "deterministic model-fidelity envelopes, not statistical confidence intervals"
+  },
+  "cases": {
+    "1.3B": {
+      "makespan_s": {
+        "2d": 37.3500761664,
+        "3d": 37.01949880124
+      },
+      "nominal_speedup_2d_over_3d": 1.0089298174168941,
+      "dram_backend_interval": [
+        0.8220460515636885,
+        1.238299696880208
+      ],
+      "local_full_event_interval_68_38_percent": [
+        0.18946846674792275,
+        5.37260576361342
+      ],
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 171401994240
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 171401994240,
+            "write": 173891174400
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 173287342080,
+            "write": 164890337280
+          },
+          "HB-WMEM": {
+            "read": 6511656960,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 164890337280,
+            "write": 173891174400
+          }
+        }
+      },
+      "exact_work_counters": {
+        "gemm_macs": true,
+        "vector_elements": true,
+        "vector_ops_by_opcode": true
+      },
+      "energy_projection": {
+        "2d": {
+          "mac_int8_J": 21.80806364233728,
+          "mac_bf16_ref_J": 90.6309138382848,
+          "vec_J": 1.7036410668979194,
+          "vec_by_opcode_J": {
+            "vadd": 0.006863560704,
+            "vdiv": 0.03751308288,
+            "vexp": 0.8610177139199999,
+            "vfmul": 0.185306704128,
+            "vfsub": 0.08831991168,
+            "vmax": 0.0525811523328,
+            "vmul": 0.001268047872,
+            "vquant": 0.37952670354432,
+            "vrecip": 4.9533119999999996e-05,
+            "vreduce_max": 0.00010114191360000001,
+            "vreduce_sum": 0.000166053888,
+            "vrsqrt": 0.0006702538751999999,
+            "vsub": 0.00193729536,
+            "vsum": 0.08831991168
+          },
+          "lpddr5_read_J": 3.719423275008,
+          "lpddr5_write_J": 3.8256058368,
+          "hbf_read_J": 0.0,
+          "hbf_write_J": 0.0,
+          "local_sram_read_J": 2.4766353997056,
+          "local_sram_write_J": 1.6271026099199999,
+          "rf_read_J": 0.19734146611199999,
+          "rf_write_J": 0.13559188416,
+          "weight_buffer_read_J": 0.0,
+          "weight_buffer_write_J": 0.0,
+          "total_J": 35.4934051809408,
+          "avg_power_W": 0.950290034826503,
+          "makespan_s": 37.3500761664
+        },
+        "3d": {
+          "mac_int8_J": 21.80806364233728,
+          "mac_bf16_ref_J": 90.6309138382848,
+          "vec_J": 1.7036410668979194,
+          "vec_by_opcode_J": {
+            "vadd": 0.006863560704,
+            "vdiv": 0.03751308288,
+            "vexp": 0.8610177139199999,
+            "vfmul": 0.185306704128,
+            "vfsub": 0.08831991168,
+            "vmax": 0.0525811523328,
+            "vmul": 0.001268047872,
+            "vquant": 0.37952670354432,
+            "vrecip": 4.9533119999999996e-05,
+            "vreduce_max": 0.00010114191360000001,
+            "vreduce_sum": 0.000166053888,
+            "vrsqrt": 0.0006702538751999999,
+            "vsub": 0.00193729536,
+            "vsum": 0.08831991168
+          },
+          "lpddr5_read_J": 3.578120318976,
+          "lpddr5_write_J": 3.8256058368,
+          "hbf_read_J": 0.41674604544,
+          "hbf_write_J": 0.0,
+          "local_sram_read_J": 2.4766353997056,
+          "local_sram_write_J": 1.6271026099199999,
+          "rf_read_J": 0.19734146611199999,
+          "rf_write_J": 0.13559188416,
+          "weight_buffer_read_J": 0.00360745795584,
+          "weight_buffer_write_J": 0.00417397211136,
+          "total_J": 35.776629700416,
+          "avg_power_W": 0.9664266362033415,
+          "makespan_s": 37.01949880124
+        }
+      },
+      "fidelity_mode": "hierarchical_operator_envelope_production_projection"
+    },
+    "14B": {
+      "makespan_s": {
+        "2d": 198.68374074928,
+        "3d": 195.793982194
+      },
+      "nominal_speedup_2d_over_3d": 1.0147591796382012,
+      "dram_backend_interval": [
+        0.8267956427784953,
+        1.2454543050075906
+      ],
+      "local_full_event_interval_68_38_percent": [
+        0.1905631715560501,
+        5.403647432248576
+      ],
+      "traffic_bytes": {
+        "2d": {
+          "GLOBAL_SRAM": {
+            "read": 601987481600,
+            "write": 660455096320
+          },
+          "HB-WMEM": {
+            "read": 0,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 660455096320,
+            "write": 604000256000
+          }
+        },
+        "3d": {
+          "GLOBAL_SRAM": {
+            "read": 601987481600,
+            "write": 605929144320
+          },
+          "HB-WMEM": {
+            "read": 54525952000,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 605929144320,
+            "write": 604000256000
+          }
+        }
+      },
+      "exact_work_counters": {
+        "gemm_macs": true,
+        "vector_elements": true,
+        "vector_ops_by_opcode": true
+      },
+      "energy_projection": {
+        "2d": {
+          "mac_int8_J": 129.1943852638208,
+          "mac_bf16_ref_J": 536.911730966528,
+          "vec_J": 7.37066160211968,
+          "vec_by_opcode_J": {
+            "vadd": 0.021254897664,
+            "vdiv": 0.12257796096,
+            "vexp": 3.73845169152,
+            "vfmul": 0.7882678702079999,
+            "vfsub": 0.3925329408,
+            "vmax": 0.233694010368,
+            "vmul": 0.00563576832,
+            "vquant": 1.6673416379596802,
+            "vrecip": 0.0002201472,
+            "vreduce_max": 0.000449519616,
+            "vreduce_sum": 0.00073801728,
+            "vrsqrt": 0.002978906112,
+            "vsub": 0.003985293312,
+            "vsum": 0.3925329408
+          },
+          "lpddr5_read_J": 14.331875590144,
+          "lpddr5_write_J": 13.288005631999999,
+          "hbf_read_J": 0.0,
+          "hbf_write_J": 0.0,
+          "local_sram_read_J": 14.2421132888064,
+          "local_sram_write_J": 9.153022119936,
+          "rf_read_J": 1.134829744128,
+          "rf_write_J": 0.762751843328,
+          "weight_buffer_read_J": 0.0,
+          "weight_buffer_write_J": 0.0,
+          "total_J": 189.4776450842829,
+          "avg_power_W": 0.9536645745128469,
+          "makespan_s": 198.68374074928
+        },
+        "3d": {
+          "mac_int8_J": 129.1943852638208,
+          "mac_bf16_ref_J": 536.911730966528,
+          "vec_J": 7.37066160211968,
+          "vec_by_opcode_J": {
+            "vadd": 0.021254897664,
+            "vdiv": 0.12257796096,
+            "vexp": 3.73845169152,
+            "vfmul": 0.7882678702079999,
+            "vfsub": 0.3925329408,
+            "vmax": 0.233694010368,
+            "vmul": 0.00563576832,
+            "vquant": 1.6673416379596802,
+            "vrecip": 0.0002201472,
+            "vreduce_max": 0.000449519616,
+            "vreduce_sum": 0.00073801728,
+            "vrsqrt": 0.002978906112,
+            "vsub": 0.003985293312,
+            "vsum": 0.3925329408
+          },
+          "lpddr5_read_J": 13.148662431744,
+          "lpddr5_write_J": 13.288005631999999,
+          "hbf_read_J": 3.4896609279999997,
+          "hbf_write_J": 0.0,
+          "local_sram_read_J": 14.2421132888064,
+          "local_sram_write_J": 9.153022119936,
+          "rf_read_J": 1.134829744128,
+          "rf_write_J": 0.762751843328,
+          "weight_buffer_read_J": 0.030207377408000002,
+          "weight_buffer_write_J": 0.034951135232,
+          "total_J": 191.84925136652288,
+          "avg_power_W": 0.9798526451973967,
+          "makespan_s": 195.793982194
+        }
+      },
+      "fidelity_mode": "hierarchical_operator_envelope_production_projection"
+    }
+  },
+  "not_established": [
+    "production full-event Wan makespan",
+    "silicon-measured energy or power",
+    "validated end-to-end 2D/3D speedup outside the stated fidelity envelope"
+  ]
+}
+=== JOB A DONE ===

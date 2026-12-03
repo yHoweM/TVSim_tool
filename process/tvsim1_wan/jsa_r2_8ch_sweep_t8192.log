@@ -1,0 +1,2 @@
+[done] T=8192: analytical=82499.860us ramulator=90801.895us gap=9.14%
+[summary] 1 rows -> model_validation/evidence/dram_sweep_8ch/tokens_8192.json

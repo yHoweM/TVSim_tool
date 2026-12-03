@@ -1,0 +1,1556 @@
+{
+  "evidence_status": "component_agreement_not_silicon_validation",
+  "scalesim_version": "2.0.2",
+  "arrays": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "dataflow": "output_stationary",
+  "shapes_per_array": 42,
+  "n": 168,
+  "mape_percent": 0.2540445660270149,
+  "p90_ape_percent": 0.5291005291005291,
+  "passes_mape_5_percent": true,
+  "per_array": {
+    "16": {
+      "n": 42,
+      "mape_percent": 0.1692830585235473,
+      "p90_ape_percent": 0.4048582995951417,
+      "max_ape_percent": 1.639344262295082
+    },
+    "32": {
+      "n": 42,
+      "mape_percent": 0.2581172555557955,
+      "p90_ape_percent": 0.53475935828877,
+      "max_ape_percent": 1.0752688172043012
+    },
+    "64": {
+      "n": 42,
+      "mape_percent": 0.3004884017177151,
+      "p90_ape_percent": 0.5291005291005291,
+      "max_ape_percent": 0.6369426751592357
+    },
+    "128": {
+      "n": 42,
+      "mape_percent": 0.28828954831100184,
+      "p90_ape_percent": 0.3508771929824561,
+      "max_ape_percent": 0.3508771929824561
+    }
+  },
+  "rows": [
+    {
+      "array": 16,
+      "m": 16,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 62,
+      "scalesim_cycles": 61,
+      "ape_percent": 1.639344262295082
+    },
+    {
+      "array": 16,
+      "m": 16,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 188,
+      "scalesim_cycles": 187,
+      "ape_percent": 0.53475935828877
+    },
+    {
+      "array": 16,
+      "m": 16,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 504,
+      "scalesim_cycles": 503,
+      "ape_percent": 0.19880715705765406
+    },
+    {
+      "array": 16,
+      "m": 16,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 790,
+      "scalesim_cycles": 789,
+      "ape_percent": 0.12674271229404308
+    },
+    {
+      "array": 16,
+      "m": 16,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 468,
+      "scalesim_cycles": 467,
+      "ape_percent": 0.21413276231263384
+    },
+    {
+      "array": 16,
+      "m": 16,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 752,
+      "scalesim_cycles": 751,
+      "ape_percent": 0.13315579227696406
+    },
+    {
+      "array": 16,
+      "m": 32,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 124,
+      "scalesim_cycles": 123,
+      "ape_percent": 0.8130081300813009
+    },
+    {
+      "array": 16,
+      "m": 32,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 376,
+      "scalesim_cycles": 375,
+      "ape_percent": 0.26666666666666666
+    },
+    {
+      "array": 16,
+      "m": 32,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 1008,
+      "scalesim_cycles": 1007,
+      "ape_percent": 0.09930486593843098
+    },
+    {
+      "array": 16,
+      "m": 32,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 1580,
+      "scalesim_cycles": 1579,
+      "ape_percent": 0.06333122229259025
+    },
+    {
+      "array": 16,
+      "m": 32,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 936,
+      "scalesim_cycles": 935,
+      "ape_percent": 0.10695187165775401
+    },
+    {
+      "array": 16,
+      "m": 32,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 1504,
+      "scalesim_cycles": 1503,
+      "ape_percent": 0.0665335994677312
+    },
+    {
+      "array": 16,
+      "m": 48,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 186,
+      "scalesim_cycles": 185,
+      "ape_percent": 0.5405405405405406
+    },
+    {
+      "array": 16,
+      "m": 48,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 564,
+      "scalesim_cycles": 563,
+      "ape_percent": 0.17761989342806395
+    },
+    {
+      "array": 16,
+      "m": 48,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 1512,
+      "scalesim_cycles": 1511,
+      "ape_percent": 0.06618133686300463
+    },
+    {
+      "array": 16,
+      "m": 48,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 2370,
+      "scalesim_cycles": 2369,
+      "ape_percent": 0.04221190375685943
+    },
+    {
+      "array": 16,
+      "m": 48,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 1404,
+      "scalesim_cycles": 1403,
+      "ape_percent": 0.07127583749109052
+    },
+    {
+      "array": 16,
+      "m": 48,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 2256,
+      "scalesim_cycles": 2255,
+      "ape_percent": 0.044345898004434586
+    },
+    {
+      "array": 16,
+      "m": 64,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 248,
+      "scalesim_cycles": 247,
+      "ape_percent": 0.4048582995951417
+    },
+    {
+      "array": 16,
+      "m": 64,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 752,
+      "scalesim_cycles": 751,
+      "ape_percent": 0.13315579227696406
+    },
+    {
+      "array": 16,
+      "m": 64,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 2016,
+      "scalesim_cycles": 2015,
+      "ape_percent": 0.04962779156327543
+    },
+    {
+      "array": 16,
+      "m": 64,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 3160,
+      "scalesim_cycles": 3159,
+      "ape_percent": 0.03165558721114277
+    },
+    {
+      "array": 16,
+      "m": 64,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 1872,
+      "scalesim_cycles": 1871,
+      "ape_percent": 0.053447354355959376
+    },
+    {
+      "array": 16,
+      "m": 64,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 3008,
+      "scalesim_cycles": 3007,
+      "ape_percent": 0.03325573661456601
+    },
+    {
+      "array": 16,
+      "m": 80,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 310,
+      "scalesim_cycles": 309,
+      "ape_percent": 0.3236245954692557
+    },
+    {
+      "array": 16,
+      "m": 80,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 940,
+      "scalesim_cycles": 939,
+      "ape_percent": 0.10649627263045794
+    },
+    {
+      "array": 16,
+      "m": 80,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 2520,
+      "scalesim_cycles": 2519,
+      "ape_percent": 0.03969829297340214
+    },
+    {
+      "array": 16,
+      "m": 80,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 3950,
+      "scalesim_cycles": 3949,
+      "ape_percent": 0.02532286654849329
+    },
+    {
+      "array": 16,
+      "m": 80,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 2340,
+      "scalesim_cycles": 2339,
+      "ape_percent": 0.04275331338178709
+    },
+    {
+      "array": 16,
+      "m": 80,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 3760,
+      "scalesim_cycles": 3759,
+      "ape_percent": 0.026602819898909287
+    },
+    {
+      "array": 16,
+      "m": 128,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 496,
+      "scalesim_cycles": 495,
+      "ape_percent": 0.20202020202020202
+    },
+    {
+      "array": 16,
+      "m": 128,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 1504,
+      "scalesim_cycles": 1503,
+      "ape_percent": 0.0665335994677312
+    },
+    {
+      "array": 16,
+      "m": 128,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 4032,
+      "scalesim_cycles": 4031,
+      "ape_percent": 0.024807740014884644
+    },
+    {
+      "array": 16,
+      "m": 128,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 6320,
+      "scalesim_cycles": 6319,
+      "ape_percent": 0.015825288811520812
+    },
+    {
+      "array": 16,
+      "m": 128,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 3744,
+      "scalesim_cycles": 3743,
+      "ape_percent": 0.02671653753673524
+    },
+    {
+      "array": 16,
+      "m": 128,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 6016,
+      "scalesim_cycles": 6015,
+      "ape_percent": 0.01662510390689942
+    },
+    {
+      "array": 16,
+      "m": 160,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 620,
+      "scalesim_cycles": 619,
+      "ape_percent": 0.16155088852988692
+    },
+    {
+      "array": 16,
+      "m": 160,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 1880,
+      "scalesim_cycles": 1879,
+      "ape_percent": 0.05321979776476849
+    },
+    {
+      "array": 16,
+      "m": 160,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 5040,
+      "scalesim_cycles": 5039,
+      "ape_percent": 0.019845207382417147
+    },
+    {
+      "array": 16,
+      "m": 160,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 7900,
+      "scalesim_cycles": 7899,
+      "ape_percent": 0.0126598303582732
+    },
+    {
+      "array": 16,
+      "m": 160,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 4680,
+      "scalesim_cycles": 4679,
+      "ape_percent": 0.021372088053002777
+    },
+    {
+      "array": 16,
+      "m": 160,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 7520,
+      "scalesim_cycles": 7519,
+      "ape_percent": 0.013299640909695438
+    },
+    {
+      "array": 32,
+      "m": 16,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 94,
+      "scalesim_cycles": 93,
+      "ape_percent": 1.0752688172043012
+    },
+    {
+      "array": 32,
+      "m": 16,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 126,
+      "scalesim_cycles": 125,
+      "ape_percent": 0.8
+    },
+    {
+      "array": 32,
+      "m": 16,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 316,
+      "scalesim_cycles": 315,
+      "ape_percent": 0.31746031746031744
+    },
+    {
+      "array": 32,
+      "m": 16,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 570,
+      "scalesim_cycles": 569,
+      "ape_percent": 0.17574692442882248
+    },
+    {
+      "array": 32,
+      "m": 16,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 330,
+      "scalesim_cycles": 329,
+      "ape_percent": 0.303951367781155
+    },
+    {
+      "array": 32,
+      "m": 16,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 504,
+      "scalesim_cycles": 503,
+      "ape_percent": 0.19880715705765406
+    },
+    {
+      "array": 32,
+      "m": 32,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 94,
+      "scalesim_cycles": 93,
+      "ape_percent": 1.0752688172043012
+    },
+    {
+      "array": 32,
+      "m": 32,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 126,
+      "scalesim_cycles": 125,
+      "ape_percent": 0.8
+    },
+    {
+      "array": 32,
+      "m": 32,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 316,
+      "scalesim_cycles": 315,
+      "ape_percent": 0.31746031746031744
+    },
+    {
+      "array": 32,
+      "m": 32,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 570,
+      "scalesim_cycles": 569,
+      "ape_percent": 0.17574692442882248
+    },
+    {
+      "array": 32,
+      "m": 32,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 330,
+      "scalesim_cycles": 329,
+      "ape_percent": 0.303951367781155
+    },
+    {
+      "array": 32,
+      "m": 32,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 504,
+      "scalesim_cycles": 503,
+      "ape_percent": 0.19880715705765406
+    },
+    {
+      "array": 32,
+      "m": 48,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 188,
+      "scalesim_cycles": 187,
+      "ape_percent": 0.53475935828877
+    },
+    {
+      "array": 32,
+      "m": 48,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 252,
+      "scalesim_cycles": 251,
+      "ape_percent": 0.398406374501992
+    },
+    {
+      "array": 32,
+      "m": 48,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 632,
+      "scalesim_cycles": 631,
+      "ape_percent": 0.15847860538827258
+    },
+    {
+      "array": 32,
+      "m": 48,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 1140,
+      "scalesim_cycles": 1139,
+      "ape_percent": 0.08779631255487269
+    },
+    {
+      "array": 32,
+      "m": 48,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 660,
+      "scalesim_cycles": 659,
+      "ape_percent": 0.15174506828528073
+    },
+    {
+      "array": 32,
+      "m": 48,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 1008,
+      "scalesim_cycles": 1007,
+      "ape_percent": 0.09930486593843098
+    },
+    {
+      "array": 32,
+      "m": 64,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 188,
+      "scalesim_cycles": 187,
+      "ape_percent": 0.53475935828877
+    },
+    {
+      "array": 32,
+      "m": 64,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 252,
+      "scalesim_cycles": 251,
+      "ape_percent": 0.398406374501992
+    },
+    {
+      "array": 32,
+      "m": 64,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 632,
+      "scalesim_cycles": 631,
+      "ape_percent": 0.15847860538827258
+    },
+    {
+      "array": 32,
+      "m": 64,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 1140,
+      "scalesim_cycles": 1139,
+      "ape_percent": 0.08779631255487269
+    },
+    {
+      "array": 32,
+      "m": 64,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 660,
+      "scalesim_cycles": 659,
+      "ape_percent": 0.15174506828528073
+    },
+    {
+      "array": 32,
+      "m": 64,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 1008,
+      "scalesim_cycles": 1007,
+      "ape_percent": 0.09930486593843098
+    },
+    {
+      "array": 32,
+      "m": 80,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 282,
+      "scalesim_cycles": 281,
+      "ape_percent": 0.3558718861209964
+    },
+    {
+      "array": 32,
+      "m": 80,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 378,
+      "scalesim_cycles": 377,
+      "ape_percent": 0.2652519893899204
+    },
+    {
+      "array": 32,
+      "m": 80,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 948,
+      "scalesim_cycles": 947,
+      "ape_percent": 0.10559662090813093
+    },
+    {
+      "array": 32,
+      "m": 80,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 1710,
+      "scalesim_cycles": 1709,
+      "ape_percent": 0.058513750731421885
+    },
+    {
+      "array": 32,
+      "m": 80,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 990,
+      "scalesim_cycles": 989,
+      "ape_percent": 0.10111223458038424
+    },
+    {
+      "array": 32,
+      "m": 80,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 1512,
+      "scalesim_cycles": 1511,
+      "ape_percent": 0.06618133686300463
+    },
+    {
+      "array": 32,
+      "m": 128,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 376,
+      "scalesim_cycles": 375,
+      "ape_percent": 0.26666666666666666
+    },
+    {
+      "array": 32,
+      "m": 128,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 504,
+      "scalesim_cycles": 503,
+      "ape_percent": 0.19880715705765406
+    },
+    {
+      "array": 32,
+      "m": 128,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 1264,
+      "scalesim_cycles": 1263,
+      "ape_percent": 0.0791765637371338
+    },
+    {
+      "array": 32,
+      "m": 128,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 2280,
+      "scalesim_cycles": 2279,
+      "ape_percent": 0.04387889425186486
+    },
+    {
+      "array": 32,
+      "m": 128,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 1320,
+      "scalesim_cycles": 1319,
+      "ape_percent": 0.0758150113722517
+    },
+    {
+      "array": 32,
+      "m": 128,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 2016,
+      "scalesim_cycles": 2015,
+      "ape_percent": 0.04962779156327543
+    },
+    {
+      "array": 32,
+      "m": 160,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 470,
+      "scalesim_cycles": 469,
+      "ape_percent": 0.21321961620469082
+    },
+    {
+      "array": 32,
+      "m": 160,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 630,
+      "scalesim_cycles": 629,
+      "ape_percent": 0.1589825119236884
+    },
+    {
+      "array": 32,
+      "m": 160,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 1580,
+      "scalesim_cycles": 1579,
+      "ape_percent": 0.06333122229259025
+    },
+    {
+      "array": 32,
+      "m": 160,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 2850,
+      "scalesim_cycles": 2849,
+      "ape_percent": 0.0351000351000351
+    },
+    {
+      "array": 32,
+      "m": 160,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 1650,
+      "scalesim_cycles": 1649,
+      "ape_percent": 0.06064281382656155
+    },
+    {
+      "array": 32,
+      "m": 160,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 2520,
+      "scalesim_cycles": 2519,
+      "ape_percent": 0.03969829297340214
+    },
+    {
+      "array": 64,
+      "m": 16,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 158,
+      "scalesim_cycles": 157,
+      "ape_percent": 0.6369426751592357
+    },
+    {
+      "array": 64,
+      "m": 16,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 190,
+      "scalesim_cycles": 189,
+      "ape_percent": 0.5291005291005291
+    },
+    {
+      "array": 64,
+      "m": 16,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 222,
+      "scalesim_cycles": 221,
+      "ape_percent": 0.4524886877828055
+    },
+    {
+      "array": 64,
+      "m": 16,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 508,
+      "scalesim_cycles": 507,
+      "ape_percent": 0.19723865877712032
+    },
+    {
+      "array": 64,
+      "m": 16,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 348,
+      "scalesim_cycles": 347,
+      "ape_percent": 0.2881844380403458
+    },
+    {
+      "array": 64,
+      "m": 16,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 380,
+      "scalesim_cycles": 379,
+      "ape_percent": 0.2638522427440633
+    },
+    {
+      "array": 64,
+      "m": 32,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 158,
+      "scalesim_cycles": 157,
+      "ape_percent": 0.6369426751592357
+    },
+    {
+      "array": 64,
+      "m": 32,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 190,
+      "scalesim_cycles": 189,
+      "ape_percent": 0.5291005291005291
+    },
+    {
+      "array": 64,
+      "m": 32,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 222,
+      "scalesim_cycles": 221,
+      "ape_percent": 0.4524886877828055
+    },
+    {
+      "array": 64,
+      "m": 32,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 508,
+      "scalesim_cycles": 507,
+      "ape_percent": 0.19723865877712032
+    },
+    {
+      "array": 64,
+      "m": 32,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 348,
+      "scalesim_cycles": 347,
+      "ape_percent": 0.2881844380403458
+    },
+    {
+      "array": 64,
+      "m": 32,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 380,
+      "scalesim_cycles": 379,
+      "ape_percent": 0.2638522427440633
+    },
+    {
+      "array": 64,
+      "m": 48,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 158,
+      "scalesim_cycles": 157,
+      "ape_percent": 0.6369426751592357
+    },
+    {
+      "array": 64,
+      "m": 48,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 190,
+      "scalesim_cycles": 189,
+      "ape_percent": 0.5291005291005291
+    },
+    {
+      "array": 64,
+      "m": 48,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 222,
+      "scalesim_cycles": 221,
+      "ape_percent": 0.4524886877828055
+    },
+    {
+      "array": 64,
+      "m": 48,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 508,
+      "scalesim_cycles": 507,
+      "ape_percent": 0.19723865877712032
+    },
+    {
+      "array": 64,
+      "m": 48,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 348,
+      "scalesim_cycles": 347,
+      "ape_percent": 0.2881844380403458
+    },
+    {
+      "array": 64,
+      "m": 48,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 380,
+      "scalesim_cycles": 379,
+      "ape_percent": 0.2638522427440633
+    },
+    {
+      "array": 64,
+      "m": 64,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 158,
+      "scalesim_cycles": 157,
+      "ape_percent": 0.6369426751592357
+    },
+    {
+      "array": 64,
+      "m": 64,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 190,
+      "scalesim_cycles": 189,
+      "ape_percent": 0.5291005291005291
+    },
+    {
+      "array": 64,
+      "m": 64,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 222,
+      "scalesim_cycles": 221,
+      "ape_percent": 0.4524886877828055
+    },
+    {
+      "array": 64,
+      "m": 64,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 508,
+      "scalesim_cycles": 507,
+      "ape_percent": 0.19723865877712032
+    },
+    {
+      "array": 64,
+      "m": 64,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 348,
+      "scalesim_cycles": 347,
+      "ape_percent": 0.2881844380403458
+    },
+    {
+      "array": 64,
+      "m": 64,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 380,
+      "scalesim_cycles": 379,
+      "ape_percent": 0.2638522427440633
+    },
+    {
+      "array": 64,
+      "m": 80,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 316,
+      "scalesim_cycles": 315,
+      "ape_percent": 0.31746031746031744
+    },
+    {
+      "array": 64,
+      "m": 80,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 380,
+      "scalesim_cycles": 379,
+      "ape_percent": 0.2638522427440633
+    },
+    {
+      "array": 64,
+      "m": 80,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 444,
+      "scalesim_cycles": 443,
+      "ape_percent": 0.2257336343115124
+    },
+    {
+      "array": 64,
+      "m": 80,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 1016,
+      "scalesim_cycles": 1015,
+      "ape_percent": 0.09852216748768472
+    },
+    {
+      "array": 64,
+      "m": 80,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 696,
+      "scalesim_cycles": 695,
+      "ape_percent": 0.14388489208633093
+    },
+    {
+      "array": 64,
+      "m": 80,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 760,
+      "scalesim_cycles": 759,
+      "ape_percent": 0.13175230566534915
+    },
+    {
+      "array": 64,
+      "m": 128,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 316,
+      "scalesim_cycles": 315,
+      "ape_percent": 0.31746031746031744
+    },
+    {
+      "array": 64,
+      "m": 128,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 380,
+      "scalesim_cycles": 379,
+      "ape_percent": 0.2638522427440633
+    },
+    {
+      "array": 64,
+      "m": 128,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 444,
+      "scalesim_cycles": 443,
+      "ape_percent": 0.2257336343115124
+    },
+    {
+      "array": 64,
+      "m": 128,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 1016,
+      "scalesim_cycles": 1015,
+      "ape_percent": 0.09852216748768472
+    },
+    {
+      "array": 64,
+      "m": 128,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 696,
+      "scalesim_cycles": 695,
+      "ape_percent": 0.14388489208633093
+    },
+    {
+      "array": 64,
+      "m": 128,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 760,
+      "scalesim_cycles": 759,
+      "ape_percent": 0.13175230566534915
+    },
+    {
+      "array": 64,
+      "m": 160,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 474,
+      "scalesim_cycles": 473,
+      "ape_percent": 0.21141649048625794
+    },
+    {
+      "array": 64,
+      "m": 160,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 570,
+      "scalesim_cycles": 569,
+      "ape_percent": 0.17574692442882248
+    },
+    {
+      "array": 64,
+      "m": 160,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 666,
+      "scalesim_cycles": 665,
+      "ape_percent": 0.15037593984962408
+    },
+    {
+      "array": 64,
+      "m": 160,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 1524,
+      "scalesim_cycles": 1523,
+      "ape_percent": 0.06565988181221273
+    },
+    {
+      "array": 64,
+      "m": 160,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 1044,
+      "scalesim_cycles": 1043,
+      "ape_percent": 0.09587727708533077
+    },
+    {
+      "array": 64,
+      "m": 160,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 1140,
+      "scalesim_cycles": 1139,
+      "ape_percent": 0.08779631255487269
+    },
+    {
+      "array": 128,
+      "m": 16,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 286,
+      "scalesim_cycles": 285,
+      "ape_percent": 0.3508771929824561
+    },
+    {
+      "array": 128,
+      "m": 16,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 16,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 350,
+      "scalesim_cycles": 349,
+      "ape_percent": 0.28653295128939826
+    },
+    {
+      "array": 128,
+      "m": 16,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 382,
+      "scalesim_cycles": 381,
+      "ape_percent": 0.26246719160104987
+    },
+    {
+      "array": 128,
+      "m": 16,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 302,
+      "scalesim_cycles": 301,
+      "ape_percent": 0.33222591362126247
+    },
+    {
+      "array": 128,
+      "m": 16,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 32,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 286,
+      "scalesim_cycles": 285,
+      "ape_percent": 0.3508771929824561
+    },
+    {
+      "array": 128,
+      "m": 32,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 32,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 350,
+      "scalesim_cycles": 349,
+      "ape_percent": 0.28653295128939826
+    },
+    {
+      "array": 128,
+      "m": 32,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 382,
+      "scalesim_cycles": 381,
+      "ape_percent": 0.26246719160104987
+    },
+    {
+      "array": 128,
+      "m": 32,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 302,
+      "scalesim_cycles": 301,
+      "ape_percent": 0.33222591362126247
+    },
+    {
+      "array": 128,
+      "m": 32,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 48,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 286,
+      "scalesim_cycles": 285,
+      "ape_percent": 0.3508771929824561
+    },
+    {
+      "array": 128,
+      "m": 48,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 48,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 350,
+      "scalesim_cycles": 349,
+      "ape_percent": 0.28653295128939826
+    },
+    {
+      "array": 128,
+      "m": 48,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 382,
+      "scalesim_cycles": 381,
+      "ape_percent": 0.26246719160104987
+    },
+    {
+      "array": 128,
+      "m": 48,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 302,
+      "scalesim_cycles": 301,
+      "ape_percent": 0.33222591362126247
+    },
+    {
+      "array": 128,
+      "m": 48,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 64,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 286,
+      "scalesim_cycles": 285,
+      "ape_percent": 0.3508771929824561
+    },
+    {
+      "array": 128,
+      "m": 64,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 64,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 350,
+      "scalesim_cycles": 349,
+      "ape_percent": 0.28653295128939826
+    },
+    {
+      "array": 128,
+      "m": 64,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 382,
+      "scalesim_cycles": 381,
+      "ape_percent": 0.26246719160104987
+    },
+    {
+      "array": 128,
+      "m": 64,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 302,
+      "scalesim_cycles": 301,
+      "ape_percent": 0.33222591362126247
+    },
+    {
+      "array": 128,
+      "m": 64,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 80,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 286,
+      "scalesim_cycles": 285,
+      "ape_percent": 0.3508771929824561
+    },
+    {
+      "array": 128,
+      "m": 80,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 80,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 350,
+      "scalesim_cycles": 349,
+      "ape_percent": 0.28653295128939826
+    },
+    {
+      "array": 128,
+      "m": 80,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 382,
+      "scalesim_cycles": 381,
+      "ape_percent": 0.26246719160104987
+    },
+    {
+      "array": 128,
+      "m": 80,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 302,
+      "scalesim_cycles": 301,
+      "ape_percent": 0.33222591362126247
+    },
+    {
+      "array": 128,
+      "m": 80,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 128,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 286,
+      "scalesim_cycles": 285,
+      "ape_percent": 0.3508771929824561
+    },
+    {
+      "array": 128,
+      "m": 128,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 128,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 350,
+      "scalesim_cycles": 349,
+      "ape_percent": 0.28653295128939826
+    },
+    {
+      "array": 128,
+      "m": 128,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 382,
+      "scalesim_cycles": 381,
+      "ape_percent": 0.26246719160104987
+    },
+    {
+      "array": 128,
+      "m": 128,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 302,
+      "scalesim_cycles": 301,
+      "ape_percent": 0.33222591362126247
+    },
+    {
+      "array": 128,
+      "m": 128,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 318,
+      "scalesim_cycles": 317,
+      "ape_percent": 0.31545741324921134
+    },
+    {
+      "array": 128,
+      "m": 160,
+      "n": 16,
+      "k": 32,
+      "tvsim_cycles": 572,
+      "scalesim_cycles": 571,
+      "ape_percent": 0.17513134851138354
+    },
+    {
+      "array": 128,
+      "m": 160,
+      "n": 32,
+      "k": 64,
+      "tvsim_cycles": 636,
+      "scalesim_cycles": 635,
+      "ape_percent": 0.15748031496062992
+    },
+    {
+      "array": 128,
+      "m": 160,
+      "n": 64,
+      "k": 96,
+      "tvsim_cycles": 700,
+      "scalesim_cycles": 699,
+      "ape_percent": 0.14306151645207438
+    },
+    {
+      "array": 128,
+      "m": 160,
+      "n": 80,
+      "k": 128,
+      "tvsim_cycles": 764,
+      "scalesim_cycles": 763,
+      "ape_percent": 0.1310615989515072
+    },
+    {
+      "array": 128,
+      "m": 160,
+      "n": 96,
+      "k": 48,
+      "tvsim_cycles": 604,
+      "scalesim_cycles": 603,
+      "ape_percent": 0.16583747927031509
+    },
+    {
+      "array": 128,
+      "m": 160,
+      "n": 128,
+      "k": 64,
+      "tvsim_cycles": 636,
+      "scalesim_cycles": 635,
+      "ape_percent": 0.15748031496062992
+    }
+  ]
+}

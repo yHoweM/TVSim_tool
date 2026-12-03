@@ -1,0 +1,60 @@
+{
+  "p_cores": 4,
+  "sa_count": 2,
+  "history_tokens": 1536,
+  "cycles": 68440825,
+  "dynamic_energy_j": 0.2906082274838471,
+  "active_energy_j": 0.4959778445241071,
+  "dram_total_bytes": 8444837888.0,
+  "noc_leaf_bytes": 29200351232.0,
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 5240782848,
+      "gdn_recurrent": 37748736,
+      "gqa_linear": 1677721600,
+      "gqa_attention": 100728832,
+      "lm_head_padded": 1017118720,
+      "body": 7056982016,
+      "total_padded": 8074100736
+    },
+    "independent": {
+      "gdn_linear_per_layer": 218365952,
+      "gdn_recurrent_per_layer": 1572864,
+      "gqa_linear_per_layer": 209715200,
+      "gqa_attention_per_layer": 12591104,
+      "body": 7056982016,
+      "lm_head_padded": 1017118720,
+      "total_padded": 8074100736,
+      "lm_head_logical_all_cores": 4068474880
+    }
+  },
+  "energy_breakdown_j": {
+    "sa_linear_fp8": 0.0061769252864,
+    "sa_lm_head_fp8": 0.0008950644736,
+    "sa_gdn_recurrence": 3.321888768e-05,
+    "fp32_vector": 2.555904e-05,
+    "fp32_exp_sfu": 6.144e-09,
+    "bf16_add": 6.566208000000001e-07,
+    "bf16_mul": 2.612736e-06,
+    "bf16_compare": 1.19275008e-07,
+    "bf16_exp_recip_sfu": 3.8778432e-06,
+    "bf16_narrow": 3.67104e-07,
+    "sram_read": 0.00196014059755712,
+    "sram_write": 0.003318125570962,
+    "dram_body_weight": 0.036529703485440004,
+    "dram_lm_head_weight": 0.0053703868416,
+    "dram_activation_read": 3.11427072e-06,
+    "dram_gdn_state_read": 0.00107546148864,
+    "dram_gqa_kv_read": 0.00053150220288,
+    "dram_write_gdn_state_store": 0.00107546148864,
+    "dram_write_x_store": 2.76824064e-06,
+    "dram_write_kv_store": 3.4603008e-07,
+    "noc_body_weight": 0.221392142336,
+    "noc_lm_head_weight": 0.00813694976,
+    "noc_activation": 8.912896e-06,
+    "noc_gdn_state": 0.003258974208,
+    "noc_gqa_kv": 0.000805830656,
+    "sram_leakage": 0.20536961704025997
+  },
+  "source": "new P63 operation-level event replay with two SA slots and shared banks"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "tvsim.asap7.toolchain_manifest.v1",
+  "installed_on": "2026-11-10",
+  "pdk": {
+    "repository": "https://github.com/The-OpenROAD-Project/asap7_pdk_r1p7",
+    "commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+    "sparse_paths": ["models", "docs"]
+  },
+  "standard_cells": {
+    "repository": "https://github.com/The-OpenROAD-Project/asap7sc7p5t_28",
+    "commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+    "sparse_paths": ["LIB/NLDM"]
+  },
+  "yosys": {
+    "prefix": ".tools/yosys",
+    "version": "0.69+",
+    "git_sha": "9f09efcdb-dirty",
+    "package_channel": "https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge"
+  },
+  "opensta": {
+    "repository": "https://github.com/parallaxsw/OpenSTA.git",
+    "commit": "f8e13cbf12d02a07a2d1ec4a64f3e6985b747eab",
+    "version": "3.1.0",
+    "executable": "third_party/opensta/build/sta"
+  },
+  "cudd": {
+    "repository": "https://github.com/cuddorg/cudd.git",
+    "version": "3.0.0",
+    "prefix": "third_party/.tools/cudd"
+  },
+  "acquisition_mirror": "https://ghfast.top/",
+  "scope": "predictive ASAP7 standard-cell synthesis and post-synthesis STA; not foundry signoff"
+}

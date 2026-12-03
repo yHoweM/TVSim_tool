@@ -1,0 +1,214 @@
+dumped_by_timeloop_front_end: true
+architecture:
+    version: '0.4'
+    subtree:
+      - name: System_top_level
+        attributes:
+            version: '0.4'
+            global_cycle_seconds: 1e-9
+            has_power_gating: false
+            power_gated_at: null
+        local:
+          - name: MainMemory[1..1]
+            class: DRAM
+            attributes:
+                width: 64
+                datawidth: 8
+                has_power_gating: false
+                n_banks: 2
+                cluster_size: 1
+                reduction_supported: true
+                multiple_buffering: 1
+                min_utilization: 0
+                allow_overbooking: false
+                meshX: 1
+                meshY: 1
+                global_cycle_seconds: 1e-9
+                power_gated_at: null
+            required_actions:
+              - write
+              - read
+              - leak
+              - update
+            enabled: true
+          - name: GlobalBuffer[1..1]
+            class: SRAM
+            attributes:
+                depth: 100663296
+                width: 2048
+                datawidth: 8
+                read_bandwidth: 256
+                write_bandwidth: 256
+                has_power_gating: false
+                n_banks: 2
+                cluster_size: 1
+                reduction_supported: true
+                multiple_buffering: 1
+                min_utilization: 0
+                allow_overbooking: false
+                meshX: 1
+                meshY: 1
+                global_cycle_seconds: 1e-9
+                power_gated_at: null
+            required_actions:
+              - write
+              - read
+              - leak
+              - update
+            enabled: true
+          - name: inter_PE_spatial[1..1]
+            class: dummy_storage
+            attributes:
+                width: 1
+                depth: 1
+                datawidth: 1
+                technology: -1
+                has_power_gating: false
+                n_banks: 2
+                cluster_size: 1
+                reduction_supported: true
+                multiple_buffering: 1
+                min_utilization: 0
+                allow_overbooking: false
+                meshX: 1
+                meshY: 1
+                global_cycle_seconds: 1e-9
+                power_gated_at: null
+            enabled: true
+          - name: RegisterFile[1..4096]
+            class: regfile
+            attributes:
+                depth: 4
+                width: 8
+                datawidth: 8
+                has_power_gating: false
+                n_banks: 2
+                cluster_size: 1
+                reduction_supported: true
+                multiple_buffering: 1
+                min_utilization: 0
+                allow_overbooking: false
+                meshX: 64
+                meshY: 64
+                global_cycle_seconds: 1e-9
+                power_gated_at: null
+            required_actions:
+              - write
+              - read
+              - leak
+              - update
+            enabled: true
+          - name: MACC[1..4096]
+            class: intmac
+            attributes:
+                datawidth: 8
+                has_power_gating: false
+                meshX: 64
+                meshY: 64
+                global_cycle_seconds: 1e-9
+                power_gated_at: null
+            required_actions:
+              - compute
+            enabled: true
+architecture_constraints:
+    targets: []
+problem:
+    version: '0.4'
+    shape:
+        name: GEMM
+        dimensions:
+          - M
+          - N
+          - K
+        data_spaces:
+          - name: A
+            projection:
+              -   -   - M
+              -   -   - K
+            read_write: false
+          - name: B
+            projection:
+              -   -   - K
+              -   -   - N
+            read_write: false
+          - name: C
+            projection:
+              -   -   - M
+              -   -   - N
+            read_write: true
+        coefficients: []
+    instance:
+        M: 128
+        N: 1536
+        K: 8960
+        densities: {}
+compound_components:
+    version: '0.4'
+    classes: []
+mapping:
+  - target: MainMemory
+    type: temporal
+    factors: M=1,N=1,K=1
+    permutation: MNK
+  - target: GlobalBuffer
+    type: temporal
+    factors: M=2,N=24,K=1
+    permutation: MNK
+  - type: spatial
+    target: inter_PE_spatial
+    factors: N=64,M=64,K=1
+    permutation: NMK
+    split: 1
+  - factors: M=1,N=1,K=1
+    permutation: MNK
+    type: temporal
+    target: inter_PE_spatial
+  - bypass:
+      - A
+      - B
+      - C
+    type: bypass
+    target: inter_PE_spatial
+  - target: RegisterFile
+    type: temporal
+    factors: M=1,N=1,K=8960
+    permutation: MNK
+  - target: RegisterFile
+    type: bypass
+    keep:
+      - C
+    bypass:
+      - A
+      - B
+mapper:
+    version: '0.4'
+    out_prefix: timeloop-mapper
+    num_threads: 8
+    optimization_metric: []
+    search_size: null
+    timeout: 1000
+    victory_condition: null
+    sync_interval: null
+    log_interval: 1
+    log_oave_mappings: false
+    log_all_mappings: false
+    log_mappings_yaml: false
+    log_mappings_verbose: false
+    log_stats: false
+    log_suboptimal: false
+    live_status: false
+    diagnostics: false
+    penalize_consecutive_bypass_fails: false
+    emit_whoop_nest: false
+    max_temporal_loops_in_a_mapping: -1
+    algorithm: hybrid
+    filter_revisits: false
+    max_permutations_per_if_visit: 16
+mapspace:
+    version: '0.4'
+    template: uber
+globals:
+    version: '0.4'
+    environment_variables: {}
+    expression_custom_functions: []
+    accelergy_plug_ins: []

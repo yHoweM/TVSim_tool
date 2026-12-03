@@ -1,0 +1,415 @@
+{
+  "schema_version": "2.1-pd",
+  "profile_name": "gpu_hbm3_baseline_pd",
+  "provenance": {
+    "source": "DRAMStacker Step 3b (G9, 2026-10-21): PD-separated paired HBM3 baseline, derived from dram3d_stack_pd.json (3D-DRAM PD arm) and gpu_hbm3_baseline.json (homogeneous HBM3 arm)",
+    "notes": "PAIRED DISCIPLINE: the logic side (compute/SRAM/NoC/clock/process) is byte-identical to dram3d_stack_pd.json - 16-core 4x4 PD dual-engine (P 64x64 systolic + D 1024 MAC/cycle MAC-tree, m_threshold=32, PD concurrency on, P SP 1 MiB interim + D SP 256 KiB, no global SRAM); ONLY the memory side differs: 4x 16 GB HBM3 stacks (2.5D) instead of the HB 3D-DRAM stack - capacity-paired 64 GB, bandwidth-paired 3276.8 GB/s (2.5x below the 3D stack's 8.192 TB/s), energy-paired 31.2 pJ/B (vs 5.28 pJ/B). The memory block is carried verbatim from gpu_hbm3_baseline.json plus paired_pd_layout (the PD per-core address partition: 16 cores x 4 GiB, core*4GiB+offset flat addresses, so core c shares stack c//4 at 819.2/4 = 204.8 GB/s per core against the 3D arm's 512 GB/s per core). area/thermal blocks are dropped following the homogeneous paired precedent (gpu_hbm3_baseline.json carries neither): the HBM3 arm has no stacked-thermal story and the HB-pad logic-die area derivation does not apply. Enforced by simulator_tests/unit/test_paired_pd_hbm3_baseline.py.",
+    "confidential": false
+  },
+  "process_node": "7nm",
+  "clock": {
+    "hz": 500000000,
+    "source": "500 MHz logic-die design point; DRAM die core clock uses the same 500 MHz contract while the 500 MT/s interface pin rate is tracked separately",
+    "status": "synthetic_assumption"
+  },
+  "compute": {
+    "organization": "pd_separated_per_core",
+    "cores": {
+      "value": 16,
+      "unit": "count",
+      "status": "architectural_definition",
+      "derivation": "16 cores in a 4x4 grid, per the hand-drawn architecture figure (top/dramstacker/architecture/overall_architecture_16core.png, user-frozen 2026-10-20). Halved from the 32-core point: per-core feed (512 GB/s) and per-core compute (8.192 TFLOPS) are unchanged, so this is a clean half-scaling; aggregate 131.072 TFLOPS / 8.192 TB/s / 64 GB. The homogeneous ablation arm (dram3d_stack.json) carries the same core count to keep the paired comparison on engine organization only."
+    },
+    "clusters": {
+      "value": 4,
+      "unit": "count",
+      "status": "synthetic_assumption",
+      "derivation": "4 clusters x 4 cores = 16; documentation-only field (no functional consumer on the PD path)."
+    },
+    "cores_per_cluster": {
+      "value": 4,
+      "unit": "count",
+      "status": "synthetic_assumption"
+    },
+    "p_engine": {
+      "array_rows": {
+        "value": 64,
+        "unit": "PE",
+        "status": "architectural_definition"
+      },
+      "array_cols": {
+        "value": 64,
+        "unit": "PE",
+        "status": "architectural_definition"
+      },
+      "mac_per_pe_cycle": {
+        "value": 1,
+        "unit": "MAC/cycle",
+        "status": "architectural_definition",
+        "derivation": "Native full-rate BF16 systolic array (option B lineage from the homogeneous profile): 1 MAC/PE/cycle, 64x64x2 ops x 1 GHz = 8.192 TFLOPS per core, 131.072 TFLOPS over 16 cores. A100 (7nm, 1.41 GHz BF16) and TPUv4 (~1.05 GHz full-rate BF16) are the silicon feasibility anchors."
+      },
+      "weight_double_buffer": {
+        "value": true,
+        "status": "architectural_definition",
+        "derivation": "Ping-pong weight tiles in the array so tile fill overlaps the previous tile's streaming; required for the drain rate to stay continuous (design discussion 2026-09-24)."
+      }
+    },
+    "p_vector_unit": {
+      "lanes": {
+        "value": 4,
+        "unit": "count",
+        "status": "architectural_definition",
+        "derivation": "4 lanes per core, each 2048-bit = 64 FP32 FMA + 64 exp/cycle SFU. Sized at 4x the array drain rate (64 FP32/cycle) so that online softmax in FlashAttention block pipelines (per-block vector stage ~50% of GEMM stage at 1 lane) never enters the critical path under any schedule. Register file 16 x 2048-bit with 4R4W ports (4 lanes x 2048-bit read + write per cycle); 16 entries suffice because long-context softmax is streaming anyway (a 32K row cannot be register-resident). exp SFU: range reduction (k=round(x/ln2)) + 3rd-order Horner + 2^k assembly, ~3x FMA area."
+      },
+      "vlen_bits": 2048,
+      "fp32_fma_per_lane": 64,
+      "sfu_exp_per_lane_per_cycle": 64,
+      "vector_registers_total": 16,
+      "regfile_ports": "4R4W",
+      "max_in_flight_instr": 4,
+      "instruction_latency_cycles": {
+        "default": 3,
+        "vfpwnl": 8,
+        "vsoftmax": 8
+      },
+      "instruction_initiation_interval": {
+        "default": 1,
+        "vsoftmax": 8,
+        "vfpwnl": 1
+      },
+      "instruction_timing_status": "synthetic_assumption",
+      "instruction_timing_derivation": "Stage P-C: the vector_pipeline timing model is issue/latency-based; the 4-lane FP32+SFU unit keeps the homogeneous profile's instruction latency/II calibers as the first-order timing table (vsoftmax 8-cycle latency/II, vfpwnl 8/1). Lane-count effects enter through throughput (64 FP32/cycle/lane), which the current coarse vector model does not subdivide; refinement is pending the P-C+ vector model rework."
+    },
+    "d_engine": {
+      "mac_lanes_total": {
+        "value": 1024,
+        "unit": "MAC/cycle",
+        "status": "design_point_initial_pending_ablation",
+        "derivation": "MAC-tree GEMV engine, 16 trees x 64 lanes = 1024 MAC/cycle per core, initial point pending corrected shared-traffic DSE. Reorganized 2026-10-22 (user decision): each tree is a 64:1 dot-product unit (64 multipliers + 63 adders = 64 MAC), aligning the D reduction width with the 64-wide P-array row and the 64-FP32 vector lane; total MAC/cycle and the 0.108 mm2 area term are unchanged. The former weight-only sizing rule (512 GB/s / 2 B = 256 weights/cycle and 256 x B MAC/cycle) was revoked on 2026-10-26: the active memory interface is shared by weights, activations, KV, outputs/residuals and spill. No B=4 bandwidth-saturation claim is retained. P/D crossover and D sizing must use per-class traffic, the respective active memory interface bandwidth and an explicit activation placement policy (process/p41)."
+      },
+      "trees": 16,
+      "lanes_per_tree": 64,
+      "pipeline_latency_cycles": {
+        "value": 6,
+        "unit": "cycle",
+        "status": "synthetic_assumption",
+        "derivation": "Fully pipelined 64-lane reduction-tree result latency (six adder levels). Input occupancy = ceil(macs/1024) cycles; later tasks overlap with this latency instead of paying it serially. This remains an RTL-unvalidated assumption."
+      },
+      "precision": "bf16_in_fp32_accum"
+    },
+    "d_vector_lane": {
+      "lanes": 1,
+      "vlen_bits": 2048,
+      "status": "architectural_definition",
+      "derivation": "Decode-phase vector load (softmax/norm/residual) is <1% of D-engine time; a single 2048-bit lane is sufficient.",
+      "vector_registers_total": 4,
+      "regfile_ports": "1R1W",
+      "max_in_flight_instr": 1,
+      "regfile_derivation": "2026-10-10 (user-confirmed): same register-operand SIMD microarchitecture as the P vector unit, scaled by lane count - 4 x 2048-bit entries per lane (P: 4 lanes x 4 in-flight = 16; D: 1 lane, max_in_flight=1 -> 4 x 2048b = 512 B, 1R1W). The RF is the operand interface: two-source ops (residual/scale) need 2 src + 1 dst, online softmax keeps running max/sum scalars plus 1-2 in-flight chunks; long-context softmax streams regardless (a 32K row cannot be register-resident, same caliber as P). Uniform P/D vector design (lanes and RF depth scale together) halves verification cost vs a D-side streaming-operand variant. Area ~0.001 mm2 - noise vs the 0.36 mm2 D engine; energy already covered by the vector op entries."
+    },
+    "routing": {
+      "rule": "M <= m_threshold routes the matmul to the D engine; M > m_threshold routes to the P engine. Decode attention QK^T/PV are per-sequence M=1 GEMV and always land on D. Prefill GEMMs (M = B x Lin) always land on P.",
+      "m_threshold": {
+        "value": 32,
+        "unit": "rows",
+        "status": "design_point_frozen_2026_10_10",
+        "derivation": "Re-frozen 16 -> 32 on the P-Mt ablation data (user decision 2026-10-10): B32 decode layer-step 381.96 -> 240.95 us (-37%) with all-D routing, B16/B64/prefill unchanged, bundle BW only 11.5% at B32 all-D (MAC-limited, no bandwidth risk). Measured D-P crossover sits between M=32 and M=64 (B64 on D ~= 430 us ~= P's 428 us). Evidence: model_validation/evidence/pd_mthreshold_sweep.json, process/p28_mthreshold_sweep.md."
+      },
+      "m_blk": {
+        "value": 128,
+        "unit": "rows",
+        "status": "design_point_interim_pending_sp_sweep_2026_10_20",
+        "derivation": "M-block size of the K-partition prefill dataflow (G8): the per-core resident x window holds m_blk tokens x K-slice, so after each m_blk tokens the core's weight K-slice is re-read from DRAM - P-routed weight DRAM reads amplify by ceil(M / m_blk). Decode (M = B <= m_threshold < m_blk) and all D-routed GEMV stay 1x. Frozen loop order: M-block outer, weight streaming inner (x resident, weights re-read); x-window re-reads are NOT modeled by design. Budget link (KiB) at the 16-core realignment (2026-10-20): residency_budget = W_tile_pp 16 + O_tile_pp m_blk/2 + x_window m_blk x 1.5 where 1.5 KiB/token = worst-case K-slice (Qwen3-8B FFN down-proj 12288/16 = 768) x BF16 2B; m_blk=128 -> 16+64+192 = 272 <= 512. Qwen3-14B coefficient 2.125 KiB/token (17408/16=1088) -> 16+64+272 = 352 <= 512: the interim point fits BOTH frozen models. The old 32-core formula (0.75 KiB/token) is superseded - halving cores doubles every K-slice. m_blk=256 is INFEASIBLE at 512 KiB/16 cores (528 > 512); the value drops to 128 as the interim point until the SP-capacity sweep ({1..3.5} MiB axis (six tiers, user-set 2026-10-20), activation-residency only - the 8B FFN weight slice is 6 MiB at 16 cores, so weight residency is excluded by design premise) picks the frozen pair. The dispatcher asserts the budget link at init, model-aware (per loaded model dims)."
+      }
+    },
+    "vector_units_removed_note": "The homogeneous compute.vector_units compat mirror was removed in stage P-C; vector instruction timing now lives in p_vector_unit.instruction_latency_cycles / instruction_initiation_interval.",
+    "pd_concurrency": {
+      "value": true,
+      "status": "architectural_definition",
+      "derivation": "P and D engines of the same core may operate simultaneously (prefill of request A concurrent with decode of batch B). Without concurrency the PD area overhead cannot be amortized; this is what closes the area-efficiency argument."
+    },
+    "precision": {
+      "weight": "bf16",
+      "activation": "bf16",
+      "kv_cache": "bf16",
+      "norm_residual": "bf16",
+      "accumulator": "fp32"
+    },
+    "array_rows": {
+      "value": 64,
+      "unit": "PE",
+      "status": "compat_mirror_of_p_engine"
+    },
+    "array_cols": {
+      "value": 64,
+      "unit": "PE",
+      "status": "compat_mirror_of_p_engine"
+    },
+    "mac_per_pe_cycle": {
+      "value": 1,
+      "unit": "MAC/cycle",
+      "status": "compat_mirror_of_p_engine"
+    }
+  },
+  "sram": {
+    "on_chip_total_mb": {
+      "value": 20,
+      "unit": "MiB",
+      "status": "architectural_definition",
+      "derivation": "No global SRAM (removed 2026-09-24): DRAM connects directly to per-core scratchpads via vertical channel bundles (Tasa-style). Per core 1024 KiB (P, interim sweep floor) + 256 KiB (D) = 1280 KiB; 16 cores = 20 MiB total. Justification chain: (1) weights partitioned per core so no global weight staging is needed; (2) activations M-blocked + K-sliced/NoC-multicast so no global activation staging is needed (m_blk=128 x K-slice 768 x 2 B = 192 KiB worst-case x window per core at 16 cores, fits beside the 80 KiB double-buffered tiles in 512 KiB); (3) streaming decode workloads have no reuse for a global level to capture."
+    },
+    "p_scratchpad": {
+      "kb_per_core": {
+        "value": 1024,
+        "unit": "KiB",
+        "status": "architectural_definition_interim_pending_sp_sweep",
+        "derivation": "Interim value = SP sweep floor (2026-10-20 user-set axis {1, 1.5, 2, 2.5, 3, 3.5} MiB; the 0.5 MiB tier is excluded). Residency budget 272 KiB (m_blk=128) fits with 4x headroom; the frozen (capacity, m_blk) pair is a Step-3 sweep output."
+      },
+      "banks": {
+        "value": 32,
+        "unit": "count",
+        "derivation": "8 CACTI-calibrated 128 KiB 4-bank macros (1 MiB); macro caliber (307 ps, 0.251/0.3 pJ/B) unchanged."
+      },
+      "read_bandwidth_gbs_per_core": {
+        "value": 512,
+        "unit": "GB/s",
+        "derivation": "Covers the concurrent worst case: array activation feed 128 + weight fill 128 + vector epilogue read 256 = 384 GB/s with 25% margin."
+      },
+      "write_bandwidth_gbs_per_core": {
+        "value": 512,
+        "unit": "GB/s",
+        "derivation": "Covers drain 256 (FP32) + vector writeback 128 = 384 GB/s with 25% margin."
+      },
+      "read_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "write_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "max_outstanding": {
+        "value": 256,
+        "unit": "count",
+        "status": "simulation_abstraction",
+        "derivation": "Staging-port outstanding cap for the stage P-C per-core scratchpad flow model; mirrors the retired global-SRAM port's cap semantics."
+      },
+      "residency_budget_kib": {
+        "design_point": {
+          "model": "Qwen3-8B",
+          "hidden": 4096,
+          "ffn_hidden": 12288,
+          "cores_basis": 16,
+          "status": "architectural_definition",
+          "derivation": "The budget numbers below are cut at this design point (primary model of the frozen Qwen3-8B + Qwen3-14B set, 16-core grid). The dispatcher re-derives the requirement from the LOADED model's dims and the run's core count at init and rejects any (model, m_blk) pair whose requirement exceeds the scratchpad capacity - e.g. Qwen3-14B at m_blk=128 needs 16+64+272 = 352 KiB (ffn 17408/16 = 1088 x 2B = 2.125 KiB/token), still within 512."
+        },
+        "weight_tile_double_buffer": {
+          "value": 16,
+          "unit": "KiB",
+          "status": "architectural_definition",
+          "derivation": "2 x W_tile(8 KiB = 64x64 BF16). Ping-pong so tile n+1 weight fill overlaps tile n compute; fill = 16 cycles vs 256-cycle M_blk compute (~6%)."
+        },
+        "output_tile_double_buffer": {
+          "value": 64,
+          "unit": "KiB",
+          "status": "architectural_definition",
+          "derivation": "2 x O_tile(32 KiB = m_blk 128 x 64 x FP32 4B). Ping-pong so tile n-1 drain overlaps tile n compute."
+        },
+        "x_kslice_window": {
+          "value": 192,
+          "unit": "KiB",
+          "status": "architectural_definition",
+          "derivation": "Per-core resident x window = m_blk(128) x K-slice x 2B, K-slice = K/cores (K-partition, partial sums reduced over NoC). 16-core realignment (2026-10-20): projection K=4096/16=256 -> 64 KiB (common case); FFN down-proj K=12288/16=768 -> 192 KiB (worst case, the budgeted value). This resident window REPLACES the streaming A_tile of the 2026-09-24 sizing: the array reads activations directly from it, so no separate A_tile double buffer exists (earlier ledger double-counted this). Single-buffered; the next M-block's window prefetches into residual headroom."
+        },
+        "status": "architectural_definition",
+        "derivation": "Per-core worst case at the 16-core interim point: 16 + 64 + 192 = 272 KiB <= 512 KiB. Asserted by the dispatcher at init (stage P-C', model-aware since 2026-10-20): (1) this declared budget must reproduce W_pp + O_pp(m_blk) + x_window(m_blk) at the design point exactly, (2) budget <= capacity, (3) the loaded model's own requirement must fit the capacity. The event model treats the scratchpad as a flow (capacity audited, not enforced); this budget is the design-level residency contract. Corrected 2026-10-09: v1 mislabeled 208 KiB as weight-only ping-pong while it actually bundled W/A/O tiles AND separately booked an activation block -- A_tile was double-counted (the resident K-slice window subsumes it)."
+      },
+      "ping_pong": true
+    },
+    "d_scratchpad": {
+      "kb_per_core": {
+        "value": 256,
+        "unit": "KiB",
+        "status": "architectural_definition"
+      },
+      "banks": {
+        "value": 16,
+        "unit": "count",
+        "derivation": "16 x 16 KiB banks (restructured 2026-10-22): same 256 KiB capacity, finer banking exposes a 2 KB/cycle aggregate read port to feed 16 trees x 64 lanes x 2 B at full rate. x streams are sequential/broadcast, so a static bank-to-tree interleave is conflict-free (no crossbar). CACTI recalibration at 16 KiB bank granularity (pJ/B and area periphery) is a pending follow-up; until then the 128 KiB macro caliber (307 ps, 0.251/0.3 pJ/B) is retained and declared."
+      },
+      "read_bandwidth_gbs_per_core": {
+        "value": 2048,
+        "unit": "GB/s",
+        "derivation": "16 banks x 128 B/cycle = 2048 GB/s aggregate read, matching the full-rate tree feed (16 x 64 lanes x 2 B/cycle = 2 KB/cycle; demand is SP-resident x reads, weights amortize xB). This removes the scratchpad as a second bottleneck under the stated bank-conflict-free mapping. The active memory interface remains a shared resource for weights, activations, KV, outputs/residuals and spill; its limiter cannot be inferred from weight traffic alone. Latency hiding is by MC-level outstanding transactions, not scratchpad depth."
+      },
+      "write_bandwidth_gbs_per_core": {
+        "value": 2048,
+        "unit": "GB/s",
+        "derivation": "Symmetric bank ports (16 x 128 B/cycle); actual write demand is only the DRAM fill stream (<=512 GB/s per core)."
+      },
+      "read_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "write_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "derivation": "256 KiB exactly holds the full B=32 decode activation vector (32 x 4096 x 2 B = 256 KiB); B=64 streams x in K-chunks. Frozen 2026-10-20 (was 128 KiB = B=16 vector; doubled so the B32 serving point is staging-resident, not streaming). Role: streaming elastic buffer + x staging only - no tiling reuse to capture in GEMV."
+    },
+    "local": {
+      "kb_per_core": {
+        "value": 1280,
+        "unit": "KiB",
+        "status": "compat_aggregate_p_plus_d"
+      },
+      "banks": {
+        "value": 48,
+        "unit": "count",
+        "status": "compat_aggregate_p_plus_d"
+      },
+      "read_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "write_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      }
+    },
+    "global_removed_note": {
+      "status": "architectural_definition",
+      "derivation": "Stage P-C (2026-10-08): the P-B compat mirror sram.global was deleted. There is NO shared global SRAM on the PD path - off-chip traffic flows DRAM -> per-core vertical bundles -> per-core scratchpads, and activation staging uses the per-core scratchpad array (tvsim_core/memory/scratchpad_array.py at the P-scratchpad caliber). Code must not read sram.global on this profile."
+    }
+  },
+  "noc": {
+    "topology": "4x4_mesh",
+    "routing": "deterministic_xy",
+    "link_width_bits": 128,
+    "virtual_channels": 3,
+    "buffer_depth_flits": 4,
+    "router_latency_cycles": 2,
+    "link_latency_cycles": 1,
+    "bandwidth_gbs": 256,
+    "status": "synthetic_assumption",
+    "derivation": "16-core 4x4 mesh (2026-10-20 realignment; avg Manhattan hops (4+4)/3). Per-core P<->D dedicated link 128 B/cycle (128 GB/s) for x staging into D and result return to P; worst case x flow at B=64 is 128 B/cycle so the link is exactly matched.",
+    "pd_link_bytes_per_cycle": 128
+  },
+  "interface": {
+    "type": "pcie",
+    "generation": "PCIe 5.0 x16",
+    "bandwidth_gbs": {
+      "value": 64,
+      "unit": "GB/s",
+      "status": "design_point_with_literature_anchor"
+    }
+  },
+  "memory": {
+    "hbm3": {
+      "backend": "ramulator_hbm3",
+      "ramulator_profile": "HBM3_16Gb_8hi / HBM3_6400Mbps (native Ramulator2 presets)",
+      "stacks": 4,
+      "stacks_detail": {
+        "status": "design_point",
+        "derivation": "4 stacks x 16 GB = 64 GB, capacity-matched to dram3d_stack.json."
+      },
+      "capacity_gb": 64,
+      "bandwidth_gbs": 3276.8,
+      "bandwidth_detail": {
+        "status": "design_point",
+        "derivation": "HBM3: 6.4 Gbps/pin x 1024 pins / 8 = 819.2 GB/s per stack; 4 stacks = 3276.8 GB/s. 2.5x lower than the 3D-DRAM stack's 8.192 TB/s (128 vertical channels, 2026-10-20 realignment) \u2014 the paired comparison's core variable."
+      },
+      "pin_rate_gbps": 6.4,
+      "stack_width_bits": 1024,
+      "energy_pj_per_bit": {
+        "value": 3.9,
+        "unit": "pJ/bit",
+        "status": "literature",
+        "derivation": "HBM3 access energy ~3.9 pJ/bit from published measurements (cited in 3D-DRAM literature as the HBM anchor; ATLAS reports HB 3D-DRAM at 0.66-0.88 pJ/bit, a 77-83% reduction)."
+      },
+      "max_outstanding": 2048,
+      "max_outstanding_detail": {
+        "status": "bdp_calibrated",
+        "derivation": "Raised 256 -> 2048 on 2026-09-24: HBM3's 32 B transactions (32-bit pseudo-channel x BL8) made 256 outstanding only 8 KB in flight, ~5x below the stack latency-bandwidth product, clamping the stack to 267.5 GB/s. 2048 (=64 KB in flight) restores the uncapped regime (measured 449.6 GB/s/stack, model_validation/evidence/hbm3_stack_check.json); semantically aligned with the 3D side's 256 x 2048 B = 512 KB in-flight cap, i.e. both sides are effectively uncapped."
+      },
+      "address_mapping_note": {
+        "status": "modeling_convention",
+        "derivation": "Both sides use Ramulator2's conventional RoBaRaCoCh mapping. Measured effective HBM3 bandwidth is 54.9% of the 3276.8 GB/s pin figure under this mapping with 32 B transactions (single channel 14.05 GB/s; MOP4CLXOR reaches ~2.3x but is kept OFF so both sides share one conventional mapping). Paper citations of HBM3 bandwidth must distinguish the 3276.8 nominal pin figure from the mapped effective figure."
+      },
+      "status": "design_point_with_literature_anchor",
+      "paired_pd_layout": {
+        "status": "paired_design_point",
+        "capacity_per_core_gb": 4,
+        "bandwidth_per_core_gbs": 204.8,
+        "derivation": "PD per-core partition of the flat 4-stack contract (16 cores x 4 GiB = 64 GiB): PD addresses are core*4GiB + offset, so TieredDRAM3DMemory routes core c to stack c//4; each stack's 819.2 GB/s is shared by 4 cores = 204.8 GB/s per core, the HBM3-side counterpart of the 3D arm's 8 vertical channels x 64 GB/s = 512 GB/s per core. Weights partition per core (1/16 share of every op) and KV hosts on bundle (layer+seq)%16 exactly as on dram3d_stack_pd."
+      }
+    }
+  },
+  "energy": {
+    "ert_profile": "public_ert_7nm",
+    "mac_pj_per_op": {
+      "fp8": 0.077,
+      "bf16": 0.32,
+      "fp16": 0.5
+    },
+    "d_engine_mac_pj_per_op": {
+      "bf16": 0.32,
+      "status": "ert_anchored_parity_assumption",
+      "derivation": "platform public-ERT 7nm BF16 MAC 0.32 pJ (the systolic caliber); MAC-tree multipliers lack the systolic local register toggle but add tree wiring \u2014 first-order parity. Sensitivity: +/-2x retained (tree wiring vs toggle tradeoff). (P-D 2026-10-09; value unchanged at 0.32 pJ \u2014 parity with the systolic BF16 entry is the first-order assumption pending a tree-style 7nm anchor.)"
+    },
+    "vector_op_pj_per_op": {
+      "fp32_fma": 0.5,
+      "exp_sfu": 2.0,
+      "bf16_narrow": 0.2,
+      "status": "mixed: fp32_fma literature_anchored_node_scaled; exp_sfu/bf16_narrow synthetic_estimate_pending_calibration",
+      "derivation": "New entries required by the 4-lane FP32 vector model (2026-09-24). FP32 FMA 0.5 pJ estimated from Horowitz 45nm FP32 FMA 3.7 pJ scaled to 7nm (~0.1x); exp SFU at 4x FMA; BF16 narrow at register-move cost. ALL THREE are estimates pending a public ERT anchor - sensitivity analysis must cover +/-2x on these entries; vector energy share is expected small (<5%) but softmax-heavy attention must not be under-counted.",
+      "calibration_2026_10_09": {
+        "fp32_fma": "Horowitz ISSCC 2014 (45nm FP32 FMA 3.7 pJ) x 45->7nm constant-field-ish scaling ~0.1-0.14x -> 0.37-0.5 pJ; the design value 0.5 sits at the top of the anchored band",
+        "exp_sfu": "+/-2x; internal rule 4x fp32_fma (range reduction + Horner-3 + 2^k assembly ~ 4 FMA ops); no public exp-SFU energy anchor found \u2014 value unchanged",
+        "bf16_narrow": "+/-2x; Horowitz chain (16b int add 0.02 pJ @45nm -> ~0.002 pJ @7nm) suggests the value is ~100x conservative for a pure narrow op; kept as a register-move-class upper bound \u2014 value unchanged",
+        "evidence": "model_validation/evidence/pd_energy_calibration.json"
+      }
+    },
+    "vector_op_pj_per_instr": {
+      "fp8_add": 1.79,
+      "fp8_mul": 17.92,
+      "fp8_mac": 19.71,
+      "bf16_add": 14.08,
+      "bf16_mul": 26.88,
+      "bf16_mac": 40.96,
+      "vsoftmax": 107.5,
+      "vfpwnl": 42.0
+    },
+    "vector_rf_pj_per_byte": {
+      "read": 0.02,
+      "write": 0.025
+    },
+    "sram_pj_per_byte": {
+      "p_scratchpad_read": 0.251,
+      "p_scratchpad_write": 0.3,
+      "d_scratchpad_read": 0.251,
+      "d_scratchpad_write": 0.3,
+      "status": "cacti_calibrated_7nm",
+      "derivation": "Per-byte SRAM energy is set by the macro (per-bank) caliber, not total capacity: P scratchpad = 8 x 128 KiB macros (1 MiB), D scratchpad = 2 x 128 KiB macros (256 KiB), same macro -> same coefficients. Values from the CACTI 7.0 7nm extension calibration (128 KiB 4-bank macro, 64 B/access: dyn_read 0.0161 nJ, dyn_write 0.0192 nJ per access). local_*/global_* keys removed 2026-10-09: the PD profile has neither local nor global SRAM (stage P-C), and only Wan-line legacy scripts read those keys. d_scratchpad_* entries added for semantic completeness: D-side activation staging currently shares the CORE_SCRATCHPAD abstraction at P caliber (same macro, same coefficient, so energy is unaffected).",
+      "calibration_todo": "CACTI caliber assumes 64 B/access; the P scratchpad sustains 128 B/cycle/macro (1024-bit port) and a 2-macro D scratchpad at 512 GB/s needs 2048-bit per macro -- real organization should be 4 x 32 KiB banks per macro. Re-run CACTI with the true access width (expected within +/-20%, conclusion-neutral). Tracked as a P-D follow-up."
+    },
+    "noc_pj_per_byte": {
+      "value": 8.0,
+      "unit": "pJ/byte",
+      "status": "synthetic_estimate_pending_calibration",
+      "derivation": "Stage P-F (2026-10-09): on-chip mesh NoC transfer energy, order-of-magnitude 1 pJ/bit = 8 pJ/B (Horowitz-style on-chip interconnect rule of thumb; no public 7nm mesh-NoC pJ/bit anchor found in this audit). Sensitivity must cover +/-2x. Applies to NOC and PD_LINK spaces; the PD link is short per-core point-to-point so this is conservative for it."
+    },
+    "memory_pj_per_byte": {
+      "hbm3_read": 31.2,
+      "hbm3_write": 31.2
+    },
+    "hbm3_energy_status": "literature",
+    "note_hbm3": "31.2 pJ/B = 3.9 pJ/bit; the paired energy contrast to 5.28 pJ/B of the 3D-DRAM stack (0.66 pJ/bit design point), a 5.9x energy advantage on top of the 2.5x bandwidth advantage (8.192 TB/s vs 3276.8 GB/s) - identical to the homogeneous paired arm's note in gpu_hbm3_baseline.json."
+  }
+}

@@ -1,0 +1,18 @@
+TVSim与DRAMStacker双项目汇报
+日期：2026-11-13
+
+一、项目关系
+TVSim是面向文生视频扩散Transformer的事件驱动加速器模拟器；DRAMStacker是在共享仿真基础上开展的3D DRAM-on-logic边缘LLM架构研究。两者共用事件内核、存储与能耗建模、验证工具，但负载和研究目标不同。
+
+二、TVSim：模拟器与JSA论文
+TVSim以Wan2.1等T2V DiT为对象，模拟CFG分支、Cache-DiT跨步复用，以及PE、向量/SFU、DMA、分层SRAM、NoC和片外存储的时序与竞争。核心机制包括不可变WorkloadIR、Accepted/Retry反压、分支局部缓存版本和确定性重放，并通过SCALE-Sim、Ramulator和CACTI进行校准。TVSim是声明抽象范围的周期级模型，不是RTL或签核级仿真器；HBF采用清洁室存储抽象，未声称完整命令级建模。
+
+验证结果包括：SCALE-Sim同口径GEMM误差低于0.4%；EdgeDRNN与MiniZed板级延迟MAPE为1.97%，公开RTL 1000步误差为0.041%。生产规模消融显示静态图会将50步重放时长高估约3.23–3.36倍；全局共享Cache会造成CFG分支串错，74次HIT中有37次绑定错误。纠正Wan1.3B视觉token数后，3D完整重放相对2D的时长改善约为1.96%（1.3B）和3.78%（14B），因此研究结论聚焦带宽隔离、多模型驻留和EDP，不主张普遍的大幅加速。JSA R2稿件及回复材料已有日期归档，当前目录未见之后的编辑决定。
+
+三、DRAMStacker：3D边缘LLM架构
+目标是7 nm、500 MHz、风冷的独立边缘NPU，面向汽车、机器人和智能设备。主负载为Qwen3.5-9B文本骨干（24层GDN、8层Full-GQA），MiniCPM-SALA-9B为辅助模型；测试B=1/2/4/8、Lin=Lout=256/512/1024。默认采用FP8权重/激活、BF16向量/SFU和FP32递归状态，视觉与MTP暂不纳入。16 GiB容量下，权重、KV和递归状态的静态估算可容纳，但最终仍需计入运行时工作区和量化元数据。
+
+当前候选已从8核基线扩展到12P+4D：12个128×128 FP8 SA核心负责Prefill侧计算，4个D核心面向Decode/GEMV；DRAM采用两层各8 GiB、128个垂直channel，标称带宽8.192 TB/s，以四组3P+1D组织共享带宽。约200 mm²是一阶面积目标，不是P&R或签核结果。D核心的职责和规模尚未冻结；512个D-tree64/核仅是特定B=8假设下的推导值。主要待验证问题包括权重跨batch复用、动态带宽借用、GDN/KV流量、SRAM/NoC供给、面积、能耗和温度。
+
+四、近期重点
+TVSim侧维护R2稿件与证据口径，并核对归档后的编辑状态。DRAMStacker侧按P15先建立共享128-channel仲裁，分别评估12P Prefill和4D Decode，再加入混合请求调度，验证流量、D核规模、面积、能耗与风冷温度。旧Qwen3/Llama稠密GQA结果已归档，不作为当前混合模型的结论依据。

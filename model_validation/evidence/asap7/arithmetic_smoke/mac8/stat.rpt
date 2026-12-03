@@ -1,0 +1,68 @@
+
+11. Printing statistics.
+
+=== mac8 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      352        - wires
+      396        - wire bits
+        4        - public wires
+       48        - public wire bits
+        4        - ports
+       48        - port bits
+      364   35.371 cells
+        2    0.175   A2O1A1Ixp33_ASAP7_75t_R
+        1    0.131   A2O1A1O1Ixp25_ASAP7_75t_R
+        8      0.7   AND2x2_ASAP7_75t_R
+        9    0.787   AND3x1_ASAP7_75t_R
+        1    0.102   AND3x2_ASAP7_75t_R
+        8    0.816   AND4x1_ASAP7_75t_R
+       12     1.05   AO21x1_ASAP7_75t_R
+        6    0.787   AO22x1_ASAP7_75t_R
+        1    0.146   AO22x2_ASAP7_75t_R
+       11    0.802   AOI21xp33_ASAP7_75t_R
+        4    0.292   AOI21xp5_ASAP7_75t_R
+        4     0.35   AOI22xp33_ASAP7_75t_R
+        1    0.087   AOI22xp5_ASAP7_75t_R
+        1    0.073   BUFx2_ASAP7_75t_R
+        6    0.525   BUFx3_ASAP7_75t_R
+        3     0.35   BUFx4f_ASAP7_75t_R
+        3    0.437   BUFx6f_ASAP7_75t_R
+       12    0.525   INVxp33_ASAP7_75t_R
+       21    2.143   MAJIxp5_ASAP7_75t_R
+        6    0.787   MAJx2_ASAP7_75t_R
+        2    0.175   NAND2x1_ASAP7_75t_R
+       36      2.1   NAND2xp33_ASAP7_75t_R
+       18     1.05   NAND2xp5_ASAP7_75t_R
+        2    0.321   NAND3x1_ASAP7_75t_R
+       13    0.948   NAND3xp33_ASAP7_75t_R
+        4     0.35   NAND4xp25_ASAP7_75t_R
+        3    0.612   NAND4xp75_ASAP7_75t_R
+        2    0.175   NOR2x1_ASAP7_75t_R
+       14    0.816   NOR2xp33_ASAP7_75t_R
+        2    0.175   NOR2xp67_ASAP7_75t_R
+        2    0.321   NOR3x1_ASAP7_75t_R
+       11    0.802   NOR3xp33_ASAP7_75t_R
+        1    0.204   NOR4xp75_ASAP7_75t_R
+        1    0.087   O2A1O1Ixp33_ASAP7_75t_R
+        2    0.233   O2A1O1Ixp5_ASAP7_75t_R
+       12    1.225   OA21x2_ASAP7_75t_R
+        1    0.146   OA22x2_ASAP7_75t_R
+        1    0.117   OAI21x1_ASAP7_75t_R
+       11    0.802   OAI21xp33_ASAP7_75t_R
+        3    0.219   OAI21xp5_ASAP7_75t_R
+        2    0.175   OAI31xp33_ASAP7_75t_R
+        5    0.437   OR2x2_ASAP7_75t_R
+        6    0.525   OR3x1_ASAP7_75t_R
+        3    0.525   XNOR2x1_ASAP7_75t_R
+        3    0.481   XNOR2x2_ASAP7_75t_R
+       47    6.167   XNOR2xp5_ASAP7_75t_R
+        4      0.7   XOR2x1_ASAP7_75t_R
+        3    0.481   XOR2x2_ASAP7_75t_R
+       30    3.937   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\mac8': 35.371080
+     of which used for sequential elements: 0.000000 (0.00%)
+

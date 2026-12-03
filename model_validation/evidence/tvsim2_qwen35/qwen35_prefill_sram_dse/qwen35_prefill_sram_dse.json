@@ -1,0 +1,470 @@
+{
+  "schema": "tvsim.qwen35_prefill_sram_dse.v2",
+  "points": [
+    {
+      "schema": "tvsim.qwen35_prefill_macro_event.v2",
+      "model_scope": "P17-P20 logical streaming audit with ideal and Tier-1 macro timing",
+      "config": {
+        "p_cores": 8,
+        "d_cores_gated": 8,
+        "batch": 8,
+        "input_tokens": 1024,
+        "sa_shape": [
+          128,
+          128
+        ],
+        "frequency_mhz": 500,
+        "sp_mib_per_p_core": 4,
+        "ffn_mode": "full_h",
+        "mac_pj": 0.22,
+        "dram_pj_per_byte": 5.28
+      },
+      "sram": {
+        "required_logical_kib_per_core": 3776,
+        "capacity_kib_per_core": 4096,
+        "logical_headroom_kib_per_core": 320,
+        "stage_kib": {
+          "gdn": 3776,
+          "gqa": 3330,
+          "ffn": 2240
+        },
+        "retained_next_layer_x_macroblocks_per_core": 1,
+        "checkpoint_macroblocks_per_core_per_transition": 7,
+        "p_side_total_mib": 32,
+        "leakage_w_sensitivity": 2.8663296
+      },
+      "cycles": {
+        "gdn_per_macroblock": 1732608,
+        "gqa_by_macroblock": [
+          1646592,
+          1654784,
+          1662976,
+          1671168,
+          1679360,
+          1687552,
+          1695744,
+          1703936
+        ],
+        "body": 439877632,
+        "lm_head_critical": 995328,
+        "total": 440872960
+      },
+      "macro_cycles": {
+        "assumptions": {
+          "sa": "K+M+N-2 per continuous GEMM call",
+          "vector": "512 BF16 elements/cycle, II=1, two-cycle latency",
+          "sfu": "512 elements/cycle, II=1, five-cycle latency",
+          "online_softmax_serialized_cycles_per_q_head_kv_tile": 245,
+          "ffn_silu_serialized_cycles_per_macroblock": 6816,
+          "not_included": "GDN triangular solve and GDN vector/SFU; all DRAM/NoC/SRAM backpressure"
+        },
+        "gdn_per_macroblock": 1877790,
+        "gqa_by_macroblock": [
+          1757024,
+          1781328,
+          1805632,
+          1829936,
+          1854240,
+          1878544,
+          1902848,
+          1927152
+        ],
+        "body": 478429312,
+        "lm_head_critical": 1027890,
+        "total": 479457202
+      },
+      "ttft_ideal_s": 0.88174592,
+      "ttft_macro_s": 0.958914404,
+      "mac_count": 57612238323712,
+      "ideal_aggregate_mac_utilization_including_lm_head": 0.9969912783945742,
+      "dram_bytes": {
+        "weight_read": 443801403392,
+        "activation_initial_read": 33554432,
+        "activation_checkpoint_read": 910163968,
+        "activation_checkpoint_write": 910163968,
+        "gdn_final_state_write": 402653184,
+        "gqa_kv_write": 134217728,
+        "gdn_conv_history_write": 4718592,
+        "total": 446196875264
+      },
+      "energy_j": {
+        "mac_estimated": 12.67469243121664,
+        "dram_estimated": 2.35591950139392,
+        "p_sram_leakage_sensitivity": 2.527374430175232,
+        "p_sram_leakage_macro_sensitivity": 2.7485647400515583,
+        "partial_total": 17.55798636278579,
+        "partial_total_macro": 17.779176672662118,
+        "scope": "MAC+DRAM+P-SRAM leakage; excludes SRAM/NoC dynamic, vector/SFU and other leakage"
+      }
+    },
+    {
+      "schema": "tvsim.qwen35_prefill_macro_event.v2",
+      "model_scope": "P17-P20 logical streaming audit with ideal and Tier-1 macro timing",
+      "config": {
+        "p_cores": 8,
+        "d_cores_gated": 8,
+        "batch": 8,
+        "input_tokens": 1024,
+        "sa_shape": [
+          128,
+          128
+        ],
+        "frequency_mhz": 500,
+        "sp_mib_per_p_core": 5,
+        "ffn_mode": "full_h",
+        "mac_pj": 0.22,
+        "dram_pj_per_byte": 5.28
+      },
+      "sram": {
+        "required_logical_kib_per_core": 3776,
+        "capacity_kib_per_core": 5120,
+        "logical_headroom_kib_per_core": 1344,
+        "stage_kib": {
+          "gdn": 3776,
+          "gqa": 3330,
+          "ffn": 2240
+        },
+        "retained_next_layer_x_macroblocks_per_core": 3,
+        "checkpoint_macroblocks_per_core_per_transition": 5,
+        "p_side_total_mib": 40,
+        "leakage_w_sensitivity": 3.5829120000000003
+      },
+      "cycles": {
+        "gdn_per_macroblock": 1732608,
+        "gqa_by_macroblock": [
+          1646592,
+          1654784,
+          1662976,
+          1671168,
+          1679360,
+          1687552,
+          1695744,
+          1703936
+        ],
+        "body": 439877632,
+        "lm_head_critical": 995328,
+        "total": 440872960
+      },
+      "macro_cycles": {
+        "assumptions": {
+          "sa": "K+M+N-2 per continuous GEMM call",
+          "vector": "512 BF16 elements/cycle, II=1, two-cycle latency",
+          "sfu": "512 elements/cycle, II=1, five-cycle latency",
+          "online_softmax_serialized_cycles_per_q_head_kv_tile": 245,
+          "ffn_silu_serialized_cycles_per_macroblock": 6816,
+          "not_included": "GDN triangular solve and GDN vector/SFU; all DRAM/NoC/SRAM backpressure"
+        },
+        "gdn_per_macroblock": 1877790,
+        "gqa_by_macroblock": [
+          1757024,
+          1781328,
+          1805632,
+          1829936,
+          1854240,
+          1878544,
+          1902848,
+          1927152
+        ],
+        "body": 478429312,
+        "lm_head_critical": 1027890,
+        "total": 479457202
+      },
+      "ttft_ideal_s": 0.88174592,
+      "ttft_macro_s": 0.958914404,
+      "mac_count": 57612238323712,
+      "ideal_aggregate_mac_utilization_including_lm_head": 0.9969912783945742,
+      "dram_bytes": {
+        "weight_read": 443801403392,
+        "activation_initial_read": 33554432,
+        "activation_checkpoint_read": 650117120,
+        "activation_checkpoint_write": 650117120,
+        "gdn_final_state_write": 402653184,
+        "gqa_kv_write": 134217728,
+        "gdn_conv_history_write": 4718592,
+        "total": 445676781568
+      },
+      "energy_j": {
+        "mac_estimated": 12.67469243121664,
+        "dram_estimated": 2.35317340667904,
+        "p_sram_leakage_sensitivity": 3.15921803771904,
+        "p_sram_leakage_macro_sensitivity": 3.4357059250644486,
+        "partial_total": 18.18708387561472,
+        "partial_total_macro": 18.46357176296013,
+        "scope": "MAC+DRAM+P-SRAM leakage; excludes SRAM/NoC dynamic, vector/SFU and other leakage"
+      }
+    },
+    {
+      "schema": "tvsim.qwen35_prefill_macro_event.v2",
+      "model_scope": "P17-P20 logical streaming audit with ideal and Tier-1 macro timing",
+      "config": {
+        "p_cores": 8,
+        "d_cores_gated": 8,
+        "batch": 8,
+        "input_tokens": 1024,
+        "sa_shape": [
+          128,
+          128
+        ],
+        "frequency_mhz": 500,
+        "sp_mib_per_p_core": 6,
+        "ffn_mode": "full_h",
+        "mac_pj": 0.22,
+        "dram_pj_per_byte": 5.28
+      },
+      "sram": {
+        "required_logical_kib_per_core": 3776,
+        "capacity_kib_per_core": 6144,
+        "logical_headroom_kib_per_core": 2368,
+        "stage_kib": {
+          "gdn": 3776,
+          "gqa": 3330,
+          "ffn": 2240
+        },
+        "retained_next_layer_x_macroblocks_per_core": 5,
+        "checkpoint_macroblocks_per_core_per_transition": 3,
+        "p_side_total_mib": 48,
+        "leakage_w_sensitivity": 4.2994943999999995
+      },
+      "cycles": {
+        "gdn_per_macroblock": 1732608,
+        "gqa_by_macroblock": [
+          1646592,
+          1654784,
+          1662976,
+          1671168,
+          1679360,
+          1687552,
+          1695744,
+          1703936
+        ],
+        "body": 439877632,
+        "lm_head_critical": 995328,
+        "total": 440872960
+      },
+      "macro_cycles": {
+        "assumptions": {
+          "sa": "K+M+N-2 per continuous GEMM call",
+          "vector": "512 BF16 elements/cycle, II=1, two-cycle latency",
+          "sfu": "512 elements/cycle, II=1, five-cycle latency",
+          "online_softmax_serialized_cycles_per_q_head_kv_tile": 245,
+          "ffn_silu_serialized_cycles_per_macroblock": 6816,
+          "not_included": "GDN triangular solve and GDN vector/SFU; all DRAM/NoC/SRAM backpressure"
+        },
+        "gdn_per_macroblock": 1877790,
+        "gqa_by_macroblock": [
+          1757024,
+          1781328,
+          1805632,
+          1829936,
+          1854240,
+          1878544,
+          1902848,
+          1927152
+        ],
+        "body": 478429312,
+        "lm_head_critical": 1027890,
+        "total": 479457202
+      },
+      "ttft_ideal_s": 0.88174592,
+      "ttft_macro_s": 0.958914404,
+      "mac_count": 57612238323712,
+      "ideal_aggregate_mac_utilization_including_lm_head": 0.9969912783945742,
+      "dram_bytes": {
+        "weight_read": 443801403392,
+        "activation_initial_read": 33554432,
+        "activation_checkpoint_read": 390070272,
+        "activation_checkpoint_write": 390070272,
+        "gdn_final_state_write": 402653184,
+        "gqa_kv_write": 134217728,
+        "gdn_conv_history_write": 4718592,
+        "total": 445156687872
+      },
+      "energy_j": {
+        "mac_estimated": 12.67469243121664,
+        "dram_estimated": 2.35042731196416,
+        "p_sram_leakage_sensitivity": 3.791061645262847,
+        "p_sram_leakage_macro_sensitivity": 4.122847110077338,
+        "partial_total": 18.816181388443646,
+        "partial_total_macro": 19.147966853258136,
+        "scope": "MAC+DRAM+P-SRAM leakage; excludes SRAM/NoC dynamic, vector/SFU and other leakage"
+      }
+    },
+    {
+      "schema": "tvsim.qwen35_prefill_macro_event.v2",
+      "model_scope": "P17-P20 logical streaming audit with ideal and Tier-1 macro timing",
+      "config": {
+        "p_cores": 8,
+        "d_cores_gated": 8,
+        "batch": 8,
+        "input_tokens": 1024,
+        "sa_shape": [
+          128,
+          128
+        ],
+        "frequency_mhz": 500,
+        "sp_mib_per_p_core": 8,
+        "ffn_mode": "full_h",
+        "mac_pj": 0.22,
+        "dram_pj_per_byte": 5.28
+      },
+      "sram": {
+        "required_logical_kib_per_core": 3776,
+        "capacity_kib_per_core": 8192,
+        "logical_headroom_kib_per_core": 4416,
+        "stage_kib": {
+          "gdn": 3776,
+          "gqa": 3330,
+          "ffn": 2240
+        },
+        "retained_next_layer_x_macroblocks_per_core": 8,
+        "checkpoint_macroblocks_per_core_per_transition": 0,
+        "p_side_total_mib": 64,
+        "leakage_w_sensitivity": 5.7326592
+      },
+      "cycles": {
+        "gdn_per_macroblock": 1732608,
+        "gqa_by_macroblock": [
+          1646592,
+          1654784,
+          1662976,
+          1671168,
+          1679360,
+          1687552,
+          1695744,
+          1703936
+        ],
+        "body": 439877632,
+        "lm_head_critical": 995328,
+        "total": 440872960
+      },
+      "macro_cycles": {
+        "assumptions": {
+          "sa": "K+M+N-2 per continuous GEMM call",
+          "vector": "512 BF16 elements/cycle, II=1, two-cycle latency",
+          "sfu": "512 elements/cycle, II=1, five-cycle latency",
+          "online_softmax_serialized_cycles_per_q_head_kv_tile": 245,
+          "ffn_silu_serialized_cycles_per_macroblock": 6816,
+          "not_included": "GDN triangular solve and GDN vector/SFU; all DRAM/NoC/SRAM backpressure"
+        },
+        "gdn_per_macroblock": 1877790,
+        "gqa_by_macroblock": [
+          1757024,
+          1781328,
+          1805632,
+          1829936,
+          1854240,
+          1878544,
+          1902848,
+          1927152
+        ],
+        "body": 478429312,
+        "lm_head_critical": 1027890,
+        "total": 479457202
+      },
+      "ttft_ideal_s": 0.88174592,
+      "ttft_macro_s": 0.958914404,
+      "mac_count": 57612238323712,
+      "ideal_aggregate_mac_utilization_including_lm_head": 0.9969912783945742,
+      "dram_bytes": {
+        "weight_read": 443801403392,
+        "activation_initial_read": 33554432,
+        "activation_checkpoint_read": 0,
+        "activation_checkpoint_write": 0,
+        "gdn_final_state_write": 402653184,
+        "gqa_kv_write": 134217728,
+        "gdn_conv_history_write": 4718592,
+        "total": 444376547328
+      },
+      "energy_j": {
+        "mac_estimated": 12.67469243121664,
+        "dram_estimated": 2.34630816989184,
+        "p_sram_leakage_sensitivity": 5.054748860350464,
+        "p_sram_leakage_macro_sensitivity": 5.4971294801031165,
+        "partial_total": 20.075749461458944,
+        "partial_total_macro": 20.518130081211595,
+        "scope": "MAC+DRAM+P-SRAM leakage; excludes SRAM/NoC dynamic, vector/SFU and other leakage"
+      }
+    }
+  ],
+  "comparisons_vs_sp4": [
+    {
+      "sp_mib": 4,
+      "dram_bytes_saved_vs_sp4": 0,
+      "dram_energy_saved_j_vs_sp4": 0.0,
+      "leakage_energy_delta_j_vs_sp4": 0.0,
+      "partial_energy_delta_j_vs_sp4": 0.0,
+      "leakage_energy_macro_delta_j_vs_sp4": 0.0,
+      "partial_energy_macro_delta_j_vs_sp4": 0.0
+    },
+    {
+      "sp_mib": 5,
+      "dram_bytes_saved_vs_sp4": 520093696,
+      "dram_energy_saved_j_vs_sp4": 0.002746094714879632,
+      "leakage_energy_delta_j_vs_sp4": 0.6318436075438081,
+      "partial_energy_delta_j_vs_sp4": 0.6290975128289311,
+      "leakage_energy_macro_delta_j_vs_sp4": 0.6871411850128903,
+      "partial_energy_macro_delta_j_vs_sp4": 0.6843950902980112
+    },
+    {
+      "sp_mib": 6,
+      "dram_bytes_saved_vs_sp4": 1040187392,
+      "dram_energy_saved_j_vs_sp4": 0.0054921894297597085,
+      "leakage_energy_delta_j_vs_sp4": 1.2636872150876153,
+      "partial_energy_delta_j_vs_sp4": 1.2581950256578551,
+      "leakage_energy_macro_delta_j_vs_sp4": 1.3742823700257794,
+      "partial_energy_macro_delta_j_vs_sp4": 1.3687901805960188
+    },
+    {
+      "sp_mib": 8,
+      "dram_bytes_saved_vs_sp4": 1820327936,
+      "dram_energy_saved_j_vs_sp4": 0.0096113315020796,
+      "leakage_energy_delta_j_vs_sp4": 2.527374430175232,
+      "partial_energy_delta_j_vs_sp4": 2.5177630986731536,
+      "leakage_energy_macro_delta_j_vs_sp4": 2.7485647400515583,
+      "partial_energy_macro_delta_j_vs_sp4": 2.7389534085494773
+    }
+  ],
+  "ffn_capacity_ablation": {
+    "stream_downacc": {
+      "sram": {
+        "required_logical_kib_per_core": 3776,
+        "capacity_kib_per_core": 4096,
+        "logical_headroom_kib_per_core": 320,
+        "stage_kib": {
+          "gdn": 3776,
+          "gqa": 3330,
+          "ffn": 1744
+        },
+        "retained_next_layer_x_macroblocks_per_core": 1,
+        "checkpoint_macroblocks_per_core_per_transition": 7,
+        "p_side_total_mib": 32,
+        "leakage_w_sensitivity": 2.8663296
+      },
+      "ttft_macro_s": 1.354260324
+    },
+    "full_h": {
+      "sram": {
+        "required_logical_kib_per_core": 3776,
+        "capacity_kib_per_core": 4096,
+        "logical_headroom_kib_per_core": 320,
+        "stage_kib": {
+          "gdn": 3776,
+          "gqa": 3330,
+          "ffn": 2240
+        },
+        "retained_next_layer_x_macroblocks_per_core": 1,
+        "checkpoint_macroblocks_per_core_per_transition": 7,
+        "p_side_total_mib": 32,
+        "leakage_w_sensitivity": 2.8663296
+      },
+      "ttft_macro_s": 0.958914404
+    }
+  },
+  "limitations": [
+    "Tier-1 SA fill/drain is a K+M+N-2 wavefront proxy",
+    "Online softmax and FFN SiLU are serialized with SA; GDN vector/SFU is not timed",
+    "GDN triangular solves, DRAM efficiency and NoC/SRAM backpressure are not timed",
+    "Partial energy excludes SRAM/NoC dynamic and vector/SFU energy",
+    "Checkpoint reuse is a deterministic capacity policy, not a learned scheduler result"
+  ]
+}

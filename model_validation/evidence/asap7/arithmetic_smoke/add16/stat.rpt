@@ -1,0 +1,41 @@
+
+11. Printing statistics.
+
+=== add16 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      109        - wire bits
+        3        - public wires
+       49        - public wire bits
+        3        - ports
+       49        - port bits
+       77    7.377 cells
+        2    0.175   A2O1A1Ixp33_ASAP7_75t_R
+        2    0.262   A2O1A1O1Ixp25_ASAP7_75t_R
+        6    0.525   AND2x2_ASAP7_75t_R
+        2    0.146   AOI21xp33_ASAP7_75t_R
+        1    0.102   AOI311xp33_ASAP7_75t_R
+        1    0.087   AOI31xp33_ASAP7_75t_R
+        1     0.19   AOI31xp67_ASAP7_75t_R
+        2    0.087   INVxp33_ASAP7_75t_R
+        1    0.102   MAJIxp5_ASAP7_75t_R
+       13    0.758   NAND2xp33_ASAP7_75t_R
+       12      0.7   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+        1    0.102   OA21x2_ASAP7_75t_R
+        1    0.073   OAI21xp33_ASAP7_75t_R
+        2    0.204   OAI311xp33_ASAP7_75t_R
+        1    0.087   OAI31xp33_ASAP7_75t_R
+        4     0.35   OR2x2_ASAP7_75t_R
+        1    0.175   XNOR2x1_ASAP7_75t_R
+        1     0.16   XNOR2x2_ASAP7_75t_R
+       14    1.837   XNOR2xp5_ASAP7_75t_R
+        2     0.35   XOR2x1_ASAP7_75t_R
+        6    0.787   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\add16': 7.377480
+     of which used for sequential elements: 0.000000 (0.00%)
+

@@ -1,0 +1,68 @@
+# Timeloop architecture for the TVSim x Timeloop GEMM cross-check.
+#
+# Models ONE core of the JSA modeled-ASIC design point: a 64x64
+# output-stationary INT8 PE array at 1 GHz (cycle = 1e-9 s, matching TVSim's
+# cycle_ps = 1000). Correspondence to TVSim / modeled_asic_3d.json:
+#
+#   MainMemory   ~ off-chip space (LPDDR5 / HB-WMEM); only compulsory
+#                  traffic here because GlobalBuffer holds all operands.
+#   GlobalBuffer ~ TVSim shared global SRAM pool (modeled_asic: 38 MiB).
+#                  Depth is set to 96 MiB instead: the cross-check requires
+#                  full operand residency so that access counts isolate the
+#                  compute/dataflow structure rather than capacity misses
+#                  (TVSim's tile-envelope counts assume residency too).
+#   PE (64x64)   ~ TVSim PE array (pe_array_rows/cols = 64).
+#   RegisterFile ~ per-PE psum register (output-stationary accumulation).
+#                  A/B bypass it, so operand element reads are charged to
+#                  GlobalBuffer with multicast, matching the TVSim envelope
+#                  rule "each operand element read once per output tile".
+#   MACC         ~ one INT8 MAC per PE (tvsim_core datawidth 8).
+#
+# Bandwidths are sized so the model is compute(trip-count)-bound, matching
+# TVSim's single-core contention-free envelope: 64 A + 64 B words per cycle
+# feed the mesh with row/column multicast.
+architecture:
+  version: 0.4
+  nodes:
+  - !Container
+    name: System
+    attributes:
+      global_cycle_seconds: 1e-9
+
+  - !Component
+    name: MainMemory
+    class: DRAM
+    attributes:
+      width: 64
+      datawidth: 8
+
+  - !Container
+    name: Chip
+
+  - !Component
+    name: GlobalBuffer
+    class: SRAM
+    attributes:
+      depth: 100663296
+      width: 2048
+      datawidth: 8
+      read_bandwidth: 256
+      write_bandwidth: 256
+
+  - !Container
+    name: PE
+    spatial: {meshX: 64, meshY: 64}
+
+  - !Component
+    name: RegisterFile
+    class: regfile
+    attributes:
+      depth: 4
+      width: 8
+      datawidth: 8
+
+  - !Component
+    name: MACC
+    class: intmac
+    attributes:
+      datawidth: 8

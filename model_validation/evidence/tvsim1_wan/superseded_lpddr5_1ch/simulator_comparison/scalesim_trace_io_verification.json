@@ -1,0 +1,11 @@
+{
+  "check": "scalesim_trace_matrix_rows_equal_csv_lines",
+  "gemm": {
+    "m": 96,
+    "n": 128,
+    "k": 160
+  },
+  "matrix_trace_rows": 30188,
+  "csv_trace_rows": 30188,
+  "match": true
+}

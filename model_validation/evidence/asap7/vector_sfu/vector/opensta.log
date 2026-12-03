@@ -1,0 +1,16 @@
+OpenSTA 3.1.0 f8e13cbf12 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 866113, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 866146, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 866179, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 866212, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 866245, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 866278, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 866311, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 867707, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 867740, timing group from output port.
+Warning 1212: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/vector/asap7_R_TT_nldm.lib line 867773, timing group from output port.

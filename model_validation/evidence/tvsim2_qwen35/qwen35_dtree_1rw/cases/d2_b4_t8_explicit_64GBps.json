@@ -1,0 +1,109 @@
+{
+  "configuration": "d2_b4_t8_explicit_64GBps",
+  "core_count": 2,
+  "batch": 4,
+  "history_tokens": 1024,
+  "trees_per_core": 8,
+  "activation_model": "explicit",
+  "cycles": 71954745,
+  "time_s": 0.14390949,
+  "dynamic_energy_j": 0.1224086232767713,
+  "sram_leakage_energy_j": 0.037059830901882,
+  "dtree_leakage_energy_j": 1.248777930576747e-05,
+  "energy_j": 0.15948094195795906,
+  "energy_per_batch_j": 0.039870235489489765,
+  "edp_j_s": 0.02295082102188949,
+  "edp_per_batch_j_s": 0.0057377052554723725,
+  "p8_idle_sram_leakage_energy_j": 0.431827594856712,
+  "energy_with_p8_idle_sram_leakage_j": 0.5913085368146711,
+  "energy_per_batch_with_p8_idle_sram_leakage_j": 0.14782713420366778,
+  "edp_per_batch_with_p8_idle_sram_leakage_j_s": 0.021273727491411386,
+  "average_modeled_power_w": 1.1082030931939169,
+  "p44_energy_j": 0.22558889802983528,
+  "p44_sram_leakage_energy_j": 0.10318027475306399,
+  "energy_delta_vs_p44_j": -0.06610795607187622,
+  "sram_organization": {
+    "scope": "one GDN layer plus one GQA layer working set; persistent state/KV remain in DRAM between layers",
+    "bank_contract": "64 KiB, 1024-bit, 1RW calibrated CACTI7 proxy",
+    "batch": 4,
+    "core_count": 2,
+    "per_core": [
+      {
+        "core": 0,
+        "gdn_heads": 16,
+        "gdn_state_kib": 1024,
+        "conv_history_kib": 24,
+        "kv_groups": 2,
+        "kv_buffer_kib": 260,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 1344,
+        "private_banks": 21,
+        "private_capacity_kib": 1344,
+        "private_fragmentation_kib": 0
+      },
+      {
+        "core": 1,
+        "gdn_heads": 16,
+        "gdn_state_kib": 1024,
+        "conv_history_kib": 0,
+        "kv_groups": 2,
+        "kv_buffer_kib": 260,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 1320,
+        "private_banks": 21,
+        "private_capacity_kib": 1344,
+        "private_fragmentation_kib": 24
+      }
+    ],
+    "private_required_kib": 2664,
+    "private_banks": 42,
+    "shared_activation_required_kib": 80,
+    "shared_activation_capacity_kib": 256,
+    "shared_activation_banks": 4,
+    "shared_activation_raw_read_bytes_per_cycle": 512,
+    "shared_activation_read_bytes_per_cycle": 256,
+    "shared_activation_bandwidth_note": "raw striped read capability is 512 B/cycle; only 256 B/cycle is exposed to the P44 activation path, reserving write/margin",
+    "total_banks": 46,
+    "total_capacity_kib": 2944,
+    "lifetime": "state/KV buffers are reused across batches; full-width activation is shared rather than replicated per D core",
+    "limitation": "capacity/bank-striping proxy; per-bank write scheduling, address mapping and NoC topology are not closed"
+  },
+  "area": {
+    "scope": "D-side audited area only; excludes P cores, NoC, DMA, PHY, controller and P&R overhead",
+    "core_count": 2,
+    "trees_per_core": 8,
+    "total_trees": 16,
+    "sram_banks": 46,
+    "breakdown_mm2": {
+      "sram": 1.0118482361166898,
+      "dtree": 0.13885548767999997,
+      "vector": 0.12345717059999999,
+      "sfu": 0.10628610047999999,
+      "regfile": 0.002
+    },
+    "total_mm2": 1.3824469948766898
+  },
+  "conservation": {
+    "cycles_unchanged": false,
+    "dynamic_energy_unchanged_j": 0.1224086232767713,
+    "dram_total_bytes": 8411234304,
+    "noc_leaf_bytes": 8659419136,
+    "total_padded_macs": 32162185216
+  },
+  "accounting": "P44 dynamic action energy + new SRAM static leakage + ASAP7 D-tree static leakage; no OpenSTA dynamic power added",
+  "comparison_vs_1r1w_p45": {
+    "reference_configuration": "d2_b4_t8_explicit_64GBps",
+    "cycle_ratio": 1.046293964350702,
+    "cycle_change_percent": 4.62939643507021,
+    "active_edp_ratio": 1.057167111214317,
+    "with_p8_idle_edp_ratio": 1.0843393394757226,
+    "area_mm2_unchanged": 1.3824469948766898
+  },
+  "port_alignment": {
+    "event_local_banks": "1rw",
+    "physical_sram_bank": "64kib_1024b_1RW",
+    "closed": true
+  }
+}

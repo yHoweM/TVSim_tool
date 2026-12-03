@@ -1,0 +1,20 @@
+{
+  "schema": "tvsim.tvsim2_candidate_summary.v2",
+  "title": "TVSim2.0: A Thermal-Aware Vertical Simulation Framework for Design Space Exploration of Memory-Stacked Edge Accelerators",
+  "scope": "current audited model and scanned candidates only; no silicon or signoff claim",
+  "area_boundary": {
+    "candidate_figures": "P63 P+D content only; P65/P66 are reported separately",
+    "dram_gbit_per_die": 32,
+    "target_stack_outline_mm2": [
+      80,
+      160
+    ],
+    "full_logic_die_status": "not closed; the mismatched legacy 82.232-mm2 sum is excluded"
+  },
+  "sources": {
+    "p63": "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/tvsim2_qwen35/qwen35_sa_count_dse/qwen35_sa_count_dse_v1.json",
+    "p64": "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/tvsim2_qwen35/qwen35_weight_bank_dse/qwen35_weight_bank_dse_v1.json",
+    "p65": "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/tvsim2_qwen35/qwen35_sram_capacity_dse/qwen35_sram_capacity_dse_v1.json",
+    "p66": "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/tvsim2_qwen35/qwen35_dcore_extended_dse/qwen35_dcore_extended_dse_v1.json"
+  }
+}

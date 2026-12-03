@@ -1,0 +1,342 @@
+BEGIN Configuration File: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/hybrid3d/qwen35_candidate_noc_compare/artifacts/p4_sa1_d12t16_fixed_prefill/paced_prefix.cfg
+topology = anynet;
+routing_function = min;
+network_file = /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/hybrid3d/qwen35_candidate_noc_compare/artifacts/p4_sa1_d12t16_fixed_prefill/anynet.net;
+traffic = trace;
+injection_process = trace;
+trace_file = /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/hybrid3d/qwen35_candidate_noc_compare/artifacts/p4_sa1_d12t16_fixed_prefill/paced_prefix.trace;
+injection_rate = 1.0;
+use_read_write = 0;
+packet_size = 1;
+channel_width = 2048;
+num_vcs = 4;
+vc_buf_size = 8;
+wait_for_tail_credit = 1;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 1;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+input_speedup = 2;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 1;
+sample_period = 12608;
+max_samples = 1;
+latency_thres = -1.0;
+include_queuing = 1;
+trace_completion_out = /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/hybrid3d/qwen35_candidate_noc_compare/artifacts/p4_sa1_d12t16_fixed_prefill/paced_prefix_completions.csv;
+
+END Configuration File: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/hybrid3d/qwen35_candidate_noc_compare/artifacts/p4_sa1_d12t16_fixed_prefill/paced_prefix.cfg
+========================Network File Parsed=================
+******************node listing**********************
+Node 0	Router 0
+Node 1	Router 1
+Node 2	Router 2
+Node 3	Router 3
+Node 4	Router 4
+Node 5	Router 5
+Node 6	Router 6
+Node 7	Router 7
+Node 8	Router 8
+Node 9	Router 9
+Node 10	Router 10
+Node 11	Router 11
+Node 12	Router 12
+Node 13	Router 13
+Node 14	Router 14
+Node 15	Router 15
+Node 16	Router 16
+Node 17	Router 17
+
+****************router to node listing*************
+Router 0
+	 Node 0 lat 1
+Router 1
+	 Node 1 lat 1
+Router 2
+	 Node 2 lat 1
+Router 3
+	 Node 3 lat 1
+Router 4
+	 Node 4 lat 1
+Router 5
+	 Node 5 lat 1
+Router 6
+	 Node 6 lat 1
+Router 7
+	 Node 7 lat 1
+Router 8
+	 Node 8 lat 1
+Router 9
+	 Node 9 lat 1
+Router 10
+	 Node 10 lat 1
+Router 11
+	 Node 11 lat 1
+Router 12
+	 Node 12 lat 1
+Router 13
+	 Node 13 lat 1
+Router 14
+	 Node 14 lat 1
+Router 15
+	 Node 15 lat 1
+Router 16
+	 Node 16 lat 1
+Router 17
+	 Node 17 lat 1
+
+*****************router to router listing************
+Router 0
+	 Router 1 lat 1
+	 Router 5 lat 1
+Router 1
+	 Router 0 lat 1
+	 Router 2 lat 1
+	 Router 6 lat 1
+Router 2
+	 Router 1 lat 1
+	 Router 3 lat 1
+	 Router 7 lat 1
+Router 3
+	 Router 2 lat 1
+	 Router 4 lat 1
+	 Router 8 lat 1
+Router 4
+	 Router 3 lat 1
+	 Router 9 lat 1
+Router 5
+	 Router 0 lat 1
+	 Router 6 lat 1
+	 Router 10 lat 1
+Router 6
+	 Router 1 lat 1
+	 Router 5 lat 1
+	 Router 7 lat 1
+	 Router 11 lat 1
+Router 7
+	 Router 2 lat 1
+	 Router 6 lat 1
+	 Router 8 lat 1
+	 Router 12 lat 1
+Router 8
+	 Router 3 lat 1
+	 Router 7 lat 1
+	 Router 9 lat 1
+	 Router 13 lat 1
+Router 9
+	 Router 4 lat 1
+	 Router 8 lat 1
+	 Router 14 lat 1
+Router 10
+	 Router 5 lat 1
+	 Router 11 lat 1
+	 Router 15 lat 1
+Router 11
+	 Router 6 lat 1
+	 Router 10 lat 1
+	 Router 12 lat 1
+	 Router 16 lat 1
+Router 12
+	 Router 7 lat 1
+	 Router 11 lat 1
+	 Router 13 lat 1
+	 Router 17 lat 1
+Router 13
+	 Router 8 lat 1
+	 Router 12 lat 1
+	 Router 14 lat 1
+Router 14
+	 Router 9 lat 1
+	 Router 13 lat 1
+Router 15
+	 Router 10 lat 1
+	 Router 16 lat 1
+Router 16
+	 Router 11 lat 1
+	 Router 15 lat 1
+	 Router 17 lat 1
+Router 17
+	 Router 12 lat 1
+	 Router 16 lat 1
+==========================Node to Router =====================
+router 0 radix 3
+	 connected to node 0 at outport 0 lat 1
+router 1 radix 4
+	 connected to node 1 at outport 0 lat 1
+router 2 radix 4
+	 connected to node 2 at outport 0 lat 1
+router 3 radix 4
+	 connected to node 3 at outport 0 lat 1
+router 4 radix 3
+	 connected to node 4 at outport 0 lat 1
+router 5 radix 4
+	 connected to node 5 at outport 0 lat 1
+router 6 radix 5
+	 connected to node 6 at outport 0 lat 1
+router 7 radix 5
+	 connected to node 7 at outport 0 lat 1
+router 8 radix 5
+	 connected to node 8 at outport 0 lat 1
+router 9 radix 4
+	 connected to node 9 at outport 0 lat 1
+router 10 radix 4
+	 connected to node 10 at outport 0 lat 1
+router 11 radix 5
+	 connected to node 11 at outport 0 lat 1
+router 12 radix 5
+	 connected to node 12 at outport 0 lat 1
+router 13 radix 4
+	 connected to node 13 at outport 0 lat 1
+router 14 radix 3
+	 connected to node 14 at outport 0 lat 1
+router 15 radix 3
+	 connected to node 15 at outport 0 lat 1
+router 16 radix 4
+	 connected to node 16 at outport 0 lat 1
+router 17 radix 3
+	 connected to node 17 at outport 0 lat 1
+==========================Router to Router =====================
+router 0
+	 connected to router 1 using link 0 at outport 1 lat 1
+	 connected to router 5 using link 1 at outport 2 lat 1
+router 1
+	 connected to router 0 using link 2 at outport 1 lat 1
+	 connected to router 2 using link 3 at outport 2 lat 1
+	 connected to router 6 using link 4 at outport 3 lat 1
+router 2
+	 connected to router 1 using link 5 at outport 1 lat 1
+	 connected to router 3 using link 6 at outport 2 lat 1
+	 connected to router 7 using link 7 at outport 3 lat 1
+router 3
+	 connected to router 2 using link 8 at outport 1 lat 1
+	 connected to router 4 using link 9 at outport 2 lat 1
+	 connected to router 8 using link 10 at outport 3 lat 1
+router 4
+	 connected to router 3 using link 11 at outport 1 lat 1
+	 connected to router 9 using link 12 at outport 2 lat 1
+router 5
+	 connected to router 0 using link 13 at outport 1 lat 1
+	 connected to router 6 using link 14 at outport 2 lat 1
+	 connected to router 10 using link 15 at outport 3 lat 1
+router 6
+	 connected to router 1 using link 16 at outport 1 lat 1
+	 connected to router 5 using link 17 at outport 2 lat 1
+	 connected to router 7 using link 18 at outport 3 lat 1
+	 connected to router 11 using link 19 at outport 4 lat 1
+router 7
+	 connected to router 2 using link 20 at outport 1 lat 1
+	 connected to router 6 using link 21 at outport 2 lat 1
+	 connected to router 8 using link 22 at outport 3 lat 1
+	 connected to router 12 using link 23 at outport 4 lat 1
+router 8
+	 connected to router 3 using link 24 at outport 1 lat 1
+	 connected to router 7 using link 25 at outport 2 lat 1
+	 connected to router 9 using link 26 at outport 3 lat 1
+	 connected to router 13 using link 27 at outport 4 lat 1
+router 9
+	 connected to router 4 using link 28 at outport 1 lat 1
+	 connected to router 8 using link 29 at outport 2 lat 1
+	 connected to router 14 using link 30 at outport 3 lat 1
+router 10
+	 connected to router 5 using link 31 at outport 1 lat 1
+	 connected to router 11 using link 32 at outport 2 lat 1
+	 connected to router 15 using link 33 at outport 3 lat 1
+router 11
+	 connected to router 6 using link 34 at outport 1 lat 1
+	 connected to router 10 using link 35 at outport 2 lat 1
+	 connected to router 12 using link 36 at outport 3 lat 1
+	 connected to router 16 using link 37 at outport 4 lat 1
+router 12
+	 connected to router 7 using link 38 at outport 1 lat 1
+	 connected to router 11 using link 39 at outport 2 lat 1
+	 connected to router 13 using link 40 at outport 3 lat 1
+	 connected to router 17 using link 41 at outport 4 lat 1
+router 13
+	 connected to router 8 using link 42 at outport 1 lat 1
+	 connected to router 12 using link 43 at outport 2 lat 1
+	 connected to router 14 using link 44 at outport 3 lat 1
+router 14
+	 connected to router 9 using link 45 at outport 1 lat 1
+	 connected to router 13 using link 46 at outport 2 lat 1
+router 15
+	 connected to router 10 using link 47 at outport 1 lat 1
+	 connected to router 16 using link 48 at outport 2 lat 1
+router 16
+	 connected to router 11 using link 49 at outport 1 lat 1
+	 connected to router 15 using link 50 at outport 2 lat 1
+	 connected to router 17 using link 51 at outport 3 lat 1
+router 17
+	 connected to router 12 using link 52 at outport 1 lat 1
+	 connected to router 16 using link 53 at outport 2 lat 1
+========================== Routing table  =====================
+Class 0:
+Packet latency average = 498.417
+	minimum = 24
+	maximum = 991
+Network latency average = 22.8616
+	minimum = 16
+	maximum = 37
+Slowest packet = 22
+Flit latency average = 22.8616
+	minimum = 16
+	maximum = 37
+Slowest flit = 22
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0170615
+	minimum = 0 (at node 0)
+	maximum = 0.305838 (at node 17)
+Accepted packet rate average = 0.0170615
+	minimum = 0 (at node 0)
+	maximum = 0.0609137 (at node 5)
+Injected flit rate average = 0.0170615
+	minimum = 0 (at node 0)
+	maximum = 0.305838 (at node 17)
+Accepted flit rate average= 0.0170615
+	minimum = 0 (at node 0)
+	maximum = 0.0609137 (at node 5)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 0 (0 measured)
+latency change    = 1
+throughput change = 1
+Warmed up ...Time used is 12608 cycles
+Draining all recorded packets ...
+Draining remaining packets ...
+Time taken is 12609 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 498.417 (1 samples)
+	minimum = 24 (1 samples)
+	maximum = 991 (1 samples)
+Network latency average = 22.8616 (1 samples)
+	minimum = 16 (1 samples)
+	maximum = 37 (1 samples)
+Flit latency average = 22.8616 (1 samples)
+	minimum = 16 (1 samples)
+	maximum = 37 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = 0.0170615 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0.305838 (1 samples)
+Accepted packet rate average = 0.0170615 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0.0609137 (1 samples)
+Injected flit rate average = 0.0170615 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0.305838 (1 samples)
+Accepted flit rate average = 0.0170615 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0.0609137 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 4.21901 (1 samples)
+Total run time 0.036664

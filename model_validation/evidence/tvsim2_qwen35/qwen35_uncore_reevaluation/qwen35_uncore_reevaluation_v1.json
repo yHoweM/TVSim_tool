@@ -1,0 +1,224 @@
+{
+  "schema": "tvsim.qwen35_uncore_reevaluation.v1",
+  "scope": {
+    "objective": "throughput-first candidate review near the existing 30-mm2-class P+D content region",
+    "area": "low/nominal/high uncore scenarios; no restoration of the mismatched 82.232-mm2 fixed sum",
+    "thermal": "P4/D16 mixed Jetson-air HotSpot with independent 0\u201380 W uncore power sensitivity at 80 mm2",
+    "temperature_interpretation": "85 C is the derating/safety threshold, not a target to tune toward"
+  },
+  "input_sha256": {
+    "P67": "fc7f8259f56497bf4be7f8226f2e095aea6ea02b2222c0b9b6b15c7ae3b4418e",
+    "P76": "76a2fba97b440f5965a1f7a53b2cc09c5b00e639ec6c74430e851071e62db28e",
+    "P77": "3f173db5c654d2444b24fe731b9811c970b551aa6451a9f3965d4375168b5c97"
+  },
+  "legacy_audit": {
+    "withdrawn_sum_mm2": 82.232,
+    "components": {
+      "noc": 12.7,
+      "hb": 1.192,
+      "mc_128ch": 40.0,
+      "pcie": 8.34,
+      "dma_pr": 20.0
+    },
+    "current_mismatch": "legacy MC/HB used 128 channels and 8.192 TB/s while the current event model uses five channels and 64 GB/s",
+    "new_assumptions": "NoC scales by current endpoints; MC/PHY, optional PCIe and DMA/P&R remain scenario assumptions, not synthesized area"
+  },
+  "area_scenarios": [
+    {
+      "configuration": "p4_sa1_d12t16_fixed_prefill",
+      "tier": "low",
+      "noc_mm2": 14.2875,
+      "mc_hb_mm2": 2.7525,
+      "pcie_mm2": 0.0,
+      "dma_pr_mm2": 10.0,
+      "uncore_mm2": 27.04,
+      "pd_content_mm2": 34.64960270166712,
+      "logic_mm2": 61.68960270166712,
+      "stack_outline_mm2": 80.0,
+      "density_gb_per_mm2_per_dram_die": 0.4,
+      "within_80_160_outline": true,
+      "within_0_2_0_4_density": true
+    },
+    {
+      "configuration": "p4_sa1_d12t16_fixed_prefill",
+      "tier": "nominal",
+      "noc_mm2": 14.2875,
+      "mc_hb_mm2": 10.0,
+      "pcie_mm2": 0.0,
+      "dma_pr_mm2": 20.0,
+      "uncore_mm2": 44.2875,
+      "pd_content_mm2": 34.64960270166712,
+      "logic_mm2": 78.93710270166713,
+      "stack_outline_mm2": 80.0,
+      "density_gb_per_mm2_per_dram_die": 0.4,
+      "within_80_160_outline": true,
+      "within_0_2_0_4_density": true
+    },
+    {
+      "configuration": "p4_sa1_d12t16_fixed_prefill",
+      "tier": "high",
+      "noc_mm2": 14.2875,
+      "mc_hb_mm2": 41.19,
+      "pcie_mm2": 8.34,
+      "dma_pr_mm2": 40.0,
+      "uncore_mm2": 103.8175,
+      "pd_content_mm2": 34.64960270166712,
+      "logic_mm2": 138.4671027016671,
+      "stack_outline_mm2": 138.4671027016671,
+      "density_gb_per_mm2_per_dram_die": 0.2311018240119119,
+      "within_80_160_outline": true,
+      "within_0_2_0_4_density": true
+    },
+    {
+      "configuration": "p4_sa1_d16t16_fixed_prefill",
+      "tier": "low",
+      "noc_mm2": 17.4625,
+      "mc_hb_mm2": 2.7525,
+      "pcie_mm2": 0.0,
+      "dma_pr_mm2": 10.0,
+      "uncore_mm2": 30.215,
+      "pd_content_mm2": 35.7564979976877,
+      "logic_mm2": 65.9714979976877,
+      "stack_outline_mm2": 80.0,
+      "density_gb_per_mm2_per_dram_die": 0.4,
+      "within_80_160_outline": true,
+      "within_0_2_0_4_density": true
+    },
+    {
+      "configuration": "p4_sa1_d16t16_fixed_prefill",
+      "tier": "nominal",
+      "noc_mm2": 17.4625,
+      "mc_hb_mm2": 10.0,
+      "pcie_mm2": 0.0,
+      "dma_pr_mm2": 20.0,
+      "uncore_mm2": 47.4625,
+      "pd_content_mm2": 35.7564979976877,
+      "logic_mm2": 83.2189979976877,
+      "stack_outline_mm2": 83.2189979976877,
+      "density_gb_per_mm2_per_dram_die": 0.3845275810805742,
+      "within_80_160_outline": true,
+      "within_0_2_0_4_density": true
+    },
+    {
+      "configuration": "p4_sa1_d16t16_fixed_prefill",
+      "tier": "high",
+      "noc_mm2": 17.4625,
+      "mc_hb_mm2": 41.19,
+      "pcie_mm2": 8.34,
+      "dma_pr_mm2": 40.0,
+      "uncore_mm2": 106.99249999999999,
+      "pd_content_mm2": 35.7564979976877,
+      "logic_mm2": 142.7489979976877,
+      "stack_outline_mm2": 142.7489979976877,
+      "density_gb_per_mm2_per_dram_die": 0.22416969960460492,
+      "within_80_160_outline": true,
+      "within_0_2_0_4_density": true
+    },
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "tier": "low",
+      "noc_mm2": 11.112499999999999,
+      "mc_hb_mm2": 2.7525,
+      "pcie_mm2": 0.0,
+      "dma_pr_mm2": 10.0,
+      "uncore_mm2": 23.865,
+      "pd_content_mm2": 97.015163,
+      "logic_mm2": 120.880163,
+      "stack_outline_mm2": 120.880163,
+      "density_gb_per_mm2_per_dram_die": 0.2647249904849979,
+      "within_80_160_outline": true,
+      "within_0_2_0_4_density": true
+    },
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "tier": "nominal",
+      "noc_mm2": 11.112499999999999,
+      "mc_hb_mm2": 10.0,
+      "pcie_mm2": 0.0,
+      "dma_pr_mm2": 20.0,
+      "uncore_mm2": 41.1125,
+      "pd_content_mm2": 97.015163,
+      "logic_mm2": 138.12766299999998,
+      "stack_outline_mm2": 138.12766299999998,
+      "density_gb_per_mm2_per_dram_die": 0.23166974163604,
+      "within_80_160_outline": true,
+      "within_0_2_0_4_density": true
+    },
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "tier": "high",
+      "noc_mm2": 11.112499999999999,
+      "mc_hb_mm2": 41.19,
+      "pcie_mm2": 8.34,
+      "dma_pr_mm2": 40.0,
+      "uncore_mm2": 100.6425,
+      "pd_content_mm2": 97.015163,
+      "logic_mm2": 197.657663,
+      "stack_outline_mm2": 197.657663,
+      "density_gb_per_mm2_per_dram_die": 0.1618960758430094,
+      "within_80_160_outline": false,
+      "within_0_2_0_4_density": false
+    }
+  ],
+  "thermal_sensitivity": [
+    {
+      "extra_uncore_power_w": 0.0,
+      "total_power_w": 3.0053243599607162,
+      "max_temperature_c": 52.700000000000045,
+      "above_85c": false,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_uncore_reevaluation/artifacts/d16_uncore_power_0w"
+    },
+    {
+      "extra_uncore_power_w": 5.0,
+      "total_power_w": 8.005324359960717,
+      "max_temperature_c": 56.29000000000002,
+      "above_85c": false,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_uncore_reevaluation/artifacts/d16_uncore_power_5w"
+    },
+    {
+      "extra_uncore_power_w": 10.0,
+      "total_power_w": 13.005324359960717,
+      "max_temperature_c": 61.18000000000001,
+      "above_85c": false,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_uncore_reevaluation/artifacts/d16_uncore_power_10w"
+    },
+    {
+      "extra_uncore_power_w": 20.0,
+      "total_power_w": 23.005324359960717,
+      "max_temperature_c": 70.96000000000004,
+      "above_85c": false,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_uncore_reevaluation/artifacts/d16_uncore_power_20w"
+    },
+    {
+      "extra_uncore_power_w": 40.0,
+      "total_power_w": 43.00532435996072,
+      "max_temperature_c": 90.52000000000004,
+      "above_85c": true,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_uncore_reevaluation/artifacts/d16_uncore_power_40w"
+    },
+    {
+      "extra_uncore_power_w": 80.0,
+      "total_power_w": 83.00532435996071,
+      "max_temperature_c": 129.63,
+      "above_85c": true,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_uncore_reevaluation/artifacts/d16_uncore_power_80w"
+    }
+  ],
+  "throughput_comparison": {
+    "p8_over_d16_throughput_percent": 1.500439224880945,
+    "p8_over_d16_area_percent": 171.3217695972315,
+    "p8_over_d16_energy_per_token_percent": 134.3913516708738,
+    "d16_over_d12_throughput_percent": 0.6028670636304856
+  },
+  "recommendation": {
+    "configuration": "p4_sa1_d16t16_fixed_prefill",
+    "reason": "highest throughput among currently fine-evaluated fixed-PD candidates; P8/P-only is only marginally faster but much larger and less efficient",
+    "status": "throughput-first choice within current evidence, not a global optimum or complete logic-die signoff"
+  },
+  "limitations": [
+    "P4/D12 and P4/D16 already exceed 30 mm2 P+D content; a complete approximately 30-mm2 logic die is not feasible without a new smaller-P DSE",
+    "Nominal MC/PHY and DMA/P&R values are assumptions; low/high tiers are sensitivity bounds, not foundry or P&R proof",
+    "The 80-mm2 HotSpot footprint is held fixed during independent uncore power sweeps; no uncore power is inferred from these temperatures",
+    "P8/P-only has not completed equivalent backend/thermal evaluation and is not promoted despite its coarse throughput advantage"
+  ]
+}

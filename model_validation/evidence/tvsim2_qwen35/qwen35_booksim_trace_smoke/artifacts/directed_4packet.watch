@@ -1,0 +1,736 @@
+0 | node17 | Enqueuing flit 0 (packet 0) at time 0.
+0 | traffic_manager | Finding output VC for flit 0:
+0 | traffic_manager |   Selected output VC 0.
+0 | node17 | Generating lookahead routing info for flit 0.
+0 | node17 | Injecting flit 0 into subnet 0 at time 0 with priority 0.
+1 | network_0/network_0_fchan_ingress17 | Beginning channel traversal for flit 0 with delay 1.
+1 | node4 | Enqueuing flit 1 (packet 1) at time 1.
+1 | node17 | Enqueuing flit 2 (packet 2) at time 1.
+1 | traffic_manager | Finding output VC for flit 1:
+1 | traffic_manager |   Selected output VC 0.
+1 | node4 | Generating lookahead routing info for flit 1.
+1 | node4 | Injecting flit 1 into subnet 0 at time 1 with priority 0.
+1 | traffic_manager | Finding output VC for flit 2:
+1 | traffic_manager |   Selected output VC 1.
+1 | node17 | Generating lookahead routing info for flit 2.
+1 | node17 | Injecting flit 2 into subnet 0 at time 1 with priority 0.
+1 | network_0/network_0_fchan_ingress17 | Completed channel traversal for flit 0.
+2 | network_0/network_0_fchan_ingress4 | Beginning channel traversal for flit 1 with delay 1.
+2 | network_0/network_0_fchan_ingress17 | Beginning channel traversal for flit 2 with delay 1.
+2 | network_0/router_17 | Received flit 0 from channel at input 0.
+2 | network_0/router_17 | Adding flit 0 to VC 0 at input 0 (state: idle, empty).
+2 | network_0/router_17 | Using precomputed lookahead routing information for VC 0 at input 0 (front: 0).
+2 | network_0/router_17/buf_0/vc_0 | Changing state from idle to vc_alloc.
+2 | network_0/router_17 | Beginning VC allocation for VC 0 at input 0 (front: 0).
+2 | network_0/router_17 |   Requesting VC 0 at output 1 (in_pri: 0, out_pri: 0).
+2 | network_0/router_17 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+2 | network_0/router_17 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+2 | network_0/router_17 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+2 | network_0/router_17/vc_allocator | Input requests = [ 0 -> [ 4@0 5@0 6@0 7@0 ]  ], output requests = [ 4 -> [ 0@0 ]  5 -> [ 0@0 ]  6 -> [ 0@0 ]  7 -> [ 0@0 ]  ].
+2 | network_0/router_17/vc_allocator | Input grants = [ 0 -> 4  ], output grants = [ 4 -> 0  ].
+2 | network_0/router_17 | Assigning VC 0 at output 1 to VC 0 at input 0.
+2 | network_0/router_17 | Completed VC allocation for VC 0 at input 0 (front: 0).
+2 | network_0/router_17 |   Acquiring assigned VC 0 at output 1.
+2 | network_0/router_17/buf_0/vc_0 | Changing state from vc_alloc to active.
+2 | network_0/network_0_fchan_ingress4 | Completed channel traversal for flit 1.
+2 | network_0/network_0_fchan_ingress17 | Completed channel traversal for flit 2.
+3 | network_0/router_4 | Received flit 1 from channel at input 0.
+3 | network_0/router_17 | Received flit 2 from channel at input 0.
+3 | node17 | Enqueuing flit 3 (packet 3) at time 3.
+3 | traffic_manager | Finding output VC for flit 3:
+3 | traffic_manager |   Selected output VC 2.
+3 | node17 | Generating lookahead routing info for flit 3.
+3 | node17 | Injecting flit 3 into subnet 0 at time 3 with priority 0.
+3 | network_0/router_4 | Adding flit 1 to VC 0 at input 0 (state: idle, empty).
+3 | network_0/router_4 | Using precomputed lookahead routing information for VC 0 at input 0 (front: 1).
+3 | network_0/router_4/buf_0/vc_0 | Changing state from idle to vc_alloc.
+3 | network_0/router_4 | Beginning VC allocation for VC 0 at input 0 (front: 1).
+3 | network_0/router_4 |   Requesting VC 0 at output 1 (in_pri: 0, out_pri: 0).
+3 | network_0/router_4 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+3 | network_0/router_4 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+3 | network_0/router_4 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+3 | network_0/router_4/vc_allocator | Input requests = [ 0 -> [ 4@0 5@0 6@0 7@0 ]  ], output requests = [ 4 -> [ 0@0 ]  5 -> [ 0@0 ]  6 -> [ 0@0 ]  7 -> [ 0@0 ]  ].
+3 | network_0/router_4/vc_allocator | Input grants = [ 0 -> 4  ], output grants = [ 4 -> 0  ].
+3 | network_0/router_4 | Assigning VC 0 at output 1 to VC 0 at input 0.
+3 | network_0/router_4 | Completed VC allocation for VC 0 at input 0 (front: 1).
+3 | network_0/router_4 |   Acquiring assigned VC 0 at output 1.
+3 | network_0/router_4/buf_0/vc_0 | Changing state from vc_alloc to active.
+3 | network_0/router_17 | Adding flit 2 to VC 1 at input 0 (state: idle, empty).
+3 | network_0/router_17 | Using precomputed lookahead routing information for VC 1 at input 0 (front: 2).
+3 | network_0/router_17/buf_0/vc_1 | Changing state from idle to vc_alloc.
+3 | network_0/router_17 | Beginning VC allocation for VC 1 at input 0 (front: 2).
+3 | network_0/router_17 |   VC 0 at output 1 is in use by VC 0 at input 0 (front flit: 0).
+3 | network_0/router_17 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+3 | network_0/router_17 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+3 | network_0/router_17 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+3 | network_0/router_17/vc_allocator | Input requests = [ 1 -> [ 5@0 6@0 7@0 ]  ], output requests = [ 5 -> [ 1@0 ]  6 -> [ 1@0 ]  7 -> [ 1@0 ]  ].
+3 | network_0/router_17/vc_allocator | Input grants = [ 1 -> 5  ], output grants = [ 5 -> 1  ].
+3 | network_0/router_17 | Assigning VC 1 at output 1 to VC 1 at input 0.
+3 | network_0/router_17 | Beginning switch allocation for VC 0 at input 0 (front: 0).
+3 | network_0/router_17 |   Requesting output 1.0 (non-spec, pri: 0).
+3 | network_0/router_17/sw_allocator | Input requests = [ 0 -> [ 1@0 ]  ], output requests = [ 1 -> [ 0@0 ]  ].
+3 | network_0/router_17/sw_allocator | Input grants = [ 0 -> 1  ], output grants = [ 1 -> 0  ].
+3 | network_0/router_17 | Assigning output 1.0 to VC 0 at input 0.0.
+3 | network_0/router_17 | Completed VC allocation for VC 1 at input 0 (front: 2).
+3 | network_0/router_17 |   Acquiring assigned VC 1 at output 1.
+3 | network_0/router_17/buf_0/vc_1 | Changing state from vc_alloc to active.
+3 | network_0/router_17 | Completed switch allocation for VC 0 at input 0 (front: 0).
+3 | network_0/router_17 |   Scheduling switch connection from input 0.0 to output 1.0.
+3 | network_0/router_17 | Updating lookahead routing information for flit 0.
+4 | network_0/network_0_fchan_ingress17 | Beginning channel traversal for flit 3 with delay 1.
+4 | network_0/router_4 | Beginning switch allocation for VC 0 at input 0 (front: 1).
+4 | network_0/router_4 |   Requesting output 1.0 (non-spec, pri: 0).
+4 | network_0/router_4/sw_allocator | Input requests = [ 0 -> [ 1@0 ]  ], output requests = [ 1 -> [ 0@0 ]  ].
+4 | network_0/router_4/sw_allocator | Input grants = [ 0 -> 1  ], output grants = [ 1 -> 0  ].
+4 | network_0/router_4 | Assigning output 1.0 to VC 0 at input 0.0.
+4 | network_0/router_4 | Completed switch allocation for VC 0 at input 0 (front: 1).
+4 | network_0/router_4 |   Scheduling switch connection from input 0.0 to output 1.0.
+4 | network_0/router_4 | Updating lookahead routing information for flit 1.
+4 | network_0/router_17 | Beginning switch allocation for VC 1 at input 0 (front: 2).
+4 | network_0/router_17 |   Requesting output 1.0 (non-spec, pri: 0).
+4 | network_0/router_17/sw_allocator | Input requests = [ 1 -> [ 1@0 ]  ], output requests = [ 1 -> [ 1@0 ]  ].
+4 | network_0/router_17/sw_allocator | Input grants = [ 1 -> 1  ], output grants = [ 1 -> 1  ].
+4 | network_0/router_17 | Assigning output 1.0 to VC 1 at input 0.1.
+4 | network_0/router_17 | Beginning crossbar traversal for flit 0 from input 0.0 to output 1.0.
+4 | network_0/router_17 | Completed switch allocation for VC 1 at input 0 (front: 2).
+4 | network_0/router_17 |   Scheduling switch connection from input 0.1 to output 1.0.
+4 | network_0/router_17 | Updating lookahead routing information for flit 2.
+4 | network_0/router_17 | Completed crossbar traversal for flit 0 from input 0.0 to output 1.0.
+4 | network_0/router_17 | Buffering flit 0 at output 1.
+4 | network_0/network_0_fchan_ingress17 | Completed channel traversal for flit 3.
+4 | network_0/router_17 | Sending flit 0 to channel at output 1.
+5 | network_0/network_0_fchan_52 | Beginning channel traversal for flit 0 with delay 1.
+5 | network_0/router_17 | Received flit 3 from channel at input 0.
+5 | network_0/router_4 | Beginning crossbar traversal for flit 1 from input 0.0 to output 1.0.
+5 | network_0/router_4 | Completed crossbar traversal for flit 1 from input 0.0 to output 1.0.
+5 | network_0/router_4 | Buffering flit 1 at output 1.
+5 | network_0/router_17 | Adding flit 3 to VC 2 at input 0 (state: idle, empty).
+5 | network_0/router_17 | Using precomputed lookahead routing information for VC 2 at input 0 (front: 3).
+5 | network_0/router_17/buf_0/vc_2 | Changing state from idle to vc_alloc.
+5 | network_0/router_17 | Beginning VC allocation for VC 2 at input 0 (front: 3).
+5 | network_0/router_17 |   VC 0 at output 1 is in use by VC 0 at input 0 (empty).
+5 | network_0/router_17 |   VC 1 at output 1 is in use by VC 1 at input 0 (empty).
+5 | network_0/router_17 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+5 | network_0/router_17 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+5 | network_0/router_17/vc_allocator | Input requests = [ 2 -> [ 6@0 7@0 ]  ], output requests = [ 6 -> [ 2@0 ]  7 -> [ 2@0 ]  ].
+5 | network_0/router_17/vc_allocator | Input grants = [ 2 -> 6  ], output grants = [ 6 -> 2  ].
+5 | network_0/router_17 | Assigning VC 2 at output 1 to VC 2 at input 0.
+5 | network_0/router_17 | Beginning crossbar traversal for flit 2 from input 0.1 to output 1.0.
+5 | network_0/router_17 | Completed VC allocation for VC 2 at input 0 (front: 3).
+5 | network_0/router_17 |   Acquiring assigned VC 2 at output 1.
+5 | network_0/router_17/buf_0/vc_2 | Changing state from vc_alloc to active.
+5 | network_0/router_17 | Completed crossbar traversal for flit 2 from input 0.1 to output 1.0.
+5 | network_0/router_17 | Buffering flit 2 at output 1.
+5 | network_0/network_0_fchan_52 | Completed channel traversal for flit 0.
+5 | network_0/router_4 | Sending flit 1 to channel at output 1.
+5 | network_0/router_17 | Sending flit 2 to channel at output 1.
+6 | network_0/network_0_fchan_11 | Beginning channel traversal for flit 1 with delay 1.
+6 | network_0/network_0_fchan_52 | Beginning channel traversal for flit 2 with delay 1.
+6 | network_0/router_12 | Received flit 0 from channel at input 4.
+6 | network_0/router_12 | Adding flit 0 to VC 0 at input 4 (state: idle, empty).
+6 | network_0/router_12 | Using precomputed lookahead routing information for VC 0 at input 4 (front: 0).
+6 | network_0/router_12/buf_4/vc_0 | Changing state from idle to vc_alloc.
+6 | network_0/router_12 | Beginning VC allocation for VC 0 at input 4 (front: 0).
+6 | network_0/router_12 |   Requesting VC 0 at output 1 (in_pri: 0, out_pri: 0).
+6 | network_0/router_12 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+6 | network_0/router_12 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+6 | network_0/router_12 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+6 | network_0/router_12/vc_allocator | Input requests = [ 16 -> [ 4@0 5@0 6@0 7@0 ]  ], output requests = [ 4 -> [ 16@0 ]  5 -> [ 16@0 ]  6 -> [ 16@0 ]  7 -> [ 16@0 ]  ].
+6 | network_0/router_12/vc_allocator | Input grants = [ 16 -> 4  ], output grants = [ 4 -> 16  ].
+6 | network_0/router_12 | Assigning VC 0 at output 1 to VC 0 at input 4.
+6 | network_0/router_12 | Completed VC allocation for VC 0 at input 4 (front: 0).
+6 | network_0/router_12 |   Acquiring assigned VC 0 at output 1.
+6 | network_0/router_12/buf_4/vc_0 | Changing state from vc_alloc to active.
+6 | network_0/router_17 | Beginning switch allocation for VC 2 at input 0 (front: 3).
+6 | network_0/router_17 |   Requesting output 1.0 (non-spec, pri: 0).
+6 | network_0/router_17/sw_allocator | Input requests = [ 0 -> [ 1@0 ]  ], output requests = [ 1 -> [ 0@0 ]  ].
+6 | network_0/router_17/sw_allocator | Input grants = [ 0 -> 1  ], output grants = [ 1 -> 0  ].
+6 | network_0/router_17 | Assigning output 1.0 to VC 2 at input 0.0.
+6 | network_0/router_17 | Completed switch allocation for VC 2 at input 0 (front: 3).
+6 | network_0/router_17 |   Scheduling switch connection from input 0.0 to output 1.0.
+6 | network_0/router_17 | Updating lookahead routing information for flit 3.
+6 | network_0/network_0_fchan_11 | Completed channel traversal for flit 1.
+6 | network_0/network_0_fchan_52 | Completed channel traversal for flit 2.
+7 | network_0/router_3 | Received flit 1 from channel at input 2.
+7 | network_0/router_12 | Received flit 2 from channel at input 4.
+7 | network_0/router_3 | Adding flit 1 to VC 0 at input 2 (state: idle, empty).
+7 | network_0/router_3 | Using precomputed lookahead routing information for VC 0 at input 2 (front: 1).
+7 | network_0/router_3/buf_2/vc_0 | Changing state from idle to vc_alloc.
+7 | network_0/router_3 | Beginning VC allocation for VC 0 at input 2 (front: 1).
+7 | network_0/router_3 |   Requesting VC 0 at output 1 (in_pri: 0, out_pri: 0).
+7 | network_0/router_3 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+7 | network_0/router_3 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+7 | network_0/router_3 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+7 | network_0/router_3/vc_allocator | Input requests = [ 8 -> [ 4@0 5@0 6@0 7@0 ]  ], output requests = [ 4 -> [ 8@0 ]  5 -> [ 8@0 ]  6 -> [ 8@0 ]  7 -> [ 8@0 ]  ].
+7 | network_0/router_3/vc_allocator | Input grants = [ 8 -> 4  ], output grants = [ 4 -> 8  ].
+7 | network_0/router_3 | Assigning VC 0 at output 1 to VC 0 at input 2.
+7 | network_0/router_3 | Completed VC allocation for VC 0 at input 2 (front: 1).
+7 | network_0/router_3 |   Acquiring assigned VC 0 at output 1.
+7 | network_0/router_3/buf_2/vc_0 | Changing state from vc_alloc to active.
+7 | network_0/router_12 | Adding flit 2 to VC 1 at input 4 (state: idle, empty).
+7 | network_0/router_12 | Using precomputed lookahead routing information for VC 1 at input 4 (front: 2).
+7 | network_0/router_12/buf_4/vc_1 | Changing state from idle to vc_alloc.
+7 | network_0/router_12 | Beginning VC allocation for VC 1 at input 4 (front: 2).
+7 | network_0/router_12 |   VC 0 at output 1 is in use by VC 0 at input 4 (front flit: 0).
+7 | network_0/router_12 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+7 | network_0/router_12 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+7 | network_0/router_12 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+7 | network_0/router_12/vc_allocator | Input requests = [ 17 -> [ 5@0 6@0 7@0 ]  ], output requests = [ 5 -> [ 17@0 ]  6 -> [ 17@0 ]  7 -> [ 17@0 ]  ].
+7 | network_0/router_12/vc_allocator | Input grants = [ 17 -> 5  ], output grants = [ 5 -> 17  ].
+7 | network_0/router_12 | Assigning VC 1 at output 1 to VC 1 at input 4.
+7 | network_0/router_12 | Beginning switch allocation for VC 0 at input 4 (front: 0).
+7 | network_0/router_12 |   Requesting output 1.0 (non-spec, pri: 0).
+7 | network_0/router_12/sw_allocator | Input requests = [ 8 -> [ 1@0 ]  ], output requests = [ 1 -> [ 8@0 ]  ].
+7 | network_0/router_12/sw_allocator | Input grants = [ 8 -> 1  ], output grants = [ 1 -> 8  ].
+7 | network_0/router_12 | Assigning output 1.0 to VC 0 at input 4.0.
+7 | network_0/router_12 | Completed VC allocation for VC 1 at input 4 (front: 2).
+7 | network_0/router_12 |   Acquiring assigned VC 1 at output 1.
+7 | network_0/router_12/buf_4/vc_1 | Changing state from vc_alloc to active.
+7 | network_0/router_12 | Completed switch allocation for VC 0 at input 4 (front: 0).
+7 | network_0/router_12 |   Scheduling switch connection from input 4.0 to output 1.0.
+7 | network_0/router_12 | Updating lookahead routing information for flit 0.
+7 | network_0/router_17 | Beginning crossbar traversal for flit 3 from input 0.0 to output 1.0.
+7 | network_0/router_17 | Completed crossbar traversal for flit 3 from input 0.0 to output 1.0.
+7 | network_0/router_17 | Buffering flit 3 at output 1.
+7 | network_0/router_17 | Sending flit 3 to channel at output 1.
+8 | network_0/network_0_fchan_52 | Beginning channel traversal for flit 3 with delay 1.
+8 | network_0/router_3 | Beginning switch allocation for VC 0 at input 2 (front: 1).
+8 | network_0/router_3 |   Requesting output 1.0 (non-spec, pri: 0).
+8 | network_0/router_3/sw_allocator | Input requests = [ 4 -> [ 1@0 ]  ], output requests = [ 1 -> [ 4@0 ]  ].
+8 | network_0/router_3/sw_allocator | Input grants = [ 4 -> 1  ], output grants = [ 1 -> 4  ].
+8 | network_0/router_3 | Assigning output 1.0 to VC 0 at input 2.0.
+8 | network_0/router_3 | Completed switch allocation for VC 0 at input 2 (front: 1).
+8 | network_0/router_3 |   Scheduling switch connection from input 2.0 to output 1.0.
+8 | network_0/router_3 | Updating lookahead routing information for flit 1.
+8 | network_0/router_12 | Beginning switch allocation for VC 1 at input 4 (front: 2).
+8 | network_0/router_12 |   Requesting output 1.0 (non-spec, pri: 0).
+8 | network_0/router_12/sw_allocator | Input requests = [ 9 -> [ 1@0 ]  ], output requests = [ 1 -> [ 9@0 ]  ].
+8 | network_0/router_12/sw_allocator | Input grants = [ 9 -> 1  ], output grants = [ 1 -> 9  ].
+8 | network_0/router_12 | Assigning output 1.0 to VC 1 at input 4.1.
+8 | network_0/router_12 | Beginning crossbar traversal for flit 0 from input 4.0 to output 1.0.
+8 | network_0/router_12 | Completed switch allocation for VC 1 at input 4 (front: 2).
+8 | network_0/router_12 |   Scheduling switch connection from input 4.1 to output 1.0.
+8 | network_0/router_12 | Updating lookahead routing information for flit 2.
+8 | network_0/router_12 | Completed crossbar traversal for flit 0 from input 4.0 to output 1.0.
+8 | network_0/router_12 | Buffering flit 0 at output 1.
+8 | network_0/network_0_fchan_52 | Completed channel traversal for flit 3.
+8 | network_0/router_12 | Sending flit 0 to channel at output 1.
+9 | network_0/network_0_fchan_38 | Beginning channel traversal for flit 0 with delay 1.
+9 | network_0/router_12 | Received flit 3 from channel at input 4.
+9 | network_0/router_3 | Beginning crossbar traversal for flit 1 from input 2.0 to output 1.0.
+9 | network_0/router_3 | Completed crossbar traversal for flit 1 from input 2.0 to output 1.0.
+9 | network_0/router_3 | Buffering flit 1 at output 1.
+9 | network_0/router_12 | Adding flit 3 to VC 2 at input 4 (state: idle, empty).
+9 | network_0/router_12 | Using precomputed lookahead routing information for VC 2 at input 4 (front: 3).
+9 | network_0/router_12/buf_4/vc_2 | Changing state from idle to vc_alloc.
+9 | network_0/router_12 | Beginning VC allocation for VC 2 at input 4 (front: 3).
+9 | network_0/router_12 |   VC 0 at output 1 is in use by VC 0 at input 4 (empty).
+9 | network_0/router_12 |   VC 1 at output 1 is in use by VC 1 at input 4 (empty).
+9 | network_0/router_12 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+9 | network_0/router_12 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+9 | network_0/router_12/vc_allocator | Input requests = [ 18 -> [ 6@0 7@0 ]  ], output requests = [ 6 -> [ 18@0 ]  7 -> [ 18@0 ]  ].
+9 | network_0/router_12/vc_allocator | Input grants = [ 18 -> 6  ], output grants = [ 6 -> 18  ].
+9 | network_0/router_12 | Assigning VC 2 at output 1 to VC 2 at input 4.
+9 | network_0/router_12 | Beginning crossbar traversal for flit 2 from input 4.1 to output 1.0.
+9 | network_0/router_12 | Completed VC allocation for VC 2 at input 4 (front: 3).
+9 | network_0/router_12 |   Acquiring assigned VC 2 at output 1.
+9 | network_0/router_12/buf_4/vc_2 | Changing state from vc_alloc to active.
+9 | network_0/router_12 | Completed crossbar traversal for flit 2 from input 4.1 to output 1.0.
+9 | network_0/router_12 | Buffering flit 2 at output 1.
+9 | network_0/network_0_fchan_38 | Completed channel traversal for flit 0.
+9 | network_0/router_3 | Sending flit 1 to channel at output 1.
+9 | network_0/router_12 | Sending flit 2 to channel at output 1.
+10 | network_0/network_0_fchan_8 | Beginning channel traversal for flit 1 with delay 1.
+10 | network_0/network_0_fchan_38 | Beginning channel traversal for flit 2 with delay 1.
+10 | network_0/router_7 | Received flit 0 from channel at input 4.
+10 | network_0/router_7 | Adding flit 0 to VC 0 at input 4 (state: idle, empty).
+10 | network_0/router_7 | Using precomputed lookahead routing information for VC 0 at input 4 (front: 0).
+10 | network_0/router_7/buf_4/vc_0 | Changing state from idle to vc_alloc.
+10 | network_0/router_7 | Beginning VC allocation for VC 0 at input 4 (front: 0).
+10 | network_0/router_7 |   Requesting VC 0 at output 1 (in_pri: 0, out_pri: 0).
+10 | network_0/router_7 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+10 | network_0/router_7 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+10 | network_0/router_7 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+10 | network_0/router_7/vc_allocator | Input requests = [ 16 -> [ 4@0 5@0 6@0 7@0 ]  ], output requests = [ 4 -> [ 16@0 ]  5 -> [ 16@0 ]  6 -> [ 16@0 ]  7 -> [ 16@0 ]  ].
+10 | network_0/router_7/vc_allocator | Input grants = [ 16 -> 4  ], output grants = [ 4 -> 16  ].
+10 | network_0/router_7 | Assigning VC 0 at output 1 to VC 0 at input 4.
+10 | network_0/router_7 | Completed VC allocation for VC 0 at input 4 (front: 0).
+10 | network_0/router_7 |   Acquiring assigned VC 0 at output 1.
+10 | network_0/router_7/buf_4/vc_0 | Changing state from vc_alloc to active.
+10 | network_0/router_12 | Beginning switch allocation for VC 2 at input 4 (front: 3).
+10 | network_0/router_12 |   Requesting output 1.0 (non-spec, pri: 0).
+10 | network_0/router_12/sw_allocator | Input requests = [ 8 -> [ 1@0 ]  ], output requests = [ 1 -> [ 8@0 ]  ].
+10 | network_0/router_12/sw_allocator | Input grants = [ 8 -> 1  ], output grants = [ 1 -> 8  ].
+10 | network_0/router_12 | Assigning output 1.0 to VC 2 at input 4.0.
+10 | network_0/router_12 | Completed switch allocation for VC 2 at input 4 (front: 3).
+10 | network_0/router_12 |   Scheduling switch connection from input 4.0 to output 1.0.
+10 | network_0/router_12 | Updating lookahead routing information for flit 3.
+10 | network_0/network_0_fchan_8 | Completed channel traversal for flit 1.
+10 | network_0/network_0_fchan_38 | Completed channel traversal for flit 2.
+11 | network_0/router_2 | Received flit 1 from channel at input 2.
+11 | network_0/router_7 | Received flit 2 from channel at input 4.
+11 | network_0/router_2 | Adding flit 1 to VC 0 at input 2 (state: idle, empty).
+11 | network_0/router_2 | Using precomputed lookahead routing information for VC 0 at input 2 (front: 1).
+11 | network_0/router_2/buf_2/vc_0 | Changing state from idle to vc_alloc.
+11 | network_0/router_2 | Beginning VC allocation for VC 0 at input 2 (front: 1).
+11 | network_0/router_2 |   Requesting VC 0 at output 1 (in_pri: 0, out_pri: 0).
+11 | network_0/router_2 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+11 | network_0/router_2 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+11 | network_0/router_2 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+11 | network_0/router_2/vc_allocator | Input requests = [ 8 -> [ 4@0 5@0 6@0 7@0 ]  ], output requests = [ 4 -> [ 8@0 ]  5 -> [ 8@0 ]  6 -> [ 8@0 ]  7 -> [ 8@0 ]  ].
+11 | network_0/router_2/vc_allocator | Input grants = [ 8 -> 4  ], output grants = [ 4 -> 8  ].
+11 | network_0/router_2 | Assigning VC 0 at output 1 to VC 0 at input 2.
+11 | network_0/router_2 | Completed VC allocation for VC 0 at input 2 (front: 1).
+11 | network_0/router_2 |   Acquiring assigned VC 0 at output 1.
+11 | network_0/router_2/buf_2/vc_0 | Changing state from vc_alloc to active.
+11 | network_0/router_7 | Adding flit 2 to VC 1 at input 4 (state: idle, empty).
+11 | network_0/router_7 | Using precomputed lookahead routing information for VC 1 at input 4 (front: 2).
+11 | network_0/router_7/buf_4/vc_1 | Changing state from idle to vc_alloc.
+11 | network_0/router_7 | Beginning VC allocation for VC 1 at input 4 (front: 2).
+11 | network_0/router_7 |   VC 0 at output 1 is in use by VC 0 at input 4 (front flit: 0).
+11 | network_0/router_7 |   Requesting VC 1 at output 1 (in_pri: 0, out_pri: 0).
+11 | network_0/router_7 |   Requesting VC 2 at output 1 (in_pri: 0, out_pri: 0).
+11 | network_0/router_7 |   Requesting VC 3 at output 1 (in_pri: 0, out_pri: 0).
+11 | network_0/router_7/vc_allocator | Input requests = [ 17 -> [ 5@0 6@0 7@0 ]  ], output requests = [ 5 -> [ 17@0 ]  6 -> [ 17@0 ]  7 -> [ 17@0 ]  ].
+11 | network_0/router_7/vc_allocator | Input grants = [ 17 -> 5  ], output grants = [ 5 -> 17  ].
+11 | network_0/router_7 | Assigning VC 1 at output 1 to VC 1 at input 4.
+11 | network_0/router_7 | Beginning switch allocation for VC 0 at input 4 (front: 0).
+11 | network_0/router_7 |   Requesting output 1.0 (non-spec, pri: 0).
+11 | network_0/router_7/sw_allocator | Input requests = [ 8 -> [ 1@0 ]  ], output requests = [ 1 -> [ 8@0 ]  ].
+11 | network_0/router_7/sw_allocator | Input grants = [ 8 -> 1  ], output grants = [ 1 -> 8  ].
+11 | network_0/router_7 | Assigning output 1.0 to VC 0 at input 4.0.
+11 | network_0/router_7 | Completed VC allocation for VC 1 at input 4 (front: 2).
+11 | network_0/router_7 |   Acquiring assigned VC 1 at output 1.
+11 | network_0/router_7/buf_4/vc_1 | Changing state from vc_alloc to active.
+11 | network_0/router_7 | Completed switch allocation for VC 0 at input 4 (front: 0).
+11 | network_0/router_7 |   Scheduling switch connection from input 4.0 to output 1.0.
+11 | network_0/router_7 | Updating lookahead routing information for flit 0.
+11 | network_0/router_12 | Beginning crossbar traversal for flit 3 from input 4.0 to output 1.0.
+11 | network_0/router_12 | Completed crossbar traversal for flit 3 from input 4.0 to output 1.0.
+11 | network_0/router_12 | Buffering flit 3 at output 1.
+11 | network_0/router_12 | Sending flit 3 to channel at output 1.
+12 | network_0/network_0_fchan_38 | Beginning channel traversal for flit 3 with delay 1.
+12 | network_0/router_2 | Beginning switch allocation for VC 0 at input 2 (front: 1).
+12 | network_0/router_2 |   Requesting output 1.0 (non-spec, pri: 0).
+12 | network_0/router_2/sw_allocator | Input requests = [ 4 -> [ 1@0 ]  ], output requests = [ 1 -> [ 4@0 ]  ].
+12 | network_0/router_2/sw_allocator | Input grants = [ 4 -> 1  ], output grants = [ 1 -> 4  ].
+12 | network_0/router_2 | Assigning output 1.0 to VC 0 at input 2.0.
+12 | network_0/router_2 | Completed switch allocation for VC 0 at input 2 (front: 1).
+12 | network_0/router_2 |   Scheduling switch connection from input 2.0 to output 1.0.
+12 | network_0/router_2 | Updating lookahead routing information for flit 1.
+12 | network_0/router_7 | Beginning switch allocation for VC 1 at input 4 (front: 2).
+12 | network_0/router_7 |   Requesting output 1.0 (non-spec, pri: 0).
+12 | network_0/router_7/sw_allocator | Input requests = [ 9 -> [ 1@0 ]  ], output requests = [ 1 -> [ 9@0 ]  ].
+12 | network_0/router_7/sw_allocator | Input grants = [ 9 -> 1  ], output grants = [ 1 -> 9  ].
+12 | network_0/router_7 | Assigning output 1.0 to VC 1 at input 4.1.
+12 | network_0/router_7 | Beginning crossbar traversal for flit 0 from input 4.0 to output 1.0.
+12 | network_0/router_7 | Completed switch allocation for VC 1 at input 4 (front: 2).
+12 | network_0/router_7 |   Scheduling switch connection from input 4.1 to output 1.0.
+12 | network_0/router_7 | Updating lookahead routing information for flit 2.
+12 | network_0/router_7 | Completed crossbar traversal for flit 0 from input 4.0 to output 1.0.
+12 | network_0/router_7 | Buffering flit 0 at output 1.
+12 | network_0/network_0_fchan_38 | Completed channel traversal for flit 3.
+12 | network_0/router_7 | Sending flit 0 to channel at output 1.
+13 | network_0/network_0_fchan_20 | Beginning channel traversal for flit 0 with delay 1.
+13 | network_0/router_7 | Received flit 3 from channel at input 4.
+13 | network_0/router_2 | Beginning crossbar traversal for flit 1 from input 2.0 to output 1.0.
+13 | network_0/router_2 | Completed crossbar traversal for flit 1 from input 2.0 to output 1.0.
+13 | network_0/router_2 | Buffering flit 1 at output 1.
+13 | network_0/router_7 | Adding flit 3 to VC 2 at input 4 (state: idle, empty).
+13 | network_0/router_7 | Using precomputed lookahead routing information for VC 2 at input 4 (front: 3).
+13 | network_0/router_7/buf_4/vc_2 | Changing state from idle to vc_alloc.
+13 | network_0/router_7 | Beginning VC allocation for VC 2 at input 4 (front: 3).
+13 | network_0/router_7 |   Requesting VC 0 at output 2 (in_pri: 0, out_pri: 0).
+13 | network_0/router_7 |   Requesting VC 1 at output 2 (in_pri: 0, out_pri: 0).
+13 | network_0/router_7 |   Requesting VC 2 at output 2 (in_pri: 0, out_pri: 0).
+13 | network_0/router_7 |   Requesting VC 3 at output 2 (in_pri: 0, out_pri: 0).
+13 | network_0/router_7/vc_allocator | Input requests = [ 18 -> [ 8@0 9@0 10@0 11@0 ]  ], output requests = [ 8 -> [ 18@0 ]  9 -> [ 18@0 ]  10 -> [ 18@0 ]  11 -> [ 18@0 ]  ].
+13 | network_0/router_7/vc_allocator | Input grants = [ 18 -> 8  ], output grants = [ 8 -> 18  ].
+13 | network_0/router_7 | Assigning VC 0 at output 2 to VC 2 at input 4.
+13 | network_0/router_7 | Beginning crossbar traversal for flit 2 from input 4.1 to output 1.0.
+13 | network_0/router_7 | Completed VC allocation for VC 2 at input 4 (front: 3).
+13 | network_0/router_7 |   Acquiring assigned VC 0 at output 2.
+13 | network_0/router_7/buf_4/vc_2 | Changing state from vc_alloc to active.
+13 | network_0/router_7 | Completed crossbar traversal for flit 2 from input 4.1 to output 1.0.
+13 | network_0/router_7 | Buffering flit 2 at output 1.
+13 | network_0/network_0_fchan_20 | Completed channel traversal for flit 0.
+13 | network_0/router_2 | Sending flit 1 to channel at output 1.
+13 | network_0/router_7 | Sending flit 2 to channel at output 1.
+14 | network_0/network_0_fchan_5 | Beginning channel traversal for flit 1 with delay 1.
+14 | network_0/network_0_fchan_20 | Beginning channel traversal for flit 2 with delay 1.
+14 | network_0/router_2 | Received flit 0 from channel at input 3.
+14 | network_0/router_2 | Adding flit 0 to VC 0 at input 3 (state: idle, empty).
+14 | network_0/router_2 | Using precomputed lookahead routing information for VC 0 at input 3 (front: 0).
+14 | network_0/router_2/buf_3/vc_0 | Changing state from idle to vc_alloc.
+14 | network_0/router_2 | Beginning VC allocation for VC 0 at input 3 (front: 0).
+14 | network_0/router_2 |   Requesting VC 0 at output 2 (in_pri: 0, out_pri: 0).
+14 | network_0/router_2 |   Requesting VC 1 at output 2 (in_pri: 0, out_pri: 0).
+14 | network_0/router_2 |   Requesting VC 2 at output 2 (in_pri: 0, out_pri: 0).
+14 | network_0/router_2 |   Requesting VC 3 at output 2 (in_pri: 0, out_pri: 0).
+14 | network_0/router_2/vc_allocator | Input requests = [ 12 -> [ 8@0 9@0 10@0 11@0 ]  ], output requests = [ 8 -> [ 12@0 ]  9 -> [ 12@0 ]  10 -> [ 12@0 ]  11 -> [ 12@0 ]  ].
+14 | network_0/router_2/vc_allocator | Input grants = [ 12 -> 8  ], output grants = [ 8 -> 12  ].
+14 | network_0/router_2 | Assigning VC 0 at output 2 to VC 0 at input 3.
+14 | network_0/router_2 | Completed VC allocation for VC 0 at input 3 (front: 0).
+14 | network_0/router_2 |   Acquiring assigned VC 0 at output 2.
+14 | network_0/router_2/buf_3/vc_0 | Changing state from vc_alloc to active.
+14 | network_0/router_7 | Beginning switch allocation for VC 2 at input 4 (front: 3).
+14 | network_0/router_7 |   Requesting output 2.0 (non-spec, pri: 0).
+14 | network_0/router_7/sw_allocator | Input requests = [ 8 -> [ 2@0 ]  ], output requests = [ 2 -> [ 8@0 ]  ].
+14 | network_0/router_7/sw_allocator | Input grants = [ 8 -> 2  ], output grants = [ 2 -> 8  ].
+14 | network_0/router_7 | Assigning output 2.0 to VC 2 at input 4.0.
+14 | network_0/router_7 | Completed switch allocation for VC 2 at input 4 (front: 3).
+14 | network_0/router_7 |   Scheduling switch connection from input 4.0 to output 2.0.
+14 | network_0/router_7 | Updating lookahead routing information for flit 3.
+14 | network_0/network_0_fchan_5 | Completed channel traversal for flit 1.
+14 | network_0/network_0_fchan_20 | Completed channel traversal for flit 2.
+15 | network_0/router_1 | Received flit 1 from channel at input 2.
+15 | network_0/router_2 | Received flit 2 from channel at input 3.
+15 | network_0/router_1 | Adding flit 1 to VC 0 at input 2 (state: idle, empty).
+15 | network_0/router_1 | Using precomputed lookahead routing information for VC 0 at input 2 (front: 1).
+15 | network_0/router_1/buf_2/vc_0 | Changing state from idle to vc_alloc.
+15 | network_0/router_1 | Beginning VC allocation for VC 0 at input 2 (front: 1).
+15 | network_0/router_1 |   Requesting VC 0 at output 3 (in_pri: 0, out_pri: 0).
+15 | network_0/router_1 |   Requesting VC 1 at output 3 (in_pri: 0, out_pri: 0).
+15 | network_0/router_1 |   Requesting VC 2 at output 3 (in_pri: 0, out_pri: 0).
+15 | network_0/router_1 |   Requesting VC 3 at output 3 (in_pri: 0, out_pri: 0).
+15 | network_0/router_1/vc_allocator | Input requests = [ 8 -> [ 12@0 13@0 14@0 15@0 ]  ], output requests = [ 12 -> [ 8@0 ]  13 -> [ 8@0 ]  14 -> [ 8@0 ]  15 -> [ 8@0 ]  ].
+15 | network_0/router_1/vc_allocator | Input grants = [ 8 -> 12  ], output grants = [ 12 -> 8  ].
+15 | network_0/router_1 | Assigning VC 0 at output 3 to VC 0 at input 2.
+15 | network_0/router_1 | Completed VC allocation for VC 0 at input 2 (front: 1).
+15 | network_0/router_1 |   Acquiring assigned VC 0 at output 3.
+15 | network_0/router_1/buf_2/vc_0 | Changing state from vc_alloc to active.
+15 | network_0/router_2 | Adding flit 2 to VC 1 at input 3 (state: idle, empty).
+15 | network_0/router_2 | Using precomputed lookahead routing information for VC 1 at input 3 (front: 2).
+15 | network_0/router_2/buf_3/vc_1 | Changing state from idle to vc_alloc.
+15 | network_0/router_2 | Beginning VC allocation for VC 1 at input 3 (front: 2).
+15 | network_0/router_2 |   VC 0 at output 2 is in use by VC 0 at input 3 (front flit: 0).
+15 | network_0/router_2 |   Requesting VC 1 at output 2 (in_pri: 0, out_pri: 0).
+15 | network_0/router_2 |   Requesting VC 2 at output 2 (in_pri: 0, out_pri: 0).
+15 | network_0/router_2 |   Requesting VC 3 at output 2 (in_pri: 0, out_pri: 0).
+15 | network_0/router_2/vc_allocator | Input requests = [ 13 -> [ 9@0 10@0 11@0 ]  ], output requests = [ 9 -> [ 13@0 ]  10 -> [ 13@0 ]  11 -> [ 13@0 ]  ].
+15 | network_0/router_2/vc_allocator | Input grants = [ 13 -> 9  ], output grants = [ 9 -> 13  ].
+15 | network_0/router_2 | Assigning VC 1 at output 2 to VC 1 at input 3.
+15 | network_0/router_2 | Beginning switch allocation for VC 0 at input 3 (front: 0).
+15 | network_0/router_2 |   Requesting output 2.0 (non-spec, pri: 0).
+15 | network_0/router_2/sw_allocator | Input requests = [ 6 -> [ 2@0 ]  ], output requests = [ 2 -> [ 6@0 ]  ].
+15 | network_0/router_2/sw_allocator | Input grants = [ 6 -> 2  ], output grants = [ 2 -> 6  ].
+15 | network_0/router_2 | Assigning output 2.0 to VC 0 at input 3.0.
+15 | network_0/router_2 | Completed VC allocation for VC 1 at input 3 (front: 2).
+15 | network_0/router_2 |   Acquiring assigned VC 1 at output 2.
+15 | network_0/router_2/buf_3/vc_1 | Changing state from vc_alloc to active.
+15 | network_0/router_2 | Completed switch allocation for VC 0 at input 3 (front: 0).
+15 | network_0/router_2 |   Scheduling switch connection from input 3.0 to output 2.0.
+15 | network_0/router_2 | Updating lookahead routing information for flit 0.
+15 | network_0/router_7 | Beginning crossbar traversal for flit 3 from input 4.0 to output 2.0.
+15 | network_0/router_7 | Completed crossbar traversal for flit 3 from input 4.0 to output 2.0.
+15 | network_0/router_7 | Buffering flit 3 at output 2.
+15 | network_0/router_7 | Sending flit 3 to channel at output 2.
+16 | network_0/network_0_fchan_21 | Beginning channel traversal for flit 3 with delay 1.
+16 | network_0/router_1 | Beginning switch allocation for VC 0 at input 2 (front: 1).
+16 | network_0/router_1 |   Requesting output 3.0 (non-spec, pri: 0).
+16 | network_0/router_1/sw_allocator | Input requests = [ 4 -> [ 3@0 ]  ], output requests = [ 3 -> [ 4@0 ]  ].
+16 | network_0/router_1/sw_allocator | Input grants = [ 4 -> 3  ], output grants = [ 3 -> 4  ].
+16 | network_0/router_1 | Assigning output 3.0 to VC 0 at input 2.0.
+16 | network_0/router_1 | Completed switch allocation for VC 0 at input 2 (front: 1).
+16 | network_0/router_1 |   Scheduling switch connection from input 2.0 to output 3.0.
+16 | network_0/router_1 | Updating lookahead routing information for flit 1.
+16 | network_0/router_2 | Beginning switch allocation for VC 1 at input 3 (front: 2).
+16 | network_0/router_2 |   Requesting output 2.0 (non-spec, pri: 0).
+16 | network_0/router_2/sw_allocator | Input requests = [ 7 -> [ 2@0 ]  ], output requests = [ 2 -> [ 7@0 ]  ].
+16 | network_0/router_2/sw_allocator | Input grants = [ 7 -> 2  ], output grants = [ 2 -> 7  ].
+16 | network_0/router_2 | Assigning output 2.0 to VC 1 at input 3.1.
+16 | network_0/router_2 | Beginning crossbar traversal for flit 0 from input 3.0 to output 2.0.
+16 | network_0/router_2 | Completed switch allocation for VC 1 at input 3 (front: 2).
+16 | network_0/router_2 |   Scheduling switch connection from input 3.1 to output 2.0.
+16 | network_0/router_2 | Updating lookahead routing information for flit 2.
+16 | network_0/router_2 | Completed crossbar traversal for flit 0 from input 3.0 to output 2.0.
+16 | network_0/router_2 | Buffering flit 0 at output 2.
+16 | network_0/network_0_fchan_21 | Completed channel traversal for flit 3.
+16 | network_0/router_2 | Sending flit 0 to channel at output 2.
+17 | network_0/network_0_fchan_6 | Beginning channel traversal for flit 0 with delay 1.
+17 | network_0/router_6 | Received flit 3 from channel at input 3.
+17 | network_0/router_1 | Beginning crossbar traversal for flit 1 from input 2.0 to output 3.0.
+17 | network_0/router_1 | Completed crossbar traversal for flit 1 from input 2.0 to output 3.0.
+17 | network_0/router_1 | Buffering flit 1 at output 3.
+17 | network_0/router_2 | Beginning crossbar traversal for flit 2 from input 3.1 to output 2.0.
+17 | network_0/router_2 | Completed crossbar traversal for flit 2 from input 3.1 to output 2.0.
+17 | network_0/router_2 | Buffering flit 2 at output 2.
+17 | network_0/router_6 | Adding flit 3 to VC 0 at input 3 (state: idle, empty).
+17 | network_0/router_6 | Using precomputed lookahead routing information for VC 0 at input 3 (front: 3).
+17 | network_0/router_6/buf_3/vc_0 | Changing state from idle to vc_alloc.
+17 | network_0/router_6 | Beginning VC allocation for VC 0 at input 3 (front: 3).
+17 | network_0/router_6 |   Requesting VC 0 at output 2 (in_pri: 0, out_pri: 0).
+17 | network_0/router_6 |   Requesting VC 1 at output 2 (in_pri: 0, out_pri: 0).
+17 | network_0/router_6 |   Requesting VC 2 at output 2 (in_pri: 0, out_pri: 0).
+17 | network_0/router_6 |   Requesting VC 3 at output 2 (in_pri: 0, out_pri: 0).
+17 | network_0/router_6/vc_allocator | Input requests = [ 12 -> [ 8@0 9@0 10@0 11@0 ]  ], output requests = [ 8 -> [ 12@0 ]  9 -> [ 12@0 ]  10 -> [ 12@0 ]  11 -> [ 12@0 ]  ].
+17 | network_0/router_6/vc_allocator | Input grants = [ 12 -> 8  ], output grants = [ 8 -> 12  ].
+17 | network_0/router_6 | Assigning VC 0 at output 2 to VC 0 at input 3.
+17 | network_0/router_6 | Completed VC allocation for VC 0 at input 3 (front: 3).
+17 | network_0/router_6 |   Acquiring assigned VC 0 at output 2.
+17 | network_0/router_6/buf_3/vc_0 | Changing state from vc_alloc to active.
+17 | network_0/network_0_fchan_6 | Completed channel traversal for flit 0.
+17 | network_0/router_1 | Sending flit 1 to channel at output 3.
+17 | network_0/router_2 | Sending flit 2 to channel at output 2.
+18 | network_0/network_0_fchan_4 | Beginning channel traversal for flit 1 with delay 1.
+18 | network_0/network_0_fchan_6 | Beginning channel traversal for flit 2 with delay 1.
+18 | network_0/router_3 | Received flit 0 from channel at input 1.
+18 | network_0/router_3 | Adding flit 0 to VC 0 at input 1 (state: idle, empty).
+18 | network_0/router_3 | Using precomputed lookahead routing information for VC 0 at input 1 (front: 0).
+18 | network_0/router_3/buf_1/vc_0 | Changing state from idle to vc_alloc.
+18 | network_0/router_3 | Beginning VC allocation for VC 0 at input 1 (front: 0).
+18 | network_0/router_3 |   Requesting VC 0 at output 2 (in_pri: 0, out_pri: 0).
+18 | network_0/router_3 |   Requesting VC 1 at output 2 (in_pri: 0, out_pri: 0).
+18 | network_0/router_3 |   Requesting VC 2 at output 2 (in_pri: 0, out_pri: 0).
+18 | network_0/router_3 |   Requesting VC 3 at output 2 (in_pri: 0, out_pri: 0).
+18 | network_0/router_3/vc_allocator | Input requests = [ 4 -> [ 8@0 9@0 10@0 11@0 ]  ], output requests = [ 8 -> [ 4@0 ]  9 -> [ 4@0 ]  10 -> [ 4@0 ]  11 -> [ 4@0 ]  ].
+18 | network_0/router_3/vc_allocator | Input grants = [ 4 -> 8  ], output grants = [ 8 -> 4  ].
+18 | network_0/router_3 | Assigning VC 0 at output 2 to VC 0 at input 1.
+18 | network_0/router_3 | Completed VC allocation for VC 0 at input 1 (front: 0).
+18 | network_0/router_3 |   Acquiring assigned VC 0 at output 2.
+18 | network_0/router_3/buf_1/vc_0 | Changing state from vc_alloc to active.
+18 | network_0/router_6 | Beginning switch allocation for VC 0 at input 3 (front: 3).
+18 | network_0/router_6 |   Requesting output 2.0 (non-spec, pri: 0).
+18 | network_0/router_6/sw_allocator | Input requests = [ 6 -> [ 2@0 ]  ], output requests = [ 2 -> [ 6@0 ]  ].
+18 | network_0/router_6/sw_allocator | Input grants = [ 6 -> 2  ], output grants = [ 2 -> 6  ].
+18 | network_0/router_6 | Assigning output 2.0 to VC 0 at input 3.0.
+18 | network_0/router_6 | Completed switch allocation for VC 0 at input 3 (front: 3).
+18 | network_0/router_6 |   Scheduling switch connection from input 3.0 to output 2.0.
+18 | network_0/router_6 | Updating lookahead routing information for flit 3.
+18 | network_0/network_0_fchan_4 | Completed channel traversal for flit 1.
+18 | network_0/network_0_fchan_6 | Completed channel traversal for flit 2.
+19 | network_0/router_3 | Received flit 2 from channel at input 1.
+19 | network_0/router_6 | Received flit 1 from channel at input 1.
+19 | network_0/router_3 | Adding flit 2 to VC 1 at input 1 (state: idle, empty).
+19 | network_0/router_3 | Using precomputed lookahead routing information for VC 1 at input 1 (front: 2).
+19 | network_0/router_3/buf_1/vc_1 | Changing state from idle to vc_alloc.
+19 | network_0/router_3 | Beginning VC allocation for VC 1 at input 1 (front: 2).
+19 | network_0/router_3 |   VC 0 at output 2 is in use by VC 0 at input 1 (front flit: 0).
+19 | network_0/router_3 |   Requesting VC 1 at output 2 (in_pri: 0, out_pri: 0).
+19 | network_0/router_3 |   Requesting VC 2 at output 2 (in_pri: 0, out_pri: 0).
+19 | network_0/router_3 |   Requesting VC 3 at output 2 (in_pri: 0, out_pri: 0).
+19 | network_0/router_3/vc_allocator | Input requests = [ 5 -> [ 9@0 10@0 11@0 ]  ], output requests = [ 9 -> [ 5@0 ]  10 -> [ 5@0 ]  11 -> [ 5@0 ]  ].
+19 | network_0/router_3/vc_allocator | Input grants = [ 5 -> 9  ], output grants = [ 9 -> 5  ].
+19 | network_0/router_3 | Assigning VC 1 at output 2 to VC 1 at input 1.
+19 | network_0/router_3 | Beginning switch allocation for VC 0 at input 1 (front: 0).
+19 | network_0/router_3 |   Requesting output 2.0 (non-spec, pri: 0).
+19 | network_0/router_3/sw_allocator | Input requests = [ 2 -> [ 2@0 ]  ], output requests = [ 2 -> [ 2@0 ]  ].
+19 | network_0/router_3/sw_allocator | Input grants = [ 2 -> 2  ], output grants = [ 2 -> 2  ].
+19 | network_0/router_3 | Assigning output 2.0 to VC 0 at input 1.0.
+19 | network_0/router_3 | Completed VC allocation for VC 1 at input 1 (front: 2).
+19 | network_0/router_3 |   Acquiring assigned VC 1 at output 2.
+19 | network_0/router_3/buf_1/vc_1 | Changing state from vc_alloc to active.
+19 | network_0/router_3 | Completed switch allocation for VC 0 at input 1 (front: 0).
+19 | network_0/router_3 |   Scheduling switch connection from input 1.0 to output 2.0.
+19 | network_0/router_3 | Updating lookahead routing information for flit 0.
+19 | network_0/router_6 | Adding flit 1 to VC 0 at input 1 (state: idle, empty).
+19 | network_0/router_6 | Using precomputed lookahead routing information for VC 0 at input 1 (front: 1).
+19 | network_0/router_6/buf_1/vc_0 | Changing state from idle to vc_alloc.
+19 | network_0/router_6 | Beginning VC allocation for VC 0 at input 1 (front: 1).
+19 | network_0/router_6 |   Requesting VC 0 at output 4 (in_pri: 0, out_pri: 0).
+19 | network_0/router_6 |   Requesting VC 1 at output 4 (in_pri: 0, out_pri: 0).
+19 | network_0/router_6 |   Requesting VC 2 at output 4 (in_pri: 0, out_pri: 0).
+19 | network_0/router_6 |   Requesting VC 3 at output 4 (in_pri: 0, out_pri: 0).
+19 | network_0/router_6/vc_allocator | Input requests = [ 4 -> [ 16@0 17@0 18@0 19@0 ]  ], output requests = [ 16 -> [ 4@0 ]  17 -> [ 4@0 ]  18 -> [ 4@0 ]  19 -> [ 4@0 ]  ].
+19 | network_0/router_6/vc_allocator | Input grants = [ 4 -> 16  ], output grants = [ 16 -> 4  ].
+19 | network_0/router_6 | Assigning VC 0 at output 4 to VC 0 at input 1.
+19 | network_0/router_6 | Beginning crossbar traversal for flit 3 from input 3.0 to output 2.0.
+19 | network_0/router_6 | Completed VC allocation for VC 0 at input 1 (front: 1).
+19 | network_0/router_6 |   Acquiring assigned VC 0 at output 4.
+19 | network_0/router_6/buf_1/vc_0 | Changing state from vc_alloc to active.
+19 | network_0/router_6 | Completed crossbar traversal for flit 3 from input 3.0 to output 2.0.
+19 | network_0/router_6 | Buffering flit 3 at output 2.
+19 | network_0/router_6 | Sending flit 3 to channel at output 2.
+20 | network_0/network_0_fchan_17 | Beginning channel traversal for flit 3 with delay 1.
+20 | network_0/router_3 | Beginning switch allocation for VC 1 at input 1 (front: 2).
+20 | network_0/router_3 |   Requesting output 2.0 (non-spec, pri: 0).
+20 | network_0/router_3/sw_allocator | Input requests = [ 3 -> [ 2@0 ]  ], output requests = [ 2 -> [ 3@0 ]  ].
+20 | network_0/router_3/sw_allocator | Input grants = [ 3 -> 2  ], output grants = [ 2 -> 3  ].
+20 | network_0/router_3 | Assigning output 2.0 to VC 1 at input 1.1.
+20 | network_0/router_3 | Beginning crossbar traversal for flit 0 from input 1.0 to output 2.0.
+20 | network_0/router_3 | Completed switch allocation for VC 1 at input 1 (front: 2).
+20 | network_0/router_3 |   Scheduling switch connection from input 1.1 to output 2.0.
+20 | network_0/router_3 | Updating lookahead routing information for flit 2.
+20 | network_0/router_3 | Completed crossbar traversal for flit 0 from input 1.0 to output 2.0.
+20 | network_0/router_3 | Buffering flit 0 at output 2.
+20 | network_0/router_6 | Beginning switch allocation for VC 0 at input 1 (front: 1).
+20 | network_0/router_6 |   Requesting output 4.0 (non-spec, pri: 0).
+20 | network_0/router_6/sw_allocator | Input requests = [ 2 -> [ 4@0 ]  ], output requests = [ 4 -> [ 2@0 ]  ].
+20 | network_0/router_6/sw_allocator | Input grants = [ 2 -> 4  ], output grants = [ 4 -> 2  ].
+20 | network_0/router_6 | Assigning output 4.0 to VC 0 at input 1.0.
+20 | network_0/router_6 | Completed switch allocation for VC 0 at input 1 (front: 1).
+20 | network_0/router_6 |   Scheduling switch connection from input 1.0 to output 4.0.
+20 | network_0/router_6 | Updating lookahead routing information for flit 1.
+20 | network_0/network_0_fchan_17 | Completed channel traversal for flit 3.
+20 | network_0/router_3 | Sending flit 0 to channel at output 2.
+21 | network_0/network_0_fchan_9 | Beginning channel traversal for flit 0 with delay 1.
+21 | network_0/router_5 | Received flit 3 from channel at input 2.
+21 | network_0/router_3 | Beginning crossbar traversal for flit 2 from input 1.1 to output 2.0.
+21 | network_0/router_3 | Completed crossbar traversal for flit 2 from input 1.1 to output 2.0.
+21 | network_0/router_3 | Buffering flit 2 at output 2.
+21 | network_0/router_5 | Adding flit 3 to VC 0 at input 2 (state: idle, empty).
+21 | network_0/router_5 | Using precomputed lookahead routing information for VC 0 at input 2 (front: 3).
+21 | network_0/router_5/buf_2/vc_0 | Changing state from idle to vc_alloc.
+21 | network_0/router_5 | Beginning VC allocation for VC 0 at input 2 (front: 3).
+21 | network_0/router_5 |   Requesting VC 0 at output 0 (in_pri: 0, out_pri: 0).
+21 | network_0/router_5 |   Requesting VC 1 at output 0 (in_pri: 0, out_pri: 0).
+21 | network_0/router_5 |   Requesting VC 2 at output 0 (in_pri: 0, out_pri: 0).
+21 | network_0/router_5 |   Requesting VC 3 at output 0 (in_pri: 0, out_pri: 0).
+21 | network_0/router_5/vc_allocator | Input requests = [ 8 -> [ 0@0 1@0 2@0 3@0 ]  ], output requests = [ 0 -> [ 8@0 ]  1 -> [ 8@0 ]  2 -> [ 8@0 ]  3 -> [ 8@0 ]  ].
+21 | network_0/router_5/vc_allocator | Input grants = [ 8 -> 0  ], output grants = [ 0 -> 8  ].
+21 | network_0/router_5 | Assigning VC 0 at output 0 to VC 0 at input 2.
+21 | network_0/router_5 | Completed VC allocation for VC 0 at input 2 (front: 3).
+21 | network_0/router_5 |   Acquiring assigned VC 0 at output 0.
+21 | network_0/router_5/buf_2/vc_0 | Changing state from vc_alloc to active.
+21 | network_0/router_6 | Beginning crossbar traversal for flit 1 from input 1.0 to output 4.0.
+21 | network_0/router_6 | Completed crossbar traversal for flit 1 from input 1.0 to output 4.0.
+21 | network_0/router_6 | Buffering flit 1 at output 4.
+21 | network_0/network_0_fchan_9 | Completed channel traversal for flit 0.
+21 | network_0/router_3 | Sending flit 2 to channel at output 2.
+21 | network_0/router_6 | Sending flit 1 to channel at output 4.
+22 | network_0/network_0_fchan_9 | Beginning channel traversal for flit 2 with delay 1.
+22 | network_0/network_0_fchan_19 | Beginning channel traversal for flit 1 with delay 1.
+22 | network_0/router_4 | Received flit 0 from channel at input 1.
+22 | network_0/router_4 | Adding flit 0 to VC 0 at input 1 (state: idle, empty).
+22 | network_0/router_4 | Using precomputed lookahead routing information for VC 0 at input 1 (front: 0).
+22 | network_0/router_4/buf_1/vc_0 | Changing state from idle to vc_alloc.
+22 | network_0/router_4 | Beginning VC allocation for VC 0 at input 1 (front: 0).
+22 | network_0/router_4 |   Requesting VC 0 at output 0 (in_pri: 0, out_pri: 0).
+22 | network_0/router_4 |   Requesting VC 1 at output 0 (in_pri: 0, out_pri: 0).
+22 | network_0/router_4 |   Requesting VC 2 at output 0 (in_pri: 0, out_pri: 0).
+22 | network_0/router_4 |   Requesting VC 3 at output 0 (in_pri: 0, out_pri: 0).
+22 | network_0/router_4/vc_allocator | Input requests = [ 4 -> [ 0@0 1@0 2@0 3@0 ]  ], output requests = [ 0 -> [ 4@0 ]  1 -> [ 4@0 ]  2 -> [ 4@0 ]  3 -> [ 4@0 ]  ].
+22 | network_0/router_4/vc_allocator | Input grants = [ 4 -> 0  ], output grants = [ 0 -> 4  ].
+22 | network_0/router_4 | Assigning VC 0 at output 0 to VC 0 at input 1.
+22 | network_0/router_4 | Completed VC allocation for VC 0 at input 1 (front: 0).
+22 | network_0/router_4 |   Acquiring assigned VC 0 at output 0.
+22 | network_0/router_4/buf_1/vc_0 | Changing state from vc_alloc to active.
+22 | network_0/router_5 | Beginning switch allocation for VC 0 at input 2 (front: 3).
+22 | network_0/router_5 |   Requesting output 0.0 (non-spec, pri: 0).
+22 | network_0/router_5/sw_allocator | Input requests = [ 4 -> [ 0@0 ]  ], output requests = [ 0 -> [ 4@0 ]  ].
+22 | network_0/router_5/sw_allocator | Input grants = [ 4 -> 0  ], output grants = [ 0 -> 4  ].
+22 | network_0/router_5 | Assigning output 0.0 to VC 0 at input 2.0.
+22 | network_0/router_5 | Completed switch allocation for VC 0 at input 2 (front: 3).
+22 | network_0/router_5 |   Scheduling switch connection from input 2.0 to output 0.0.
+22 | network_0/network_0_fchan_9 | Completed channel traversal for flit 2.
+22 | network_0/network_0_fchan_19 | Completed channel traversal for flit 1.
+23 | network_0/router_4 | Received flit 2 from channel at input 1.
+23 | network_0/router_11 | Received flit 1 from channel at input 1.
+23 | network_0/router_4 | Adding flit 2 to VC 1 at input 1 (state: idle, empty).
+23 | network_0/router_4 | Using precomputed lookahead routing information for VC 1 at input 1 (front: 2).
+23 | network_0/router_4/buf_1/vc_1 | Changing state from idle to vc_alloc.
+23 | network_0/router_4 | Beginning VC allocation for VC 1 at input 1 (front: 2).
+23 | network_0/router_4 |   VC 0 at output 0 is in use by VC 0 at input 1 (front flit: 0).
+23 | network_0/router_4 |   Requesting VC 1 at output 0 (in_pri: 0, out_pri: 0).
+23 | network_0/router_4 |   Requesting VC 2 at output 0 (in_pri: 0, out_pri: 0).
+23 | network_0/router_4 |   Requesting VC 3 at output 0 (in_pri: 0, out_pri: 0).
+23 | network_0/router_4/vc_allocator | Input requests = [ 5 -> [ 1@0 2@0 3@0 ]  ], output requests = [ 1 -> [ 5@0 ]  2 -> [ 5@0 ]  3 -> [ 5@0 ]  ].
+23 | network_0/router_4/vc_allocator | Input grants = [ 5 -> 1  ], output grants = [ 1 -> 5  ].
+23 | network_0/router_4 | Assigning VC 1 at output 0 to VC 1 at input 1.
+23 | network_0/router_4 | Beginning switch allocation for VC 0 at input 1 (front: 0).
+23 | network_0/router_4 |   Requesting output 0.0 (non-spec, pri: 0).
+23 | network_0/router_4/sw_allocator | Input requests = [ 2 -> [ 0@0 ]  ], output requests = [ 0 -> [ 2@0 ]  ].
+23 | network_0/router_4/sw_allocator | Input grants = [ 2 -> 0  ], output grants = [ 0 -> 2  ].
+23 | network_0/router_4 | Assigning output 0.0 to VC 0 at input 1.0.
+23 | network_0/router_4 | Completed VC allocation for VC 1 at input 1 (front: 2).
+23 | network_0/router_4 |   Acquiring assigned VC 1 at output 0.
+23 | network_0/router_4/buf_1/vc_1 | Changing state from vc_alloc to active.
+23 | network_0/router_4 | Completed switch allocation for VC 0 at input 1 (front: 0).
+23 | network_0/router_4 |   Scheduling switch connection from input 1.0 to output 0.0.
+23 | network_0/router_5 | Beginning crossbar traversal for flit 3 from input 2.0 to output 0.0.
+23 | network_0/router_5 | Completed crossbar traversal for flit 3 from input 2.0 to output 0.0.
+23 | network_0/router_5 | Buffering flit 3 at output 0.
+23 | network_0/router_11 | Adding flit 1 to VC 0 at input 1 (state: idle, empty).
+23 | network_0/router_11 | Using precomputed lookahead routing information for VC 0 at input 1 (front: 1).
+23 | network_0/router_11/buf_1/vc_0 | Changing state from idle to vc_alloc.
+23 | network_0/router_11 | Beginning VC allocation for VC 0 at input 1 (front: 1).
+23 | network_0/router_11 |   Requesting VC 0 at output 4 (in_pri: 0, out_pri: 0).
+23 | network_0/router_11 |   Requesting VC 1 at output 4 (in_pri: 0, out_pri: 0).
+23 | network_0/router_11 |   Requesting VC 2 at output 4 (in_pri: 0, out_pri: 0).
+23 | network_0/router_11 |   Requesting VC 3 at output 4 (in_pri: 0, out_pri: 0).
+23 | network_0/router_11/vc_allocator | Input requests = [ 4 -> [ 16@0 17@0 18@0 19@0 ]  ], output requests = [ 16 -> [ 4@0 ]  17 -> [ 4@0 ]  18 -> [ 4@0 ]  19 -> [ 4@0 ]  ].
+23 | network_0/router_11/vc_allocator | Input grants = [ 4 -> 16  ], output grants = [ 16 -> 4  ].
+23 | network_0/router_11 | Assigning VC 0 at output 4 to VC 0 at input 1.
+23 | network_0/router_11 | Completed VC allocation for VC 0 at input 1 (front: 1).
+23 | network_0/router_11 |   Acquiring assigned VC 0 at output 4.
+23 | network_0/router_11/buf_1/vc_0 | Changing state from vc_alloc to active.
+23 | network_0/router_5 | Sending flit 3 to channel at output 0.
+24 | network_0/network_0_fchan_egress5 | Beginning channel traversal for flit 3 with delay 1.
+24 | network_0/router_4 | Beginning switch allocation for VC 1 at input 1 (front: 2).
+24 | network_0/router_4 |   Requesting output 0.0 (non-spec, pri: 0).
+24 | network_0/router_4/sw_allocator | Input requests = [ 3 -> [ 0@0 ]  ], output requests = [ 0 -> [ 3@0 ]  ].
+24 | network_0/router_4/sw_allocator | Input grants = [ 3 -> 0  ], output grants = [ 0 -> 3  ].
+24 | network_0/router_4 | Assigning output 0.0 to VC 1 at input 1.1.
+24 | network_0/router_4 | Beginning crossbar traversal for flit 0 from input 1.0 to output 0.0.
+24 | network_0/router_4 | Completed switch allocation for VC 1 at input 1 (front: 2).
+24 | network_0/router_4 |   Scheduling switch connection from input 1.1 to output 0.0.
+24 | network_0/router_4 | Completed crossbar traversal for flit 0 from input 1.0 to output 0.0.
+24 | network_0/router_4 | Buffering flit 0 at output 0.
+24 | network_0/router_11 | Beginning switch allocation for VC 0 at input 1 (front: 1).
+24 | network_0/router_11 |   Requesting output 4.0 (non-spec, pri: 0).
+24 | network_0/router_11/sw_allocator | Input requests = [ 2 -> [ 4@0 ]  ], output requests = [ 4 -> [ 2@0 ]  ].
+24 | network_0/router_11/sw_allocator | Input grants = [ 2 -> 4  ], output grants = [ 4 -> 2  ].
+24 | network_0/router_11 | Assigning output 4.0 to VC 0 at input 1.0.
+24 | network_0/router_11 | Completed switch allocation for VC 0 at input 1 (front: 1).
+24 | network_0/router_11 |   Scheduling switch connection from input 1.0 to output 4.0.
+24 | network_0/router_11 | Updating lookahead routing information for flit 1.
+24 | network_0/network_0_fchan_egress5 | Completed channel traversal for flit 3.
+24 | network_0/router_4 | Sending flit 0 to channel at output 0.
+25 | node5 | Ejecting flit 3 (packet 3) from VC 0.
+25 | network_0/network_0_fchan_egress4 | Beginning channel traversal for flit 0 with delay 1.
+25 | node5 | Injecting credit for VC 0 into subnet 0.
+25 | node5 | Retiring flit 3 (packet 3, src = 17, dest = 5, hops = 5, flat = 22).
+25 | node5 | Retiring packet 3 (plat = 22, nlat = 22, frag = 0, src = 17, dest = 5).
+25 | network_0/router_4 | Beginning crossbar traversal for flit 2 from input 1.1 to output 0.0.
+25 | network_0/router_4 | Completed crossbar traversal for flit 2 from input 1.1 to output 0.0.
+25 | network_0/router_4 | Buffering flit 2 at output 0.
+25 | network_0/router_11 | Beginning crossbar traversal for flit 1 from input 1.0 to output 4.0.
+25 | network_0/router_11 | Completed crossbar traversal for flit 1 from input 1.0 to output 4.0.
+25 | network_0/router_11 | Buffering flit 1 at output 4.
+25 | network_0/network_0_fchan_egress4 | Completed channel traversal for flit 0.
+25 | network_0/router_4 | Sending flit 2 to channel at output 0.
+25 | network_0/router_11 | Sending flit 1 to channel at output 4.
+26 | node4 | Ejecting flit 0 (packet 0) from VC 0.
+26 | network_0/network_0_fchan_egress4 | Beginning channel traversal for flit 2 with delay 1.
+26 | network_0/network_0_fchan_37 | Beginning channel traversal for flit 1 with delay 1.
+26 | node4 | Injecting credit for VC 0 into subnet 0.
+26 | node4 | Retiring flit 0 (packet 0, src = 17, dest = 4, hops = 6, flat = 26).
+26 | node4 | Retiring packet 0 (plat = 26, nlat = 26, frag = 0, src = 17, dest = 4).
+26 | network_0/network_0_fchan_egress4 | Completed channel traversal for flit 2.
+26 | network_0/network_0_fchan_37 | Completed channel traversal for flit 1.
+27 | node4 | Ejecting flit 2 (packet 2) from VC 1.
+27 | network_0/router_16 | Received flit 1 from channel at input 1.
+27 | node4 | Injecting credit for VC 1 into subnet 0.
+27 | node4 | Retiring flit 2 (packet 2, src = 17, dest = 4, hops = 6, flat = 26).
+27 | node4 | Retiring packet 2 (plat = 26, nlat = 26, frag = 0, src = 17, dest = 4).
+27 | network_0/router_16 | Adding flit 1 to VC 0 at input 1 (state: idle, empty).
+27 | network_0/router_16 | Using precomputed lookahead routing information for VC 0 at input 1 (front: 1).
+27 | network_0/router_16/buf_1/vc_0 | Changing state from idle to vc_alloc.
+27 | network_0/router_16 | Beginning VC allocation for VC 0 at input 1 (front: 1).
+27 | network_0/router_16 |   Requesting VC 0 at output 0 (in_pri: 0, out_pri: 0).
+27 | network_0/router_16 |   Requesting VC 1 at output 0 (in_pri: 0, out_pri: 0).
+27 | network_0/router_16 |   Requesting VC 2 at output 0 (in_pri: 0, out_pri: 0).
+27 | network_0/router_16 |   Requesting VC 3 at output 0 (in_pri: 0, out_pri: 0).
+27 | network_0/router_16/vc_allocator | Input requests = [ 4 -> [ 0@0 1@0 2@0 3@0 ]  ], output requests = [ 0 -> [ 4@0 ]  1 -> [ 4@0 ]  2 -> [ 4@0 ]  3 -> [ 4@0 ]  ].
+27 | network_0/router_16/vc_allocator | Input grants = [ 4 -> 0  ], output grants = [ 0 -> 4  ].
+27 | network_0/router_16 | Assigning VC 0 at output 0 to VC 0 at input 1.
+27 | network_0/router_16 | Completed VC allocation for VC 0 at input 1 (front: 1).
+27 | network_0/router_16 |   Acquiring assigned VC 0 at output 0.
+27 | network_0/router_16/buf_1/vc_0 | Changing state from vc_alloc to active.
+28 | network_0/router_16 | Beginning switch allocation for VC 0 at input 1 (front: 1).
+28 | network_0/router_16 |   Requesting output 0.0 (non-spec, pri: 0).
+28 | network_0/router_16/sw_allocator | Input requests = [ 2 -> [ 0@0 ]  ], output requests = [ 0 -> [ 2@0 ]  ].
+28 | network_0/router_16/sw_allocator | Input grants = [ 2 -> 0  ], output grants = [ 0 -> 2  ].
+28 | network_0/router_16 | Assigning output 0.0 to VC 0 at input 1.0.
+28 | network_0/router_16 | Completed switch allocation for VC 0 at input 1 (front: 1).
+28 | network_0/router_16 |   Scheduling switch connection from input 1.0 to output 0.0.
+29 | network_0/router_16 | Beginning crossbar traversal for flit 1 from input 1.0 to output 0.0.
+29 | network_0/router_16 | Completed crossbar traversal for flit 1 from input 1.0 to output 0.0.
+29 | network_0/router_16 | Buffering flit 1 at output 0.
+29 | network_0/router_16 | Sending flit 1 to channel at output 0.
+30 | network_0/network_0_fchan_egress16 | Beginning channel traversal for flit 1 with delay 1.
+30 | network_0/network_0_fchan_egress16 | Completed channel traversal for flit 1.
+31 | node16 | Ejecting flit 1 (packet 1) from VC 0.
+31 | node16 | Injecting credit for VC 0 into subnet 0.
+31 | node16 | Retiring flit 1 (packet 1, src = 4, dest = 16, hops = 7, flat = 30).
+31 | node16 | Retiring packet 1 (plat = 30, nlat = 30, frag = 0, src = 4, dest = 16).

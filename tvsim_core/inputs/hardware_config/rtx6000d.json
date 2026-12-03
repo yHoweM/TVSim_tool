@@ -1,0 +1,250 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "rtx6000d",
+  "provenance": {
+    "source": "measured",
+    "notes": "NVIDIA RTX 6000D BSE (China-market Blackwell SKU) parameters used as the GPU calibration reference. TVSim uses this only for GPU throughput model calibration, not as an ASIC cycle target. Values queried on the measurement device via NVIDIA-SMI 610.43.02 and CUDA 13.3; see manuscript_jsa.tex Section 3.6. Additional public specifications from TechPowerUp GPU database (RTX 6000D product page, GB202 processor page): 5 nm TSMC 4N process, 750 mm² die, 92.2B transistors, 156 enabled SMs, 84 GB GDDR7 over 448-bit bus, 600 W TDP.",
+    "confidential": false
+  },
+  "release_date": "2025-07-14",
+  "launch_price_usd": 8565,
+  "process_node": {
+    "value": "5nm",
+    "unit": "nm",
+    "status": "public_paper",
+    "derivation": "GB202 graphics processor built on the 5 nm process (TechPowerUp GPU database, NVIDIA RTX 6000D product page)."
+  },
+  "die_area_mm2": {
+    "value": 750,
+    "unit": "mm²",
+    "status": "public_paper",
+    "derivation": "GB202 die area 750 mm² with 92,200 million (92.2B) transistors (TechPowerUp). Physical die area is unchanged regardless of SM disablement."
+  },
+  "transistor_count_billion": {
+    "value": 92.2,
+    "unit": "billion",
+    "status": "public_paper",
+    "derivation": "GB202 die transistor count ~92.2 billion."
+  },
+  "clock": {
+    "hz": 2430000000,
+    "base_hz": 1992000000,
+    "source": "RTX 6000D base clock 1992 MHz, boost clock 2430 MHz (TechPowerUp / NVIDIA-SMI).",
+    "status": "public_paper"
+  },
+  "compute": {
+    "cores": {
+      "value": 156 ,
+      "unit": "SM count",
+      "status": "public_paper",
+      "derivation": "RTX 6000D (Blackwell GB202): 156 SMs enabled (19968 shaders) of 170 total (21760 shaders) on GB202 die, reported by CUDA device properties. Physical die area 750 mm² is for the full GB202 and does not shrink with SM disablement. TechPowerUp GPU database."
+    },
+    "tensor_cores_per_sm": {
+      "value": 4,
+      "unit": "count",
+      "status": "public_paper",
+      "derivation": "624 tensor cores ÷ 156 SM = 4 fifth-gen Tensor Cores per SM (TechPowerUp)."
+    },
+    "rt_cores": {
+      "value": 156,
+      "unit": "count",
+      "status": "public_paper",
+      "derivation": "156 raytracing acceleration cores (1 RT core per SM) (TechPowerUp)."
+    },
+    "texture_mapping_units": {
+      "value": 624,
+      "unit": "count",
+      "status": "public_paper",
+      "derivation": "624 texture mapping units (4 TMU per SM) (TechPowerUp)."
+    },
+    "rops": {
+      "value": 192,
+      "unit": "count",
+      "status": "public_paper",
+      "derivation": "192 ROPs (render output units) (TechPowerUp)."
+    },
+    "shading_units": {
+      "value": 19968,
+      "unit": "count",
+      "status": "public_paper",
+      "derivation": "19968 shading units (128 shaders per SM × 156 enabled SM) (TechPowerUp)."
+    },
+    "total_sm_physical": {
+      "value": 170,
+      "unit": "SM count",
+      "status": "public_paper",
+      "derivation": "Full GB202 die has 21760 shaders ÷ 128 shaders/SM = 170 SMs (TechPowerUp). RTX 6000D enables 156 SM (19968 shaders), disables 14 SM."
+    },
+    "array_rows": {
+      "value": 16,
+      "unit": "count",
+      "status": "architectural_definition",
+      "derivation": "Tensor Core mma shape register grouping; not a systolic array dimension. Used only for calibration normalization."
+    },
+    "array_cols": {
+      "value": 16,
+      "unit": "count",
+      "status": "architectural_definition",
+      "derivation": "Tensor Core mma shape register grouping; not a systolic array dimension."
+    },
+    "mac_per_pe_cycle": {
+      "value": 1,
+      "unit": "MAC/cycle",
+      "status": "architectural_definition",
+      "derivation": "Normalization unit for calibration; GPU tensor cores are not systolic PEs."
+    },
+    "vector_units": {
+      "count": 156,
+      "vlen_bits": 128,
+      "vector_registers_total": 256,
+      "max_in_flight_instr": 16,
+      "instruction_latency_cycles": {
+        "default": 4,
+        "vfpwnl": 8,
+        "vsoftmax": 8
+      },
+      "instruction_initiation_interval": {
+        "default": 1,
+        "vsoftmax": 8,
+        "vfpwnl": 1
+      }
+    },
+    "warp_size": {
+      "value": 32,
+      "status": "public_paper",
+      "derivation": "CUDA device properties on the RTX 6000D."
+    },
+    "max_threads_per_sm": {
+      "value": 1536,
+      "status": "public_paper",
+      "derivation": "CUDA device properties on the RTX 6000D."
+    },
+    "max_threads_per_block": {
+      "value": 1024,
+      "status": "public_paper",
+      "derivation": "CUDA device properties on the RTX 6000D."
+    },
+    "compute_capability": {
+      "value": "sm_120",
+      "status": "public_paper",
+      "derivation": "Blackwell compute capability reported by CUDA device properties."
+    },
+    "precision": {
+      "weight": "int8",
+      "activation": "bf16",
+      "kv_cache": "bf16",
+      "norm_residual": "bf16",
+      "note": "GPU runs Wan2.1 in bf16 for attention; TVSim calibration maps to equivalent work."
+    }
+  },
+  "sram": {
+    "local": {
+      "kb_per_core": {
+        "value": 256,
+        "unit": "KiB",
+        "status": "architectural_definition",
+        "derivation": "Blackwell SM L1/shared memory per SM (combined configurable pool); used as TVSim local SRAM proxy."
+      },
+      "banks": {
+        "value": 32,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "Logical banking assumption for TVSim only."
+      },
+      "ports": {
+        "value": "2R1W per bank",
+        "status": "synthetic_assumption"
+      }
+    },
+    "global": {
+      "capacity_mb": {
+        "value": 128,
+        "unit": "MiB",
+        "status": "public_paper",
+        "derivation": "RTX 6000D L2 cache size 128 MB (TechPowerUp GPU database / NVIDIA RTX 6000D product specifications)."
+      },
+      "banks": {
+        "value": 16,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "Logical banking assumption for TVSim only."
+      },
+      "peak_bw_gbs": {
+        "value": 3000,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "L2 bandwidth estimate for TVSim proxy; not reported by NVIDIA-SMI."
+      }
+    }
+  },
+  "noc": {
+    "topology": "crossbar",
+    "routing": "xy",
+    "link_width_bits": 256,
+    "virtual_channels": 2,
+    "buffer_depth_flits": 4,
+    "router_latency_cycles": 2,
+    "link_latency_cycles": 1,
+    "bandwidth_gbs": 2000,
+    "status": "synthetic_assumption",
+    "note": "GPU L2/DRAM interconnect is not a user-visible NoC; these are TVSim proxy parameters for calibration."
+  },
+  "memory": {
+    "lpddr5": {
+      "backend": "fixed",
+      "latency_ps": 10000,
+      "bandwidth_gbs": 1568,
+      "max_outstanding": 256,
+      "capacity_mib": 85651,
+      "memory_clock_mhz": 1750,
+      "memory_effective_rate_mbps": 28000,
+      "interface": "GDDR7",
+      "bus_width_bits": 448,
+      "memory_channels": 28,
+      "ecc": true,
+      "pcie": "5.0 x16",
+      "status": "public_paper",
+      "source": "RTX 6000D (GB202, China-market Blackwell SKU): 28 × GDDR7 16-bit chips = 448-bit bus. GDDR7 physical clock 1750 MHz, effective data rate 28 Gbps (PAM3, 1750 × 16 = 28000 Mbps). Bandwidth = 448-bit × 28 Gbps ÷ 8 = 1568 GB/s. Full RTX PRO 6000 is 512-bit; 6000D disables two memory controller partitions."
+    },
+    "hb_wmem": {
+      "backend": "fixed",
+      "latency_ps": 10000,
+      "bandwidth_gbs": 1568,
+      "max_outstanding": 256,
+      "capacity_gb": 84,
+      "layers": 1,
+      "layer_gb": 84,
+      "proxy": true,
+      "status": "public_proxy",
+      "source": "Mapped to the RTX 6000D GDDR7 framebuffer for GPU calibration; no HB-WMEM on this GPU.",
+      "note": "GPU has no separate HB-WMEM tier; all memory is modeled through the LPDDR5 proxy for TVSim calibration."
+    }
+  },
+  "board": {
+    "tdp_w": 600,
+    "status": "public_paper",
+    "derivation": "NVIDIA-SMI board-power limit on the RTX 6000D measurement device."
+  },
+  "energy": {
+    "ert_profile": "public_ert",
+    "ert_applicable": false,
+    "note": "The action-level ERT is not applicable to this GPU profile. TVSim does not estimate RTX 6000D board energy; the per-component tables remain empty so run_energy cannot fall back to modeled-ASIC assumptions.",
+    "note_compute": "GPU compute die is 5nm TSMC 4N; no TVSim action-level MAC/vector ERT is emitted for this profile.",
+    "note_dram": "RTX 6000D uses 28 Gbps PAM3 GDDR7. Vendor datasheet efficiency ~4.5-5.2 pJ/bit. Per byte: read ~38 pJ (4.75 pJ/bit at the 28 Gbps grade), write ~42 pJ (write energy slightly higher than read, consistent with GDDR7). GDDR7 is far costlier per byte than LPDDR5 (21.7/22 pJ/byte); retained here for reference only, not used by the ERT pipeline since ert_applicable=false.",
+    "note_hbf": "No HBF on this GPU; all GPU memory is GDDR7 modeled through the lpddr5 proxy key for TVSim calibration.",
+    "mac_pj_per_op": {
+      "bf16": 0.32,
+      "fp16": 0.5,
+      "int8": 0.077
+    },
+    "vector_op_pj_per_instr": {},
+    "vector_rf_pj_per_byte": {},
+    "sram_pj_per_byte": {},
+    "memory_pj_per_byte": {
+      "lpddr5_read": 38.0,
+      "lpddr5_write": 42.0,
+      "hb_wmem_read": 4.0,
+      "hb_wmem_write": 5.0
+    }
+  }
+}

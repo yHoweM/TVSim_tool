@@ -1,0 +1,250 @@
+{
+  "evidence_status": "sram_live_bytes_occupancy",
+  "generated_at": "2026-10-14T06:25:37+00:00",
+  "scope": "Wan-shaped block, task-level full-event leg (tile_events), modeled_asic_2d, fused tiled attention; same configuration contract as run_calibrated_hierarchical_validation.py",
+  "semantics": "live_bytes counts request size_bytes from SRAM accept until completion (cross-bank requests until the last touched bank); capacity is audited, not enforced, so live_bytes_peak is the measured working-set lower bound a capacity-constrained schedule would need.",
+  "cases": {
+    "tokens512": {
+      "workload": {
+        "tokens": 512,
+        "hidden": 256,
+        "heads": 4,
+        "head_dim": 64,
+        "ffn": 1024
+      },
+      "wall_seconds": 480.6657086859923,
+      "makespan_ps": 6832041255,
+      "global_sram": {
+        "capacity_bytes": 40894464,
+        "live_bytes": 0,
+        "live_bytes_peak": 1024,
+        "live_bytes_peak_ps": 104000,
+        "live_read_bytes": 0,
+        "live_write_bytes": 0,
+        "read_bytes": 36798464,
+        "write_bytes": 14606336,
+        "capacity_retry_count": 0
+      },
+      "local_sram_per_core": [
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 702211159,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 7114240,
+          "write_bytes": 6972416,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 951876159,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 7114240,
+          "write_bytes": 6972416,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 702403159,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 7114240,
+          "write_bytes": 6972416,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 953039159,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 7114240,
+          "write_bytes": 6972416,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 651203159,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 7114240,
+          "write_bytes": 6972416,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 651011159,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 7114240,
+          "write_bytes": 6972416,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 651075159,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 7114240,
+          "write_bytes": 6972416,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 959427159,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 7114240,
+          "write_bytes": 6972416,
+          "capacity_retry_count": 0
+        }
+      ],
+      "local_sram_peak_max_bytes": 9728,
+      "run_contract": {
+        "memory_timing_mode": "tile_events",
+        "pe_backend": "event_driven",
+        "attention_mode": "fused_tiled",
+        "transaction_bytes": 4096,
+        "tile_buffer_slots": 2,
+        "cores": 8
+      }
+    },
+    "tokens1024": {
+      "workload": {
+        "tokens": 1024,
+        "hidden": 512,
+        "heads": 8,
+        "head_dim": 64,
+        "ffn": 2048
+      },
+      "wall_seconds": 2454.1745429800067,
+      "makespan_ps": 86220218043,
+      "global_sram": {
+        "capacity_bytes": 40894464,
+        "live_bytes": 0,
+        "live_bytes_peak": 1024,
+        "live_bytes_peak_ps": 104000,
+        "live_read_bytes": 0,
+        "live_write_bytes": 0,
+        "read_bytes": 247136256,
+        "write_bytes": 145334272,
+        "capacity_retry_count": 0
+      },
+      "local_sram_per_core": [
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 24008809462,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 52508672,
+          "write_bytes": 51400704,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 24008873462,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 52508672,
+          "write_bytes": 51400704,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 24008937462,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 52508672,
+          "write_bytes": 51400704,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 24111401462,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 52508672,
+          "write_bytes": 51400704,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 24009065462,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 52508672,
+          "write_bytes": 51400704,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 24213929462,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 52508672,
+          "write_bytes": 51400704,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 24213993462,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 52508672,
+          "write_bytes": 51400704,
+          "capacity_retry_count": 0
+        },
+        {
+          "capacity_bytes": 131072,
+          "live_bytes": 0,
+          "live_bytes_peak": 9728,
+          "live_bytes_peak_ps": 24214057462,
+          "live_read_bytes": 0,
+          "live_write_bytes": 0,
+          "read_bytes": 52508672,
+          "write_bytes": 51400704,
+          "capacity_retry_count": 0
+        }
+      ],
+      "local_sram_peak_max_bytes": 9728,
+      "run_contract": {
+        "memory_timing_mode": "tile_events",
+        "pe_backend": "event_driven",
+        "attention_mode": "fused_tiled",
+        "transaction_bytes": 4096,
+        "tile_buffer_slots": 2,
+        "cores": 8
+      }
+    }
+  }
+}

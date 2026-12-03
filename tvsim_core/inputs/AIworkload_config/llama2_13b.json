@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "llama-2-13b-serving-2k-512",
+  "model": {
+    "name": "Llama-2-13B",
+    "family": "dense_llm",
+    "hidden_size": 5120,
+    "num_hidden_layers": 40,
+    "num_attention_heads": 40,
+    "num_key_value_heads": 40,
+    "head_dim": 128,
+    "intermediate_size": 13824,
+    "vocab_size": 32000,
+    "tie_word_embeddings": false,
+    "qk_norm": false,
+    "config_source": "https://huggingface.co/meta-llama/Llama-2-13b-hf/raw/main/config.json (gated; verified 2026-10-21 via the hf-mirror.com NousResearch/Llama-2-13b-hf mirror, identical content). The HF config carries no head_dim field; head_dim = hidden_size / num_attention_heads = 5120/40 = 128. tie_word_embeddings = false per the HF field.",
+    "weight_footprint_gb_bf16": 26.03,
+    "residency_coefficient_kib_per_token": 1.6875,
+    "residency_coefficient_derivation": "FFN K-slice 13824/16 cores = 864 x BF16 2B = 1.6875 KiB/token (16-core realignment, parameter table section 3)",
+    "attention_note": "MHA: num_key_value_heads = num_attention_heads = 40 (no GQA). KV per token = 40 layers x 2 x 5120 x 2 B = 800 KiB, 5x the GQA-8 models - the memory-pressure stress contrast of the DSE model set."
+  },
+  "serving": {
+    "prefill_len": 2048,
+    "decode_len": 512,
+    "batch": 1
+  },
+  "precision": {
+    "weight": "bf16",
+    "gemm_compute": "bf16",
+    "activation": "bf16",
+    "kv_cache": "bf16",
+    "accumulator": "fp32",
+    "norm_residual": "bf16",
+    "bytes_per_elem": {
+      "fp8": 1,
+      "bf16": 2,
+      "fp16": 2,
+      "fp32": 4
+    }
+  },
+  "attention": {
+    "backend": "dense_causal",
+    "qk_dtype": "bf16",
+    "pv_dtype": "bf16",
+    "causal_pairs_formula": "T*(T+1)/2",
+    "note": "MHA 40 heads (Q = KV = 40); no QK-norm"
+  },
+  "baseline_oracle": "model_validation/evidence/qwen3_workload_baseline.json (MAC/byte acceptance, zero-error; models.llama-2-13b)",
+  "notes": [
+    "MHA stress-contrast model of the DSE model set (process/p34_dse_plan.md section 4): KV traffic 5x the GQA models, directly testing whether the 3D capacity narrative and D-side axis conclusions carry across attention structures.",
+    "Serving point: prefill 2048 + decode 512, batch overridable per run (main DSE load B16).",
+    "W16A16 BF16 throughout, per the 2026-09-23 re-freeze."
+  ]
+}

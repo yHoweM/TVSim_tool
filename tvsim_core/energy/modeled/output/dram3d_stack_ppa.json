@@ -1,0 +1,165 @@
+{
+  "hardware": "dram3d_stack",
+  "process_node": "7nm",
+  "area": {
+    "compute_die_mm2": 107.28,
+    "io_die_mm2": 114.55,
+    "total_die_mm2": 221.83,
+    "process_node": "7nm",
+    "config": {
+      "cores": 32,
+      "core_array_height": 64,
+      "core_array_width": 64,
+      "core_array_mac_per_cycle": 1,
+      "core_local_sram_kb": 128,
+      "global_sram_mb": 38,
+      "global_sram_bw_per_cycle_byte": 2048,
+      "memory_capacity_gb": 0,
+      "process_node": "7nm",
+      "frequency_hz": 1000000000.0,
+      "core_vector_width": 128,
+      "core_vector_flop_per_cycle": 32,
+      "core_vector_data_type": "fp16",
+      "core_register_files": 1,
+      "core_registers": 32,
+      "core_register_bitwidth": 32,
+      "core_register_ports": 4,
+      "memory_protocol": "HBM2e",
+      "memory_channel_physical_count": 1,
+      "memory_channel_active_count": 1,
+      "pin_count_per_channel": 1024,
+      "bandwidth_per_pin_bit": 3200000000.0
+    },
+    "core_breakdown": {
+      "total_core_area": 2.8926,
+      "control_area": 1.3241,
+      "alu_area": 0.2362,
+      "sa_area": 1.078,
+      "regfile_area": 0.0011,
+      "local_buffer_area": 0.2532
+    },
+    "io_breakdown": {
+      "total_die_area": 114.5455,
+      "global_buffer_area": 90.0173,
+      "mem_phy_area": 10.45,
+      "mem_controller_area": 5.7398,
+      "device_phy_area": 7.68,
+      "device_controller_area": 0.6584
+    },
+    "peak_tops_int8": 262.144,
+    "perf_density_tops_per_mm2": 1.18173,
+    "scaling_source": "LLMCompass 7nm \u2192 7nm academic scaling"
+  },
+  "power_estimate": {
+    "mac_w": 10.093,
+    "vector_op_w": 0.6307,
+    "vector_rf_w": 0.5325,
+    "local_sram_w": 4.5138,
+    "global_sram_w": 1.2237,
+    "hb_wmem_w": 0.0,
+    "lpddr5_w": 0.0,
+    "control_noc_overhead_w": 1.072,
+    "total_typical_w": 18.066,
+    "ert_basis": "hardware JSON energy section (with public-ERT fallback)",
+    "bandwidths_gbs": {
+      "hb_wmem_read": 0.0,
+      "hb_wmem_write": 0.0,
+      "lpddr5": 0.0
+    }
+  },
+  "sensitivity_sweep": [
+    {
+      "process_node": "7nm",
+      "array_dim": "32x32",
+      "compute_die_mm2": 81.41,
+      "io_die_mm2": 114.55,
+      "total_mm2": 195.96
+    },
+    {
+      "process_node": "7nm",
+      "array_dim": "64x64",
+      "compute_die_mm2": 107.28,
+      "io_die_mm2": 114.55,
+      "total_mm2": 221.83
+    },
+    {
+      "process_node": "7nm",
+      "array_dim": "128x128",
+      "compute_die_mm2": 210.77,
+      "io_die_mm2": 114.55,
+      "total_mm2": 325.32
+    },
+    {
+      "process_node": "6nm",
+      "array_dim": "32x32",
+      "compute_die_mm2": 68.49,
+      "io_die_mm2": 97.66,
+      "total_mm2": 166.15
+    },
+    {
+      "process_node": "6nm",
+      "array_dim": "64x64",
+      "compute_die_mm2": 90.31,
+      "io_die_mm2": 97.66,
+      "total_mm2": 187.97
+    },
+    {
+      "process_node": "6nm",
+      "array_dim": "128x128",
+      "compute_die_mm2": 177.57,
+      "io_die_mm2": 97.66,
+      "total_mm2": 275.23
+    },
+    {
+      "process_node": "5nm",
+      "array_dim": "32x32",
+      "compute_die_mm2": 57.04,
+      "io_die_mm2": 88.78,
+      "total_mm2": 145.82
+    },
+    {
+      "process_node": "5nm",
+      "array_dim": "64x64",
+      "compute_die_mm2": 75.07,
+      "io_die_mm2": 88.78,
+      "total_mm2": 163.85
+    },
+    {
+      "process_node": "5nm",
+      "array_dim": "128x128",
+      "compute_die_mm2": 147.18,
+      "io_die_mm2": 88.78,
+      "total_mm2": 235.96
+    }
+  ],
+  "mapped_config": {
+    "cores": 32,
+    "core_array_height": 64,
+    "core_array_width": 64,
+    "core_array_mac_per_cycle": 1,
+    "core_local_sram_kb": 128,
+    "global_sram_mb": 38,
+    "global_sram_bw_per_cycle_byte": 2048,
+    "memory_capacity_gb": 0,
+    "process_node": "7nm",
+    "frequency_hz": 1000000000.0,
+    "core_vector_width": 128,
+    "core_vector_flop_per_cycle": 32,
+    "core_vector_data_type": "fp16",
+    "core_register_files": 1,
+    "core_registers": 32,
+    "core_register_bitwidth": 32,
+    "core_register_ports": 4,
+    "memory_protocol": "HBM2e",
+    "memory_channel_physical_count": 1,
+    "memory_channel_active_count": 1,
+    "pin_count_per_channel": 1024,
+    "bandwidth_per_pin_bit": 3200000000.0
+  },
+  "caveats": [
+    "LLMCompass cost_model only models fp16/fp32/fp64 systolic-array area; INT8 MACs are smaller, so fp16 is a conservative over-estimate.",
+    "Area scaled from LLMCompass 7nm baseline to 7nm using academic constant-field scaling ratios (see _NODE_AREA_SCALES in run_ppa.py).",
+    "Power uses public-ERT typical values (hardware-JSON overrides applied when present), not measured silicon.",
+    "Frequency 1.000 GHz from dram3d_stack.json clock.hz."
+  ]
+}

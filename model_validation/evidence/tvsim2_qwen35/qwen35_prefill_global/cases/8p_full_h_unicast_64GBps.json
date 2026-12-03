@@ -1,0 +1,230 @@
+{
+  "configuration": "8p_full_h_unicast_64GBps",
+  "body_layers": 32,
+  "ffn_mode": "full_h",
+  "input_group_buffers": 1,
+  "physical_capacity": {
+    "group_buffers": 1,
+    "ffn_mode": "full_h",
+    "banks": 67,
+    "capacity_kib": 4288,
+    "capacity_mib": 4.1875,
+    "full_h_live_set_kib": 4288,
+    "stream_downacc_live_set_kib": null
+  },
+  "makespan_cycles_per_gdn_layer": 3672950177,
+  "core_count": 8,
+  "delivery": "unicast",
+  "dram_bytes_per_cycle": 128,
+  "aggregate_dram_gbps": 256,
+  "noc_bytes_per_cycle_per_core": 256,
+  "dma_bytes_per_cycle_per_core": 256,
+  "leaf_fifo_kib_per_core": 32,
+  "leaf_fifo_slots": 2,
+  "port_model": "1r1w",
+  "dram_arbitration": "round_robin",
+  "operation_count": 2631680,
+  "shared_weight_operations": 0,
+  "unicast_weight_operations": 714240,
+  "dram_weight_bytes": 443803500544,
+  "dram_x_bytes": 1074003968,
+  "dram_write_bytes": 1615331328,
+  "write_bytes_by_kind": {
+    "x_store": 1073741824,
+    "gdn_state_store": 407371776,
+    "kv_store": 134217728
+  },
+  "dram_read_bytes": 444877504512,
+  "dram_total_bytes": 446492835840,
+  "noc_leaf_bytes": 446492835840,
+  "dram_busy_cycles": 3672950160,
+  "dram_utilization": 0.999999995371568,
+  "fifo_throttle_cycles": 3145728,
+  "stall_cycles_total": {
+    "sa_dram": 25220113480,
+    "vec_input_group_port": 12484608,
+    "vec_job_credit": 2385051648,
+    "vec_job_port": 31457280,
+    "dma_dram": 8224389440,
+    "sa_broadcast_sync": 114688
+  },
+  "per_core": [
+    {
+      "core": 0,
+      "completion_cycle": 3672920567,
+      "sa_busy_cycles": 489117107,
+      "vector_busy_cycles": 70510384,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 459118770,
+      "dma_stream_busy_cycles": 459118770,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "sa_dram": 3144932660,
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 298131456,
+        "vec_job_port": 3932160,
+        "dma_dram": 1033077928,
+        "sa_broadcast_sync": 28672
+      }
+    },
+    {
+      "core": 1,
+      "completion_cycle": 3672924797,
+      "sa_busy_cycles": 489117107,
+      "vector_busy_cycles": 70510384,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 459118770,
+      "dma_stream_busy_cycles": 459118770,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "dma_dram": 1031641000,
+        "sa_dram": 3147098810,
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 298131456,
+        "vec_job_port": 3932160,
+        "sa_broadcast_sync": 24576
+      }
+    },
+    {
+      "core": 2,
+      "completion_cycle": 3672929027,
+      "sa_busy_cycles": 489117107,
+      "vector_busy_cycles": 70510384,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 459118770,
+      "dma_stream_busy_cycles": 459118770,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "dma_dram": 1030204072,
+        "sa_dram": 3149264960,
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 298131456,
+        "vec_job_port": 3932160,
+        "sa_broadcast_sync": 20480
+      }
+    },
+    {
+      "core": 3,
+      "completion_cycle": 3672933257,
+      "sa_busy_cycles": 489117107,
+      "vector_busy_cycles": 70510384,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 459118770,
+      "dma_stream_busy_cycles": 459118770,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "dma_dram": 1028767144,
+        "sa_dram": 3151431110,
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 298131456,
+        "vec_job_port": 3932160,
+        "sa_broadcast_sync": 16384
+      }
+    },
+    {
+      "core": 4,
+      "completion_cycle": 3672937487,
+      "sa_busy_cycles": 489117107,
+      "vector_busy_cycles": 70510384,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 459118770,
+      "dma_stream_busy_cycles": 459118770,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "dma_dram": 1027330216,
+        "sa_dram": 3153597260,
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 298131456,
+        "vec_job_port": 3932160,
+        "sa_broadcast_sync": 12288
+      }
+    },
+    {
+      "core": 5,
+      "completion_cycle": 3672941717,
+      "sa_busy_cycles": 489117107,
+      "vector_busy_cycles": 70510384,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 459118770,
+      "dma_stream_busy_cycles": 459118770,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "dma_dram": 1025893288,
+        "sa_dram": 3155763410,
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 298131456,
+        "vec_job_port": 3932160,
+        "sa_broadcast_sync": 8192
+      }
+    },
+    {
+      "core": 6,
+      "completion_cycle": 3672945947,
+      "sa_busy_cycles": 489117107,
+      "vector_busy_cycles": 70510384,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 459118770,
+      "dma_stream_busy_cycles": 459118770,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "dma_dram": 1024456360,
+        "sa_dram": 3157929560,
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 298131456,
+        "vec_job_port": 3932160,
+        "sa_broadcast_sync": 4096
+      }
+    },
+    {
+      "core": 7,
+      "completion_cycle": 3672950177,
+      "sa_busy_cycles": 489117107,
+      "vector_busy_cycles": 70510384,
+      "dma_busy_cycles": 2626304,
+      "noc_leaf_busy_cycles": 459118770,
+      "dma_stream_busy_cycles": 459118770,
+      "job_address_live_peak_kib": 321,
+      "peak_jobs": 2,
+      "peak_qk_tiles": 2,
+      "stall_cycles": {
+        "dma_dram": 1023019432,
+        "sa_dram": 3160095710,
+        "vec_input_group_port": 1560576,
+        "vec_job_credit": 298131456,
+        "vec_job_port": 3932160
+      }
+    }
+  ],
+  "modeled_first_token_cycles": 3672950177,
+  "modeled_first_token_time_s": 7.345900354,
+  "traffic_contract_per_core": {
+    "body_weight_kib": 54050816,
+    "lm_head_weight_kib": 124416,
+    "activation_read_kib": 131104,
+    "checkpoint_write_kib": 131072,
+    "kv_write_kib": 16384,
+    "gdn_state_write_kib": 49728,
+    "noc_leaf_per_core_kib": 54503520
+  },
+  "completion_spread_cycles": 29610,
+  "traffic_audit": {
+    "expected_dram_weight_bytes": 443803500544,
+    "expected_activation_read_bytes": 1074003968,
+    "expected_write_bytes": 1615331328,
+    "expected_noc_leaf_bytes": 446492835840
+  }
+}

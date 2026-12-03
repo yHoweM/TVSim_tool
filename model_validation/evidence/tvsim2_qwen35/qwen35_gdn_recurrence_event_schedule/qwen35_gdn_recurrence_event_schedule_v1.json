@@ -1,0 +1,3015 @@
+{
+  "schema": "tvsim.qwen35_gdn_recurrence_event_schedule.v1",
+  "scope": {
+    "one_p_core": true,
+    "one_gdn_layer_16_chunks_32_value_heads": true,
+    "one_sa_one_fp32_vector_resource": true,
+    "qk_shared_per_key_head_chunk": true,
+    "p24_partial_baseline_s": 0.972922724,
+    "included": [
+      "SA wavefront GEMMs: shared QK, T, KcS, QdS, intra output, state update",
+      "FP32 vector: Kbeta/Vbeta scale, T and A decay multiply, decayed Kbeta, Qd/Kd scale, paired RHS triangular solve, Vnew, state epilogue, output add",
+      "per-head sequential recurrent state dependency across 16 chunks"
+    ],
+    "excluded": [
+      "QKV and beta/decay projection latency; all chunk inputs are assumed ready at t=0",
+      "pairwise-decay/cumulative-decay exponent SFU service and other GDN SFU/vector ops",
+      "SRAM ports, finite buffers, bank conflicts, DRAM/NoC service and backpressure",
+      "normalization, Z gate, output projection, FFN and inter-layer scheduling are retained as the P24 serialized background",
+      "FP32 SA implementation or numerical validation of mixed precision"
+    ]
+  },
+  "scheduler": {
+    "critical_path": "work-conserving list scheduling; ready operation with longest remaining DAG path first on each resource",
+    "fifo": "work-conserving list scheduling; oldest ready operation first on each resource",
+    "vector_lane_cases": [
+      128,
+      256,
+      512
+    ],
+    "row_dependency_latency_cycles": 2
+  },
+  "results": [
+    {
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 2649216,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 2456576,
+      "sa_utilization": 0.30709764700198094,
+      "vector_utilization": 0.9272841474609846,
+      "resource_demand_bound_cycles": 2456576,
+      "schedule_policy": "critical_path",
+      "first_dispatches": [
+        {
+          "start": 0,
+          "end": 254,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 0,
+          "end": 128,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 128,
+          "end": 256,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 254,
+          "end": 508,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 256,
+          "end": 384,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 384,
+          "end": 512,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 508,
+          "end": 762,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 512,
+          "end": 640,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 640,
+          "end": 768,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 762,
+          "end": 1016,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 768,
+          "end": 896,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 896,
+          "end": 1024,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1016,
+          "end": 1270,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1024,
+          "end": 1152,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1152,
+          "end": 1280,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1270,
+          "end": 1524,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1280,
+          "end": 1408,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1408,
+          "end": 1536,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1524,
+          "end": 1778,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1536,
+          "end": 1664,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1664,
+          "end": 1792,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1778,
+          "end": 2032,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1792,
+          "end": 1920,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1920,
+          "end": 2048,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2032,
+          "end": 2286,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2048,
+          "end": 2176,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2176,
+          "end": 2304,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2286,
+          "end": 2540,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2304,
+          "end": 2432,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2432,
+          "end": 2560,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2540,
+          "end": 2794,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2560,
+          "end": 2688,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2688,
+          "end": 2816,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2794,
+          "end": 3048,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2816,
+          "end": 2944,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2944,
+          "end": 3072,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3048,
+          "end": 3302,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 3072,
+          "end": 3200,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3200,
+          "end": 3328,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3302,
+          "end": 3556,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 3328,
+          "end": 3456,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3456,
+          "end": 3584,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3556,
+          "end": 3810,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 3584,
+          "end": 3712,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3712,
+          "end": 3840,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3810,
+          "end": 4064,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 3840,
+          "end": 3968,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3968,
+          "end": 4096,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 4064,
+          "end": 4318,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 4096,
+          "end": 4160,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4160,
+          "end": 4224,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4224,
+          "end": 4288,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4288,
+          "end": 4352,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4318,
+          "end": 4572,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 4352,
+          "end": 4416,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4416,
+          "end": 4480,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4480,
+          "end": 4544,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4544,
+          "end": 4608,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4572,
+          "end": 4826,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 4608,
+          "end": 4672,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4672,
+          "end": 4736,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4736,
+          "end": 4800,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4800,
+          "end": 4864,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4826,
+          "end": 5080,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 4864,
+          "end": 4928,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4928,
+          "end": 4992,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4992,
+          "end": 5056,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5056,
+          "end": 5120,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5080,
+          "end": 5334,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 5120,
+          "end": 5184,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5184,
+          "end": 5248,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5248,
+          "end": 5312,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5312,
+          "end": 5376,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5334,
+          "end": 5588,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 5376,
+          "end": 5440,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5440,
+          "end": 5504,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5504,
+          "end": 5568,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5568,
+          "end": 5632,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5588,
+          "end": 5842,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 5632,
+          "end": 5696,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        }
+      ],
+      "operation_count": 7424,
+      "recurrent_subgraph_cycles_per_full_prefill": 63581184,
+      "p24_replaced_partial_path_cycles": 528956338,
+      "p24_replaced_partial_path_time_s": 1.057912676
+    },
+    {
+      "fp32_vector_lanes_per_cycle": 128,
+      "makespan_cycles_per_gdn_layer": 2457338,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 2456576,
+      "sa_utilization": 0.3310769621435879,
+      "vector_utilization": 0.9996899083479766,
+      "resource_demand_bound_cycles": 2456576,
+      "schedule_policy": "fifo",
+      "first_dispatches": [
+        {
+          "start": 0,
+          "end": 254,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 0,
+          "end": 128,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 128,
+          "end": 192,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 192,
+          "end": 320,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 254,
+          "end": 508,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 320,
+          "end": 352,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 352,
+          "end": 480,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 480,
+          "end": 544,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 508,
+          "end": 762,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 544,
+          "end": 576,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 576,
+          "end": 704,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 704,
+          "end": 832,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 762,
+          "end": 1016,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 832,
+          "end": 896,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 896,
+          "end": 928,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 928,
+          "end": 1056,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1016,
+          "end": 1270,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1056,
+          "end": 1184,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1184,
+          "end": 1248,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1248,
+          "end": 1280,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1270,
+          "end": 1524,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1280,
+          "end": 1408,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1408,
+          "end": 1536,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1524,
+          "end": 1778,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1536,
+          "end": 1600,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1600,
+          "end": 1632,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1632,
+          "end": 1760,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1760,
+          "end": 1888,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1778,
+          "end": 2032,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1888,
+          "end": 1952,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1952,
+          "end": 1984,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1984,
+          "end": 2112,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 2032,
+          "end": 2286,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 2112,
+          "end": 2240,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2240,
+          "end": 2304,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2286,
+          "end": 2540,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 2304,
+          "end": 2336,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 2336,
+          "end": 2464,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 2464,
+          "end": 2592,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2540,
+          "end": 2794,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 2592,
+          "end": 2656,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2656,
+          "end": 2688,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 2688,
+          "end": 2816,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 2794,
+          "end": 3048,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 2816,
+          "end": 2944,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2944,
+          "end": 3008,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 3008,
+          "end": 3040,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 3040,
+          "end": 3168,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 3048,
+          "end": 3302,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 3168,
+          "end": 3296,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3296,
+          "end": 3360,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 3302,
+          "end": 3556,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 3360,
+          "end": 3392,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 3392,
+          "end": 3520,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 3520,
+          "end": 3648,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 3556,
+          "end": 3810,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 3648,
+          "end": 3712,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 3712,
+          "end": 3744,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 3744,
+          "end": 3872,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 3810,
+          "end": 4064,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 3872,
+          "end": 4000,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 4000,
+          "end": 4064,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4064,
+          "end": 4318,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 4064,
+          "end": 4096,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 4096,
+          "end": 4224,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 4224,
+          "end": 4352,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 4318,
+          "end": 4572,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 4352,
+          "end": 4416,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4416,
+          "end": 4448,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 4448,
+          "end": 4576,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 4572,
+          "end": 4826,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 4576,
+          "end": 4704,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 4704,
+          "end": 4768,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 4768,
+          "end": 4800,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 4800,
+          "end": 4928,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 4826,
+          "end": 5080,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 4928,
+          "end": 5056,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 5056,
+          "end": 5120,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 5080,
+          "end": 5334,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 5120,
+          "end": 5152,
+          "engine": "vec",
+          "kind": "a_decay"
+        }
+      ],
+      "operation_count": 7424,
+      "recurrent_subgraph_cycles_per_full_prefill": 58976112,
+      "p24_replaced_partial_path_cycles": 524351266,
+      "p24_replaced_partial_path_time_s": 1.048702532
+    },
+    {
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 1457568,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 1260544,
+      "sa_utilization": 0.558168126632857,
+      "vector_utilization": 0.8648268897231552,
+      "resource_demand_bound_cycles": 1260544,
+      "schedule_policy": "critical_path",
+      "first_dispatches": [
+        {
+          "start": 0,
+          "end": 254,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 0,
+          "end": 64,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 64,
+          "end": 128,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 128,
+          "end": 192,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 192,
+          "end": 256,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 254,
+          "end": 508,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 256,
+          "end": 320,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 320,
+          "end": 384,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 384,
+          "end": 448,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 448,
+          "end": 512,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 508,
+          "end": 762,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 512,
+          "end": 576,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 576,
+          "end": 640,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 640,
+          "end": 704,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 704,
+          "end": 768,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 762,
+          "end": 1016,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 768,
+          "end": 832,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 832,
+          "end": 896,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 896,
+          "end": 960,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 960,
+          "end": 1024,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1016,
+          "end": 1270,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1024,
+          "end": 1088,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1088,
+          "end": 1152,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1152,
+          "end": 1216,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1216,
+          "end": 1280,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1270,
+          "end": 1524,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1280,
+          "end": 1344,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1344,
+          "end": 1408,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1408,
+          "end": 1472,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1472,
+          "end": 1536,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1524,
+          "end": 1778,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1536,
+          "end": 1600,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1600,
+          "end": 1664,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1664,
+          "end": 1728,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1728,
+          "end": 1792,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1778,
+          "end": 2032,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1792,
+          "end": 1856,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1856,
+          "end": 1920,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1920,
+          "end": 1984,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1984,
+          "end": 2048,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2032,
+          "end": 2286,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2048,
+          "end": 2080,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2080,
+          "end": 2112,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2112,
+          "end": 2144,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2144,
+          "end": 2176,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2176,
+          "end": 2208,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2208,
+          "end": 2240,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2240,
+          "end": 2272,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2272,
+          "end": 2304,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2286,
+          "end": 2540,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2304,
+          "end": 2336,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2336,
+          "end": 2368,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2368,
+          "end": 2400,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2400,
+          "end": 2432,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2432,
+          "end": 2464,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2464,
+          "end": 2496,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2496,
+          "end": 2528,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2528,
+          "end": 2560,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2540,
+          "end": 2794,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2560,
+          "end": 2592,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2592,
+          "end": 2624,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2624,
+          "end": 2656,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2656,
+          "end": 2688,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2688,
+          "end": 2720,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2720,
+          "end": 2752,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2752,
+          "end": 2784,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2784,
+          "end": 2816,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2794,
+          "end": 3048,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2816,
+          "end": 2848,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2848,
+          "end": 2880,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2880,
+          "end": 2912,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2912,
+          "end": 2944,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2944,
+          "end": 2976,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2976,
+          "end": 3008,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 3008,
+          "end": 3040,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 3040,
+          "end": 3072,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 3048,
+          "end": 3302,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 3072,
+          "end": 3088,
+          "engine": "vec",
+          "kind": "t_decay"
+        },
+        {
+          "start": 3088,
+          "end": 3104,
+          "engine": "vec",
+          "kind": "t_decay"
+        },
+        {
+          "start": 3104,
+          "end": 3120,
+          "engine": "vec",
+          "kind": "t_decay"
+        }
+      ],
+      "operation_count": 7424,
+      "recurrent_subgraph_cycles_per_full_prefill": 34981632,
+      "p24_replaced_partial_path_cycles": 500356786,
+      "p24_replaced_partial_path_time_s": 1.000713572
+    },
+    {
+      "fp32_vector_lanes_per_cycle": 256,
+      "makespan_cycles_per_gdn_layer": 1262202,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 1260544,
+      "sa_utilization": 0.6445624392926014,
+      "vector_utilization": 0.998686422616982,
+      "resource_demand_bound_cycles": 1260544,
+      "schedule_policy": "fifo",
+      "first_dispatches": [
+        {
+          "start": 0,
+          "end": 254,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 0,
+          "end": 64,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 64,
+          "end": 96,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 96,
+          "end": 160,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 160,
+          "end": 224,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 224,
+          "end": 256,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 254,
+          "end": 508,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 256,
+          "end": 272,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 272,
+          "end": 288,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 288,
+          "end": 352,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 352,
+          "end": 416,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 416,
+          "end": 448,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 448,
+          "end": 512,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 508,
+          "end": 762,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 512,
+          "end": 528,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 528,
+          "end": 592,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 592,
+          "end": 624,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 624,
+          "end": 640,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 640,
+          "end": 704,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 704,
+          "end": 768,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 762,
+          "end": 1016,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 768,
+          "end": 800,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 800,
+          "end": 816,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 816,
+          "end": 880,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 880,
+          "end": 944,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 944,
+          "end": 976,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 976,
+          "end": 992,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 992,
+          "end": 1056,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1016,
+          "end": 1270,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1056,
+          "end": 1120,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1120,
+          "end": 1152,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1152,
+          "end": 1168,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1168,
+          "end": 1232,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1232,
+          "end": 1296,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1270,
+          "end": 1524,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1296,
+          "end": 1328,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1328,
+          "end": 1344,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1344,
+          "end": 1408,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1408,
+          "end": 1472,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1472,
+          "end": 1504,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1504,
+          "end": 1520,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1520,
+          "end": 1584,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1524,
+          "end": 1778,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1584,
+          "end": 1648,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1648,
+          "end": 1680,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1680,
+          "end": 1696,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1696,
+          "end": 1760,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1760,
+          "end": 1824,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1778,
+          "end": 2032,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1824,
+          "end": 1856,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1856,
+          "end": 1872,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1872,
+          "end": 1936,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1936,
+          "end": 2000,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2000,
+          "end": 2032,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2032,
+          "end": 2286,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 2032,
+          "end": 2048,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 2048,
+          "end": 2112,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 2112,
+          "end": 2176,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2176,
+          "end": 2208,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2208,
+          "end": 2224,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 2224,
+          "end": 2288,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 2286,
+          "end": 2540,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 2288,
+          "end": 2352,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2352,
+          "end": 2384,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2384,
+          "end": 2400,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 2400,
+          "end": 2464,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 2464,
+          "end": 2528,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2528,
+          "end": 2560,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2540,
+          "end": 2794,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 2560,
+          "end": 2576,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 2576,
+          "end": 2640,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 2640,
+          "end": 2704,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2704,
+          "end": 2736,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2736,
+          "end": 2752,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 2752,
+          "end": 2816,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 2794,
+          "end": 3048,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 2816,
+          "end": 2880,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 2880,
+          "end": 2912,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 2912,
+          "end": 2928,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 2928,
+          "end": 2992,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        }
+      ],
+      "operation_count": 7424,
+      "recurrent_subgraph_cycles_per_full_prefill": 30292848,
+      "p24_replaced_partial_path_cycles": 495668002,
+      "p24_replaced_partial_path_time_s": 0.991336004
+    },
+    {
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 859760,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 670720,
+      "sa_utilization": 0.9462733786172886,
+      "vector_utilization": 0.7801246859588722,
+      "resource_demand_bound_cycles": 813568,
+      "schedule_policy": "critical_path",
+      "first_dispatches": [
+        {
+          "start": 0,
+          "end": 254,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 0,
+          "end": 32,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 32,
+          "end": 64,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 64,
+          "end": 96,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 96,
+          "end": 128,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 128,
+          "end": 160,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 160,
+          "end": 192,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 192,
+          "end": 224,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 224,
+          "end": 256,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 254,
+          "end": 508,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 256,
+          "end": 288,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 288,
+          "end": 320,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 320,
+          "end": 352,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 352,
+          "end": 384,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 384,
+          "end": 416,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 416,
+          "end": 448,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 448,
+          "end": 480,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 480,
+          "end": 512,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 508,
+          "end": 762,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 512,
+          "end": 544,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 544,
+          "end": 576,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 576,
+          "end": 608,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 608,
+          "end": 640,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 640,
+          "end": 672,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 672,
+          "end": 704,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 704,
+          "end": 736,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 736,
+          "end": 768,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 762,
+          "end": 1016,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 768,
+          "end": 800,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 800,
+          "end": 832,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 832,
+          "end": 864,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 864,
+          "end": 896,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 896,
+          "end": 928,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 928,
+          "end": 960,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 960,
+          "end": 992,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 992,
+          "end": 1024,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1016,
+          "end": 1270,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1024,
+          "end": 1040,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1040,
+          "end": 1056,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1056,
+          "end": 1072,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1072,
+          "end": 1088,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1088,
+          "end": 1104,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1104,
+          "end": 1120,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1120,
+          "end": 1136,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1136,
+          "end": 1152,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1152,
+          "end": 1168,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1168,
+          "end": 1184,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1184,
+          "end": 1200,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1200,
+          "end": 1216,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1216,
+          "end": 1232,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1232,
+          "end": 1248,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1248,
+          "end": 1264,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1264,
+          "end": 1280,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1270,
+          "end": 1524,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1280,
+          "end": 1296,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1296,
+          "end": 1312,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1312,
+          "end": 1328,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1328,
+          "end": 1344,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1344,
+          "end": 1360,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1360,
+          "end": 1376,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1376,
+          "end": 1392,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1392,
+          "end": 1408,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1408,
+          "end": 1424,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1424,
+          "end": 1440,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1440,
+          "end": 1456,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1456,
+          "end": 1472,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1472,
+          "end": 1488,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1488,
+          "end": 1504,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1504,
+          "end": 1520,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1520,
+          "end": 1536,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1524,
+          "end": 1778,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 1536,
+          "end": 1544,
+          "engine": "vec",
+          "kind": "t_decay"
+        },
+        {
+          "start": 1544,
+          "end": 1552,
+          "engine": "vec",
+          "kind": "t_decay"
+        },
+        {
+          "start": 1552,
+          "end": 1560,
+          "engine": "vec",
+          "kind": "t_decay"
+        },
+        {
+          "start": 1560,
+          "end": 1568,
+          "engine": "vec",
+          "kind": "t_decay"
+        },
+        {
+          "start": 1568,
+          "end": 1576,
+          "engine": "vec",
+          "kind": "t_decay"
+        },
+        {
+          "start": 1576,
+          "end": 2726,
+          "engine": "vec",
+          "kind": "solve"
+        },
+        {
+          "start": 1778,
+          "end": 2032,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2032,
+          "end": 2286,
+          "engine": "sa",
+          "kind": "t_gemm"
+        },
+        {
+          "start": 2286,
+          "end": 2540,
+          "engine": "sa",
+          "kind": "t_gemm"
+        }
+      ],
+      "operation_count": 7424,
+      "recurrent_subgraph_cycles_per_full_prefill": 20634240,
+      "p24_replaced_partial_path_cycles": 486009394,
+      "p24_replaced_partial_path_time_s": 0.972018788
+    },
+    {
+      "fp32_vector_lanes_per_cycle": 512,
+      "makespan_cycles_per_gdn_layer": 814456,
+      "sa_busy_cycles_per_gdn_layer": 813568,
+      "vector_busy_cycles_per_gdn_layer": 670720,
+      "sa_utilization": 0.9989097016904535,
+      "vector_utilization": 0.823519011462866,
+      "resource_demand_bound_cycles": 813568,
+      "schedule_policy": "fifo",
+      "first_dispatches": [
+        {
+          "start": 0,
+          "end": 254,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 0,
+          "end": 32,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 32,
+          "end": 48,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 48,
+          "end": 80,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 80,
+          "end": 112,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 112,
+          "end": 128,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 128,
+          "end": 160,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 160,
+          "end": 192,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 192,
+          "end": 208,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 208,
+          "end": 240,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 240,
+          "end": 272,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 254,
+          "end": 508,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 272,
+          "end": 280,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 280,
+          "end": 288,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 288,
+          "end": 304,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 304,
+          "end": 336,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 336,
+          "end": 368,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 368,
+          "end": 384,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 384,
+          "end": 416,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 416,
+          "end": 448,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 448,
+          "end": 464,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 464,
+          "end": 496,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 496,
+          "end": 528,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 508,
+          "end": 762,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 528,
+          "end": 536,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 536,
+          "end": 544,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 544,
+          "end": 560,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 560,
+          "end": 592,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 592,
+          "end": 624,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 624,
+          "end": 640,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 640,
+          "end": 672,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 672,
+          "end": 704,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 704,
+          "end": 720,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 720,
+          "end": 752,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 752,
+          "end": 784,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 762,
+          "end": 1016,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 784,
+          "end": 792,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 792,
+          "end": 800,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 800,
+          "end": 816,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 816,
+          "end": 848,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 848,
+          "end": 880,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 880,
+          "end": 896,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 896,
+          "end": 928,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 928,
+          "end": 960,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 960,
+          "end": 976,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 976,
+          "end": 1008,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1008,
+          "end": 1040,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1016,
+          "end": 1270,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1040,
+          "end": 1048,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1048,
+          "end": 1056,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1056,
+          "end": 1072,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1072,
+          "end": 1104,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1104,
+          "end": 1136,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1136,
+          "end": 1152,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1152,
+          "end": 1184,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1184,
+          "end": 1216,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1216,
+          "end": 1232,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1232,
+          "end": 1264,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1264,
+          "end": 1296,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1270,
+          "end": 1524,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1296,
+          "end": 1304,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1304,
+          "end": 1312,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1312,
+          "end": 1328,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1328,
+          "end": 1360,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1360,
+          "end": 1392,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1392,
+          "end": 1408,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1408,
+          "end": 1440,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1440,
+          "end": 1472,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1472,
+          "end": 1488,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1488,
+          "end": 1520,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1520,
+          "end": 1552,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1524,
+          "end": 1778,
+          "engine": "sa",
+          "kind": "qk"
+        },
+        {
+          "start": 1552,
+          "end": 1560,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1560,
+          "end": 1568,
+          "engine": "vec",
+          "kind": "a_decay"
+        },
+        {
+          "start": 1568,
+          "end": 1584,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1584,
+          "end": 1616,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1616,
+          "end": 1648,
+          "engine": "vec",
+          "kind": "kv_scale"
+        },
+        {
+          "start": 1648,
+          "end": 1664,
+          "engine": "vec",
+          "kind": "decayed_kbeta"
+        },
+        {
+          "start": 1664,
+          "end": 1696,
+          "engine": "vec",
+          "kind": "qd_kd_scale"
+        },
+        {
+          "start": 1696,
+          "end": 1728,
+          "engine": "vec",
+          "kind": "kv_scale"
+        }
+      ],
+      "operation_count": 7424,
+      "recurrent_subgraph_cycles_per_full_prefill": 19546944,
+      "p24_replaced_partial_path_cycles": 484922098,
+      "p24_replaced_partial_path_time_s": 0.969844196
+    }
+  ],
+  "limitations": [
+    "This is a recurrence-subgraph event schedule with unlimited queues, not a full-layer or full-model event simulator",
+    "The SA wavefront proxy still assumes the selected GDN matrix precision can execute at the modeled schedule",
+    "The P24 partial path serializes the replaced GDN recurrence against its surrounding projections/FFN; opportunities to overlap across those boundaries are not credited"
+  ]
+}

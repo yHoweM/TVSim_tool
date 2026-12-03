@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "wan-micro-fixture",
+  "model": {
+    "name": "Wan2.1-Micro",
+    "resolution": "test",
+    "visual_tokens": 16,
+    "hidden_dim": 64,
+    "heads": 2,
+    "head_dim": 32,
+    "ffn_dim": 128,
+    "text_len": 8,
+    "text_dim": 64,
+    "blocks": 2,
+    "cfg_branches": 1,
+    "denoise_steps": 3
+  },
+  "precision": {
+    "weight": "bf16",
+    "activation": "bf16",
+    "kv_cache": "bf16",
+    "norm_residual": "bf16",
+    "bytes_per_elem": {
+      "bf16": 2
+    }
+  },
+  "attention": {
+    "backend": "materialized",
+    "attn_kv_tile": 8,
+    "qk_dtype": "bf16",
+    "pv_dtype": "bf16"
+  },
+  "cachedit": {
+    "enabled": true,
+    "cache_threshold": 0.0,
+    "fn_blocks": 1,
+    "warmup_steps": 1,
+    "max_continuous_cached_steps": 1,
+    "schedule_pattern": "WHM",
+    "state_storage": {
+      "fn": "LPDDR",
+      "mn": "LPDDR",
+      "rmn": "LPDDR",
+      "compression_ratio": 1.0,
+      "dtype": "bf16"
+    }
+  },
+  "op_templates": {},
+  "step_templates": {}
+}

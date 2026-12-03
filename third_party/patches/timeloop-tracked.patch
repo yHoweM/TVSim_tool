@@ -1,0 +1,18 @@
+diff --git a/src/SConscript b/src/SConscript
+index b440bce..4dfcdeb 100644
+--- a/src/SConscript
++++ b/src/SConscript
+@@ -45,6 +45,13 @@ else:
+     env.Append(CCFLAGS = ["-fPIC", '-g', '-O3', '-flto'])
+     
+ env.Append(CCFLAGS = ['-Werror', '-Wall', '-Wextra', '-std=c++17', '-pthread'])
++# Build fix (gcc 13 + barvinok-bundled isl 0.23 cpp.h): isl's header trips
++# -Werror=missing-field-initializers; downgrade that single warning so the
++# vendored toolchain builds unmodified semantics. See process/p32 doc.
++env.Append(CCFLAGS = ['-Wno-error=missing-field-initializers'])
++# Build fix (gcc 13 + boost 1.83 unit-test framework header): downgrade
++# -Werror=dangling-reference for the same reason.
++env.Append(CCFLAGS = ['-Wno-error=dangling-reference'])
+ 
+ if GetOption('clang'):
+   env.Append(CCFLAGS = ['-ferror-limit=1'])

@@ -1,0 +1,146 @@
+{
+  "makespan_cycles_per_gdn_layer": 74689971,
+  "core_count": 4,
+  "delivery": "n_head_partition",
+  "dram_bytes_per_cycle": 128,
+  "aggregate_dram_gbps": 64.0,
+  "noc_bytes_per_cycle_per_core": 256,
+  "dma_bytes_per_cycle_per_core": 256,
+  "activation_bytes_per_cycle_shared": 256,
+  "leaf_fifo_kib_per_core": 32,
+  "port_model": "1rw",
+  "noc_completion_latency_cycles": 0,
+  "noc_completion_latency_by_op": {},
+  "external_completion_latency_by_op": {},
+  "trace_events": [],
+  "operation_count": 176943,
+  "dram_weight_bytes": 7935623168,
+  "dram_x_bytes": 1081344,
+  "dram_state_read_bytes": 407371776,
+  "dram_kv_read_bytes": 134217728,
+  "dram_write_bytes": 408551424,
+  "write_bytes_by_kind": {
+    "gdn_state_store": 407371776,
+    "x_store": 1048576,
+    "kv_store": 131072
+  },
+  "dram_read_bytes": 8478294016,
+  "dram_total_bytes": 8886845440,
+  "noc_external_bytes": 8886845440,
+  "noc_activation_bytes": 502693888,
+  "noc_leaf_bytes": 9389539328,
+  "shared_activation_read_bytes": 496369664,
+  "shared_activation_write_bytes": 6324224,
+  "shared_activation_bank_read_bytes": {
+    "0": 124092416,
+    "1": 124092416,
+    "2": 124092416,
+    "3": 124092416
+  },
+  "shared_activation_bank_write_bytes": {
+    "0": 1581056,
+    "1": 1581056,
+    "2": 1581056,
+    "3": 1581056
+  },
+  "dram_busy_cycles": 69428480,
+  "dram_utilization": 0.9295555891968414,
+  "activation_noc_busy_cycles": 1980032,
+  "activation_noc_utilization": 0.02651001163194989,
+  "fifo_throttle_cycles": 61997056,
+  "stall_cycles_total": {
+    "dma_dram": 11143328,
+    "dma_activation_noc": 1591040,
+    "sa_dram": 107468452,
+    "vec_local_bank": 13886104,
+    "dma_local_bank": 269152,
+    "dma_noc": 1668120,
+    "sa_local_bank": 3000,
+    "sa_noc": 224
+  },
+  "completion_spread_cycles": 12567,
+  "per_core": [
+    {
+      "core": 0,
+      "completion_cycle": 74681500,
+      "sa_busy_cycles": 35230350,
+      "vector_busy_cycles": 1837968,
+      "dma_busy_cycles": 2919168,
+      "noc_leaf_busy_cycles": 33425408,
+      "dma_stream_busy_cycles": 32924928,
+      "operation_count": 45630,
+      "mac_count": 16081092608,
+      "stall_cycles": {
+        "dma_dram": 4999736,
+        "dma_activation_noc": 458204,
+        "sa_dram": 26989960,
+        "vec_local_bank": 3390060,
+        "dma_local_bank": 68200,
+        "dma_noc": 453396,
+        "sa_local_bank": 616,
+        "sa_noc": 56
+      }
+    },
+    {
+      "core": 1,
+      "completion_cycle": 74677404,
+      "sa_busy_cycles": 35230349,
+      "vector_busy_cycles": 1726544,
+      "dma_busy_cycles": 2813184,
+      "noc_leaf_busy_cycles": 33326720,
+      "dma_stream_busy_cycles": 32833536,
+      "operation_count": 43771,
+      "mac_count": 16081092608,
+      "stall_cycles": {
+        "dma_activation_noc": 470252,
+        "dma_noc": 626524,
+        "dma_local_bank": 63584,
+        "sa_dram": 26519062,
+        "vec_local_bank": 3465268,
+        "dma_dram": 135272,
+        "sa_local_bank": 720
+      }
+    },
+    {
+      "core": 2,
+      "completion_cycle": 74689971,
+      "sa_busy_cycles": 35230349,
+      "vector_busy_cycles": 1726544,
+      "dma_busy_cycles": 2813184,
+      "noc_leaf_busy_cycles": 33326720,
+      "dma_stream_busy_cycles": 32833536,
+      "operation_count": 43771,
+      "mac_count": 16081092608,
+      "stall_cycles": {
+        "dma_dram": 2532592,
+        "dma_activation_noc": 338040,
+        "sa_dram": 26672494,
+        "vec_local_bank": 3547160,
+        "dma_local_bank": 64752,
+        "dma_noc": 296104,
+        "sa_local_bank": 888
+      }
+    },
+    {
+      "core": 3,
+      "completion_cycle": 74685875,
+      "sa_busy_cycles": 35230349,
+      "vector_busy_cycles": 1726544,
+      "dma_busy_cycles": 2813184,
+      "noc_leaf_busy_cycles": 33326720,
+      "dma_stream_busy_cycles": 32833536,
+      "operation_count": 43771,
+      "mac_count": 16081092608,
+      "stall_cycles": {
+        "dma_dram": 3475728,
+        "dma_activation_noc": 324544,
+        "sa_dram": 27286936,
+        "dma_noc": 292096,
+        "dma_local_bank": 72616,
+        "vec_local_bank": 3483616,
+        "sa_noc": 168,
+        "sa_local_bank": 776
+      }
+    }
+  ]
+}

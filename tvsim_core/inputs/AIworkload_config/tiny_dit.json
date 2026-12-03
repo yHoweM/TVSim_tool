@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "tiny-dit",
+  "model": {
+    "name": "TinyDiT",
+    "resolution": "tiny",
+    "visual_tokens": 8,
+    "hidden_dim": 16,
+    "heads": 2,
+    "head_dim": 8,
+    "ffn_dim": 64,
+    "text_len": 0,
+    "text_dim": 16,
+    "blocks": 1,
+    "cfg_branches": 1,
+    "denoise_steps": 3
+  },
+  "precision": {
+    "weight": "bf16",
+    "activation": "bf16",
+    "kv_cache": "bf16",
+    "norm_residual": "bf16",
+    "bytes_per_elem": {
+      "int8": 1,
+      "fp8": 1,
+      "bf16": 2,
+      "fp16": 2,
+      "fp32": 4
+    }
+  },
+  "attention": {
+    "backend": "materialized",
+    "attn_kv_tile": 8,
+    "qk_dtype": "bf16",
+    "pv_dtype": "bf16"
+  },
+  "cachedit": {
+    "enabled": true,
+    "cache_threshold": 0.0,
+    "fn_blocks": 1,
+    "warmup_steps": 1,
+    "max_continuous_cached_steps": 1,
+    "schedule_pattern": "WHM",
+    "state_storage": {
+      "fn": "LPDDR",
+      "mn": "LPDDR",
+      "rmn": "LPDDR",
+      "compression_ratio": 1.0,
+      "dtype": "bf16"
+    }
+  },
+  "hardware": {
+    "tile_m": 8,
+    "tile_n": 8,
+    "tile_k": 8,
+    "vector_chunk": 16,
+    "cycle_ps": 1000,
+    "memory_latency_ps": 2000
+  },
+  "op_templates": {
+    "linear": {
+      "type": "tensor",
+      "description": "Y = X @ W",
+      "params": ["m", "n", "k", "dtype"],
+      "static_weight": true,
+      "weight_source": "HB-WMEM",
+      "activation_source": "Global SRAM or LPDDR",
+      "result_target": "Global SRAM"
+    },
+    "layernorm": {
+      "type": "vector",
+      "description": "LayerNorm over hidden dimension",
+      "params": ["elements", "dtype"],
+      "instrs": ["vfbredsum", "vfsub", "vfmul", "vfbredsum", "vfpwnl", "vfmul", "vfadd"]
+    },
+    "softmax": {
+      "type": "vector",
+      "description": "Standalone vsoftmax instruction",
+      "params": ["elements", "dtype"],
+      "instrs": ["vsoftmax"]
+    },
+    "ffn": {
+      "type": "composite",
+      "description": "Feed-forward network",
+      "sub_ops": [
+        {"op": "layernorm", "name": "ln2", "elements": "${l_tokens * hidden_dim}", "dtype": "bf16"},
+        {"op": "linear", "name": "up", "m": "${l_tokens}", "n": "${ffn_dim}", "k": "${hidden_dim}", "dtype": "bf16"},
+        {"op": "vector", "name": "gelu", "elements": "${l_tokens * ffn_dim}", "instrs": ["vfmul", "vfpwnl", "vfmul"], "dtype": "bf16"},
+        {"op": "linear", "name": "down", "m": "${l_tokens}", "n": "${hidden_dim}", "k": "${ffn_dim}", "dtype": "bf16"},
+        {"op": "vector", "name": "residual", "elements": "${l_tokens * hidden_dim}", "instrs": ["vfadd"], "dtype": "bf16"}
+      ]
+    }
+  },
+  "step_templates": {
+    "W": {
+      "description": "Warmup step",
+      "phases": [
+        {"phase": "run_all_blocks", "repeats": "${blocks}", "ops": [{"op": "dit_block", "deps": ["prev"]}]},
+        {"phase": "store_Fn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "Fn", "deps": ["run_all_blocks"]}]},
+        {"phase": "store_Mn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "Mn", "deps": ["store_Fn"]}]},
+        {"phase": "store_RMn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "RMn", "deps": ["store_Mn"]}]}
+      ]
+    },
+    "M": {
+      "description": "Miss step",
+      "phases": [
+        {"phase": "load_Fn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "Fn_cached", "deps": ["branch_start"]}]},
+        {"phase": "load_Mn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "Mn_cached", "deps": ["branch_start"]}]},
+        {"phase": "run_Fn_blocks", "repeats": "${fn_blocks}", "ops": [{"op": "dit_block", "deps": ["prev"]}]},
+        {"phase": "judge", "ops": [{"op": "judge", "deps": ["run_Fn_blocks", "load_Fn", "load_Mn"]}]},
+        {"phase": "run_remaining_blocks", "repeats": "${blocks - fn_blocks}", "ops": [{"op": "dit_block", "deps": ["judge"]}]},
+        {"phase": "store_Fn_update", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "Fn_new", "deps": ["judge"]}]},
+        {"phase": "store_Mn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "Mn_new", "deps": ["run_remaining_blocks"]}]},
+        {"phase": "store_RMn", "memory_actions": [{"from": "Global SRAM", "to": "LPDDR", "data": "RMn_new", "deps": ["store_Mn"]}]}
+      ]
+    },
+    "H": {
+      "description": "Hit step",
+      "phases": [
+        {"phase": "load_Fn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "Fn_cached", "deps": ["branch_start"]}]},
+        {"phase": "load_Mn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "Mn_cached", "deps": ["branch_start"]}]},
+        {"phase": "run_Fn_blocks", "repeats": "${fn_blocks}", "ops": [{"op": "dit_block", "deps": ["prev"]}]},
+        {"phase": "judge", "ops": [{"op": "judge", "deps": ["run_Fn_blocks", "load_Fn", "load_Mn"]}]},
+        {"phase": "load_RMn", "memory_actions": [{"from": "LPDDR", "to": "Global SRAM", "data": "RMn_cached", "deps": ["judge"]}]},
+        {"phase": "recover", "ops": [{"op": "hit_recover", "elements": "${l_tokens * hidden_dim}", "dtype": "bf16", "deps": ["load_RMn"]}]}
+      ]
+    }
+  },
+  "notes": [
+    "Tiny DiT integration fixture: 8 tokens, hidden=16, heads=2, 1 block.",
+    "Used for end-to-end event-kernel sanity tests.",
+    "Hardware defaults are overridden by the tiny test hardware section if present."
+  ]
+}

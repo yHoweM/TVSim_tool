@@ -1,0 +1,1198 @@
+{
+  "schema": "tvsim.qwen35_qos_sensitivity.v1",
+  "scope": {
+    "source": "P52 three scenarios and seven configurations; no new event replay",
+    "grid": "TTFT limits=1.00/1.05/1.25/1.50/1.60/1.80 and TPOT limits=1.00/1.05/1.10/1.25/1.50, all relative to same-trace P-only",
+    "selection": "filter by both p95 ratios, then minimize energy/token or maximize finite-trace throughput or minimize p95 TPOT",
+    "p52_anchor": "the cell TTFT=1.05, TPOT=1.10 must reproduce P52 selections"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "short_gap4p",
+      "cells": [
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair",
+            "borrow_fair",
+            "guarded_fair"
+          ],
+          "lowest_energy_per_token": "borrow_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "guarded_fair"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "guarded_fair"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "guarded_fair"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "borrow_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        }
+      ],
+      "selection_counts": {
+        "lowest_energy_per_token": {
+          "borrow_fair": 1,
+          "borrow_prefill": 0,
+          "fixed_fair": 8,
+          "fixed_prefill": 16,
+          "guarded_fair": 0,
+          "guarded_prefill": 0,
+          "p_only_fair": 5
+        },
+        "highest_throughput": {
+          "borrow_fair": 5,
+          "borrow_prefill": 4,
+          "fixed_fair": 0,
+          "fixed_prefill": 0,
+          "guarded_fair": 0,
+          "guarded_prefill": 0,
+          "p_only_fair": 21
+        },
+        "lowest_p95_tpot": {
+          "borrow_fair": 5,
+          "borrow_prefill": 0,
+          "fixed_fair": 0,
+          "fixed_prefill": 0,
+          "guarded_fair": 0,
+          "guarded_prefill": 0,
+          "p_only_fair": 25
+        }
+      }
+    },
+    {
+      "scenario_id": "mixed_gap4p",
+      "cells": [
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair",
+            "borrow_fair",
+            "guarded_fair"
+          ],
+          "lowest_energy_per_token": "guarded_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "guarded_fair"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "guarded_fair"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "guarded_fair"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "borrow_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "borrow_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "borrow_fair"
+        }
+      ],
+      "selection_counts": {
+        "lowest_energy_per_token": {
+          "borrow_fair": 0,
+          "borrow_prefill": 0,
+          "fixed_fair": 8,
+          "fixed_prefill": 16,
+          "guarded_fair": 1,
+          "guarded_prefill": 0,
+          "p_only_fair": 5
+        },
+        "highest_throughput": {
+          "borrow_fair": 4,
+          "borrow_prefill": 5,
+          "fixed_fair": 0,
+          "fixed_prefill": 0,
+          "guarded_fair": 0,
+          "guarded_prefill": 0,
+          "p_only_fair": 21
+        },
+        "lowest_p95_tpot": {
+          "borrow_fair": 5,
+          "borrow_prefill": 0,
+          "fixed_fair": 0,
+          "fixed_prefill": 0,
+          "guarded_fair": 0,
+          "guarded_prefill": 0,
+          "p_only_fair": 25
+        }
+      }
+    },
+    {
+      "scenario_id": "long_gap4p",
+      "cells": [
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.0,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.05,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.25,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.5,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_prefill",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.6,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_prefill",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.0,
+          "feasible_configurations": [
+            "p_only_fair"
+          ],
+          "lowest_energy_per_token": "p_only_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.05,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.1,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.25,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "p_only_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        },
+        {
+          "ttft_limit": 1.8,
+          "tpot_limit": 1.5,
+          "feasible_configurations": [
+            "p_only_fair",
+            "fixed_fair",
+            "fixed_prefill",
+            "borrow_fair",
+            "borrow_prefill",
+            "guarded_fair",
+            "guarded_prefill"
+          ],
+          "lowest_energy_per_token": "fixed_fair",
+          "highest_throughput": "borrow_fair",
+          "lowest_p95_tpot": "p_only_fair"
+        }
+      ],
+      "selection_counts": {
+        "lowest_energy_per_token": {
+          "borrow_fair": 0,
+          "borrow_prefill": 0,
+          "fixed_fair": 8,
+          "fixed_prefill": 16,
+          "guarded_fair": 0,
+          "guarded_prefill": 0,
+          "p_only_fair": 6
+        },
+        "highest_throughput": {
+          "borrow_fair": 1,
+          "borrow_prefill": 4,
+          "fixed_fair": 0,
+          "fixed_prefill": 0,
+          "guarded_fair": 0,
+          "guarded_prefill": 0,
+          "p_only_fair": 25
+        },
+        "lowest_p95_tpot": {
+          "borrow_fair": 0,
+          "borrow_prefill": 0,
+          "fixed_fair": 0,
+          "fixed_prefill": 0,
+          "guarded_fair": 0,
+          "guarded_prefill": 0,
+          "p_only_fair": 30
+        }
+      }
+    }
+  ],
+  "summary": {
+    "scenario_count": 3,
+    "cells_per_scenario": 30,
+    "total_cells": 90
+  },
+  "limitations": [
+    "This is threshold post-processing of P52 model results, not additional scheduling coverage or new event evidence",
+    "The threshold grid remains synthetic and does not represent a measured SLA or production arrival distribution",
+    "Selection changes inside a threshold interval are only known at the six by five sampled points",
+    "All P52 fluid-DRAM, known-Lout guard, workload, idle-power and proxy limitations remain"
+  ]
+}

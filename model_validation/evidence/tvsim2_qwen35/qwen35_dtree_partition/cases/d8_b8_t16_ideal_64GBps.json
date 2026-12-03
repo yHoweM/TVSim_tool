@@ -1,0 +1,376 @@
+{
+  "configuration": "d8_b8_t16_ideal_64GBps",
+  "batch": 8,
+  "history_tokens": 1024,
+  "trees_per_core": 16,
+  "activation_model": "ideal",
+  "makespan_cycles_per_gdn_layer": 70702840,
+  "core_count": 8,
+  "delivery": "n_head_partition",
+  "dram_bytes_per_cycle": 128,
+  "aggregate_dram_gbps": 64.0,
+  "noc_bytes_per_cycle_per_core": 256,
+  "dma_bytes_per_cycle_per_core": 256,
+  "activation_bytes_per_cycle_shared": 256,
+  "leaf_fifo_kib_per_core": 32,
+  "port_model": "1r1w",
+  "operation_count": 131138,
+  "dram_weight_bytes": 7935623168,
+  "dram_x_bytes": 1081344,
+  "dram_state_read_bytes": 407371776,
+  "dram_kv_read_bytes": 134217728,
+  "dram_write_bytes": 408551424,
+  "write_bytes_by_kind": {
+    "gdn_state_store": 407371776,
+    "x_store": 1048576,
+    "kv_store": 131072
+  },
+  "dram_read_bytes": 8478294016,
+  "dram_total_bytes": 8886845440,
+  "noc_external_bytes": 8886845440,
+  "noc_activation_bytes": 0,
+  "noc_leaf_bytes": 8886845440,
+  "dram_busy_cycles": 69428480,
+  "dram_utilization": 0.9819758301080975,
+  "activation_noc_busy_cycles": 0,
+  "activation_noc_utilization": 0.0,
+  "fifo_throttle_cycles": 0,
+  "stall_cycles_total": {
+    "dma_dram": 41939468,
+    "sa_dram": 365659343,
+    "dma_local_bank": 42,
+    "vec_local_bank": 7142480,
+    "sa_local_bank": 18
+  },
+  "completion_spread_cycles": 28672,
+  "per_core": [
+    {
+      "core": 0,
+      "completion_cycle": 70694648,
+      "sa_busy_cycles": 9472331,
+      "vector_busy_cycles": 528624,
+      "dma_busy_cycles": 1139968,
+      "noc_leaf_busy_cycles": 8891648,
+      "dma_stream_busy_cycles": 8891648,
+      "operation_count": 17883,
+      "mac_count": 8042643456,
+      "stall_cycles": {
+        "dma_dram": 18512548,
+        "sa_dram": 46713778,
+        "dma_local_bank": 42,
+        "vec_local_bank": 778926,
+        "sa_local_bank": 18
+      }
+    },
+    {
+      "core": 1,
+      "completion_cycle": 70690552,
+      "sa_busy_cycles": 9472330,
+      "vector_busy_cycles": 467760,
+      "dma_busy_cycles": 1048576,
+      "noc_leaf_busy_cycles": 8800256,
+      "dma_stream_busy_cycles": 8800256,
+      "operation_count": 16473,
+      "mac_count": 8042643456,
+      "stall_cycles": {
+        "sa_dram": 45798301,
+        "vec_local_bank": 911702,
+        "dma_dram": 440664
+      }
+    },
+    {
+      "core": 2,
+      "completion_cycle": 70702840,
+      "sa_busy_cycles": 9472330,
+      "vector_busy_cycles": 467760,
+      "dma_busy_cycles": 1048576,
+      "noc_leaf_busy_cycles": 8800256,
+      "dma_stream_busy_cycles": 8800256,
+      "operation_count": 16473,
+      "mac_count": 8042643456,
+      "stall_cycles": {
+        "dma_dram": 1503388,
+        "sa_dram": 46117766,
+        "vec_local_bank": 911702
+      }
+    },
+    {
+      "core": 3,
+      "completion_cycle": 70698744,
+      "sa_busy_cycles": 9472330,
+      "vector_busy_cycles": 467760,
+      "dma_busy_cycles": 1048576,
+      "noc_leaf_busy_cycles": 8800256,
+      "dma_stream_busy_cycles": 8800256,
+      "operation_count": 16473,
+      "mac_count": 8042643456,
+      "stall_cycles": {
+        "dma_dram": 3582324,
+        "sa_dram": 45515654,
+        "vec_local_bank": 911702
+      }
+    },
+    {
+      "core": 4,
+      "completion_cycle": 70678264,
+      "sa_busy_cycles": 9468227,
+      "vector_busy_cycles": 467744,
+      "dma_busy_cycles": 786432,
+      "noc_leaf_busy_cycles": 8534016,
+      "dma_stream_busy_cycles": 8534016,
+      "operation_count": 15959,
+      "mac_count": 8038449152,
+      "stall_cycles": {
+        "dma_dram": 2703360,
+        "sa_dram": 44843933,
+        "vec_local_bank": 907112
+      }
+    },
+    {
+      "core": 5,
+      "completion_cycle": 70674168,
+      "sa_busy_cycles": 9468227,
+      "vector_busy_cycles": 467744,
+      "dma_busy_cycles": 786432,
+      "noc_leaf_busy_cycles": 8534016,
+      "dma_stream_busy_cycles": 8534016,
+      "operation_count": 15959,
+      "mac_count": 8038449152,
+      "stall_cycles": {
+        "dma_dram": 4526592,
+        "sa_dram": 45175709,
+        "vec_local_bank": 907112
+      }
+    },
+    {
+      "core": 6,
+      "completion_cycle": 70686456,
+      "sa_busy_cycles": 9468227,
+      "vector_busy_cycles": 467744,
+      "dma_busy_cycles": 786432,
+      "noc_leaf_busy_cycles": 8534016,
+      "dma_stream_busy_cycles": 8534016,
+      "operation_count": 15959,
+      "mac_count": 8038449152,
+      "stall_cycles": {
+        "dma_dram": 4423680,
+        "sa_dram": 45523869,
+        "vec_local_bank": 907112
+      }
+    },
+    {
+      "core": 7,
+      "completion_cycle": 70682360,
+      "sa_busy_cycles": 9468227,
+      "vector_busy_cycles": 467744,
+      "dma_busy_cycles": 786432,
+      "noc_leaf_busy_cycles": 8534016,
+      "dma_stream_busy_cycles": 8534016,
+      "operation_count": 15959,
+      "mac_count": 8038449152,
+      "stall_cycles": {
+        "dma_dram": 6246912,
+        "sa_dram": 45970333,
+        "vec_local_bank": 907112
+      }
+    }
+  ],
+  "modeled_decode_step_cycles": 70702840,
+  "modeled_decode_step_time_s": 0.14140568,
+  "modeled_tpot_proxy_s": 0.14140568,
+  "modeled_aggregate_tokens_per_second": 56.57481368499483,
+  "traffic_contract_total": {
+    "body_weight_kib": 6756352,
+    "lm_head_weight_kib": 993280,
+    "activation_read_kib": 1056,
+    "gdn_state_read_kib": 397824.0,
+    "gqa_kv_read_kib": 131072.0,
+    "checkpoint_write_kib": 1024,
+    "gqa_kv_append_kib": 128,
+    "gdn_state_write_kib": 397824.0,
+    "external_noc_leaf_kib": 8678560.0,
+    "linear_activation_input_kib": 0,
+    "noc_leaf_total_kib": 8678560.0
+  },
+  "traffic_audit": {
+    "expected_dram_weight_bytes": 7935623168,
+    "expected_activation_read_bytes": 1081344,
+    "expected_gdn_state_read_bytes": 407371776,
+    "expected_gqa_kv_read_bytes": 134217728,
+    "expected_write_bytes": 408551424.0,
+    "expected_noc_external_bytes": 8886845440.0,
+    "expected_noc_activation_bytes": 0
+  },
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 41926262784,
+      "gdn_recurrent": 301989888,
+      "gqa_linear": 13421772800,
+      "gqa_attention": 537395200,
+      "lm_head_padded": 8136949760,
+      "body": 56187420672,
+      "total_padded": 64324370432
+    },
+    "independent": {
+      "body_per_batch": 7023427584,
+      "body": 56187420672,
+      "lm_head": 8136949760,
+      "total": 64324370432,
+      "lm_head_logical_tiles": 1940,
+      "lm_head_padding_tiles": 0
+    }
+  },
+  "aggregate_dtree_peak_macs_per_cycle": 8192,
+  "dtree_end_to_end_utilization": 0.11105771705917329,
+  "per_core_dtree_utilization": [
+    {
+      "core": 0,
+      "mac_count": 8042643456,
+      "end_to_end_utilization": 0.11108668336378001,
+      "busy_service_utilization": 0.8291669706221204
+    },
+    {
+      "core": 1,
+      "mac_count": 8042643456,
+      "end_to_end_utilization": 0.11108668336378001,
+      "busy_service_utilization": 0.8291670581578133
+    },
+    {
+      "core": 2,
+      "mac_count": 8042643456,
+      "end_to_end_utilization": 0.11108668336378001,
+      "busy_service_utilization": 0.8291670581578133
+    },
+    {
+      "core": 3,
+      "mac_count": 8042643456,
+      "end_to_end_utilization": 0.11108668336378001,
+      "busy_service_utilization": 0.8291670581578133
+    },
+    {
+      "core": 4,
+      "mac_count": 8038449152,
+      "end_to_end_utilization": 0.11102875075456657,
+      "busy_service_utilization": 0.8290937680306989
+    },
+    {
+      "core": 5,
+      "mac_count": 8038449152,
+      "end_to_end_utilization": 0.11102875075456657,
+      "busy_service_utilization": 0.8290937680306989
+    },
+    {
+      "core": 6,
+      "mac_count": 8038449152,
+      "end_to_end_utilization": 0.11102875075456657,
+      "busy_service_utilization": 0.8290937680306989
+    },
+    {
+      "core": 7,
+      "mac_count": 8038449152,
+      "end_to_end_utilization": 0.11102875075456657,
+      "busy_service_utilization": 0.8290937680306989
+    }
+  ],
+  "energy_model": {
+    "configuration": "d8_b8_t16_ideal_64GBps",
+    "core_count": 8,
+    "batch": 8,
+    "history_tokens": 1024,
+    "cycles": 70702840,
+    "time_s": 0.14140568,
+    "energy_j": 0.5583127855945128,
+    "dynamic_energy_j": 0.1339983453621288,
+    "energy_per_batch_j": 0.0697890981993141,
+    "average_modeled_power_w": 3.9483052278700033,
+    "edp_j_s": 0.0789485990996863,
+    "edp_per_batch_j_s": 0.009868574887460787,
+    "dynamic_edp_per_batch_j_s": 0.0023685158931008336,
+    "sram_leakage_energy_j": 0.424314440232384,
+    "p8_idle_sram_leakage_energy_j": 0.424314440232384,
+    "energy_with_p8_idle_sram_leakage_j": 0.9826272258268969,
+    "energy_per_batch_with_p8_idle_sram_leakage_j": 0.12282840322836211,
+    "edp_per_batch_with_p8_idle_sram_leakage_j_s": 0.01736863388182074,
+    "breakdown_j": {
+      "dtree_linear_fp8": 0.01229479477248,
+      "dtree_lm_head_fp8": 0.0017901289472,
+      "dtree_gdn_recurrence": 6.643777536e-05,
+      "fp32_vector": 5.111808e-05,
+      "fp32_exp_sfu": 1.2288e-08,
+      "bf16_add": 1.19789824e-06,
+      "bf16_mul": 5.00527104e-06,
+      "bf16_compare": 2.0342272e-07,
+      "bf16_exp_recip_sfu": 7.2008832e-06,
+      "bf16_narrow": 6.293504e-07,
+      "sram_read": 0.0007119760241088,
+      "sram_write": 0.00105233320618,
+      "dram_body_weight": 0.036529703485440004,
+      "dram_lm_head_weight": 0.0053703868416,
+      "dram_activation_read": 5.70949632e-06,
+      "dram_gdn_state_read": 0.00215092297728,
+      "dram_gqa_kv_read": 0.00070866960384,
+      "dram_write_gdn_state_store": 0.00215092297728,
+      "dram_write_x_store": 5.53648128e-06,
+      "dram_write_kv_store": 6.9206016e-07,
+      "noc_body_weight": 0.055348035584,
+      "noc_lm_head_weight": 0.00813694976,
+      "noc_activation_checkpoint": 1.703936e-05,
+      "noc_gdn_state": 0.006517948416,
+      "noc_gqa_kv": 0.0010747904,
+      "noc_linear_activation_input": 0.0,
+      "sram_leakage": 0.424314440232384
+    },
+    "compute_actions_total": {
+      "linear_fp8_macs": 55885430784,
+      "bf16_mul_ops": 23834624,
+      "bf16_add_ops": 10889984,
+      "bf16_exp_recip_ops": 6857984,
+      "fp32_vector_ops": 102236160,
+      "fp32_exp_ops": 6144,
+      "gdn_recurrence_macs": 301989888,
+      "bf16_narrow_ops": 3146752,
+      "bf16_compare_ops": 3036160,
+      "lm_head_fp8_macs": 8136949760
+    },
+    "local_sram_traffic_total": {
+      "read_bytes": 11033763840,
+      "write_bytes": 9332362240,
+      "total_bytes": 20366126080
+    },
+    "physical_banks_per_core": 67,
+    "coefficients": {
+      "fp8_mac_pj": 0.22,
+      "gdn_recurrence_mac_pj": 0.22,
+      "fp32_vector_op_pj": 0.5,
+      "fp32_exp_pj": 2.0,
+      "bf16_add_pj": 0.11,
+      "bf16_mul_pj": 0.21,
+      "bf16_compare_pj": 0.067,
+      "bf16_exp_recip_pj": 1.05,
+      "bf16_narrow_pj": 0.2,
+      "sram_read_pj_per_byte": 0.06452703125,
+      "sram_write_pj_per_byte": 0.11276171875,
+      "sram_leakage_mw_per_64kib_bank": 5.5983,
+      "dram_read_pj_per_byte": 5.28,
+      "dram_write_pj_per_byte": 5.28,
+      "noc_leaf_pj_per_byte": 8.0
+    },
+    "noc_energy_share": 0.12733859111661855,
+    "dram_energy_share": 0.08404347013696827,
+    "sram_dynamic_energy_share": 0.00316007312712729,
+    "sram_leakage_energy_share": 0.7599941308536536,
+    "activation_interconnect_energy_j": 0.0
+  },
+  "p_only_comparison": {
+    "configuration": "first_b8_lin1024",
+    "speedup": 1.0074862197897567,
+    "energy_per_batch_reduction_percent": 41.693405461871514,
+    "edp_per_batch_reduction_percent": 42.12665801990227,
+    "energy_per_batch_reduction_with_p8_idle_sram_percent": -2.619264177169822,
+    "edp_per_batch_reduction_with_p8_idle_sram_percent": -1.8567422178583648
+  },
+  "partition_comparison": {
+    "explicit_over_ideal_cycle_ratio": 1.0,
+    "speedup_vs_same_activation_d1": 1.1730280282941958
+  }
+}

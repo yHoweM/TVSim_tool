@@ -1,0 +1,9 @@
+ART:
+    version: '0.4'
+    tables:
+      - name: xcheck.GlobalBuffer
+        area: 0.0
+      - name: xcheck.RF
+        area: 0.0
+      - name: xcheck.MACC
+        area: 0.0

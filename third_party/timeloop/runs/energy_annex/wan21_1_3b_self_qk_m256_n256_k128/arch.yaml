@@ -1,0 +1,27 @@
+architecture:
+  version: 0.3
+  subtree:
+  - name: xcheck
+    attributes:
+      technology: "7nm"
+      latency: "1ns"
+    local:
+    - name: GlobalBuffer
+      class: SRAM
+      attributes:
+        width: 512
+        depth: 19200
+        n_rd_ports: 0
+        n_wr_ports: 0
+        n_rdwr_ports: 2
+        n_banks: 1
+    - name: RF
+      class: regfile
+      attributes:
+        width: 8
+        depth: 4
+    - name: MACC
+      class: intmac
+      attributes:
+        datawidth: 8
+        num_pipeline_stages: 1

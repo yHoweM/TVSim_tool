@@ -1,0 +1,167 @@
+{
+  "evidence_status": "independent_max_plus_golden_schedule",
+  "scope": "off-chip read -> system DMA -> credit bus -> global SRAM -> local DMA -> local SRAM -> RF -> PE -> RF -> local SRAM -> global SRAM -> off-chip write",
+  "timing_terms": {
+    "service_time": "per-request occupancy from the configured resource model",
+    "busy_time": "sum of occupied service intervals for one resource",
+    "critical_path": "longest dependency and resource-order path",
+    "scheduled_makespan": "last completion timestamp minus first issue timestamp",
+    "simulator_wall_clock": "excluded from architectural validation"
+  },
+  "oracle_contract": {
+    "method": "independent max-plus recurrence",
+    "operand_bytes": 16,
+    "gemm_shape": [
+      4,
+      4,
+      4
+    ],
+    "gemm_cycles": {
+      "fill": 3,
+      "body": 4,
+      "drain": 3
+    },
+    "units": "ps"
+  },
+  "cases": [
+    {
+      "case": "parallel_banks",
+      "contention": {
+        "serialized": false,
+        "noc_credits": 4,
+        "global_sram_banks": 4,
+        "local_sram_banks": 4
+      },
+      "timestamps": {
+        "offchip_read_done": {
+          "expected_ps": 100,
+          "observed_ps": 100,
+          "absolute_error_ps": 0
+        },
+        "global_sram_stage_done": {
+          "expected_ps": 125,
+          "observed_ps": 125,
+          "absolute_error_ps": 0
+        },
+        "local_sram_stage_done": {
+          "expected_ps": 140,
+          "observed_ps": 140,
+          "absolute_error_ps": 0
+        },
+        "register_file_load_done": {
+          "expected_ps": 160,
+          "observed_ps": 160,
+          "absolute_error_ps": 0
+        },
+        "compute_done": {
+          "expected_ps": 260,
+          "observed_ps": 260,
+          "absolute_error_ps": 0
+        },
+        "register_file_drain_done": {
+          "expected_ps": 270,
+          "observed_ps": 270,
+          "absolute_error_ps": 0
+        },
+        "local_sram_drain_done": {
+          "expected_ps": 285,
+          "observed_ps": 285,
+          "absolute_error_ps": 0
+        },
+        "global_sram_drain_done": {
+          "expected_ps": 305,
+          "observed_ps": 305,
+          "absolute_error_ps": 0
+        },
+        "offchip_write_done": {
+          "expected_ps": 405,
+          "observed_ps": 405,
+          "absolute_error_ps": 0
+        },
+        "scheduled_makespan": {
+          "expected_ps": 405,
+          "observed_ps": 405,
+          "absolute_error_ps": 0
+        }
+      },
+      "exact": true,
+      "trace_digest_sha256": "e110ff3eeddfd48633208e3500d445dd3ca11e2ca689caf8bb367f25fb34b2b2",
+      "trace_record_count": 34,
+      "resource_busy_ps": {
+        "offchip_memory": 280,
+        "pe": 100,
+        "register_file": 30
+      }
+    },
+    {
+      "case": "single_credit_single_bank",
+      "contention": {
+        "serialized": true,
+        "noc_credits": 1,
+        "global_sram_banks": 1,
+        "local_sram_banks": 1
+      },
+      "timestamps": {
+        "offchip_read_done": {
+          "expected_ps": 100,
+          "observed_ps": 100,
+          "absolute_error_ps": 0
+        },
+        "global_sram_stage_done": {
+          "expected_ps": 150,
+          "observed_ps": 150,
+          "absolute_error_ps": 0
+        },
+        "local_sram_stage_done": {
+          "expected_ps": 180,
+          "observed_ps": 180,
+          "absolute_error_ps": 0
+        },
+        "register_file_load_done": {
+          "expected_ps": 200,
+          "observed_ps": 200,
+          "absolute_error_ps": 0
+        },
+        "compute_done": {
+          "expected_ps": 300,
+          "observed_ps": 300,
+          "absolute_error_ps": 0
+        },
+        "register_file_drain_done": {
+          "expected_ps": 310,
+          "observed_ps": 310,
+          "absolute_error_ps": 0
+        },
+        "local_sram_drain_done": {
+          "expected_ps": 325,
+          "observed_ps": 325,
+          "absolute_error_ps": 0
+        },
+        "global_sram_drain_done": {
+          "expected_ps": 345,
+          "observed_ps": 345,
+          "absolute_error_ps": 0
+        },
+        "offchip_write_done": {
+          "expected_ps": 445,
+          "observed_ps": 445,
+          "absolute_error_ps": 0
+        },
+        "scheduled_makespan": {
+          "expected_ps": 445,
+          "observed_ps": 445,
+          "absolute_error_ps": 0
+        }
+      },
+      "exact": true,
+      "trace_digest_sha256": "496518fafa1c446ed34b889814a10733ce2b36ee3876fdbf51ee1789e65ee1e3",
+      "trace_record_count": 36,
+      "resource_busy_ps": {
+        "offchip_memory": 280,
+        "pe": 100,
+        "register_file": 30
+      }
+    }
+  ],
+  "all_exact": true
+}

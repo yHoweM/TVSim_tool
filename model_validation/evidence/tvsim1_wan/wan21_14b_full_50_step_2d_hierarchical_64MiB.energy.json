@@ -1,0 +1,71 @@
+{
+  "source": "model_validation/evidence/wan21_14b_full_50_step_2d_hierarchical_64MiB.json",
+  "evidence_status": "energy_from_shared_trace_counters",
+  "cases": {
+    "case": {
+      "mac_int8_J": 1918.5366211677388,
+      "mac_bf16_ref_J": 7973.139204852941,
+      "vec_J": 109.45432479147726,
+      "vec_by_opcode_J": {
+        "vadd": 0.31563523031040003,
+        "vdiv": 1.820282720256,
+        "vexp": 55.516007619072,
+        "vfmul": 11.705777872588799,
+        "vfsub": 5.82911417088,
+        "vmax": 3.4703560539648004,
+        "vmul": 0.083691159552,
+        "vquant": 24.76002332370125,
+        "vrecip": 0.0032691859199999998,
+        "vreduce_max": 0.0066753662976000005,
+        "vreduce_sum": 0.010959556608,
+        "vrsqrt": 0.0442367557632,
+        "vsub": 0.059181605683199995,
+        "vsum": 5.82911417088
+      },
+      "lpddr5_read_J": 214.7064723062784,
+      "lpddr5_write_J": 197.24496371712,
+      "hbf_read_J": 0.0,
+      "hbf_write_J": 0.0,
+      "local_sram_read_J": 211.49538233877502,
+      "local_sram_write_J": 135.92237848104958,
+      "rf_read_J": 16.8522217003008,
+      "rf_write_J": 11.326864873420801,
+      "weight_buffer_read_J": 0.0,
+      "weight_buffer_write_J": 0.0,
+      "total_J": 2815.5392293761606,
+      "avg_power_W": 0.9528534165785253,
+      "makespan_s": 2954.8503268069358
+    }
+  },
+  "ert": {
+    "mac_int8_pj_per_op": 0.077,
+    "mac_bf16_pj_per_op": 0.32,
+    "vec_pj_per_op": {
+      "vfmul": 0.21,
+      "vmul": 0.21,
+      "vexp": 1.05,
+      "vdiv": 1.05,
+      "vrecip": 1.05,
+      "vadd": 0.11,
+      "vfsub": 0.11,
+      "vsub": 0.11,
+      "vsum": 0.11,
+      "vreduce_sum": 0.11,
+      "vmax": 0.067,
+      "vreduce_max": 0.067,
+      "vmin": 0.067,
+      "vrsqrt": 0.074,
+      "vquant": 0.454
+    },
+    "rf_read_pj_per_byte": 0.02,
+    "rf_write_pj_per_byte": 0.025,
+    "sram_local_read_pj_per_byte": 0.251,
+    "sram_local_write_pj_per_byte": 0.3,
+    "sram_global_read_pj_per_byte": 0.554,
+    "sram_global_write_pj_per_byte": 0.641,
+    "lpddr5_read_pj_per_byte": 21.7,
+    "lpddr5_write_pj_per_byte": 22.0,
+    "hbf_read_pj_per_byte": 64.0,
+    "hbf_write_pj_per_byte": 69.0
+  }
+}

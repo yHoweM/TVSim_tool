@@ -1,0 +1,4 @@
+technology,latency,width,depth,action,data_delta,address_delta,energy,area,global_cycle_seconds
+7nm,1ns,8,4,read,0,0,0.028869375,0,1e-9
+7nm,1ns,8,4,write,0,0,0.040480469,0,1e-9
+7nm,1ns,8,4,idle,0,0,0,0,1e-9

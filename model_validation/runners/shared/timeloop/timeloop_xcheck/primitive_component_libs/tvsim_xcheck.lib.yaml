@@ -1,0 +1,43 @@
+# Primitive component classes for the TVSim x Accelergy energy annex.
+# Per-action energies are provided by the tvsim_7nm table set in
+# ../accelergy_tables (see process/tvsim2_qwen35/notes/p32_timeloop_crosscheck.md for provenance).
+classes:
+- name: SRAM
+  attributes:
+    technology: "7nm"
+    latency: "1ns"
+    width: 512
+    depth: 19200
+    n_rd_ports: 0
+    n_wr_ports: 0
+    n_rdwr_ports: 2
+    n_banks: 1
+  actions:
+  - name: read
+    arguments: {data_delta: "0..1", address_delta: "0..1"}
+  - name: write
+    arguments: {data_delta: "0..1", address_delta: "0..1"}
+  - name: idle
+- name: regfile
+  attributes:
+    technology: "7nm"
+    latency: "1ns"
+    width: 8
+    depth: 4
+  actions:
+  - name: read
+    arguments: {data_delta: "0..1", address_delta: "0..1"}
+  - name: write
+    arguments: {data_delta: "0..1", address_delta: "0..1"}
+  - name: idle
+- name: intmac
+  attributes:
+    technology: "7nm"
+    latency: "1ns"
+    datawidth: 8
+    num_pipeline_stages: 1
+  actions:
+  - name: mac_random
+  - name: mac_reused
+  - name: mac_gated
+  - name: idle

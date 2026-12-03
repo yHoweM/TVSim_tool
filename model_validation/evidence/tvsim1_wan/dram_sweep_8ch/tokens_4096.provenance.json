@@ -1,0 +1,8 @@
+{
+  "evidence_status": "dram_backend_token_sweep_lpddr5_8ch",
+  "regenerated": "2026-10-13, LPDDR5 design point 8 x 6.4 GB/s = 51.2 GB/s (x64)",
+  "scope": "one Wan2.1-1.3B block (blocks=1), one warmup step, fused-tiled attention, 8 cores 64x64; only the LPDDR5 backend differs between legs (analytical bandwidth queue vs Ramulator2 cycle-accurate)",
+  "tokens": [
+    4096
+  ]
+}

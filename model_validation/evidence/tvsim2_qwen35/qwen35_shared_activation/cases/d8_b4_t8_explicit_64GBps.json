@@ -1,0 +1,240 @@
+{
+  "configuration": "d8_b4_t8_explicit_64GBps",
+  "core_count": 8,
+  "batch": 4,
+  "history_tokens": 1024,
+  "trees_per_core": 8,
+  "activation_model": "explicit",
+  "cycles": 67544232,
+  "time_s": 0.135088464,
+  "dynamic_energy_j": 0.1224504954100654,
+  "sram_leakage_energy_j": 0.039325818896582404,
+  "dtree_leakage_energy_j": 4.688933093118775e-05,
+  "energy_j": 0.161823203637579,
+  "energy_per_batch_j": 0.04045580090939475,
+  "edp_j_s": 0.02186044801895976,
+  "edp_per_batch_j_s": 0.00546511200473994,
+  "p8_idle_sram_leakage_energy_j": 0.4053584409340032,
+  "energy_with_p8_idle_sram_leakage_j": 0.5671816445715822,
+  "energy_per_batch_with_p8_idle_sram_leakage_j": 0.14179541114289554,
+  "edp_per_batch_with_p8_idle_sram_leakage_j_s": 0.019154924293542243,
+  "average_modeled_power_w": 1.1979054232016362,
+  "p44_energy_j": 0.5206715094453649,
+  "p44_sram_leakage_energy_j": 0.39826288616859357,
+  "energy_delta_vs_p44_j": -0.35884830580778593,
+  "sram_organization": {
+    "scope": "one GDN layer plus one GQA layer working set; persistent state/KV remain in DRAM between layers",
+    "bank_contract": "64 KiB, 1024-bit, 1RW calibrated CACTI7 proxy",
+    "batch": 4,
+    "core_count": 8,
+    "per_core": [
+      {
+        "core": 0,
+        "gdn_heads": 4,
+        "gdn_state_kib": 256,
+        "conv_history_kib": 24,
+        "kv_groups": 1,
+        "kv_buffer_kib": 130,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 446,
+        "private_banks": 7,
+        "private_capacity_kib": 448,
+        "private_fragmentation_kib": 2
+      },
+      {
+        "core": 1,
+        "gdn_heads": 4,
+        "gdn_state_kib": 256,
+        "conv_history_kib": 0,
+        "kv_groups": 1,
+        "kv_buffer_kib": 130,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 422,
+        "private_banks": 7,
+        "private_capacity_kib": 448,
+        "private_fragmentation_kib": 26
+      },
+      {
+        "core": 2,
+        "gdn_heads": 4,
+        "gdn_state_kib": 256,
+        "conv_history_kib": 0,
+        "kv_groups": 1,
+        "kv_buffer_kib": 130,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 422,
+        "private_banks": 7,
+        "private_capacity_kib": 448,
+        "private_fragmentation_kib": 26
+      },
+      {
+        "core": 3,
+        "gdn_heads": 4,
+        "gdn_state_kib": 256,
+        "conv_history_kib": 0,
+        "kv_groups": 1,
+        "kv_buffer_kib": 130,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 422,
+        "private_banks": 7,
+        "private_capacity_kib": 448,
+        "private_fragmentation_kib": 26
+      },
+      {
+        "core": 4,
+        "gdn_heads": 4,
+        "gdn_state_kib": 256,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 292,
+        "private_banks": 5,
+        "private_capacity_kib": 320,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 5,
+        "gdn_heads": 4,
+        "gdn_state_kib": 256,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 292,
+        "private_banks": 5,
+        "private_capacity_kib": 320,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 6,
+        "gdn_heads": 4,
+        "gdn_state_kib": 256,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 292,
+        "private_banks": 5,
+        "private_capacity_kib": 320,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 7,
+        "gdn_heads": 4,
+        "gdn_state_kib": 256,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 292,
+        "private_banks": 5,
+        "private_capacity_kib": 320,
+        "private_fragmentation_kib": 28
+      }
+    ],
+    "private_required_kib": 2880,
+    "private_banks": 48,
+    "shared_activation_required_kib": 80,
+    "shared_activation_capacity_kib": 256,
+    "shared_activation_banks": 4,
+    "shared_activation_raw_read_bytes_per_cycle": 512,
+    "shared_activation_read_bytes_per_cycle": 256,
+    "shared_activation_bandwidth_note": "raw striped read capability is 512 B/cycle; only 256 B/cycle is exposed to the P44 activation path, reserving write/margin",
+    "total_banks": 52,
+    "total_capacity_kib": 3328,
+    "lifetime": "state/KV buffers are reused across batches; full-width activation is shared rather than replicated per D core",
+    "limitation": "capacity/bank-striping proxy; per-bank write scheduling, address mapping and NoC topology are not closed"
+  },
+  "area": {
+    "scope": "D-side audited area only; excludes P cores, NoC, DMA, PHY, controller and P&R overhead",
+    "core_count": 8,
+    "trees_per_core": 8,
+    "total_trees": 64,
+    "sram_banks": 52,
+    "breakdown_mm2": {
+      "sram": 1.1438284408275623,
+      "dtree": 0.5554219507199999,
+      "vector": 0.49382868239999994,
+      "sfu": 0.42514440191999997,
+      "regfile": 0.008
+    },
+    "total_mm2": 2.6262234758675618
+  },
+  "conservation": {
+    "cycles_unchanged": false,
+    "dynamic_energy_unchanged_j": 0.1224504954100654,
+    "dram_total_bytes": 8411234304,
+    "noc_leaf_bytes": 8662581248,
+    "total_padded_macs": 32162185216
+  },
+  "accounting": "P44 dynamic action energy + new SRAM static leakage + ASAP7 D-tree static leakage; no OpenSTA dynamic power added",
+  "shared_activation": {
+    "read_bytes": 248184832,
+    "write_bytes": 3162112,
+    "total_bytes": 251346944,
+    "producer_store_events": 17121,
+    "bank_read_bytes": {
+      "0": 62046208,
+      "1": 62046208,
+      "2": 62046208,
+      "3": 62046208
+    },
+    "bank_write_bytes": {
+      "0": 790528,
+      "1": 790528,
+      "2": 790528,
+      "3": 790528
+    },
+    "bank_count": 4,
+    "bank_interleave_bytes": 128,
+    "used_capacity_bytes": 229376,
+    "provisioned_capacity_bytes": 262144,
+    "transport": "one serialized 256-B/cycle read or write stream; no same-cycle shared-store read/write",
+    "regions_bytes": {
+      "X": [
+        0,
+        32768
+      ],
+      "Y": [
+        32768,
+        32768
+      ],
+      "GQA_context": [
+        65536,
+        32768
+      ],
+      "attention_residual": [
+        98304,
+        32768
+      ],
+      "FFN_H_or_LM_input": [
+        131072,
+        98304
+      ]
+    }
+  },
+  "shared_activation_extra_dynamic_energy_j": {
+    "noc_producer_write": 2.5296896e-05,
+    "shared_sram_read": 1.601463041024e-05,
+    "shared_sram_write": 3.56565184e-07,
+    "producer_local_read": 2.0404169984000002e-07
+  },
+  "shared_activation_extra_dynamic_energy_total_j": 4.187213329408e-05,
+  "comparison_vs_p46_without_producer_writes": {
+    "cycle_ratio": 1.0006058219018121,
+    "cycle_change_percent": 0.060582190181213136,
+    "energy_change_percent": 0.040622872662443577,
+    "active_edp_ratio": 1.0010122967306962,
+    "with_p8_idle_edp_ratio": 1.0011550220572336,
+    "area_mm2_unchanged": 2.6262234758675618
+  }
+}

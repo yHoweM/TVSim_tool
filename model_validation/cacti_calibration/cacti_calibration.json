@@ -1,0 +1,104 @@
+[
+  {
+    "name": "rf_8KB",
+    "size_bytes": 8192,
+    "banks": 1,
+    "cache_type": "ram",
+    "cacti_22nm": {
+      "access_ns": 0.136356,
+      "cycle_ns": 0.176461,
+      "dyn_read_nJ": 0.0082102,
+      "dyn_write_nJ": 0.011838,
+      "leakage_mW": 2.84014,
+      "area_mm2": 0.0140413,
+      "tech_nm": 22,
+      "dyn_read_pJ_per_byte": 0.128284375,
+      "dyn_write_pJ_per_byte": 0.18496875
+    },
+    "cacti_7nm": {
+      "access_ns": 0.0922122,
+      "cycle_ns": 0.152884,
+      "dyn_read_nJ": 0.00184764,
+      "dyn_write_nJ": 0.00259075,
+      "leakage_mW": 0.843455,
+      "area_mm2": 0.00144202,
+      "tech_nm": 7,
+      "dyn_read_pJ_per_byte": 0.028869375,
+      "dyn_write_pJ_per_byte": 0.040480468750000005
+    },
+    "tvsim": {
+      "latency_ns": 0.25,
+      "energy_pj_per_byte": 0.02
+    },
+    "delta_latency_pct": 171.1138005600127,
+    "delta_energy_pct": -30.722435106406003
+  },
+  {
+    "name": "local_128KB",
+    "size_bytes": 131072,
+    "banks": 4,
+    "cache_type": "cache",
+    "cacti_22nm": {
+      "access_ns": 0.49388,
+      "cycle_ns": 0.465586,
+      "dyn_read_nJ": 0.0572867,
+      "dyn_write_nJ": 0.0630235,
+      "leakage_mW": 13.9674,
+      "area_mm2": 0.250038,
+      "tech_nm": 22,
+      "dyn_read_pJ_per_byte": 0.8951046875,
+      "dyn_write_pJ_per_byte": 0.9847421875
+    },
+    "cacti_7nm": {
+      "access_ns": 0.306678,
+      "cycle_ns": 0.169693,
+      "dyn_read_nJ": 0.0160663,
+      "dyn_write_nJ": 0.019206,
+      "leakage_mW": 5.24159,
+      "area_mm2": 0.0366946,
+      "tech_nm": 7,
+      "dyn_read_pJ_per_byte": 0.2510359375,
+      "dyn_write_pJ_per_byte": 0.30009375
+    },
+    "tvsim": {
+      "latency_ns": 0.307,
+      "energy_pj_per_byte": 0.251
+    },
+    "delta_latency_pct": 0.10499611970861587,
+    "delta_energy_pct": -0.014315679403460613
+  },
+  {
+    "name": "global_1_2MB",
+    "size_bytes": 1258292,
+    "banks": 1,
+    "cache_type": "cache",
+    "cacti_22nm": {
+      "access_ns": 1.296,
+      "cycle_ns": 1.52649,
+      "dyn_read_nJ": 0.133043,
+      "dyn_write_nJ": 0.136669,
+      "leakage_mW": 382.005,
+      "area_mm2": 1.48201,
+      "tech_nm": 22,
+      "dyn_read_pJ_per_byte": 2.078796875,
+      "dyn_write_pJ_per_byte": 2.135453125
+    },
+    "cacti_7nm": {
+      "access_ns": 0.759494,
+      "cycle_ns": 0.578897,
+      "dyn_read_nJ": 0.0354876,
+      "dyn_write_nJ": 0.0410378,
+      "leakage_mW": 113.493,
+      "area_mm2": 0.159635,
+      "tech_nm": 7,
+      "dyn_read_pJ_per_byte": 0.55449375,
+      "dyn_write_pJ_per_byte": 0.641215625
+    },
+    "tvsim": {
+      "latency_ns": 0.759,
+      "energy_pj_per_byte": 0.554
+    },
+    "delta_latency_pct": -0.06504330514790037,
+    "delta_energy_pct": -0.08904518761482154
+  }
+]

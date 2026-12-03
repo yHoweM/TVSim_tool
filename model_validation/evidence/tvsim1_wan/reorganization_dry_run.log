@@ -1,0 +1,496 @@
+Moves: 389; text roots: 648; delete candidates: 105
+MOVE model_validation/runners/ffn_p_side_dse.py -> model_validation/runners/qwen3_8b_ffn_dse/ffn_p_side_dse.py
+MOVE model_validation/runners/ffn_p_side_full_dse.py -> model_validation/runners/qwen3_8b_ffn_dse/ffn_p_side_full_dse.py
+MOVE model_validation/runners/run_ffn_p_side_dse.py -> model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_dse.py
+MOVE model_validation/runners/run_ffn_p_side_full_dse.py -> model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_full_dse.py
+MOVE model_validation/runners/run_ffn_p_side_full_validated.py -> model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_full_validated.py
+MOVE model_validation/runners/run_ffn_p_side_ramulator.py -> model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_ramulator.py
+MOVE model_validation/runners/run_ffn_p_side_timeloop.py -> model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_timeloop.py
+MOVE model_validation/runners/run_ffn_sram_area_cacti.py -> model_validation/runners/qwen3_8b_ffn_dse/run_ffn_sram_area_cacti.py
+MOVE model_validation/runners/run_ffn_p_side_area.py -> model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_area.py
+MOVE model_validation/runners/run_ffn_p_side_booksim.py -> model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_booksim.py
+MOVE model_validation/runners/booksim_ffn_driver.cpp -> model_validation/runners/qwen3_8b_ffn_dse/booksim_ffn_driver.cpp
+MOVE model_validation/runners/ffn_mesh_4x4_booksim.cfg -> model_validation/runners/qwen3_8b_ffn_dse/ffn_mesh_4x4_booksim.cfg
+MOVE model_validation/runners/run_noc2t_ffn_case.py -> model_validation/runners/qwen3_8b_ffn_dse/run_noc2t_ffn_case.py
+MOVE model_validation/runners/dse81_ledger.py -> model_validation/runners/dse81/dse81_ledger.py
+MOVE model_validation/runners/dse81_multibatch_v4.py -> model_validation/runners/dse81/dse81_multibatch_v4.py
+MOVE model_validation/runners/dse81_kcomplete_v5.py -> model_validation/runners/dse81/dse81_kcomplete_v5.py
+MOVE model_validation/runners/dse81_kcomplete_double_v6.py -> model_validation/runners/dse81/dse81_kcomplete_double_v6.py
+MOVE model_validation/runners/build_dse81_v3.py -> model_validation/runners/dse81/build_dse81_v3.py
+MOVE model_validation/runners/build_dse81_v4.py -> model_validation/runners/dse81/build_dse81_v4.py
+MOVE model_validation/runners/generate_dse81_area_energy.py -> model_validation/runners/dse81/generate_dse81_area_energy.py
+MOVE model_validation/runners/run_dse81_multibatch_v4.py -> model_validation/runners/dse81/run_dse81_multibatch_v4.py
+MOVE model_validation/runners/run_dse81_density_reclaim_v4.py -> model_validation/runners/dse81/run_dse81_density_reclaim_v4.py
+MOVE model_validation/runners/run_dse81_reclaim_hotspot_v4.py -> model_validation/runners/dse81/run_dse81_reclaim_hotspot_v4.py
+MOVE model_validation/runners/run_dse81_spacing_thermal.py -> model_validation/runners/dse81/run_dse81_spacing_thermal.py
+MOVE model_validation/runners/run_dse81_thermal_v2.py -> model_validation/runners/dse81/run_dse81_thermal_v2.py
+MOVE model_validation/runners/run_dse81_kcomplete_v5.py -> model_validation/runners/dse81/run_dse81_kcomplete_v5.py
+MOVE model_validation/runners/run_dse81_kcomplete_double_v6.py -> model_validation/runners/dse81/run_dse81_kcomplete_double_v6.py
+MOVE model_validation/runners/run_dse81_kcomplete_double_thermal_v6.py -> model_validation/runners/dse81/run_dse81_kcomplete_double_thermal_v6.py
+MOVE model_validation/runners/run_qwen3_8b_traffic_audit.py -> model_validation/runners/dse81/run_qwen3_8b_traffic_audit.py
+MOVE model_validation/runners/compute_qwen3_workload_baseline.py -> model_validation/runners/dse81/compute_qwen3_workload_baseline.py
+MOVE model_validation/runners/run_oe_v4_confirmation.py -> model_validation/runners/dse81/run_oe_v4_confirmation.py
+MOVE model_validation/runners/run_oe_v4_kpartition.py -> model_validation/runners/dse81/run_oe_v4_kpartition.py
+MOVE model_validation/runners/generate_step3b_queue.py -> model_validation/runners/dse81/generate_step3b_queue.py
+MOVE model_validation/runners/check_step3b_queue.py -> model_validation/runners/dse81/check_step3b_queue.py
+MOVE model_validation/runners/step3b_queue_daemon.py -> model_validation/runners/dse81/step3b_queue_daemon.py
+MOVE model_validation/runners/run_dram3d_backend_validation.py -> model_validation/runners/dram3d_llm/run_dram3d_backend_validation.py
+MOVE model_validation/runners/run_dram3d_bandwidth_cal.py -> model_validation/runners/dram3d_llm/run_dram3d_bandwidth_cal.py
+MOVE model_validation/runners/run_vertical_channel_backend.py -> model_validation/runners/dram3d_llm/run_vertical_channel_backend.py
+MOVE model_validation/runners/run_hbm3_stack_check.py -> model_validation/runners/dram3d_llm/run_hbm3_stack_check.py
+MOVE model_validation/runners/run_llm_ir_baseline_check.py -> model_validation/runners/dram3d_llm/run_llm_ir_baseline_check.py
+MOVE model_validation/runners/run_llm_layer_event_check.py -> model_validation/runners/dram3d_llm/run_llm_layer_event_check.py
+MOVE model_validation/runners/run_llm_layer_event_check_batch16.py -> model_validation/runners/dram3d_llm/run_llm_layer_event_check_batch16.py
+MOVE model_validation/runners/run_llm_granularity_check.py -> model_validation/runners/dram3d_llm/run_llm_granularity_check.py
+MOVE model_validation/runners/run_llm_perf_opt_check.py -> model_validation/runners/dram3d_llm/run_llm_perf_opt_check.py
+MOVE model_validation/runners/run_llm_fullmodel_feasibility.py -> model_validation/runners/dram3d_llm/run_llm_fullmodel_feasibility.py
+MOVE model_validation/runners/run_llm_fullmodel_stream.py -> model_validation/runners/dram3d_llm/run_llm_fullmodel_stream.py
+MOVE model_validation/runners/run_llm_fullmodel_stream_sampled.py -> model_validation/runners/dram3d_llm/run_llm_fullmodel_stream_sampled.py
+MOVE model_validation/runners/run_thermal_feedback_check.py -> model_validation/runners/dram3d_llm/run_thermal_feedback_check.py
+MOVE model_validation/runners/run_hotspot_xval.py -> model_validation/runners/dram3d_llm/run_hotspot_xval.py
+MOVE model_validation/runners/run_hotspot_sustained.py -> model_validation/runners/dram3d_llm/run_hotspot_sustained.py
+MOVE model_validation/runners/profile_pd_bundle_layer.py -> model_validation/runners/dram3d_llm/profile_pd_bundle_layer.py
+MOVE model_validation/runners/run_pd_area_estimate.py -> model_validation/runners/dram3d_llm/run_pd_area_estimate.py
+MOVE model_validation/runners/run_pd_energy_calibration.py -> model_validation/runners/dram3d_llm/run_pd_energy_calibration.py
+MOVE model_validation/runners/run_pd_engine_probe.py -> model_validation/runners/dram3d_llm/run_pd_engine_probe.py
+MOVE model_validation/runners/run_pd_datapath_probe.py -> model_validation/runners/dram3d_llm/run_pd_datapath_probe.py
+MOVE model_validation/runners/run_pd_noc_probe.py -> model_validation/runners/dram3d_llm/run_pd_noc_probe.py
+MOVE model_validation/runners/run_pd_weight_sp_probe.py -> model_validation/runners/dram3d_llm/run_pd_weight_sp_probe.py
+MOVE model_validation/runners/run_pd_weight_reread_probe.py -> model_validation/runners/dram3d_llm/run_pd_weight_reread_probe.py
+MOVE model_validation/runners/run_pd_bundle_perf_check.py -> model_validation/runners/dram3d_llm/run_pd_bundle_perf_check.py
+MOVE model_validation/runners/run_pd_bundle_merged_equivalence.py -> model_validation/runners/dram3d_llm/run_pd_bundle_merged_equivalence.py
+MOVE model_validation/runners/run_pd_mthreshold_sweep.py -> model_validation/runners/dram3d_llm/run_pd_mthreshold_sweep.py
+MOVE model_validation/runners/run_pd_d_engine_sizing.py -> model_validation/runners/dram3d_llm/run_pd_d_engine_sizing.py
+MOVE model_validation/runners/run_pd_sp_capacity_sweep.py -> model_validation/runners/dram3d_llm/run_pd_sp_capacity_sweep.py
+MOVE model_validation/runners/run_aggregation_contention_validation.py -> model_validation/runners/jsa_wan/run_aggregation_contention_validation.py
+MOVE model_validation/runners/run_cacti_calibration.py -> model_validation/runners/jsa_wan/run_cacti_calibration.py
+MOVE model_validation/runners/run_calibrated_hierarchical_validation.py -> model_validation/runners/jsa_wan/run_calibrated_hierarchical_validation.py
+MOVE model_validation/runners/run_deterministic_cycle_skip_validation.py -> model_validation/runners/jsa_wan/run_deterministic_cycle_skip_validation.py
+MOVE model_validation/runners/run_dram_backend_validation.py -> model_validation/runners/jsa_wan/run_dram_backend_validation.py
+MOVE model_validation/runners/run_edgedrnn_system_validation.py -> model_validation/runners/jsa_wan/run_edgedrnn_system_validation.py
+MOVE model_validation/runners/run_full_event_streaming_validation.py -> model_validation/runners/jsa_wan/run_full_event_streaming_validation.py
+MOVE model_validation/runners/run_hierarchical_equivalence.py -> model_validation/runners/jsa_wan/run_hierarchical_equivalence.py
+MOVE model_validation/runners/run_production_equivalence.py -> model_validation/runners/jsa_wan/run_production_equivalence.py
+MOVE model_validation/runners/run_ramulator_paired_microcase.py -> model_validation/runners/jsa_wan/run_ramulator_paired_microcase.py
+MOVE model_validation/runners/run_scalesim_os_validation.py -> model_validation/runners/jsa_wan/run_scalesim_os_validation.py
+MOVE model_validation/runners/run_scalesim_ws_validation.py -> model_validation/runners/jsa_wan/run_scalesim_ws_validation.py
+MOVE model_validation/runners/run_scalesim_multifold_validation.py -> model_validation/runners/jsa_wan/run_scalesim_multifold_validation.py
+MOVE model_validation/runners/run_simulator_comparison.py -> model_validation/runners/jsa_wan/run_simulator_comparison.py
+MOVE model_validation/runners/run_system_path_golden_validation.py -> model_validation/runners/jsa_wan/run_system_path_golden_validation.py
+MOVE model_validation/runners/run_tile_event_memory_validation.py -> model_validation/runners/jsa_wan/run_tile_event_memory_validation.py
+MOVE model_validation/runners/run_timeloop_gemm_crosscheck.py -> model_validation/runners/shared/timeloop/run_timeloop_gemm_crosscheck.py
+MOVE model_validation/runners/run_timeloop_accelergy_energy_annex.py -> model_validation/runners/shared/timeloop/run_timeloop_accelergy_energy_annex.py
+MOVE model_validation/runners/timeloop_xcheck -> model_validation/runners/shared/timeloop/timeloop_xcheck
+MOVE model_validation/runners/generate_evidence_manifest.py -> model_validation/runners/shared/generate_evidence_manifest.py
+MOVE model_validation/runners/archive -> model_validation/runners/shared/archive
+MOVE model_validation/evidence/ffn_p_side_full_validated.csv -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_full_validated.csv
+MOVE model_validation/evidence/ffn_p_side_area.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_area.json
+MOVE model_validation/evidence/ffn_p_side_full_validated.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_full_validated.json
+MOVE model_validation/evidence/ffn_p_side_booksim_multitile.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_booksim_multitile.json
+MOVE model_validation/evidence/ffn_p_side_booksim.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_booksim.json
+MOVE model_validation/evidence/ffn_p_side_ramulator.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_ramulator.json
+MOVE model_validation/evidence/noc2t_ffn_tree_reduce.json -> model_validation/evidence/qwen3_8b_ffn_dse/noc2t_ffn_tree_reduce.json
+MOVE model_validation/evidence/ffn_p_side_dse.csv -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_dse.csv
+MOVE model_validation/evidence/ffn_p_side_ramulator_smoke.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_ramulator_smoke.json
+MOVE model_validation/evidence/ffn_p_side_dse.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_dse.json
+MOVE model_validation/evidence/ffn_p_side_full_dse.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_full_dse.json
+MOVE model_validation/evidence/ffn_p_side_full_dse.csv -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_full_dse.csv
+MOVE model_validation/evidence/ffn_p_side_dse_cacti -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_dse_cacti
+MOVE model_validation/evidence/ffn_sram_area_cacti7 -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_sram_area_cacti7
+MOVE model_validation/evidence/ffn_p_side_timeloop.json -> model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_timeloop.json
+MOVE model_validation/evidence/dse81_spacing_density.json -> model_validation/evidence/dse81/dse81_spacing_density.json
+MOVE model_validation/evidence/wan21_14b_full_50_step_3d_hierarchical_64MiB.energy.json -> model_validation/evidence/jsa_wan/wan21_14b_full_50_step_3d_hierarchical_64MiB.energy.json
+MOVE model_validation/evidence/dse81_multibatch_kcomplete_double_v6.csv -> model_validation/evidence/dse81/dse81_multibatch_kcomplete_double_v6.csv
+MOVE model_validation/evidence/ramulator_paired_large_microcase.json -> model_validation/evidence/jsa_wan/ramulator_paired_large_microcase.json
+MOVE model_validation/evidence/dse81_multibatch_v4.csv -> model_validation/evidence/dse81/dse81_multibatch_v4.csv
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp3072_mblk1528.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp3072_mblk1528.jsonl
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp1536_mblk760.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp1536_mblk760.jsonl
+MOVE model_validation/evidence/dse81_area_energy.csv -> model_validation/evidence/dse81/dse81_area_energy.csv
+MOVE model_validation/evidence/pd_energy_calibration.json -> model_validation/evidence/dram3d_llm/pd_energy_calibration.json
+MOVE model_validation/evidence/dse81_spacing_density_v6.csv -> model_validation/evidence/dse81/dse81_spacing_density_v6.csv
+MOVE model_validation/evidence/scalesim_differential.json -> model_validation/evidence/jsa_wan/scalesim_differential.json
+MOVE model_validation/evidence/llm_fullmodel_feasibility.json -> model_validation/evidence/dram3d_llm/llm_fullmodel_feasibility.json
+MOVE model_validation/evidence/production_projection_summary.json -> model_validation/evidence/jsa_wan/production_projection_summary.json
+MOVE model_validation/evidence/wan21_14b_warmup_step_2d_hierarchical_production.json -> model_validation/evidence/jsa_wan/wan21_14b_warmup_step_2d_hierarchical_production.json
+MOVE model_validation/evidence/hbm3_stack_check.json -> model_validation/evidence/dram3d_llm/hbm3_stack_check.json
+MOVE model_validation/evidence/llm_fullmodel_stream_8b_p9p_dual_writer_quarantine.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_p9p_dual_writer_quarantine.jsonl
+MOVE model_validation/evidence/wan21_14b_full_50_step_2d_hierarchical_64MiB.json -> model_validation/evidence/jsa_wan/wan21_14b_full_50_step_2d_hierarchical_64MiB.json
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp2048_mblk1016.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp2048_mblk1016.jsonl
+MOVE model_validation/evidence/scalesim_differential_ws.json -> model_validation/evidence/jsa_wan/scalesim_differential_ws.json
+MOVE model_validation/evidence/thermal_feedback_check.json -> model_validation/evidence/dram3d_llm/thermal_feedback_check.json
+MOVE model_validation/evidence/dse81_multibatch_kcomplete_double_v6.json -> model_validation/evidence/dse81/dse81_multibatch_kcomplete_double_v6.json
+MOVE model_validation/evidence/dse81_area_energy.json -> model_validation/evidence/dse81/dse81_area_energy.json
+MOVE model_validation/evidence/dse81_density_reclaim_v4.csv -> model_validation/evidence/dse81/dse81_density_reclaim_v4.csv
+MOVE model_validation/evidence/superseded_t8190 -> model_validation/evidence/jsa_wan/superseded_t8190
+MOVE model_validation/evidence/wan21_14b_full_50_step_3d_hierarchical_64MiB.json -> model_validation/evidence/jsa_wan/wan21_14b_full_50_step_3d_hierarchical_64MiB.json
+MOVE model_validation/evidence/dram3d_bandwidth_cal.json -> model_validation/evidence/dram3d_llm/dram3d_bandwidth_cal.json
+MOVE model_validation/evidence/archive_32core -> model_validation/evidence/dse81/archive_32core
+MOVE model_validation/evidence/pd_d_engine_sizing.json -> model_validation/evidence/dram3d_llm/pd_d_engine_sizing.json
+MOVE model_validation/evidence/llm_fullmodel_stream_8b.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b.jsonl
+MOVE model_validation/evidence/dse81_hotspot_v2.json -> model_validation/evidence/dse81/dse81_hotspot_v2.json
+MOVE model_validation/evidence/paired_hierarchical_production_projection.json -> model_validation/evidence/jsa_wan/paired_hierarchical_production_projection.json
+MOVE model_validation/evidence/calibrated_hierarchical_validation.json -> model_validation/evidence/jsa_wan/calibrated_hierarchical_validation.json
+MOVE model_validation/evidence/llm_layer_event_check_batch16.json -> model_validation/evidence/dram3d_llm/llm_layer_event_check_batch16.json
+MOVE model_validation/evidence/pre_reorganization_pytest.log -> model_validation/evidence/shared/pre_reorganization_pytest.log
+MOVE model_validation/evidence/wan21_1_3b_warmup_step_2d_hierarchical_production.energy.json -> model_validation/evidence/jsa_wan/wan21_1_3b_warmup_step_2d_hierarchical_production.energy.json
+MOVE model_validation/evidence/full_event_streaming_validation.json -> model_validation/evidence/jsa_wan/full_event_streaming_validation.json
+MOVE model_validation/evidence/ramulator_component.json -> model_validation/evidence/jsa_wan/ramulator_component.json
+MOVE model_validation/evidence/wan21_14b_480p_warmup_step_2d_lpddr5.json -> model_validation/evidence/jsa_wan/wan21_14b_480p_warmup_step_2d_lpddr5.json
+MOVE model_validation/evidence/pd_sp_capacity_sweep.json -> model_validation/evidence/dram3d_llm/pd_sp_capacity_sweep.json
+MOVE model_validation/evidence/llm_fullmodel_stream_llama3_1_8b_hbm3_pd_sp3584_mblk1585.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_llama3_1_8b_hbm3_pd_sp3584_mblk1585.jsonl
+MOVE model_validation/evidence/llm_granularity_check.json -> model_validation/evidence/dram3d_llm/llm_granularity_check.json
+MOVE model_validation/evidence/scalesim_differential.md -> model_validation/evidence/jsa_wan/scalesim_differential.md
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp2560_mblk1272.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp2560_mblk1272.jsonl
+MOVE model_validation/evidence/pd_area_estimate.json -> model_validation/evidence/dram3d_llm/pd_area_estimate.json
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp3584_mblk1784.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp3584_mblk1784.jsonl
+MOVE model_validation/evidence/pd_weight_reread.json -> model_validation/evidence/dram3d_llm/pd_weight_reread.json
+MOVE model_validation/evidence/llm_fullmodel_stream_8b.jsonl.bak -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b.jsonl.bak
+MOVE model_validation/evidence/wan21_1_3b_warmup_step_2d_hierarchical_production.json -> model_validation/evidence/jsa_wan/wan21_1_3b_warmup_step_2d_hierarchical_production.json
+MOVE model_validation/evidence/dse81_kcomplete_v5.json -> model_validation/evidence/dse81/dse81_kcomplete_v5.json
+MOVE model_validation/evidence/deterministic_cycle_skip_validation.json -> model_validation/evidence/jsa_wan/deterministic_cycle_skip_validation.json
+MOVE model_validation/evidence/superseded_lpddr5_1ch -> model_validation/evidence/jsa_wan/superseded_lpddr5_1ch
+MOVE model_validation/evidence/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.energy.json -> model_validation/evidence/jsa_wan/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.energy.json
+MOVE model_validation/evidence/reorganization_dry_run.log -> model_validation/evidence/jsa_wan/reorganization_dry_run.log
+MOVE model_validation/evidence/qwen3_ir_acceptance_batch.json -> model_validation/evidence/dram3d_llm/qwen3_ir_acceptance_batch.json
+MOVE model_validation/evidence/dse81_kcomplete_double_v6.csv -> model_validation/evidence/dse81/dse81_kcomplete_double_v6.csv
+MOVE model_validation/evidence/pd_noc_probe.json -> model_validation/evidence/dram3d_llm/pd_noc_probe.json
+MOVE model_validation/evidence/archive -> model_validation/evidence/shared/archive
+MOVE model_validation/evidence/llm_fullmodel_stream_8b_b16.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_b16.jsonl
+MOVE model_validation/evidence/llm_fullmodel_stream_llama3_1_8b_dram3d_pd_sp3584_mblk1585.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_llama3_1_8b_dram3d_pd_sp3584_mblk1585.jsonl
+MOVE model_validation/evidence/vertical_channel_backend.json -> model_validation/evidence/dram3d_llm/vertical_channel_backend.json
+MOVE model_validation/evidence/wan21_14b_full_50_step_2d_hierarchical_64MiB.energy.json -> model_validation/evidence/jsa_wan/wan21_14b_full_50_step_2d_hierarchical_64MiB.energy.json
+MOVE model_validation/evidence/pd_weight_sp_probe.json -> model_validation/evidence/dram3d_llm/pd_weight_sp_probe.json
+MOVE model_validation/evidence/qwen3_workload_baseline_batch.json -> model_validation/evidence/dse81/qwen3_workload_baseline_batch.json
+MOVE model_validation/evidence/llm_fullmodel_stream_llama3_1_8b_dram3d_pd_sp1536_mblk675.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_llama3_1_8b_dram3d_pd_sp1536_mblk675.jsonl
+MOVE model_validation/evidence/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.json -> model_validation/evidence/jsa_wan/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.json
+MOVE model_validation/evidence/system_path_golden_validation.json -> model_validation/evidence/jsa_wan/system_path_golden_validation.json
+MOVE model_validation/evidence/evidence_manifest.json -> model_validation/evidence/shared/evidence_manifest.json
+MOVE model_validation/evidence/llm_fullmodel_stream_8b_pd.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_pd.jsonl
+MOVE model_validation/evidence/dse81_kcomplete_double_v6.json -> model_validation/evidence/dse81/dse81_kcomplete_double_v6.json
+MOVE model_validation/evidence/llm_fullmodel_stream_8b_fp8.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_fp8.jsonl
+MOVE model_validation/evidence/llm_fullmodel_stream_8b_bf16_halfrate_partial.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_bf16_halfrate_partial.jsonl
+MOVE model_validation/evidence/qwen3_workload_baseline.json -> model_validation/evidence/dse81/qwen3_workload_baseline.json
+MOVE model_validation/evidence/wan21_1_3b_2d_3d_memory_sensitivity.json -> model_validation/evidence/jsa_wan/wan21_1_3b_2d_3d_memory_sensitivity.json
+MOVE model_validation/evidence/dram_backend_token_sweep.json -> model_validation/evidence/jsa_wan/dram_backend_token_sweep.json
+MOVE model_validation/evidence/dram_sweep_8ch -> model_validation/evidence/jsa_wan/dram_sweep_8ch
+MOVE model_validation/evidence/oe_v4_confirmation.jsonl -> model_validation/evidence/dse81/oe_v4_confirmation.jsonl
+MOVE model_validation/evidence/hotspot_xval.json -> model_validation/evidence/dram3d_llm/hotspot_xval.json
+MOVE model_validation/evidence/wan21_1_3b_warmup_step_3d_hierarchical_production.json -> model_validation/evidence/jsa_wan/wan21_1_3b_warmup_step_3d_hierarchical_production.json
+MOVE model_validation/evidence/sram_occupancy_3d_t512_t1024.json -> model_validation/evidence/jsa_wan/sram_occupancy_3d_t512_t1024.json
+MOVE model_validation/evidence/scalesim_multifold.json -> model_validation/evidence/jsa_wan/scalesim_multifold.json
+MOVE model_validation/evidence/production_equiv_hierarchical.json -> model_validation/evidence/jsa_wan/production_equiv_hierarchical.json
+MOVE model_validation/evidence/pd_bundle_merged_sim_equivalence.json -> model_validation/evidence/dram3d_llm/pd_bundle_merged_sim_equivalence.json
+MOVE model_validation/evidence/dse81_multibatch_kcomplete_v5.json -> model_validation/evidence/dse81/dse81_multibatch_kcomplete_v5.json
+MOVE model_validation/evidence/tile_event_memory_validation.json -> model_validation/evidence/jsa_wan/tile_event_memory_validation.json
+MOVE model_validation/evidence/qwen3_ir_acceptance.json -> model_validation/evidence/dram3d_llm/qwen3_ir_acceptance.json
+MOVE model_validation/evidence/dse81_hotspot_v6.csv -> model_validation/evidence/dse81/dse81_hotspot_v6.csv
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp3584_mblk1784.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp3584_mblk1784.jsonl
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp2048_mblk1016.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp2048_mblk1016.jsonl
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp3072_mblk1528.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp3072_mblk1528.jsonl
+MOVE model_validation/evidence/dse81_reclaim_hotspot_v4.json -> model_validation/evidence/dse81/dse81_reclaim_hotspot_v4.json
+MOVE model_validation/evidence/scalesim_differential_ws.md -> model_validation/evidence/jsa_wan/scalesim_differential_ws.md
+MOVE model_validation/evidence/scalesim_multifold.md -> model_validation/evidence/jsa_wan/scalesim_multifold.md
+MOVE model_validation/evidence/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.energy.json -> model_validation/evidence/jsa_wan/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.energy.json
+MOVE model_validation/evidence/hierarchical_equivalence.json -> model_validation/evidence/jsa_wan/hierarchical_equivalence.json
+MOVE model_validation/evidence/wan21_14b_warmup_step_3d_hierarchical_production.energy.json -> model_validation/evidence/jsa_wan/wan21_14b_warmup_step_3d_hierarchical_production.energy.json
+MOVE model_validation/evidence/llm_perf_opt_check.json -> model_validation/evidence/dram3d_llm/llm_perf_opt_check.json
+MOVE model_validation/evidence/edgedrnn_system_validation.json -> model_validation/evidence/jsa_wan/edgedrnn_system_validation.json
+MOVE model_validation/evidence/hotspot_sustained.json -> model_validation/evidence/dram3d_llm/hotspot_sustained.json
+MOVE model_validation/evidence/sram_occupancy_t512_t1024.json -> model_validation/evidence/jsa_wan/sram_occupancy_t512_t1024.json
+MOVE model_validation/evidence/dram3d_backend_validation.json -> model_validation/evidence/dram3d_llm/dram3d_backend_validation.json
+MOVE model_validation/evidence/evidence_manifest.sha256 -> model_validation/evidence/shared/evidence_manifest.sha256
+MOVE model_validation/evidence/wan21_1_3b_480p_warmup_step_2d_lpddr5.json -> model_validation/evidence/jsa_wan/wan21_1_3b_480p_warmup_step_2d_lpddr5.json
+MOVE model_validation/evidence/test_1p3b_2d_hierarchical_projection.json -> model_validation/evidence/jsa_wan/test_1p3b_2d_hierarchical_projection.json
+MOVE model_validation/evidence/dse81_kcomplete_v5.csv -> model_validation/evidence/dse81/dse81_kcomplete_v5.csv
+MOVE model_validation/evidence/simulator_comparison -> model_validation/evidence/jsa_wan/simulator_comparison
+MOVE model_validation/evidence/llm_fullmodel_stream_8b_hbm3.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_hbm3.jsonl
+MOVE model_validation/evidence/pd_bundle_perf_equivalence.json -> model_validation/evidence/dram3d_llm/pd_bundle_perf_equivalence.json
+MOVE model_validation/evidence/pd_pc_datapath_probe.json -> model_validation/evidence/dram3d_llm/pd_pc_datapath_probe.json
+MOVE model_validation/evidence/wan21_14b_warmup_step_3d_hierarchical_production.json -> model_validation/evidence/jsa_wan/wan21_14b_warmup_step_3d_hierarchical_production.json
+MOVE model_validation/evidence/pd_engine_probe.json -> model_validation/evidence/dram3d_llm/pd_engine_probe.json
+MOVE model_validation/evidence/wan21_1_3b_warmup_step_3d_hierarchical_production.energy.json -> model_validation/evidence/jsa_wan/wan21_1_3b_warmup_step_3d_hierarchical_production.energy.json
+MOVE model_validation/evidence/ramulator_paired_microcase.json -> model_validation/evidence/jsa_wan/ramulator_paired_microcase.json
+MOVE model_validation/evidence/qwen3_8b_traffic_audit.json -> model_validation/evidence/dse81/qwen3_8b_traffic_audit.json
+MOVE model_validation/evidence/timeloop_gemm_crosscheck.json -> model_validation/evidence/shared/timeloop/timeloop_gemm_crosscheck.json
+MOVE model_validation/evidence/dse81_spacing_density_v6.json -> model_validation/evidence/dse81/dse81_spacing_density_v6.json
+MOVE model_validation/evidence/dse81_hotspot.json -> model_validation/evidence/dse81/dse81_hotspot.json
+MOVE model_validation/evidence/qwen3_8b_traffic_audit.csv -> model_validation/evidence/dse81/qwen3_8b_traffic_audit.csv
+MOVE model_validation/evidence/ramulator_paired_large_microcase.energy.json -> model_validation/evidence/jsa_wan/ramulator_paired_large_microcase.energy.json
+MOVE model_validation/evidence/mechanism_ablation.json -> model_validation/evidence/jsa_wan/mechanism_ablation.json
+MOVE model_validation/evidence/dse81_density_reclaim_v4.json -> model_validation/evidence/dse81/dse81_density_reclaim_v4.json
+MOVE model_validation/evidence/mechanism_ablation.md -> model_validation/evidence/jsa_wan/mechanism_ablation.md
+MOVE model_validation/evidence/dse81_multibatch_v4.json -> model_validation/evidence/dse81/dse81_multibatch_v4.json
+MOVE model_validation/evidence/pre_reorganization_ffn_pytest.log -> model_validation/evidence/shared/pre_reorganization_ffn_pytest.log
+MOVE model_validation/evidence/llm_layer_event_check.json -> model_validation/evidence/dram3d_llm/llm_layer_event_check.json
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp2560_mblk1272.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp2560_mblk1272.jsonl
+MOVE model_validation/evidence/oe_v4_kpartition.jsonl -> model_validation/evidence/dse81/oe_v4_kpartition.jsonl
+MOVE model_validation/evidence/dse81_multibatch_kcomplete_v5.csv -> model_validation/evidence/dse81/dse81_multibatch_kcomplete_v5.csv
+MOVE model_validation/evidence/pd_mthreshold_sweep.json -> model_validation/evidence/dram3d_llm/pd_mthreshold_sweep.json
+MOVE model_validation/evidence/diffusion_ablation -> model_validation/evidence/jsa_wan/diffusion_ablation
+MOVE model_validation/evidence/timeloop_accelergy_energy_annex.json -> model_validation/evidence/shared/timeloop/timeloop_accelergy_energy_annex.json
+MOVE model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp1536_mblk760.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp1536_mblk760.jsonl
+MOVE model_validation/evidence/wan21_14b_480p_warmup_step_3d_hbf.json -> model_validation/evidence/jsa_wan/wan21_14b_480p_warmup_step_3d_hbf.json
+MOVE model_validation/evidence/dse81_hotspot_v6.json -> model_validation/evidence/dse81/dse81_hotspot_v6.json
+MOVE model_validation/evidence/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.json -> model_validation/evidence/jsa_wan/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.json
+MOVE model_validation/evidence/llm_fullmodel_stream_8b_bf16_globalbw2048_partial.jsonl -> model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_bf16_globalbw2048_partial.jsonl
+MOVE model_validation/evidence/ramulator_component.md -> model_validation/evidence/jsa_wan/ramulator_component.md
+MOVE model_validation/evidence/wan21_14b_warmup_step_2d_hierarchical_production.energy.json -> model_validation/evidence/jsa_wan/wan21_14b_warmup_step_2d_hierarchical_production.energy.json
+MOVE model_validation/evidence/aggregation_contention_validation.json -> model_validation/evidence/jsa_wan/aggregation_contention_validation.json
+MOVE model_validation/evidence/wan21_1_3b_480p_warmup_step_3d_hbf.json -> model_validation/evidence/jsa_wan/wan21_1_3b_480p_warmup_step_3d_hbf.json
+MOVE process/FFN demo.png -> process/dramstacker/qwen3_8b_ffn_dse/FFN demo.png
+MOVE process/NOC_FFN.png -> process/dramstacker/qwen3_8b_ffn_dse/NOC_FFN.png
+MOVE process/time.png -> process/dramstacker/qwen3_8b_ffn_dse/time.png
+MOVE process/ffn_detailed_pipeline.png -> process/dramstacker/qwen3_8b_ffn_dse/ffn_detailed_pipeline.png
+MOVE process/ffn_detailed_pipeline.svg -> process/dramstacker/qwen3_8b_ffn_dse/ffn_detailed_pipeline.svg
+MOVE process/plot_ffn_detailed_pipeline.py -> process/dramstacker/qwen3_8b_ffn_dse/plot_ffn_detailed_pipeline.py
+MOVE process/plot_ffn_x1_x2_timeline.py -> process/dramstacker/qwen3_8b_ffn_dse/plot_ffn_x1_x2_timeline.py
+MOVE process/p51_noc2t_tree_reduce_main_candidate.md -> process/dramstacker/qwen3_8b_ffn_dse/p51_noc2t_tree_reduce_main_candidate.md
+MOVE process/p3_thermal_feedback.md -> process/dramstacker/notes/p3_thermal_feedback.md
+MOVE process/p27_sp_capacity_sweep.md -> process/dramstacker/notes/p27_sp_capacity_sweep.md
+MOVE process/p32_timeloop_crosscheck.md -> process/dramstacker/notes/p32_timeloop_crosscheck.md
+MOVE process/p41_qwen3_8b_traffic_audit.md -> process/dramstacker/notes/p41_qwen3_8b_traffic_audit.md
+MOVE process/p2_dram3d_backend.md -> process/dramstacker/notes/p2_dram3d_backend.md
+MOVE process/jsa_r2_sram_occupancy_20261014.md -> process/jsa_wan/jsa_r2_sram_occupancy_20261014.md
+MOVE process/p38_spacing_density_thermal.md -> process/dramstacker/notes/p38_spacing_density_thermal.md
+MOVE process/p23_bundle_backend_perf.md -> process/dramstacker/notes/p23_bundle_backend_perf.md
+MOVE process/p42_dse81_v4_shared_traffic.md -> process/dramstacker/notes/p42_dse81_v4_shared_traffic.md
+MOVE process/p5_llm_granularity.md -> process/dramstacker/notes/p5_llm_granularity.md
+MOVE process/jsa_r2_8ch_sweep_t8192.log -> process/jsa_wan/jsa_r2_8ch_sweep_t8192.log
+MOVE process/p29_d_engine_sizing.md -> process/dramstacker/notes/p29_d_engine_sizing.md
+MOVE process/p7_hotspot_xval.md -> process/dramstacker/notes/p7_hotspot_xval.md
+MOVE process/p48_kcomplete_p_dse_v5.md -> process/dramstacker/notes/p48_kcomplete_p_dse_v5.md
+MOVE process/p14_b16_stream.md -> process/dramstacker/notes/p14_b16_stream.md
+MOVE process/p18_pd_datapath.md -> process/dramstacker/notes/p18_pd_datapath.md
+MOVE process/p24_pd_noc_modeling.md -> process/dramstacker/notes/p24_pd_noc_modeling.md
+MOVE process/p11_fullmodel_stream.md -> process/dramstacker/notes/p11_fullmodel_stream.md
+MOVE process/p12_hbm3_paired_sampled.md -> process/dramstacker/notes/p12_hbm3_paired_sampled.md
+MOVE process/p39_important_arch_alignment_20261023.md -> process/dramstacker/notes/p39_important_arch_alignment_20261023.md
+MOVE process/p36_step3b_fullmodel_queue.md -> process/dramstacker/notes/p36_step3b_fullmodel_queue.md
+MOVE process/p31_range_channel_mapper.md -> process/dramstacker/notes/p31_range_channel_mapper.md
+MOVE process/jsa_r2_sram_occupancy_pytest.log -> process/jsa_wan/jsa_r2_sram_occupancy_pytest.log
+MOVE process/jsa_r1 -> process/jsa_wan/jsa_r1
+MOVE process/lpddr5_buswidth_consistency_note_20261008.md -> process/dramstacker/notes/lpddr5_buswidth_consistency_note_20261008.md
+MOVE process/jsa_r2_8ch_jobE.log -> process/jsa_wan/jsa_r2_8ch_jobE.log
+MOVE process/p1_qwen3_workload_baseline.md -> process/dramstacker/notes/p1_qwen3_workload_baseline.md
+MOVE process/p35_vertical_channel_backend.md -> process/dramstacker/notes/p35_vertical_channel_backend.md
+MOVE process/p44_density_reclaim_v4.md -> process/dramstacker/notes/p44_density_reclaim_v4.md
+MOVE process/jsa_r2_8ch_jobC.log -> process/jsa_wan/jsa_r2_8ch_jobC.log
+MOVE process/oe_v4_profiles -> process/dramstacker/fullmodel_dse81/oe_v4_profiles
+MOVE process/p49_kcomplete_double_p_dse_v6.md -> process/dramstacker/notes/p49_kcomplete_double_p_dse_v6.md
+MOVE process/step3b_hw_profiles -> process/dramstacker/fullmodel_dse81/step3b_hw_profiles
+MOVE process/figures -> process/dramstacker/fullmodel_dse81/figures
+MOVE process/p16_pd_design_freeze.md -> process/dramstacker/notes/p16_pd_design_freeze.md
+MOVE process/step3b_queue_daemon.log -> process/dramstacker/fullmodel_dse81/step3b_queue_daemon.log
+MOVE process/p43_multibatch_v4_pareto.md -> process/dramstacker/notes/p43_multibatch_v4_pareto.md
+MOVE process/p22_pd_energy_area.md -> process/dramstacker/notes/p22_pd_energy_area.md
+MOVE process/p25_sp_dse_axis_and_param_table_sync.md -> process/dramstacker/notes/p25_sp_dse_axis_and_param_table_sync.md
+MOVE process/p34_dse_plan.md -> process/dramstacker/notes/p34_dse_plan.md
+MOVE process/jsa_r2_multifold_study_20261014.md -> process/jsa_wan/jsa_r2_multifold_study_20261014.md
+MOVE process/jsa_r2_rerun_lpddr5_8ch.log -> process/jsa_wan/jsa_r2_rerun_lpddr5_8ch.log
+MOVE process/p47_oe_v4_final_comparison.md -> process/dramstacker/notes/p47_oe_v4_final_comparison.md
+MOVE process/p4_llm_dispatcher.md -> process/dramstacker/notes/p4_llm_dispatcher.md
+MOVE process/p21_weight_scratchpad_staging.md -> process/dramstacker/notes/p21_weight_scratchpad_staging.md
+MOVE process/jsa_r2_sram_occupancy_3d_run.log -> process/jsa_wan/jsa_r2_sram_occupancy_3d_run.log
+MOVE process/jsa_r2_multifold_run_20261014.log -> process/jsa_wan/jsa_r2_multifold_run_20261014.log
+MOVE process/p2c_dram3d_bandwidth_calibration.md -> process/dramstacker/notes/p2c_dram3d_bandwidth_calibration.md
+MOVE process/p45_dramstacker_stage_summary_20261026.md -> process/dramstacker/notes/p45_dramstacker_stage_summary_20261026.md
+MOVE process/jsa_r2_rerun_1_3b_t32760.log -> process/jsa_wan/jsa_r2_rerun_1_3b_t32760.log
+MOVE process/monthly_report_2026_10.txt -> process/shared/monthly_report_2026_10.txt
+MOVE process/jsa_r2_sram_occupancy_run.log -> process/jsa_wan/jsa_r2_sram_occupancy_run.log
+MOVE process/p9_global_bw_and_energy_repoint.md -> process/dramstacker/notes/p9_global_bw_and_energy_repoint.md
+MOVE process/logs_dse81_hotspot_v2.log -> process/dramstacker/fullmodel_dse81/logs_dse81_hotspot_v2.log
+MOVE process/p28_mthreshold_sweep.md -> process/dramstacker/notes/p28_mthreshold_sweep.md
+MOVE process/p20_fullmodel_runs_backfill.md -> process/dramstacker/notes/p20_fullmodel_runs_backfill.md
+MOVE process/p50_kcomplete_double_area_thermal_v6.md -> process/dramstacker/notes/p50_kcomplete_double_area_thermal_v6.md
+MOVE process/p8_w16a16_alignment.md -> process/dramstacker/notes/p8_w16a16_alignment.md
+MOVE process/jsa_r2_8ch_jobB.log -> process/jsa_wan/jsa_r2_8ch_jobB.log
+MOVE process/jsa_r2 -> process/jsa_wan/jsa_r2
+MOVE process/jsa_r2_8ch_jobA.log -> process/jsa_wan/jsa_r2_8ch_jobA.log
+MOVE process/p10_option_b_fullrate_bf16.md -> process/dramstacker/notes/p10_option_b_fullrate_bf16.md
+MOVE process/logs_dse81_hotspot.log -> process/dramstacker/fullmodel_dse81/logs_dse81_hotspot.log
+MOVE process/p17_pd_engine_implementation.md -> process/dramstacker/notes/p17_pd_engine_implementation.md
+MOVE process/p6_fullmodel_perf.md -> process/dramstacker/notes/p6_fullmodel_perf.md
+MOVE process/p26_weight_reread_traffic_model.md -> process/dramstacker/notes/p26_weight_reread_traffic_model.md
+MOVE process/step3b_logs -> process/dramstacker/fullmodel_dse81/step3b_logs
+MOVE process/literature_text -> process/shared/literature_text
+MOVE process/jsa_r2_8ch_recal68.log -> process/jsa_wan/jsa_r2_8ch_recal68.log
+MOVE process/jsa_r2_ablation_3d.log -> process/jsa_wan/jsa_r2_ablation_3d.log
+MOVE process/step3b_queue_manifest.json -> process/dramstacker/fullmodel_dse81/step3b_queue_manifest.json
+MOVE process/jsa_r2_8ch_jobD.log -> process/jsa_wan/jsa_r2_8ch_jobD.log
+MOVE process/p33_16core_realignment.md -> process/dramstacker/notes/p33_16core_realignment.md
+MOVE process/jsa_r2_m33_sensitivity.log -> process/jsa_wan/jsa_r2_m33_sensitivity.log
+MOVE process/p37_dse81_area_energy.md -> process/dramstacker/notes/p37_dse81_area_energy.md
+MOVE process/p15_dramstacker_draft.md -> process/dramstacker/notes/p15_dramstacker_draft.md
+MOVE process/p46_oe_lowering_audit.md -> process/dramstacker/notes/p46_oe_lowering_audit.md
+MOVE process/p30_d_vector_regfile.md -> process/dramstacker/notes/p30_d_vector_regfile.md
+MOVE process/p13_batch_support.md -> process/dramstacker/notes/p13_batch_support.md
+MOVE process/jsa_r2_8ch_sweep_t32760.log -> process/jsa_wan/jsa_r2_8ch_sweep_t32760.log
+MOVE top/next_paper_draft -> top/dramstacker/manuscript
+MOVE top/next_paper_figures -> top/dramstacker/figures
+MOVE top/core architecture.png -> top/dramstacker/architecture/core architecture.png
+MOVE top/3d_stacking_primer.md -> top/dramstacker/parameters/3d_stacking_primer.md
+MOVE top/model_choice_and_pd_split_w16a16.md -> top/dramstacker/planning/model_choice_and_pd_split_w16a16.md
+MOVE top/pd_dse_analysis_w16a16.md -> top/dramstacker/planning/pd_dse_analysis_w16a16.md
+MOVE top/dram3d_stack_parameter_table.md -> top/dramstacker/parameters/dram3d_stack_parameter_table.md
+MOVE top/P_dataflow_draft.png -> top/dramstacker/architecture/P_dataflow_draft.png
+MOVE top/P dataflow.png -> top/dramstacker/architecture/P dataflow.png
+MOVE top/3d_stacking_simulation_notes.md -> top/dramstacker/parameters/3d_stacking_simulation_notes.md
+MOVE top/ATLAS Micro 2026.pdf -> top/literature/ATLAS Micro 2026.pdf
+MOVE top/Stratum Micro 2025.pdf -> top/literature/Stratum Micro 2025.pdf
+MOVE top/D_dataflow_draft.png -> top/dramstacker/architecture/D_dataflow_draft.png
+MOVE top/Lincoln HPCA 2025.pdf -> top/literature/Lincoln HPCA 2025.pdf
+MOVE top/FlashAccel TCAD 2026.pdf -> top/literature/FlashAccel TCAD 2026.pdf
+MOVE top/variable.png -> top/dramstacker/architecture/variable.png
+MOVE top/next_paper_plan.md -> top/dramstacker/planning/next_paper_plan.md
+MOVE top/flash_models_decode_traffic_w16a16.md -> top/dramstacker/planning/flash_models_decode_traffic_w16a16.md
+MOVE top/3d_stacking_parameters.md -> top/dramstacker/parameters/3d_stacking_parameters.md
+MOVE top/Tasa ICCAD 2025.pdf -> top/literature/Tasa ICCAD 2025.pdf
+MOVE top/整体架构.png -> top/dramstacker/architecture/整体架构.png
+MOVE top/image.png -> top/dramstacker/architecture/image.png
+MOVE simulator_tests/unit/test_d_engine.py -> simulator_tests/dramstacker/unit/test_d_engine.py
+MOVE simulator_tests/unit/test_public_ert.py -> simulator_tests/shared/unit/test_public_ert.py
+MOVE simulator_tests/unit/test_dse81_thermal_v2.py -> simulator_tests/dramstacker/unit/test_dse81_thermal_v2.py
+MOVE simulator_tests/unit/test_pd_datapath.py -> simulator_tests/dramstacker/unit/test_pd_datapath.py
+MOVE simulator_tests/unit/test_sram_live_bytes.py -> simulator_tests/shared/unit/test_sram_live_bytes.py
+MOVE simulator_tests/unit/test_bandwidth_memory.py -> simulator_tests/shared/unit/test_bandwidth_memory.py
+MOVE simulator_tests/unit/test_tree_reduce.py -> simulator_tests/dramstacker/unit/test_tree_reduce.py
+MOVE simulator_tests/unit/test_event_kernel.py -> simulator_tests/shared/unit/test_event_kernel.py
+MOVE simulator_tests/unit/test_pd_noc.py -> simulator_tests/dramstacker/unit/test_pd_noc.py
+MOVE simulator_tests/unit/test_ramulator_adapter.py -> simulator_tests/shared/unit/test_ramulator_adapter.py
+MOVE simulator_tests/unit/test_dse81_multibatch_v4.py -> simulator_tests/dramstacker/unit/test_dse81_multibatch_v4.py
+MOVE simulator_tests/unit/test_thermal.py -> simulator_tests/dramstacker/unit/test_thermal.py
+MOVE simulator_tests/unit/test_k_partition_lowering.py -> simulator_tests/jsa_wan/unit/test_k_partition_lowering.py
+MOVE simulator_tests/unit/test_dse81_kcomplete_double_thermal_v6.py -> simulator_tests/dramstacker/unit/test_dse81_kcomplete_double_thermal_v6.py
+MOVE simulator_tests/unit/test_ffn_p_side_dse.py -> simulator_tests/dramstacker/unit/test_ffn_p_side_dse.py
+MOVE simulator_tests/unit/test_area.py -> simulator_tests/shared/unit/test_area.py
+MOVE simulator_tests/unit/test_weight_reread.py -> simulator_tests/dramstacker/unit/test_weight_reread.py
+MOVE simulator_tests/unit/test_ffn_p_side_full_dse.py -> simulator_tests/dramstacker/unit/test_ffn_p_side_full_dse.py
+MOVE simulator_tests/unit/test_dse81_floorplan.py -> simulator_tests/dramstacker/unit/test_dse81_floorplan.py
+MOVE simulator_tests/unit/test_ppa_aggregation.py -> simulator_tests/shared/unit/test_ppa_aggregation.py
+MOVE simulator_tests/unit/test_vertical_channel.py -> simulator_tests/dramstacker/unit/test_vertical_channel.py
+MOVE simulator_tests/unit/test_memory_path.py -> simulator_tests/shared/unit/test_memory_path.py
+MOVE simulator_tests/unit/test_compute_pipeline.py -> simulator_tests/shared/unit/test_compute_pipeline.py
+MOVE simulator_tests/unit/test_dse81_kcomplete_double_v6.py -> simulator_tests/dramstacker/unit/test_dse81_kcomplete_double_v6.py
+MOVE simulator_tests/unit/test_dse81_ledger.py -> simulator_tests/dramstacker/unit/test_dse81_ledger.py
+MOVE simulator_tests/unit/test_qwen3_8b_traffic_audit.py -> simulator_tests/dramstacker/unit/test_qwen3_8b_traffic_audit.py
+MOVE simulator_tests/unit/test_dse81_kcomplete_v5.py -> simulator_tests/dramstacker/unit/test_dse81_kcomplete_v5.py
+MOVE simulator_tests/unit/test_paired_pd_hbm3_baseline.py -> simulator_tests/dramstacker/unit/test_paired_pd_hbm3_baseline.py
+MOVE simulator_tests/unit/test_dse81_density_reclaim_v4.py -> simulator_tests/dramstacker/unit/test_dse81_density_reclaim_v4.py
+MOVE simulator_tests/unit/test_hotspot_configs.py -> simulator_tests/dramstacker/unit/test_hotspot_configs.py
+MOVE simulator_tests/unit/test_oe_configurable_resources.py -> simulator_tests/dramstacker/unit/test_oe_configurable_resources.py
+MOVE simulator_tests/unit/test_ffn_p_side_ramulator_trace.py -> simulator_tests/dramstacker/unit/test_ffn_p_side_ramulator_trace.py
+MOVE simulator_tests/unit/test_inputs.py -> simulator_tests/shared/unit/test_inputs.py
+MOVE simulator_tests/unit/test_pd_merged_bundle.py -> simulator_tests/dramstacker/unit/test_pd_merged_bundle.py
+MOVE simulator_tests/unit/test_pd_energy.py -> simulator_tests/dramstacker/unit/test_pd_energy.py
+MOVE simulator_tests/unit/test_llm_layer_boundary_traffic.py -> simulator_tests/dramstacker/unit/test_llm_layer_boundary_traffic.py
+MOVE simulator_tests/smoke/test_ffn_p_side_booksim.py -> simulator_tests/dramstacker/smoke/test_ffn_p_side_booksim.py
+MOVE simulator_tests/smoke/test_cli.py -> simulator_tests/jsa_wan/smoke/test_cli.py
+MOVE simulator_tests/integration -> simulator_tests/jsa_wan/integration
+MOVE simulator_tests/architecture_contracts -> simulator_tests/jsa_wan/architecture_contracts
+MOVE simulator_tests/fixtures -> simulator_tests/jsa_wan/fixtures
+DELETE tvsim/__pycache__
+DELETE hotspot_bridge/__pycache__
+DELETE experiments/__pycache__
+DELETE jsa_r2_submission_20261014/figures/fig11_3d_uncertainty/__pycache__
+DELETE paper/figures/fig11_3d_uncertainty/__pycache__
+DELETE top/next_paper_figures/__pycache__
+DELETE experiments/paper_runs/__pycache__
+DELETE tvsim/energy/__pycache__
+DELETE tvsim/ir_generator/__pycache__
+DELETE tvsim/area/__pycache__
+DELETE tvsim/dispatch/__pycache__
+DELETE tvsim/targets/__pycache__
+DELETE tvsim/engine/__pycache__
+DELETE tvsim/memory/__pycache__
+DELETE tvsim/lowering/__pycache__
+DELETE tvsim/arch/__pycache__
+DELETE tvsim/inputs/__pycache__
+DELETE tvsim/energy/modeled/__pycache__
+DELETE tvsim/energy/modeled/smoke/__pycache__
+DELETE model_validation/runners/__pycache__
+DELETE process/figures/__pycache__
+DELETE archive/jsa_r1_submission_20260920/figures/fig11_3d_uncertainty/__pycache__
+DELETE llmcompass_bridge/LLMCompass/cost_model/__pycache__
+DELETE llmcompass_bridge/LLMCompass/cost_model/supply_chain/__pycache__
+DELETE simulator_tests/integration/__pycache__
+DELETE simulator_tests/smoke/__pycache__
+DELETE simulator_tests/unit/__pycache__
+DELETE simulator_tests/architecture_contracts/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/dram/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/refresh_manager/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/translation/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/channel_mapper/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/controller_plugin/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/row_policy/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/memory_system/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/controller/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/addr_mapper/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/scheduler/__pycache__
+DELETE ramulator_bridge/ramulator2/python/ramulator/frontend/__pycache__
+DELETE .pytest_cache
+DELETE model_validation/runners/.build
+DELETE third_party/booksim2/src/traffic.o
+DELETE third_party/booksim2/src/vc.o
+DELETE third_party/booksim2/src/config_utils.o
+DELETE third_party/booksim2/src/injection.o
+DELETE third_party/booksim2/src/lex.yy.o
+DELETE third_party/booksim2/src/rng_wrapper.o
+DELETE third_party/booksim2/src/trafficmanager.o
+DELETE third_party/booksim2/src/y.tab.o
+DELETE third_party/booksim2/src/flitchannel.o
+DELETE third_party/booksim2/src/flit.o
+DELETE third_party/booksim2/src/packet_reply_info.o
+DELETE third_party/booksim2/src/buffer_state.o
+DELETE third_party/booksim2/src/buffer.o
+DELETE third_party/booksim2/src/stats.o
+DELETE third_party/booksim2/src/credit.o
+DELETE third_party/booksim2/src/outputset.o
+DELETE third_party/booksim2/src/misc_utils.o
+DELETE third_party/booksim2/src/module.o
+DELETE third_party/booksim2/src/routefunc.o
+DELETE third_party/booksim2/src/batchtrafficmanager.o
+DELETE third_party/booksim2/src/random_utils.o
+DELETE third_party/booksim2/src/main.o
+DELETE third_party/booksim2/src/rng_double_wrapper.o
+DELETE third_party/booksim2/src/booksim_config.o
+DELETE third_party/booksim2/src/arbiters/roundrobin_arb.o
+DELETE third_party/booksim2/src/arbiters/arbiter.o
+DELETE third_party/booksim2/src/arbiters/matrix_arb.o
+DELETE third_party/booksim2/src/arbiters/tree_arb.o
+DELETE third_party/booksim2/src/arbiters/prio_arb.o
+DELETE third_party/booksim2/src/networks/cmesh.o
+DELETE third_party/booksim2/src/networks/network.o
+DELETE third_party/booksim2/src/networks/kncube.o
+DELETE third_party/booksim2/src/networks/anynet.o
+DELETE third_party/booksim2/src/networks/flatfly_onchip.o
+DELETE third_party/booksim2/src/networks/fly.o
+DELETE third_party/booksim2/src/networks/fattree.o
+DELETE third_party/booksim2/src/networks/dragonfly.o
+DELETE third_party/booksim2/src/networks/qtree.o
+DELETE third_party/booksim2/src/networks/tree4.o
+DELETE third_party/booksim2/src/routers/router.o
+DELETE third_party/booksim2/src/routers/event_router.o
+DELETE third_party/booksim2/src/routers/iq_router.o
+DELETE third_party/booksim2/src/routers/chaos_router.o
+DELETE third_party/booksim2/src/allocators/selalloc.o
+DELETE third_party/booksim2/src/allocators/loa.o
+DELETE third_party/booksim2/src/allocators/pim.o
+DELETE third_party/booksim2/src/allocators/maxsize.o
+DELETE third_party/booksim2/src/allocators/separable_input_first.o
+DELETE third_party/booksim2/src/allocators/islip.o
+DELETE third_party/booksim2/src/allocators/separable.o
+DELETE third_party/booksim2/src/allocators/separable_output_first.o
+DELETE third_party/booksim2/src/allocators/allocator.o
+DELETE third_party/booksim2/src/allocators/wavefront.o
+DELETE third_party/booksim2/src/power/buffer_monitor.o
+DELETE third_party/booksim2/src/power/switch_monitor.o
+DELETE third_party/booksim2/src/power/power_module.o
+DELETE top/next_paper_draft/dramstacker_draft.aux
+DELETE top/next_paper_draft/dramstacker_draft.log
+DELETE top/next_paper_draft/dramstacker_draft.out
+DELETE top/next_paper_draft/dramstacker_draft.xdv
+DELETE top/next_paper_draft/dramstacker_draft.fls
+DELETE top/next_paper_draft/dramstacker_draft.fdb_latexmk
+DELETE process/jsa_r2_8ch_sweep_t32760.log
+DRY RUN: no files changed

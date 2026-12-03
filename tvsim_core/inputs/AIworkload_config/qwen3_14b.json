@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "qwen3-14b-serving-2k-512",
+  "model": {
+    "name": "Qwen3-14B",
+    "family": "dense_llm",
+    "hidden_size": 5120,
+    "num_hidden_layers": 40,
+    "num_attention_heads": 40,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "intermediate_size": 17408,
+    "vocab_size": 151936,
+    "tie_word_embeddings": false,
+    "qk_norm": true,
+    "config_source": "https://huggingface.co/Qwen/Qwen3-14B/raw/main/config.json (verified 2026-09-22)",
+    "weight_footprint_gb_fp8": 14.77
+  },
+  "serving": {
+    "prefill_len": 2048,
+    "decode_len": 512,
+    "batch": 1,
+    "stress_corners": {
+      "long_context": {
+        "prefill_len": 32768
+      },
+      "large_batch": {
+        "batch": 64
+      }
+    }
+  },
+  "precision": {
+    "weight": "bf16",
+    "gemm_compute": "bf16",
+    "activation": "bf16",
+    "kv_cache": "bf16",
+    "accumulator": "fp32",
+    "norm_residual": "bf16",
+    "bytes_per_elem": {
+      "fp8": 1,
+      "bf16": 2,
+      "fp16": 2,
+      "fp32": 4
+    }
+  },
+  "attention": {
+    "backend": "dense_causal",
+    "qk_dtype": "fp8",
+    "pv_dtype": "fp8",
+    "causal_pairs_formula": "T*(T+1)/2"
+  },
+  "op_templates": {
+    "linear": {
+      "type": "tensor",
+      "description": "Y = X @ W, shape (M,K) x (K,N) -> (M,N)",
+      "params": [
+        "m",
+        "n",
+        "k",
+        "dtype"
+      ],
+      "static_weight": true,
+      "weight_source": "3D-DRAM",
+      "activation_source": "Global SRAM or 3D-DRAM",
+      "result_target": "Global SRAM with optional DRAM spill"
+    },
+    "rmsnorm": {
+      "type": "vector",
+      "description": "RMSNorm over hidden dimension (incl. QK-norm on head_dim)",
+      "params": [
+        "elements",
+        "dtype"
+      ],
+      "instrs": [
+        "vfbredsum",
+        "vfpwnl",
+        "vfmul"
+      ]
+    },
+    "softmax": {
+      "type": "vector",
+      "description": "Standalone vsoftmax instruction",
+      "params": [
+        "elements",
+        "dtype"
+      ],
+      "instrs": [
+        "vsoftmax"
+      ]
+    },
+    "kv_append": {
+      "type": "memory",
+      "description": "Append K/V of current token(s) to KV cache in 3D-DRAM",
+      "params": [
+        "tokens",
+        "dtype"
+      ]
+    },
+    "attention_decode": {
+      "type": "composite",
+      "description": "Per-step decode attention over growing context: QK^T -> softmax -> PV, streaming KV from 3D-DRAM",
+      "params": [
+        "context_len"
+      ]
+    }
+  },
+  "baseline_oracle": "model_validation/evidence/qwen3_workload_baseline.json (MAC/byte acceptance, zero-error)",
+  "notes": [
+    "Scaling-evidence model for the 3D-DRAM stacking paper; runs main serving point + stress corners only.",
+    "Serving point: prefill 2048 + decode 512; stress corners: 32K context and batch 64-256.",
+    "FP8 W8A8 with FP8 KV cache, per-channel scales; quantization accuracy out of scope.",
+    "Placement/tiering decisions (weights vs KV across thermally-tiered DRAM dies) belong to the paper's core mechanism and are NOT fixed in this config."
+  ]
+}

@@ -1,0 +1,729 @@
+{
+  "evidence_status": "apples_to_apples_simulator_comparison",
+  "generated_at": "2026-10-13T06:46:41+00:00",
+  "dry_run": true,
+  "case": "tvsim_single_core_tile_events_t256",
+  "run_contract": {
+    "comparison": "TVSim vs SCALE-Sim v2.0.2 on the identical GEMM operator sequence of one Wan2.1-1.3B transformer block",
+    "workload_scope": {
+      "visual_tokens": 256,
+      "gemm_op_sites": 14,
+      "scalesim_layers_after_head_expansion": 58,
+      "total_macs": 17716740096,
+      "non_gemm_ops_excluded": [
+        "layer_norm x3",
+        "softmax x2",
+        "vmul gate x2",
+        "vadd residual x2",
+        "gelu x1"
+      ],
+      "gemm_only_projection": "removed non-GEMM ops are replaced by transitive GEMM-ancestor edges; per-head attention GEMMs are expanded into separate SCALE-Sim layers (SCALE-Sim v2 GEMM mode has no batch dim)"
+    },
+    "tvsim": {
+      "version": "in-repo TVSim (JSA submission simulator)",
+      "pe": "64x64 output-stationary event-driven PE, INT8, 1 GHz",
+      "cores": 1,
+      "memory_timing_mode": "tile_events",
+      "attention_mode": "materialized (QK^T and PV as plain GEMMs)",
+      "memory": "dual off-chip: LPDDR5 6.4 GB/s (activations/outputs) + HB-WMEM 100 GB/s (static weights); 38 MiB global SRAM, 128 KiB local SRAM; cluster weight buffer disabled (weights stage through global SRAM, matching SCALE-Sim's filter scratchpad role)",
+      "transaction_aggregation_bytes": 4096,
+      "precision_contract": "INT8 GEMM/attention compute, BF16 weight storage and BF16 GEMM outputs (norm/residual dtype)"
+    },
+    "scalesim": {
+      "version": "2.0.2",
+      "array": "64x64 output-stationary, 1 word = 1 byte",
+      "sram_per_operand_buffer_kib": 12970,
+      "sram_total_note": "three dedicated per-operand buffers sum to 38 MiB, matching TVSim's shared global SRAM; TVSim's local SRAM and weight buffers are not credited to SCALE-Sim",
+      "execution": "layers run sequentially (single array)",
+      "bandwidth_modes": {
+        "calc": "InterfaceBandwidth=CALC: stall-free estimate mode (best case)",
+        "user": "InterfaceBandwidth=USER with Bandwidth = effective external bandwidth of the TVSim dual-memory system at the same token count"
+      }
+    },
+    "alignment": [
+      "same GEMM sequence, same operator order, same 64x64 OS array",
+      "single TVSim core vs single SCALE-Sim array (both serialize GEMMs)",
+      "matched total scratchpad SRAM (38 MiB)",
+      "both count full tile/fold overheads (no sparsity, no skipping)"
+    ],
+    "known_divergences": [
+      "SCALE-Sim word size is 1 byte for all operands; TVSim applies the paper precision contract (INT8 operands, BF16 outputs/weights), so byte-level traffic differs by dtype while element counts match",
+      "SCALE-Sim always drains OFMAP to DRAM and re-reads operands per fold when they exceed its dedicated buffers; TVSim keeps intermediates in a shared 38 MiB SRAM pool with LRU residency",
+      "TVSim's per-tile event pipeline overlaps memory of one operator with compute of another within a dependency wave; SCALE-Sim layers are strictly sequential",
+      "SCALE-Sim CALC mode is stall-free (reported as its best case); the USER mode applies one shared interface bandwidth",
+      "TVSim's cluster weight buffer (2x512 KiB) is disabled for this study: at tile-event granularity its 1 MiB pool holds too few aligned regions to feed the five concurrent first-wave projections (a TVSim scheduling limitation, not a SCALE-Sim advantage); weights instead stage through the shared 38 MiB global SRAM, the same role as SCALE-Sim's filter buffer"
+    ],
+    "event_volume_definitions": {
+      "tvsim": "events_processed = EventKernel.schedule() calls during the run (the kernel queue always drains to empty, so scheduled == processed); independently cross-checked on every leg by a counting trace sink on the processed-event path",
+      "scalesim": "trace_rows = total row count of the six per-layer trace matrices (IFMAP/FILTER/OFMAP x SRAM/DRAM) that SCALE-Sim writes as CSVs; SRAM traces carry one row per simulated cycle per buffer, DRAM traces one row per burst transaction"
+    }
+  },
+  "workload": {
+    "profile": "wan21_1_3b_480p",
+    "hardware_profile": "modeled_asic_3d",
+    "layers": [
+      {
+        "layer": "block0.self_q_proj",
+        "op_id": "block0.self_q_proj",
+        "m": 256,
+        "n": 1536,
+        "k": 1536,
+        "macs": 603979776,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.self_k_proj",
+        "op_id": "block0.self_k_proj",
+        "m": 256,
+        "n": 1536,
+        "k": 1536,
+        "macs": 603979776,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.self_v_proj",
+        "op_id": "block0.self_v_proj",
+        "m": 256,
+        "n": 1536,
+        "k": 1536,
+        "macs": 603979776,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.self_qk.h0",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h1",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h2",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h3",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h4",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h5",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h6",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h7",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h8",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h9",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h10",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_qk.h11",
+        "op_id": "block0.self_qk",
+        "m": 256,
+        "n": 256,
+        "k": 128,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.self_pv.h0",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h1",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h2",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h3",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h4",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h5",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h6",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h7",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h8",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h9",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h10",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_pv.h11",
+        "op_id": "block0.self_pv",
+        "m": 256,
+        "n": 128,
+        "k": 256,
+        "macs": 8388608,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.self_out_proj",
+        "op_id": "block0.self_out_proj",
+        "m": 256,
+        "n": 1536,
+        "k": 1536,
+        "macs": 603979776,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.cross_q_proj",
+        "op_id": "block0.cross_q_proj",
+        "m": 256,
+        "n": 1536,
+        "k": 1536,
+        "macs": 603979776,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.cross_k_proj",
+        "op_id": "block0.cross_k_proj",
+        "m": 512,
+        "n": 1536,
+        "k": 4096,
+        "macs": 3221225472,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.cross_v_proj",
+        "op_id": "block0.cross_v_proj",
+        "m": 512,
+        "n": 1536,
+        "k": 4096,
+        "macs": 3221225472,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.cross_qk.h0",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h1",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h2",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h3",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h4",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h5",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h6",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h7",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h8",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h9",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h10",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_qk.h11",
+        "op_id": "block0.cross_qk",
+        "m": 256,
+        "n": 512,
+        "k": 128,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "qk"
+      },
+      {
+        "layer": "block0.cross_pv.h0",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h1",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h2",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h3",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h4",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h5",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h6",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h7",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h8",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h9",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h10",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_pv.h11",
+        "op_id": "block0.cross_pv",
+        "m": 256,
+        "n": 128,
+        "k": 512,
+        "macs": 16777216,
+        "static_weight": false,
+        "attention_role": "pv"
+      },
+      {
+        "layer": "block0.cross_out_proj",
+        "op_id": "block0.cross_out_proj",
+        "m": 256,
+        "n": 1536,
+        "k": 1536,
+        "macs": 603979776,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.ffn_up",
+        "op_id": "block0.ffn_up",
+        "m": 256,
+        "n": 8960,
+        "k": 1536,
+        "macs": 3523215360,
+        "static_weight": true,
+        "attention_role": null
+      },
+      {
+        "layer": "block0.ffn_down",
+        "op_id": "block0.ffn_down",
+        "m": 256,
+        "n": 1536,
+        "k": 8960,
+        "macs": 3523215360,
+        "static_weight": true,
+        "attention_role": null
+      }
+    ]
+  },
+  "metrics": {
+    "tokens": 256,
+    "simulator": "tvsim",
+    "config": "tvsim_single_core_tile_events",
+    "makespan_ps": 209522443932,
+    "makespan_cycles": 209522443,
+    "cycle_ps": 1000,
+    "clock_hz": 1000000000.0,
+    "gemm_macs": 17716740096,
+    "operator_count": 14,
+    "task_count": 67584,
+    "logical_gemm_transfer_bytes": 142802944,
+    "traffic_bytes_by_space": {
+      "GLOBAL_SRAM": {
+        "read": 840564736,
+        "write": 676200448
+      },
+      "HB-WMEM": {
+        "read": 534773760,
+        "write": 0
+      },
+      "LPDDR5": {
+        "read": 121896960,
+        "write": 19529728
+      }
+    },
+    "offchip_bytes": {
+      "lpddr5": 141426688,
+      "hb_wmem": 534773760,
+      "total": 676200448
+    },
+    "onchip_bytes": {
+      "global_sram": {
+        "read": 840564736,
+        "write": 676200448
+      },
+      "local_sram": {
+        "read": 1374683136,
+        "write": 1374683136
+      },
+      "register_file": {
+        "read": 553648128,
+        "write": 1355153408
+      },
+      "cluster_weight_buffer": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "dual_memory_lower_bound_s": 0.0053477376,
+    "effective_external_bandwidth_gbs": 126.44607843137254,
+    "event_volume": {
+      "events_processed": 180281678,
+      "trace_records": 180281678,
+      "peak_live_tokens": 10448,
+      "retired_tokens": 100567630
+    },
+    "busy_ps": {
+      "pe_array": 12840960000,
+      "memory_router": 214077440000,
+      "vector_pipeline": 0
+    },
+    "wall_clock_s": 1364.4567726840032,
+    "lowering_wall_s": 0.030133990992908366,
+    "peak_rss_kb": 32824,
+    "operator_executions": {
+      "block0.cross_k_proj": 1,
+      "block0.cross_out_proj": 1,
+      "block0.cross_pv": 1,
+      "block0.cross_q_proj": 1,
+      "block0.cross_qk": 1,
+      "block0.cross_v_proj": 1,
+      "block0.ffn_down": 1,
+      "block0.ffn_up": 1,
+      "block0.self_k_proj": 1,
+      "block0.self_out_proj": 1,
+      "block0.self_pv": 1,
+      "block0.self_q_proj": 1,
+      "block0.self_qk": 1,
+      "block0.self_v_proj": 1
+    }
+  }
+}

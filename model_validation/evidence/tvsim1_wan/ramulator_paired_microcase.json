@@ -1,0 +1,83 @@
+{
+  "evidence_status": "paired_full_event_ramulator_microcase",
+  "scope": "one-block tile-event Wan-shaped workload with identical workload and resource graph",
+  "workload": {
+    "visual_tokens": 8,
+    "hidden": 4,
+    "heads": 1,
+    "head_dim": 4,
+    "ffn_hidden": 8,
+    "blocks": 1
+  },
+  "analytical": {
+    "backend": "fixed",
+    "makespan_ps": 4091560,
+    "makespan_us": 4.091559999999999,
+    "memory_bytes": 3360,
+    "memory_bytes_by_space": {
+      "GLOBAL_SRAM": {
+        "read": 2928,
+        "write": 2520
+      },
+      "HB-WMEM": {
+        "read": 384,
+        "write": 0
+      },
+      "LPDDR5": {
+        "read": 1144,
+        "write": 1568
+      }
+    },
+    "gemm_macs": 1984,
+    "vector_elements": 800,
+    "busy_ps_by_resource": {
+      "pe_array": 336000,
+      "vector_pipeline": 256000,
+      "memory": 4312000,
+      "pe_core0": 336000,
+      "vector_core0": 256000
+    }
+  },
+  "ramulator": {
+    "backend": "ramulator",
+    "makespan_ps": 4600270,
+    "makespan_us": 4.60027,
+    "memory_bytes": 3360,
+    "memory_bytes_by_space": {
+      "GLOBAL_SRAM": {
+        "read": 2928,
+        "write": 2520
+      },
+      "HB-WMEM": {
+        "read": 384,
+        "write": 0
+      },
+      "LPDDR5": {
+        "read": 1144,
+        "write": 1568
+      }
+    },
+    "gemm_macs": 1984,
+    "vector_elements": 800,
+    "busy_ps_by_resource": {
+      "pe_array": 336000,
+      "vector_pipeline": 256000,
+      "memory": 9556000,
+      "pe_core0": 336000,
+      "vector_core0": 256000
+    }
+  },
+  "makespan_gap_percent": 12.433155080213904,
+  "invariants_exact": {
+    "memory_bytes": true,
+    "memory_bytes_by_space": true,
+    "gemm_macs": true,
+    "vector_elements": true
+  },
+  "not_established": [
+    "production Wan 1.3B/14B timing",
+    "3D HBF command accuracy",
+    "paired production-scale speedup or energy"
+  ],
+  "all_checks_pass": true
+}

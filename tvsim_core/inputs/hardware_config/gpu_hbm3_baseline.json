@@ -1,0 +1,263 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "gpu_hbm3_baseline",
+  "provenance": {
+    "source": "top/tvsim_core/planning/next_paper_plan.md design freeze 2026-09-22",
+    "notes": "Paired 2.5D HBM3 baseline for the 3D-DRAM LLM-serving paper. PAIRED DISCIPLINE: logic die (compute/SRAM/NoC/clock/process) is byte-identical to dram3d_stack.json; ONLY the memory side differs (HBM3 2.5D instead of HB 3D-DRAM).",
+    "confidential": false
+  },
+  "process_node": "7nm",
+  "clock": {
+    "hz": 1000000000,
+    "source": "paired with dram3d_stack.json",
+    "status": "synthetic_assumption"
+  },
+  "compute": {
+    "cores": {
+      "value": 16,
+      "unit": "count",
+      "status": "architectural_definition",
+      "derivation": "Identical to dram3d_stack.json (paired comparison); 16 cores 4x4 since the 2026-10-20 figure realignment."
+    },
+    "clusters": {
+      "value": 4,
+      "unit": "count",
+      "status": "synthetic_assumption"
+    },
+    "cores_per_cluster": {
+      "value": 4,
+      "unit": "count",
+      "status": "synthetic_assumption"
+    },
+    "array_rows": {
+      "value": 64,
+      "unit": "PE",
+      "status": "synthetic_assumption"
+    },
+    "array_cols": {
+      "value": 64,
+      "unit": "PE",
+      "status": "synthetic_assumption"
+    },
+    "mac_per_pe_cycle": {
+      "value": 1,
+      "unit": "MAC/cycle",
+      "status": "architectural_definition",
+      "derivation": "Identical to dram3d_stack.json (paired comparison): native full-rate BF16, 1 MAC/PE/cycle, peak 131.072 TFLOPS on both sides (option B, 2026-09-23; 16 cores since 2026-10-20)."
+    },
+    "vector_units": {
+      "count": 16,
+      "vlen_bits": 2048,
+      "vector_registers_total": 32,
+      "max_in_flight_instr": 4,
+      "instruction_latency_cycles": {
+        "default": 3,
+        "vfpwnl": 8,
+        "vsoftmax": 8
+      },
+      "instruction_initiation_interval": {
+        "default": 1,
+        "vsoftmax": 8,
+        "vfpwnl": 1
+      }
+    },
+    "precision": {
+      "weight": "bf16",
+      "activation": "bf16",
+      "kv_cache": "bf16",
+      "norm_residual": "bf16",
+      "accumulator": "fp32",
+      "note": "Identical to dram3d_stack.json (paired comparison): W16A16 BF16 re-frozen 2026-09-23, peak 131.072 TFLOPS BF16 native full-rate on both sides (option B; 16 cores since 2026-10-20)."
+    }
+  },
+  "sram": {
+    "on_chip_total_mb": {
+      "value": 44,
+      "unit": "MiB",
+      "status": "architectural_definition",
+      "derivation": "Identical to dram3d_stack.json (paired comparison): 40 MiB global + 16 x 256 KiB local; cluster weight buffers removed 2026-09-23; 16 cores since 2026-10-20."
+    },
+    "local": {
+      "kb_per_core": {
+        "value": 256,
+        "unit": "KiB",
+        "status": "synthetic_assumption"
+      },
+      "banks": {
+        "value": 8,
+        "unit": "count",
+        "status": "synthetic_assumption"
+      },
+      "ports": {
+        "value": "1R1W per bank",
+        "status": "synthetic_assumption"
+      },
+      "interleave_bytes": {
+        "value": 16384,
+        "unit": "byte",
+        "status": "simulation_abstraction"
+      },
+      "read_bandwidth_gbs_per_core": {
+        "value": 512,
+        "unit": "GB/s",
+        "status": "synthetic_assumption"
+      },
+      "write_bandwidth_gbs_per_core": {
+        "value": 512,
+        "unit": "GB/s",
+        "status": "synthetic_assumption"
+      },
+      "ping_pong": true,
+      "read_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "write_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      }
+    },
+    "global": {
+      "capacity_mb": {
+        "value": 40,
+        "unit": "MiB",
+        "status": "synthetic_assumption"
+      },
+      "banks": {
+        "value": 4,
+        "unit": "count",
+        "status": "synthetic_assumption"
+      },
+      "logical_groups": [
+        "weights",
+        "activation",
+        "output",
+        "kv_cache",
+        "workspace"
+      ],
+      "physical_subbanks": {
+        "value": 32,
+        "unit": "count",
+        "status": "simulation_assumption"
+      },
+      "peak_bw_gbs": {
+        "value": 8192,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "Identical to dram3d_stack.json (paired comparison): 32 subbanks x 256 GB/s channel-group-attached slices = 8.192 TB/s aggregate (halved 2026-10-20 with the 128-vertical-channel realignment), so the global level never bottlenecks below the DRAM feed on either side. Note the HBM3 side's DRAM feed is only 3276.8 GB/s - the paired fairness point is that SRAM organization is identical, not that both saturate the slices."
+      },
+      "read_latency_ps": {
+        "value": 759,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "write_latency_ps": {
+        "value": 759,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "max_outstanding": {
+        "value": 256,
+        "unit": "count",
+        "status": "synthetic_assumption"
+      },
+      "ping_pong": "software_managed_per_region"
+    }
+  },
+  "noc": {
+    "topology": "4x4_mesh",
+    "routing": "deterministic_xy",
+    "link_width_bits": 128,
+    "virtual_channels": 3,
+    "buffer_depth_flits": 4,
+    "router_latency_cycles": 2,
+    "link_latency_cycles": 1,
+    "bandwidth_gbs": 256,
+    "status": "synthetic_assumption",
+    "derivation": "Identical to dram3d_stack.json (paired comparison)."
+  },
+  "interface": {
+    "type": "pcie",
+    "generation": "PCIe 5.0 x16",
+    "bandwidth_gbs": {
+      "value": 64,
+      "unit": "GB/s",
+      "status": "design_point_with_literature_anchor",
+      "derivation": "Identical to dram3d_stack.json (paired comparison); PCIe per Tasa (ICCAD'25), PCIe 5.0 x16 ~= 64 GB/s per direction."
+    }
+  },
+  "memory": {
+    "hbm3": {
+      "backend": "ramulator_hbm3",
+      "ramulator_profile": "HBM3_16Gb_8hi / HBM3_6400Mbps (native Ramulator2 presets)",
+      "stacks": 4,
+      "stacks_detail": {
+        "status": "design_point",
+        "derivation": "4 stacks x 16 GB = 64 GB, capacity-matched to dram3d_stack.json."
+      },
+      "capacity_gb": 64,
+      "bandwidth_gbs": 3276.8,
+      "bandwidth_detail": {
+        "status": "design_point",
+        "derivation": "HBM3: 6.4 Gbps/pin x 1024 pins / 8 = 819.2 GB/s per stack; 4 stacks = 3276.8 GB/s. 2.5x lower than the 3D-DRAM stack's 8.192 TB/s (128 vertical channels, 2026-10-20 realignment) — the paired comparison's core variable."
+      },
+      "pin_rate_gbps": 6.4,
+      "stack_width_bits": 1024,
+      "energy_pj_per_bit": {
+        "value": 3.9,
+        "unit": "pJ/bit",
+        "status": "literature",
+        "derivation": "HBM3 access energy ~3.9 pJ/bit from published measurements (cited in 3D-DRAM literature as the HBM anchor; ATLAS reports HB 3D-DRAM at 0.66-0.88 pJ/bit, a 77-83% reduction)."
+      },
+      "max_outstanding": 2048,
+      "max_outstanding_detail": {
+        "status": "bdp_calibrated",
+        "derivation": "Raised 256 -> 2048 on 2026-09-24: HBM3's 32 B transactions (32-bit pseudo-channel x BL8) made 256 outstanding only 8 KB in flight, ~5x below the stack latency-bandwidth product, clamping the stack to 267.5 GB/s. 2048 (=64 KB in flight) restores the uncapped regime (measured 449.6 GB/s/stack, model_validation/evidence/hbm3_stack_check.json); semantically aligned with the 3D side's 256 x 2048 B = 512 KB in-flight cap, i.e. both sides are effectively uncapped."
+      },
+      "address_mapping_note": {
+        "status": "modeling_convention",
+        "derivation": "Both sides use Ramulator2's conventional RoBaRaCoCh mapping. Measured effective HBM3 bandwidth is 54.9% of the 3276.8 GB/s pin figure under this mapping with 32 B transactions (single channel 14.05 GB/s; MOP4CLXOR reaches ~2.3x but is kept OFF so both sides share one conventional mapping). Paper citations of HBM3 bandwidth must distinguish the 3276.8 nominal pin figure from the mapped effective figure."
+      },
+      "status": "design_point_with_literature_anchor"
+    }
+  },
+  "energy": {
+    "ert_profile": "public_ert_7nm",
+    "note_tensor_compute": "Identical to dram3d_stack.json (paired comparison).",
+    "note_sram": "Identical to dram3d_stack.json (paired comparison).",
+    "note_hbm3": "31.2 pJ/B = 3.9 pJ/bit; the paired energy contrast to 5.28 pJ/B of the 3D-DRAM stack (0.66 pJ/bit design point since 2026-09-23), a 5.9x energy advantage on top of the 2.5x bandwidth advantage (8.192 TB/s vs 3276.8 GB/s).",
+    "mac_pj_per_op": {
+      "fp8": 0.077,
+      "bf16": 0.32,
+      "fp16": 0.5
+    },
+    "vector_op_pj_per_instr": {
+      "fp8_add": 1.79,
+      "fp8_mul": 17.92,
+      "fp8_mac": 19.71,
+      "bf16_add": 14.08,
+      "bf16_mul": 26.88,
+      "bf16_mac": 40.96,
+      "vsoftmax": 107.5,
+      "vfpwnl": 42.0
+    },
+    "vector_rf_pj_per_byte": {
+      "read": 0.02,
+      "write": 0.025
+    },
+    "sram_pj_per_byte": {
+      "local_read": 0.251,
+      "local_write": 0.3,
+      "global_read": 0.554,
+      "global_write": 0.641
+    },
+    "memory_pj_per_byte": {
+      "hbm3_read": 31.2,
+      "hbm3_write": 31.2
+    },
+    "sram_pj_per_byte_status": "cacti_calibrated_7nm",
+    "hbm3_energy_status": "literature"
+  }
+}

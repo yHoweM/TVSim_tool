@@ -1,0 +1,146 @@
+diff --git a/src/ramulator/memory_system/impl/generic_dram_group_masked.cpp b/src/ramulator/memory_system/impl/generic_dram_group_masked.cpp
+new file mode 100644
+index 0000000..005964e
+--- /dev/null
++++ b/src/ramulator/memory_system/impl/generic_dram_group_masked.cpp
+@@ -0,0 +1,140 @@
++#include <stdexcept>
++
++#include <fmt/format.h>
++
++#include "ramulator/base/param.h"
++#include "ramulator/controller/i_controller.h"
++#include "ramulator/memory_system/channel_mapper/i_channel_mapper.h"
++#include "ramulator/memory_system/i_memory_system.h"
++
++namespace Ramulator {
++
++// GenericDRAM variant with group-masked ticking (DRAMStacker merged-bundle
++// mode, stage P31).  Controllers are partitioned into consecutive groups of
++// channels_per_group channels.  send() is identical to GenericDRAMSystem;
++// tick() advances ALL groups (same behavior as GenericDRAMSystem), while
++// tick_masked(mask) advances only the groups whose bit is set, letting an
++// external coordinator reproduce the per-slice tick schedules of independent
++// per-group simulations inside one merged memory system.
++class GenericDRAMGroupMasked final : public IMemorySystem, public Implementation {
++  RAMULATOR_REGISTER_IMPLEMENTATION(IMemorySystem, GenericDRAMGroupMasked, "GenericDRAMGroupMasked");
++
++ protected:
++  IChannelMapper* m_channel_mapper;
++  std::vector<IController*> m_controllers;
++  unsigned int m_clock_ratio = 1;
++  int m_tx_bytes = 0;
++  int m_channels_per_group = 1;
++  int m_num_groups = 0;
++
++ public:
++  int s_num_read_requests = 0;
++  int s_num_write_requests = 0;
++
++ public:
++  void init() override {
++    RAMULATOR_PARSE_PARAM(m_clock_ratio, unsigned int, "clock_ratio").required();
++    RAMULATOR_PARSE_PARAM(m_channels_per_group, int, "channels_per_group").default_val(1);
++    RAMULATOR_CREATE_CHILD(m_channel_mapper, IChannelMapper);
++
++    // Each controller = one channel. DRAM config lives inside each controller.
++    RAMULATOR_CREATE_CHILD_LIST(m_controllers, IController);
++    if (m_controllers.empty()) {
++      throw std::runtime_error("GenericDRAMGroupMasked requires at least one controller");
++    }
++    if (m_channels_per_group <= 0 ||
++        m_controllers.size() % static_cast<size_t>(m_channels_per_group) != 0) {
++      throw std::runtime_error(
++          fmt::format("GenericDRAMGroupMasked: {} controllers are not a multiple of channels_per_group {}",
++                      m_controllers.size(), m_channels_per_group));
++    }
++    m_num_groups = static_cast<int>(m_controllers.size()) / m_channels_per_group;
++    if (m_num_groups > 64) {
++      throw std::runtime_error(
++          fmt::format("GenericDRAMGroupMasked: {} groups exceed the 64-bit tick mask", m_num_groups));
++    }
++    for (size_t i = 0; i < m_controllers.size(); i++) {
++      dynamic_cast<Implementation*>(m_controllers[i])->set_id(fmt::format("Channel {}", i));
++      m_controllers[i]->set_channel_id(static_cast<int>(i));
++      m_controllers[i]->m_clock_ratio = m_clock_ratio;
++    }
++
++    // Setup channel mapper with controller info
++    m_tx_bytes = m_controllers[0]->get_tx_bytes();
++    m_channel_mapper->setup(static_cast<int>(m_controllers.size()), calc_log2(m_tx_bytes));
++
++    m_stats.add("total_num_read_requests", s_num_read_requests);
++    m_stats.add("total_num_write_requests", s_num_write_requests);
++  };
++
++  void setup(IFrontEnd* frontend, IMemorySystem* memory_system) override {
++  }
++
++  bool send(Request& req) override {
++    // Validate request size: must be set and fit within one transaction.
++    if (req.size_bytes <= 0 || req.size_bytes > m_tx_bytes) {
++      throw std::runtime_error(fmt::format(
++          "Request size_bytes must be set by the frontend (got {}, tx_bytes = {}).",
++          req.size_bytes, m_tx_bytes));
++    }
++
++    // Channel mapper sets req.addr_vec[0] and req.intra_channel_addr.
++    // Controller::send() handles address mapping internally.
++    m_channel_mapper->apply(req);
++    int channel_id = req.addr_vec[0];
++    bool is_success = m_controllers[channel_id]->send(req);
++
++    if (is_success) {
++      switch (req.type_id) {
++        case Request::Type::Read: {
++          s_num_read_requests++;
++          break;
++        }
++        case Request::Type::Write: {
++          s_num_write_requests++;
++          break;
++        }
++      }
++    }
++    return is_success;
++  };
++
++  void tick() override {
++    for (auto controller : m_controllers) {
++      controller->tick();
++    }
++  };
++
++  void tick_masked(uint64_t group_mask) override {
++    for (int group = 0; group < m_num_groups; group++) {
++      if (!((group_mask >> group) & 1ULL)) {
++        continue;
++      }
++      for (int i = 0; i < m_channels_per_group; i++) {
++        m_controllers[group * m_channels_per_group + i]->tick();
++      }
++    }
++  };
++
++  void reset_stats() override {
++    s_num_read_requests = 0;
++    s_num_write_requests = 0;
++  };
++
++  int get_clock_ratio() override {
++    return m_clock_ratio;
++  }
++
++  float get_tCK() override {
++    if (!m_controllers.empty()) {
++      return m_controllers[0]->get_tCK();
++    }
++    return -1.0f;
++  }
++
++  int get_tx_bytes() override {
++    return m_tx_bytes;
++  }
++};
++
++}  // namespace Ramulator

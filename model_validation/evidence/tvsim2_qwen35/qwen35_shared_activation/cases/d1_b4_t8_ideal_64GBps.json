@@ -1,0 +1,132 @@
+{
+  "configuration": "d1_b4_t8_ideal_64GBps",
+  "core_count": 1,
+  "batch": 4,
+  "history_tokens": 1024,
+  "trees_per_core": 8,
+  "activation_model": "ideal",
+  "cycles": 137585217,
+  "time_s": 0.275170434,
+  "dynamic_energy_j": 0.12039515887254729,
+  "sram_leakage_energy_j": 0.07086238547046121,
+  "dtree_leakage_energy_j": 1.193898905230035e-05,
+  "energy_j": 0.1912694833320608,
+  "energy_per_batch_j": 0.0478173708330152,
+  "edp_j_s": 0.05263170673943894,
+  "edp_per_batch_j_s": 0.013157926684859735,
+  "p8_idle_sram_leakage_energy_j": 0.8257008393949393,
+  "energy_with_p8_idle_sram_leakage_j": 1.0169703227270002,
+  "energy_per_batch_with_p8_idle_sram_leakage_j": 0.25424258068175004,
+  "edp_per_batch_with_p8_idle_sram_leakage_j_s": 0.06996004126747718,
+  "average_modeled_power_w": 0.6950946021041665,
+  "p44_energy_j": 0.17480892115454108,
+  "p44_sram_leakage_energy_j": 0.0544137622819938,
+  "energy_delta_vs_p44_j": 0.016460562177519733,
+  "sram_organization": {
+    "scope": "one GDN layer plus one GQA layer working set; persistent state/KV remain in DRAM between layers",
+    "bank_contract": "64 KiB, 1024-bit, 1RW calibrated CACTI7 proxy",
+    "batch": 4,
+    "core_count": 1,
+    "per_core": [
+      {
+        "core": 0,
+        "gdn_heads": 32,
+        "gdn_state_kib": 2048,
+        "conv_history_kib": 24,
+        "kv_groups": 4,
+        "kv_buffer_kib": 520,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 2628,
+        "private_banks": 42,
+        "private_capacity_kib": 2688,
+        "private_fragmentation_kib": 60
+      }
+    ],
+    "private_required_kib": 2628,
+    "private_banks": 42,
+    "shared_activation_required_kib": 80,
+    "shared_activation_capacity_kib": 256,
+    "shared_activation_banks": 4,
+    "shared_activation_raw_read_bytes_per_cycle": 512,
+    "shared_activation_read_bytes_per_cycle": 256,
+    "shared_activation_bandwidth_note": "raw striped read capability is 512 B/cycle; only 256 B/cycle is exposed to the P44 activation path, reserving write/margin",
+    "total_banks": 46,
+    "total_capacity_kib": 2944,
+    "lifetime": "state/KV buffers are reused across batches; full-width activation is shared rather than replicated per D core",
+    "limitation": "capacity/bank-striping proxy; per-bank write scheduling, address mapping and NoC topology are not closed"
+  },
+  "area": {
+    "scope": "D-side audited area only; excludes P cores, NoC, DMA, PHY, controller and P&R overhead",
+    "core_count": 1,
+    "trees_per_core": 8,
+    "total_trees": 8,
+    "sram_banks": 46,
+    "breakdown_mm2": {
+      "sram": 1.0118482361166898,
+      "dtree": 0.06942774383999999,
+      "vector": 0.06172858529999999,
+      "sfu": 0.053143050239999996,
+      "regfile": 0.001
+    },
+    "total_mm2": 1.1971476154966898
+  },
+  "conservation": {
+    "cycles_unchanged": false,
+    "dynamic_energy_unchanged_j": 0.12039515887254729,
+    "dram_total_bytes": 8411234304,
+    "noc_leaf_bytes": 8411234304,
+    "total_padded_macs": 32162185216
+  },
+  "accounting": "P44 dynamic action energy + new SRAM static leakage + ASAP7 D-tree static leakage; no OpenSTA dynamic power added",
+  "shared_activation": {
+    "read_bytes": 0,
+    "write_bytes": 0,
+    "total_bytes": 0,
+    "producer_store_events": 0,
+    "bank_read_bytes": {},
+    "bank_write_bytes": {},
+    "bank_count": 4,
+    "bank_interleave_bytes": 128,
+    "used_capacity_bytes": 229376,
+    "provisioned_capacity_bytes": 262144,
+    "transport": "one serialized 256-B/cycle read or write stream; no same-cycle shared-store read/write",
+    "regions_bytes": {
+      "X": [
+        0,
+        32768
+      ],
+      "Y": [
+        32768,
+        32768
+      ],
+      "GQA_context": [
+        65536,
+        32768
+      ],
+      "attention_residual": [
+        98304,
+        32768
+      ],
+      "FFN_H_or_LM_input": [
+        131072,
+        98304
+      ]
+    }
+  },
+  "shared_activation_extra_dynamic_energy_j": {
+    "noc_producer_write": 0.0,
+    "shared_sram_read": 0.0,
+    "shared_sram_write": 0.0,
+    "producer_local_read": 0.0
+  },
+  "shared_activation_extra_dynamic_energy_total_j": 0.0,
+  "comparison_vs_p46_without_producer_writes": {
+    "cycle_ratio": 1.0,
+    "cycle_change_percent": 0.0,
+    "energy_change_percent": 0.0,
+    "active_edp_ratio": 1.0,
+    "with_p8_idle_edp_ratio": 1.0,
+    "area_mm2_unchanged": 1.1971476154966898
+  }
+}

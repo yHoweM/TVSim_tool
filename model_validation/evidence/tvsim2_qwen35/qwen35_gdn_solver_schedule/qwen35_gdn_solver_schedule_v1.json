@@ -1,0 +1,159 @@
+{
+  "schema": "tvsim.qwen35_gdn_solver_schedule.v1",
+  "baseline": {
+    "p24_tier1_ttft_s": 0.972922724,
+    "p24_tier1_cycles_per_core": 486461362,
+    "frequency_hz": 500000000,
+    "p_cores": 8
+  },
+  "solve_workload": {
+    "algorithm": "64x64 unit-lower forward substitution with 128 RHS per solve",
+    "rhs_matrices_per_factor": 2,
+    "paired_rhs_columns": 256,
+    "one_rhs_solve_macs_per_head_chunk": 258048,
+    "two_rhs_solve_macs_per_head_chunk": 516096,
+    "32x32_blocked_diagonal_macs_each": 126976,
+    "32x32_blocked_offdiagonal_update_macs": 262144,
+    "blocked_mac_total_check": 516096,
+    "solver_jobs_per_p_core_prefill": 12288,
+    "paired_solve_macs_per_p_core_prefill": 6341787648,
+    "paired_solve_macs_across_8p_prefill": 50734301184,
+    "six_main_gemm_sa_cycles_per_head_chunk": 1716,
+    "aggregate_six_gemm_sa_demand_cycles_per_p_core": 21086208
+  },
+  "row_serial_vector_sensitivity": {
+    "model": "sum_i ceil(256*i / FP32_MAC_lanes) + row_dependency_latency for rows i=1..63",
+    "six_gemm_scoped_overlap_assumption": "unlimited buffering across independent heads; solver can overlap only with the six recurrent GEMM SA demand already charged in P24",
+    "serialized_assumption": "all six SA GEMMs and paired solve are sequential for each head/chunk",
+    "scenarios": [
+      {
+        "fp32_mac_lanes_per_cycle": 128,
+        "row_dependency_latency_cycles": 0,
+        "paired_solve_cycles_per_head_chunk": 4032,
+        "vector_solve_demand_cycles_per_p_core": 49545216,
+        "six_gemm_scoped_overlap_increment_cycles": 28459008,
+        "serialized_increment_cycles": 49545216,
+        "six_gemm_scoped_overlap_time_s": 1.02984074,
+        "serialized_ttft_s": 1.0720131560000001
+      },
+      {
+        "fp32_mac_lanes_per_cycle": 128,
+        "row_dependency_latency_cycles": 2,
+        "paired_solve_cycles_per_head_chunk": 4158,
+        "vector_solve_demand_cycles_per_p_core": 51093504,
+        "six_gemm_scoped_overlap_increment_cycles": 30007296,
+        "serialized_increment_cycles": 51093504,
+        "six_gemm_scoped_overlap_time_s": 1.032937316,
+        "serialized_ttft_s": 1.075109732
+      },
+      {
+        "fp32_mac_lanes_per_cycle": 128,
+        "row_dependency_latency_cycles": 4,
+        "paired_solve_cycles_per_head_chunk": 4284,
+        "vector_solve_demand_cycles_per_p_core": 52641792,
+        "six_gemm_scoped_overlap_increment_cycles": 31555584,
+        "serialized_increment_cycles": 52641792,
+        "six_gemm_scoped_overlap_time_s": 1.036033892,
+        "serialized_ttft_s": 1.078206308
+      },
+      {
+        "fp32_mac_lanes_per_cycle": 256,
+        "row_dependency_latency_cycles": 0,
+        "paired_solve_cycles_per_head_chunk": 2016,
+        "vector_solve_demand_cycles_per_p_core": 24772608,
+        "six_gemm_scoped_overlap_increment_cycles": 3686400,
+        "serialized_increment_cycles": 24772608,
+        "six_gemm_scoped_overlap_time_s": 0.980295524,
+        "serialized_ttft_s": 1.02246794
+      },
+      {
+        "fp32_mac_lanes_per_cycle": 256,
+        "row_dependency_latency_cycles": 2,
+        "paired_solve_cycles_per_head_chunk": 2142,
+        "vector_solve_demand_cycles_per_p_core": 26320896,
+        "six_gemm_scoped_overlap_increment_cycles": 5234688,
+        "serialized_increment_cycles": 26320896,
+        "six_gemm_scoped_overlap_time_s": 0.9833921,
+        "serialized_ttft_s": 1.025564516
+      },
+      {
+        "fp32_mac_lanes_per_cycle": 256,
+        "row_dependency_latency_cycles": 4,
+        "paired_solve_cycles_per_head_chunk": 2268,
+        "vector_solve_demand_cycles_per_p_core": 27869184,
+        "six_gemm_scoped_overlap_increment_cycles": 6782976,
+        "serialized_increment_cycles": 27869184,
+        "six_gemm_scoped_overlap_time_s": 0.986488676,
+        "serialized_ttft_s": 1.028661092
+      },
+      {
+        "fp32_mac_lanes_per_cycle": 512,
+        "row_dependency_latency_cycles": 0,
+        "paired_solve_cycles_per_head_chunk": 1024,
+        "vector_solve_demand_cycles_per_p_core": 12582912,
+        "six_gemm_scoped_overlap_increment_cycles": 0,
+        "serialized_increment_cycles": 12582912,
+        "six_gemm_scoped_overlap_time_s": 0.972922724,
+        "serialized_ttft_s": 0.998088548
+      },
+      {
+        "fp32_mac_lanes_per_cycle": 512,
+        "row_dependency_latency_cycles": 2,
+        "paired_solve_cycles_per_head_chunk": 1150,
+        "vector_solve_demand_cycles_per_p_core": 14131200,
+        "six_gemm_scoped_overlap_increment_cycles": 0,
+        "serialized_increment_cycles": 14131200,
+        "six_gemm_scoped_overlap_time_s": 0.972922724,
+        "serialized_ttft_s": 1.001185124
+      },
+      {
+        "fp32_mac_lanes_per_cycle": 512,
+        "row_dependency_latency_cycles": 4,
+        "paired_solve_cycles_per_head_chunk": 1276,
+        "vector_solve_demand_cycles_per_p_core": 15679488,
+        "six_gemm_scoped_overlap_increment_cycles": 0,
+        "serialized_increment_cycles": 15679488,
+        "six_gemm_scoped_overlap_time_s": 0.972922724,
+        "serialized_ttft_s": 1.0042817
+      }
+    ]
+  },
+  "scratch_capacity_candidate": {
+    "old_reserved_workspace_kib_per_core": 512,
+    "solve_staging_peak_kib": {
+      "Q_K_V_fp32_64x128": 96,
+      "Kbeta_and_Vbeta_fp32_64x128": 64,
+      "decay_T_A_fp32_64x64": 48,
+      "decayed_Kbeta_fp32_64x128": 32,
+      "two_solve_outputs_U_Kc_fp32_64x128": 64,
+      "subtotal": 304,
+      "32x256_fp32_blocked_rhs_staging": 32,
+      "beta_decay_and_cumdecay_vectors_rounded": 1,
+      "conservative_peak": 337
+    },
+    "state_update_peak_kib": {
+      "Qd_Kd": 64,
+      "intra_chunk_A": 16,
+      "Vnew": 32,
+      "chunk_output_and_inter_chunk_accumulator": 64,
+      "temporary_next_state_128x128_fp32": 64,
+      "one_matmul_output_tile": 32,
+      "rounded_peak": 273
+    },
+    "projected_gdn_logical_kib_per_core": 3601,
+    "other_phase_logical_kib_per_core": {
+      "full_gqa": 3330,
+      "full_h_ffn": 2240
+    },
+    "projected_shared_logical_high_water_kib_per_core": 3601,
+    "projected_sp4_headroom_kib_per_core": 495,
+    "64kib_bank_equivalents_for_projected_gdn": 57
+  },
+  "limitations": [
+    "FP32 MAC lanes and row-reduction latency are sensitivity parameters, not frozen hardware parameters",
+    "perfect cross-head overlap is an optimistic resource-demand lower bound and ignores other GDN vector/SFU work",
+    "serialized timing ignores pipeline overlap and is a conservative schedule bound, not a cycle-accurate result",
+    "scratch ledger assumes one V head/chunk solve at a time, early release after last use, and a 32 KiB blocked-solver staging tile",
+    "bank ports, NoC/DRAM service, double buffering, and physical placement are not included in the projected SRAM candidate"
+  ]
+}

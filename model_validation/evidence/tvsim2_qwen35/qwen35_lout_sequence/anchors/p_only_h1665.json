@@ -1,0 +1,14 @@
+{
+  "configuration": "p_only_b8_h1665",
+  "mode": "p_only",
+  "batch": 8,
+  "history_tokens": 1665,
+  "cycles": 71913617,
+  "active_energy_j": 0.9628599641075481,
+  "dynamic_energy_j": 0.531279193908769,
+  "dram_total_bytes": 8973189120.0,
+  "noc_leaf_bytes": 57402720256.0,
+  "area": null,
+  "sram_organization": null,
+  "trees_per_core": null
+}

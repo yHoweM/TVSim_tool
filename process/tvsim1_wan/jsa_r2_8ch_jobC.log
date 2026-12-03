@@ -1,0 +1,23 @@
+[1] lpddr5=6.4,hbf=100,capacity=32,sram=38MB
+    2D=103.973041s 3D=101.506802s speedup=1.024296x wall=94.12s
+[2] lpddr5=12.8,hbf=100,capacity=32,sram=38MB
+    2D=65.903106s 3D=64.657439s speedup=1.019266x wall=96.98s
+[3] lpddr5=25.6,hbf=100,capacity=32,sram=38MB
+    2D=46.868139s 3D=46.232758s speedup=1.013743x wall=91.01s
+[4] lpddr5=51.2,hbf=50,capacity=32,sram=38MB
+    2D=37.350655s 3D=37.020417s speedup=1.008920x wall=99.14s
+[5] lpddr5=51.2,hbf=100,capacity=24,sram=38MB
+    2D=37.506905s 3D=37.176667s speedup=1.008883x wall=95.27s
+[6] lpddr5=51.2,hbf=100,capacity=32,sram=19MB
+    2D=37.350655s 3D=37.020417s speedup=1.008920x wall=94.31s
+[7] lpddr5=51.2,hbf=100,capacity=32,sram=38MB
+    2D=37.350655s 3D=37.020417s speedup=1.008920x wall=97.76s
+[8] lpddr5=51.2,hbf=100,capacity=32,sram=76MB
+    2D=37.350655s 3D=37.020417s speedup=1.008920x wall=94.45s
+[9] lpddr5=51.2,hbf=100,capacity=40,sram=38MB
+    2D=37.194405s 3D=36.864167s speedup=1.008958x wall=94.75s
+[10] lpddr5=51.2,hbf=200,capacity=32,sram=38MB
+    2D=37.350655s 3D=37.020417s speedup=1.008920x wall=93.95s
+[11] lpddr5=102.4,hbf=100,capacity=32,sram=38MB
+    2D=32.591914s 3D=32.414246s speedup=1.005481x wall=93.60s
+speedup range=1.005481x--1.024296x -> /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/wan21_1_3b_2d_3d_memory_sensitivity.json

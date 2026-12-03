@@ -1,0 +1,325 @@
+{
+  "schema": "tvsim.qwen35_noc_flow_contract.v1",
+  "scope": {
+    "coverage": "P67 Top8 plus control",
+    "endpoint_rule": "all physical P and D nodes retained in both policies; shared activation and DRAM MC each add one explicit endpoint",
+    "topology_rule": "candidate-specific near-square anynet grid; service-node placement is an interface assumption, not a floorplan",
+    "flow_rule": "DRAM and shared-store traffic use their explicit service endpoints; local SRAM accesses never become NoC packets"
+  },
+  "input_sha256": {
+    "P67": "fc7f8259f56497bf4be7f8226f2e095aea6ea02b2222c0b9b6b15c7ae3b4418e"
+  },
+  "flow_schema": {
+    "dram_read": {
+      "source": "dram_mc",
+      "destination": "consumer P or D node",
+      "unit": "byte-addressed transaction fragments"
+    },
+    "dram_write": {
+      "source": "producer P or D node",
+      "destination": "dram_mc",
+      "unit": "byte-addressed transaction fragments"
+    },
+    "shared_activation_write": {
+      "source": "producer P or D node",
+      "destination": "shared_activation",
+      "unit": "128-byte interleaved store beats"
+    },
+    "shared_activation_read": {
+      "source": "shared_activation",
+      "destination": "consumer D node",
+      "unit": "128-byte interleaved load beats"
+    },
+    "local_compute": {
+      "source": "same node",
+      "destination": "same node",
+      "unit": "no NoC packet"
+    }
+  },
+  "candidates": [
+    {
+      "configuration": "p1_sa1_d8t16_fixed_prefill",
+      "policy": "fixed_prefill",
+      "endpoints": {
+        "p_nodes": [
+          0
+        ],
+        "d_nodes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "shared_activation": 9,
+        "dram_mc": 10
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 3,
+        "columns": 4,
+        "total_nodes": 11,
+        "router_links": 15
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p1_sa1_d8t16_fixed_prefill.net"
+    },
+    {
+      "configuration": "p1_sa2_d8t16_fixed_prefill",
+      "policy": "fixed_prefill",
+      "endpoints": {
+        "p_nodes": [
+          0
+        ],
+        "d_nodes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "shared_activation": 9,
+        "dram_mc": 10
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 3,
+        "columns": 4,
+        "total_nodes": 11,
+        "router_links": 15
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p1_sa2_d8t16_fixed_prefill.net"
+    },
+    {
+      "configuration": "p1_sa1_d4t8_fixed_prefill",
+      "policy": "fixed_prefill",
+      "endpoints": {
+        "p_nodes": [
+          0
+        ],
+        "d_nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "shared_activation": 5,
+        "dram_mc": 6
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 3,
+        "columns": 3,
+        "total_nodes": 7,
+        "router_links": 8
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p1_sa1_d4t8_fixed_prefill.net"
+    },
+    {
+      "configuration": "p1_sa2_d4t8_fixed_prefill",
+      "policy": "fixed_prefill",
+      "endpoints": {
+        "p_nodes": [
+          0
+        ],
+        "d_nodes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "shared_activation": 5,
+        "dram_mc": 6
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 3,
+        "columns": 3,
+        "total_nodes": 7,
+        "router_links": 8
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p1_sa2_d4t8_fixed_prefill.net"
+    },
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "policy": "p_only_fair",
+      "endpoints": {
+        "p_nodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "d_nodes": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "shared_activation": 12,
+        "dram_mc": 13
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 4,
+        "columns": 4,
+        "total_nodes": 14,
+        "router_links": 20
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p8_sa2_d4t8_p_only_fair.net"
+    },
+    {
+      "configuration": "p2_sa1_d8t16_fixed_prefill",
+      "policy": "fixed_prefill",
+      "endpoints": {
+        "p_nodes": [
+          0,
+          1
+        ],
+        "d_nodes": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "shared_activation": 10,
+        "dram_mc": 11
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 3,
+        "columns": 4,
+        "total_nodes": 12,
+        "router_links": 17
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p2_sa1_d8t16_fixed_prefill.net"
+    },
+    {
+      "configuration": "p4_sa1_d16t16_fixed_prefill",
+      "policy": "fixed_prefill",
+      "endpoints": {
+        "p_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "d_nodes": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "shared_activation": 20,
+        "dram_mc": 21
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 5,
+        "columns": 5,
+        "total_nodes": 22,
+        "router_links": 34
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p4_sa1_d16t16_fixed_prefill.net"
+    },
+    {
+      "configuration": "p4_sa1_d12t16_fixed_prefill",
+      "policy": "fixed_prefill",
+      "endpoints": {
+        "p_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "d_nodes": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "shared_activation": 16,
+        "dram_mc": 17
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 4,
+        "columns": 5,
+        "total_nodes": 18,
+        "router_links": 27
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p4_sa1_d12t16_fixed_prefill.net"
+    },
+    {
+      "configuration": "p4_sa1_d8t16_fixed_prefill",
+      "policy": "fixed_prefill",
+      "endpoints": {
+        "p_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "d_nodes": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "shared_activation": 12,
+        "dram_mc": 13
+      },
+      "p_only_retains_physical_d_nodes": true,
+      "topology": {
+        "rows": 4,
+        "columns": 4,
+        "total_nodes": 14,
+        "router_links": 20
+      },
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_noc_flow_contract/networks/p4_sa1_d8t16_fixed_prefill.net"
+    }
+  ],
+  "limitations": [
+    "This is an endpoint/flow contract, not a BookSim2 run or a performance result",
+    "The single-MC and single-shared-store endpoints follow the current operation-level model; channel-level MC replication is not closed",
+    "Service-node placement and link latency are not floorplan decisions and require later physical calibration",
+    "No packet injection, Ramulator2, area, power or thermal result is produced"
+  ]
+}

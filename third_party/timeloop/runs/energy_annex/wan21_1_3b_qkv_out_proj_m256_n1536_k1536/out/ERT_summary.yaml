@@ -1,0 +1,49 @@
+ERT_summary:
+    version: '0.4'
+    table_summary:
+      - name: xcheck.GlobalBuffer
+        actions:
+          - name: read
+            average_energy: 45.1211
+            max_energy: 72.4984
+            min_energy: 21.7495
+          - name: write
+            average_energy: 47.5607
+            max_energy: 74.6024
+            min_energy: 22.3807
+          - name: idle
+            energy: 0.0
+        primitive_estimation(s):
+          - name: xcheck.GlobalBuffer
+            estimator: DEPRECATED table-based-plug-ins. Use the Library plug-in 
+                instead.
+      - name: xcheck.RF
+        actions:
+          - name: read
+            average_energy: 0.757217
+            max_energy: 1.0
+            min_energy: 0.0288694
+          - name: write
+            average_energy: 0.76012
+            max_energy: 1.0
+            min_energy: 0.0404805
+          - name: idle
+            energy: 0.0
+        primitive_estimation(s):
+          - name: xcheck.RF
+            estimator: DEPRECATED table-based-plug-ins. Use the Library plug-in 
+                instead.
+      - name: xcheck.MACC
+        actions:
+          - name: mac_random
+            energy: 0.077
+          - name: mac_reused
+            energy: 0.077
+          - name: mac_gated
+            energy: 0.077
+          - name: idle
+            energy: 0.0
+        primitive_estimation(s):
+          - name: xcheck.MACC
+            estimator: DEPRECATED table-based-plug-ins. Use the Library plug-in 
+                instead.

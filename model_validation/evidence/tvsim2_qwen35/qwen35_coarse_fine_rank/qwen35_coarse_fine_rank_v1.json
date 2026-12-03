@@ -1,0 +1,429 @@
+{
+  "schema": "tvsim.qwen35_coarse_fine_rank.v1",
+  "scope": {
+    "coarse": "piecewise-linear interpolation from each original 17-anchor set",
+    "fine": "existing held-out real operation-level event anchors at h=1089/1985",
+    "coverage": "five distinct Decode paths representing all Top8 configurations plus the P67 control",
+    "metrics": "single-step cycles, active energy and decode-local active EDP at 500 MHz",
+    "control_note": "P4/SA1/D8/T16 control shares the D8/T16 Decode path and adds no independent decode anchor"
+  },
+  "input_sha256": {
+    "model_validation/evidence/tvsim2_qwen35/qwen35_topk_pareto/qwen35_topk_pareto_v1.json": "fc7f8259f56497bf4be7f8226f2e095aea6ea02b2222c0b9b6b15c7ae3b4418e",
+    "model_validation/evidence/tvsim2_qwen35/qwen35_d4_tree_count_dse/qwen35_d4_tree_count_dse_v1.json": "2eb7bd84a95ba1b7bbaa90dc2eb7f4ce936f10fef3ac2375b107d330c251fbbc",
+    "model_validation/evidence/tvsim2_qwen35/qwen35_lout_sequence/qwen35_lout_sequence_v1.json": "749edf56e2c2726fbe92362ee47d48dfebef55d04de0191d8fa4595ba090e8c3",
+    "model_validation/evidence/tvsim2_qwen35/qwen35_dcore_extended_dse/qwen35_dcore_extended_dse_v1.json": "4a3c191ede6b1c0096ef96009725b37883db039603f4d1fe63bc0b61af40a087",
+    "model_validation/evidence/tvsim2_qwen35/qwen35_sa_count_dse/qwen35_sa_count_dse_v1.json": "641528ada5f0c4b8b79d5462955a436f51baee6ebe915176794a461b962e2e84"
+  },
+  "represented_configurations": {
+    "d4t8": [
+      "p1_sa1_d4t8_fixed_prefill",
+      "p1_sa2_d4t8_fixed_prefill"
+    ],
+    "d8t16": [
+      "p1_sa1_d8t16_fixed_prefill",
+      "p1_sa2_d8t16_fixed_prefill",
+      "p2_sa1_d8t16_fixed_prefill",
+      "p4_sa1_d8t16_fixed_prefill"
+    ],
+    "d12t16": [
+      "p4_sa1_d12t16_fixed_prefill"
+    ],
+    "d16t16": [
+      "p4_sa1_d16t16_fixed_prefill"
+    ],
+    "p8_sa2": [
+      "p8_sa2_d4t8_p_only_fair"
+    ]
+  },
+  "results": [
+    {
+      "decode_path": "d4t8",
+      "represented_configurations": [
+        "p1_sa1_d4t8_fixed_prefill",
+        "p1_sa2_d4t8_fixed_prefill"
+      ],
+      "history_tokens": 1089,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_d4_tree_count_dse/anchors/d4_t8_h1089.json",
+      "predicted": {
+        "cycles": 74770600.19685039,
+        "active_energy_j": 0.17849461083163826,
+        "decode_local_edp_j_s": 0.02669229836756965
+      },
+      "actual": {
+        "cycles": 74767579,
+        "active_energy_j": 0.17849298608061057,
+        "decode_local_edp_j_s": 0.0266909768754559
+      },
+      "error_percent": {
+        "cycles": 0.004040784643288831,
+        "active_energy_j": 0.000910260432851473,
+        "decode_local_edp_j_s": 0.004951081857806905
+      }
+    },
+    {
+      "decode_path": "d8t16",
+      "represented_configurations": [
+        "p1_sa1_d8t16_fixed_prefill",
+        "p1_sa2_d8t16_fixed_prefill",
+        "p2_sa1_d8t16_fixed_prefill",
+        "p4_sa1_d8t16_fixed_prefill"
+      ],
+      "history_tokens": 1089,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_lout_sequence/anchors/d8_h1089.json",
+      "predicted": {
+        "cycles": 72477630.7007874,
+        "active_energy_j": 0.18058297206912644,
+        "decode_local_edp_j_s": 0.026176451920953504
+      },
+      "actual": {
+        "cycles": 72477237,
+        "active_energy_j": 0.1805827423007785,
+        "decode_local_edp_j_s": 0.026176276423686896
+      },
+      "error_percent": {
+        "cycles": 0.000543206120551254,
+        "active_energy_j": 0.0001272371573213249,
+        "decode_local_edp_j_s": 0.0006704439690530251
+      }
+    },
+    {
+      "decode_path": "d12t16",
+      "represented_configurations": [
+        "p4_sa1_d12t16_fixed_prefill"
+      ],
+      "history_tokens": 1089,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_dcore_extended_dse/anchors/d12_h1089.json",
+      "predicted": {
+        "cycles": 72006460.98425196,
+        "active_energy_j": 0.18358288913802284,
+        "decode_local_edp_j_s": 0.026438308288186593
+      },
+      "actual": {
+        "cycles": 72006531,
+        "active_energy_j": 0.1835829331843842,
+        "decode_local_edp_j_s": 0.02643834033882458
+      },
+      "error_percent": {
+        "cycles": -9.723527444327473e-05,
+        "active_energy_j": -2.399262316599149e-05,
+        "decode_local_edp_j_s": -0.00012122787428348047
+      }
+    },
+    {
+      "decode_path": "d16t16",
+      "represented_configurations": [
+        "p4_sa1_d16t16_fixed_prefill"
+      ],
+      "history_tokens": 1089,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_dcore_extended_dse/anchors/d16_h1089.json",
+      "predicted": {
+        "cycles": 71559849.99212599,
+        "active_energy_j": 0.18655651469002577,
+        "decode_local_edp_j_s": 0.026699912412544182
+      },
+      "actual": {
+        "cycles": 71561557,
+        "active_energy_j": 0.1865576661911196,
+        "decode_local_edp_j_s": 0.026700714125845557
+      },
+      "error_percent": {
+        "cycles": -0.0023853699466225287,
+        "active_energy_j": -0.0006172360092926432,
+        "decode_local_edp_j_s": -0.003002591232559304
+      }
+    },
+    {
+      "decode_path": "p8_sa2",
+      "represented_configurations": [
+        "p8_sa2_d4t8_p_only_fair"
+      ],
+      "history_tokens": 1089,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_sa_count_dse/anchors/decode_p8_sa2_h1089.json",
+      "predicted": {
+        "cycles": 71310781.09448819,
+        "active_energy_j": 0.9581426903880397,
+        "decode_local_edp_j_s": 0.13665180730309093
+      },
+      "actual": {
+        "cycles": 71302889,
+        "active_energy_j": 0.9580953269489613,
+        "decode_local_edp_j_s": 0.136629929497721
+      },
+      "error_percent": {
+        "cycles": 0.011068407744585507,
+        "active_energy_j": 0.0049434996441499734,
+        "decode_local_edp_j_s": 0.016012454555425215
+      }
+    },
+    {
+      "decode_path": "d4t8",
+      "represented_configurations": [
+        "p1_sa1_d4t8_fixed_prefill",
+        "p1_sa2_d4t8_fixed_prefill"
+      ],
+      "history_tokens": 1985,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_d4_tree_count_dse/anchors/d4_t8_h1985.json",
+      "predicted": {
+        "cycles": 75736388.248,
+        "active_energy_j": 0.18072404206393727,
+        "decode_local_edp_j_s": 0.027374772431004474
+      },
+      "actual": {
+        "cycles": 75731451,
+        "active_energy_j": 0.18072138689144798,
+        "decode_local_edp_j_s": 0.02737258571204347
+      },
+      "error_percent": {
+        "cycles": 0.006519415559580466,
+        "active_energy_j": 0.0014692076764966089,
+        "decode_local_edp_j_s": 0.007988719019857982
+      }
+    },
+    {
+      "decode_path": "d8t16",
+      "represented_configurations": [
+        "p1_sa1_d8t16_fixed_prefill",
+        "p1_sa2_d8t16_fixed_prefill",
+        "p2_sa1_d8t16_fixed_prefill",
+        "p4_sa1_d8t16_fixed_prefill"
+      ],
+      "history_tokens": 1985,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_lout_sequence/anchors/d8_h1985.json",
+      "predicted": {
+        "cycles": 73405589.832,
+        "active_energy_j": 0.18283458575254893,
+        "decode_local_edp_j_s": 0.026842161217710478
+      },
+      "actual": {
+        "cycles": 73404781,
+        "active_energy_j": 0.18283411370880828,
+        "decode_local_edp_j_s": 0.02684179615224834
+      },
+      "error_percent": {
+        "cycles": 0.0011018791814088047,
+        "active_energy_j": 0.0002581814362079271,
+        "decode_local_edp_j_s": 0.0013600634624744146
+      }
+    },
+    {
+      "decode_path": "d12t16",
+      "represented_configurations": [
+        "p4_sa1_d12t16_fixed_prefill"
+      ],
+      "history_tokens": 1985,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_dcore_extended_dse/anchors/d12_h1985.json",
+      "predicted": {
+        "cycles": 72937096.456,
+        "active_energy_j": 0.18587839062619704,
+        "decode_local_edp_j_s": 0.027114860212377957
+      },
+      "actual": {
+        "cycles": 72935679,
+        "active_energy_j": 0.18587749891567562,
+        "decode_local_edp_j_s": 0.027114203188473133
+      },
+      "error_percent": {
+        "cycles": 0.001943432925322064,
+        "active_energy_j": 0.00047973021297664786,
+        "decode_local_edp_j_s": 0.002423172461529788
+      }
+    },
+    {
+      "decode_path": "d16t16",
+      "represented_configurations": [
+        "p4_sa1_d16t16_fixed_prefill"
+      ],
+      "history_tokens": 1985,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_dcore_extended_dse/anchors/d16_h1985.json",
+      "predicted": {
+        "cycles": 72491765.256,
+        "active_energy_j": 0.18889520535252693,
+        "decode_local_edp_j_s": 0.027386693768798594
+      },
+      "actual": {
+        "cycles": 72490813,
+        "active_energy_j": 0.1888945629865236,
+        "decode_local_edp_j_s": 0.02738624088434561
+      },
+      "error_percent": {
+        "cycles": 0.0013136230104127122,
+        "active_energy_j": 0.00034006590405866177,
+        "decode_local_edp_j_s": 0.0016536933816313493
+      }
+    },
+    {
+      "decode_path": "p8_sa2",
+      "represented_configurations": [
+        "p8_sa2_d4t8_p_only_fair"
+      ],
+      "history_tokens": 1985,
+      "actual_path": "model_validation/evidence/tvsim2_qwen35/qwen35_sa_count_dse/anchors/decode_p8_sa2_h1985.json",
+      "predicted": {
+        "cycles": 72227990.376,
+        "active_energy_j": 0.9653572555913009,
+        "decode_local_edp_j_s": 0.1394516291325005
+      },
+      "actual": {
+        "cycles": 72220393,
+        "active_energy_j": 0.9653116608691558,
+        "decode_local_edp_j_s": 0.1394303750309063
+      },
+      "error_percent": {
+        "cycles": 0.010519710132284033,
+        "active_energy_j": 0.004723316208998796,
+        "decode_local_edp_j_s": 0.015243523220465072
+      }
+    }
+  ],
+  "rankings": [
+    {
+      "history_tokens": 1089,
+      "metric": "cycles",
+      "coarse_order": [
+        "p8_sa2",
+        "d16t16",
+        "d12t16",
+        "d8t16",
+        "d4t8"
+      ],
+      "fine_order": [
+        "p8_sa2",
+        "d16t16",
+        "d12t16",
+        "d8t16",
+        "d4t8"
+      ],
+      "spearman": 1.0,
+      "pairwise_inversions": 0,
+      "top1_retained": true,
+      "top3_retention": 1.0
+    },
+    {
+      "history_tokens": 1089,
+      "metric": "active_energy_j",
+      "coarse_order": [
+        "d4t8",
+        "d8t16",
+        "d12t16",
+        "d16t16",
+        "p8_sa2"
+      ],
+      "fine_order": [
+        "d4t8",
+        "d8t16",
+        "d12t16",
+        "d16t16",
+        "p8_sa2"
+      ],
+      "spearman": 1.0,
+      "pairwise_inversions": 0,
+      "top1_retained": true,
+      "top3_retention": 1.0
+    },
+    {
+      "history_tokens": 1089,
+      "metric": "decode_local_edp_j_s",
+      "coarse_order": [
+        "d8t16",
+        "d12t16",
+        "d4t8",
+        "d16t16",
+        "p8_sa2"
+      ],
+      "fine_order": [
+        "d8t16",
+        "d12t16",
+        "d4t8",
+        "d16t16",
+        "p8_sa2"
+      ],
+      "spearman": 1.0,
+      "pairwise_inversions": 0,
+      "top1_retained": true,
+      "top3_retention": 1.0
+    },
+    {
+      "history_tokens": 1985,
+      "metric": "cycles",
+      "coarse_order": [
+        "p8_sa2",
+        "d16t16",
+        "d12t16",
+        "d8t16",
+        "d4t8"
+      ],
+      "fine_order": [
+        "p8_sa2",
+        "d16t16",
+        "d12t16",
+        "d8t16",
+        "d4t8"
+      ],
+      "spearman": 1.0,
+      "pairwise_inversions": 0,
+      "top1_retained": true,
+      "top3_retention": 1.0
+    },
+    {
+      "history_tokens": 1985,
+      "metric": "active_energy_j",
+      "coarse_order": [
+        "d4t8",
+        "d8t16",
+        "d12t16",
+        "d16t16",
+        "p8_sa2"
+      ],
+      "fine_order": [
+        "d4t8",
+        "d8t16",
+        "d12t16",
+        "d16t16",
+        "p8_sa2"
+      ],
+      "spearman": 1.0,
+      "pairwise_inversions": 0,
+      "top1_retained": true,
+      "top3_retention": 1.0
+    },
+    {
+      "history_tokens": 1985,
+      "metric": "decode_local_edp_j_s",
+      "coarse_order": [
+        "d8t16",
+        "d12t16",
+        "d4t8",
+        "d16t16",
+        "p8_sa2"
+      ],
+      "fine_order": [
+        "d8t16",
+        "d12t16",
+        "d4t8",
+        "d16t16",
+        "p8_sa2"
+      ],
+      "spearman": 1.0,
+      "pairwise_inversions": 0,
+      "top1_retained": true,
+      "top3_retention": 1.0
+    }
+  ],
+  "summary": {
+    "decode_paths": 5,
+    "heldout_points_per_path": 2,
+    "max_abs_cycle_error_percent": 0.011068407744585507,
+    "max_abs_active_energy_error_percent": 0.0049434996441499734,
+    "max_abs_decode_local_edp_error_percent": 0.016012454555425215,
+    "min_spearman": 1.0,
+    "total_pairwise_inversions": 0,
+    "top1_retention": 1.0,
+    "mean_top3_retention": 1.0
+  },
+  "limitations": [
+    "This is a single-step Decode interpolation-versus-event check, not full-Lout or multi-request fine replay",
+    "Five paths are distinct hardware/scheduling paths; several Top8 rows intentionally share the same D-side anchors",
+    "Decode-local active EDP is not the P50-P67 full-service EDP and excludes whole-timeline idle terms",
+    "No new BookSim2, Ramulator2, RTL, silicon or thermal result is claimed"
+  ]
+}

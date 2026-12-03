@@ -1,0 +1,60 @@
+{
+  "p_cores": 4,
+  "sa_count": 2,
+  "history_tokens": 1089,
+  "cycles": 68063353,
+  "dynamic_energy_j": 0.2901817256572581,
+  "active_energy_j": 0.49441866669480444,
+  "dram_total_bytes": 8415543296.0,
+  "noc_leaf_bytes": 29171056640.0,
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 5240782848,
+      "gdn_recurrent": 37748736,
+      "gqa_linear": 1677721600,
+      "gqa_attention": 71434240,
+      "lm_head_padded": 1017118720,
+      "body": 7027687424,
+      "total_padded": 8044806144
+    },
+    "independent": {
+      "gdn_linear_per_layer": 218365952,
+      "gdn_recurrent_per_layer": 1572864,
+      "gqa_linear_per_layer": 209715200,
+      "gqa_attention_per_layer": 8929280,
+      "body": 7027687424,
+      "lm_head_padded": 1017118720,
+      "total_padded": 8044806144,
+      "lm_head_logical_all_cores": 4068474880
+    }
+  },
+  "energy_breakdown_j": {
+    "sa_linear_fp8": 0.0061511460454399996,
+    "sa_lm_head_fp8": 0.0008950644736,
+    "sa_gdn_recurrence": 3.321888768e-05,
+    "fp32_vector": 2.555904e-05,
+    "fp32_exp_sfu": 6.144e-09,
+    "bf16_add": 6.0627072e-07,
+    "bf16_mul": 2.53016064e-06,
+    "bf16_compare": 1.0394112e-07,
+    "bf16_exp_recip_sfu": 3.6359232e-06,
+    "bf16_narrow": 3.213312e-07,
+    "sram_read": 0.00195244423450208,
+    "sram_write": 0.003314567482276,
+    "dram_body_weight": 0.036529703485440004,
+    "dram_lm_head_weight": 0.0053703868416,
+    "dram_activation_read": 3.11427072e-06,
+    "dram_gdn_state_read": 0.00107546148864,
+    "dram_gqa_kv_read": 0.00037682675712,
+    "dram_write_gdn_state_store": 0.00107546148864,
+    "dram_write_x_store": 2.76824064e-06,
+    "dram_write_kv_store": 3.4603008e-07,
+    "noc_body_weight": 0.221392142336,
+    "noc_lm_head_weight": 0.00813694976,
+    "noc_activation": 8.912896e-06,
+    "noc_gdn_state": 0.003258974208,
+    "noc_gqa_kv": 0.00057147392,
+    "sram_leakage": 0.20423694103754636
+  },
+  "source": "new P63 operation-level event replay with two SA slots and shared banks"
+}

@@ -1,0 +1,109 @@
+
+13. Printing statistics.
+
+=== bf16_sfu_5stage ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     3959        - wires
+     4351        - wire bits
+       34        - public wires
+      241        - public wire bits
+        7        - ports
+       38        - port bits
+     4226   415.18 cells
+      169   14.784   A2O1A1Ixp33_ASAP7_75t_R
+       44    5.774   A2O1A1O1Ixp25_ASAP7_75t_R
+       45    3.937   AND2x2_ASAP7_75t_R
+       21    1.837   AND3x1_ASAP7_75t_R
+       22    2.245   AND4x1_ASAP7_75t_R
+        6      0.7   AND5x1_ASAP7_75t_R
+        2    0.467   AO211x2_ASAP7_75t_R
+       56    4.899   AO21x1_ASAP7_75t_R
+        6    0.787   AO22x1_ASAP7_75t_R
+       13    1.516   AO32x1_ASAP7_75t_R
+        7    1.225   AOI211x1_ASAP7_75t_R
+       78    6.823   AOI211xp5_ASAP7_75t_R
+        5    0.583   AOI21x1_ASAP7_75t_R
+      216   15.746   AOI21xp33_ASAP7_75t_R
+       29    2.114   AOI21xp5_ASAP7_75t_R
+        1    0.204   AOI221x1_ASAP7_75t_R
+       64    6.532   AOI221xp5_ASAP7_75t_R
+        2    0.292   AOI222xp33_ASAP7_75t_R
+        1    0.146   AOI22x1_ASAP7_75t_R
+       39    3.412   AOI22xp33_ASAP7_75t_R
+        3    0.262   AOI22xp5_ASAP7_75t_R
+       28    2.858   AOI311xp33_ASAP7_75t_R
+       54    4.724   AOI31xp33_ASAP7_75t_R
+        5    0.948   AOI31xp67_ASAP7_75t_R
+       12      1.4   AOI321xp33_ASAP7_75t_R
+       25    2.551   AOI32xp33_ASAP7_75t_R
+       12    0.875   BUFx2_ASAP7_75t_R
+        6    0.525   BUFx3_ASAP7_75t_R
+        2    0.233   BUFx4f_ASAP7_75t_R
+        5    0.729   BUFx6f_ASAP7_75t_R
+      270   98.415   DFFHQx4_ASAP7_75t_R
+      281   16.388   HB1xp67_ASAP7_75t_R
+       14    0.612   INVx1_ASAP7_75t_R
+        1    0.058   INVx2_ASAP7_75t_R
+      199    8.704   INVxp33_ASAP7_75t_R
+       28    1.225   INVxp67_ASAP7_75t_R
+       31    3.164   MAJIxp5_ASAP7_75t_R
+       18    2.362   MAJx2_ASAP7_75t_R
+        5    0.437   NAND2x1_ASAP7_75t_R
+        1    0.117   NAND2x1p5_ASAP7_75t_R
+      433   25.253   NAND2xp33_ASAP7_75t_R
+       50    2.916   NAND2xp5_ASAP7_75t_R
+        1    0.087   NAND2xp67_ASAP7_75t_R
+        5    0.802   NAND3x1_ASAP7_75t_R
+      107      7.8   NAND3xp33_ASAP7_75t_R
+       27    2.362   NAND4xp25_ASAP7_75t_R
+        4    0.816   NAND4xp75_ASAP7_75t_R
+        9    0.919   NAND5xp2_ASAP7_75t_R
+        6    0.525   NOR2x1_ASAP7_75t_R
+        1    0.146   NOR2x2_ASAP7_75t_R
+      350   20.412   NOR2xp33_ASAP7_75t_R
+        1    0.087   NOR2xp67_ASAP7_75t_R
+        4    0.642   NOR3x1_ASAP7_75t_R
+        1    0.292   NOR3x2_ASAP7_75t_R
+      114    8.311   NOR3xp33_ASAP7_75t_R
+       19    1.662   NOR4xp25_ASAP7_75t_R
+        3    0.612   NOR4xp75_ASAP7_75t_R
+       13    1.327   NOR5xp2_ASAP7_75t_R
+      176   15.396   O2A1O1Ixp33_ASAP7_75t_R
+        2    0.233   O2A1O1Ixp5_ASAP7_75t_R
+       27    3.149   OA211x2_ASAP7_75t_R
+       48    4.899   OA21x2_ASAP7_75t_R
+        1    0.175   OA222x2_ASAP7_75t_R
+        2    0.292   OA22x2_ASAP7_75t_R
+        4    0.875   OA31x2_ASAP7_75t_R
+      109    9.535   OAI211xp5_ASAP7_75t_R
+        6      0.7   OAI21x1_ASAP7_75t_R
+      204   14.872   OAI21xp33_ASAP7_75t_R
+      154   11.227   OAI21xp5_ASAP7_75t_R
+       70    7.144   OAI221xp5_ASAP7_75t_R
+        3    0.437   OAI222xp33_ASAP7_75t_R
+       38    3.324   OAI22xp33_ASAP7_75t_R
+       10    0.875   OAI22xp5_ASAP7_75t_R
+       27    2.756   OAI311xp33_ASAP7_75t_R
+       44    3.849   OAI31xp33_ASAP7_75t_R
+        6    1.137   OAI31xp67_ASAP7_75t_R
+        1    0.117   OAI321xp33_ASAP7_75t_R
+       17    1.735   OAI32xp33_ASAP7_75t_R
+       31    2.712   OR2x2_ASAP7_75t_R
+        1    0.175   OR2x6_ASAP7_75t_R
+       34    2.974   OR3x1_ASAP7_75t_R
+       14    1.429   OR4x1_ASAP7_75t_R
+        1    0.117   OR4x2_ASAP7_75t_R
+        8    0.933   OR5x1_ASAP7_75t_R
+        1    0.175   XNOR2x1_ASAP7_75t_R
+        7    1.123   XNOR2x2_ASAP7_75t_R
+      147   19.289   XNOR2xp5_ASAP7_75t_R
+        2     0.35   XOR2x1_ASAP7_75t_R
+        4    0.642   XOR2x2_ASAP7_75t_R
+       53    6.955   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\bf16_sfu_5stage': 415.180080
+     of which used for sequential elements: 98.415000 (23.70%)
+

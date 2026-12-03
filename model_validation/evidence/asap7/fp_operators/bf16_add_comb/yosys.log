@@ -1,0 +1,1338 @@
+
+-- Executing script file `/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/bf16_add_comb/synth.ys' --
+
+1. Executing Liberty frontend: /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/bf16_add_comb/asap7_R_TT_nldm.lib
+Imported 202 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv
+Parsing SystemVerilog input from `/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv' to AST representation.
+Generating RTLIL representation for module `\bf16_add_comb'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \bf16_add_comb
+
+3.2. Analyzing design hierarchy..
+Top module:  \bf16_add_comb
+Removed 0 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \bf16_add_comb
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \bf16_add_comb
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 26 switch rules as full_case in process $proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3 in module bf16_add_comb.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 25 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~26 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+     1/167: $9\y[15:0]
+     2/167: $8\y[15:0]
+     3/167: $21\exponent[31:0]
+     4/167: $8\rounded[8:0]
+     5/167: $7\y[15:0]
+     6/167: $7\round_up[0:0]
+     7/167: $20\exponent[31:0]
+     8/167: $7\rounded[8:0]
+     9/167: $19\exponent[31:0]
+    10/167: $19\work[10:0]
+    11/167: $18\exponent[31:0]
+    12/167: $18\work[10:0]
+    13/167: $17\exponent[31:0]
+    14/167: $17\work[10:0]
+    15/167: $16\exponent[31:0]
+    16/167: $16\work[10:0]
+    17/167: $15\exponent[31:0]
+    18/167: $15\work[10:0]
+    19/167: $14\exponent[31:0]
+    20/167: $14\work[10:0]
+    21/167: $13\exponent[31:0]
+    22/167: $13\work[10:0]
+    23/167: $12\exponent[31:0]
+    24/167: $12\work[10:0]
+    25/167: $11\exponent[31:0]
+    26/167: $11\work[10:0]
+    27/167: $10\exponent[31:0]
+    28/167: $10\work[10:0]
+    29/167: $9\exponent[31:0]
+    30/167: $9\work[10:0]
+    31/167: $8\work[10:0] [10:1]
+    32/167: $8\exponent[31:0]
+    33/167: $8\work[10:0] [0]
+    34/167: $7\exponent[31:0]
+    35/167: $7\work[10:0]
+    36/167: $7\sum[11:0]
+    37/167: $7\i[31:0]
+    38/167: $8\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$78 [10:1]
+    39/167: $8\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$78 [0]
+    40/167: $8\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.mask[10:0]$79
+    41/167: $7\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$75
+    42/167: $7\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.mask[10:0]$76
+    43/167: $7\small_value_sig[7:0]
+    44/167: $7\small_value_exp[7:0]
+    45/167: $7\large_sign[0:0]
+    46/167: $7\large_sig[7:0]
+    47/167: $7\large_exp[7:0]
+    48/167: $6\y[15:0]
+    49/167: $6\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.mask[10:0]$67
+    50/167: $6\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$66
+    51/167: $6\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.amount[31:0]$65
+    52/167: $6\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.value[10:0]$64
+    53/167: $6\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.$result[10:0]$63
+    54/167: $6\round_up[0:0]
+    55/167: $6\exponent[31:0]
+    56/167: $6\rounded[8:0]
+    57/167: $6\sum[11:0]
+    58/167: $6\work[10:0]
+    59/167: $6\small_value[10:0]
+    60/167: $6\large_value[10:0]
+    61/167: $6\result_sign[0:0]
+    62/167: $6\large_sign[0:0]
+    63/167: $6\small_value_sig[7:0]
+    64/167: $6\large_sig[7:0]
+    65/167: $6\small_value_exp[7:0]
+    66/167: $6\large_exp[7:0]
+    67/167: $6\i[31:0]
+    68/167: $5\y[15:0]
+    69/167: $5\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.mask[10:0]$61
+    70/167: $5\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$60
+    71/167: $5\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.amount[31:0]$59
+    72/167: $5\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.value[10:0]$58
+    73/167: $5\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.$result[10:0]$57
+    74/167: $5\round_up[0:0]
+    75/167: $5\exponent[31:0]
+    76/167: $5\rounded[8:0]
+    77/167: $5\sum[11:0]
+    78/167: $5\work[10:0]
+    79/167: $5\small_value[10:0]
+    80/167: $5\large_value[10:0]
+    81/167: $5\result_sign[0:0]
+    82/167: $5\large_sign[0:0]
+    83/167: $5\small_value_sig[7:0]
+    84/167: $5\large_sig[7:0]
+    85/167: $5\small_value_exp[7:0]
+    86/167: $5\large_exp[7:0]
+    87/167: $5\i[31:0]
+    88/167: $4\y[15:0]
+    89/167: $4\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.mask[10:0]$54
+    90/167: $4\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$53
+    91/167: $4\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.amount[31:0]$52
+    92/167: $4\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.value[10:0]$51
+    93/167: $4\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.$result[10:0]$50
+    94/167: $4\round_up[0:0]
+    95/167: $4\exponent[31:0]
+    96/167: $4\rounded[8:0]
+    97/167: $4\sum[11:0]
+    98/167: $4\work[10:0]
+    99/167: $4\small_value[10:0]
+   100/167: $4\large_value[10:0]
+   101/167: $4\result_sign[0:0]
+   102/167: $4\large_sign[0:0]
+   103/167: $4\small_value_sig[7:0]
+   104/167: $4\large_sig[7:0]
+   105/167: $4\small_value_exp[7:0]
+   106/167: $4\large_exp[7:0]
+   107/167: $4\i[31:0]
+   108/167: $3\y[15:0]
+   109/167: $3\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.mask[10:0]$46
+   110/167: $3\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$45
+   111/167: $3\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.amount[31:0]$44
+   112/167: $3\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.value[10:0]$43
+   113/167: $3\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.$result[10:0]$42
+   114/167: $3\round_up[0:0]
+   115/167: $3\exponent[31:0]
+   116/167: $3\rounded[8:0]
+   117/167: $3\sum[11:0]
+   118/167: $3\work[10:0]
+   119/167: $3\small_value[10:0]
+   120/167: $3\large_value[10:0]
+   121/167: $3\result_sign[0:0]
+   122/167: $3\large_sign[0:0]
+   123/167: $3\small_value_sig[7:0]
+   124/167: $3\large_sig[7:0]
+   125/167: $3\small_value_exp[7:0]
+   126/167: $3\large_exp[7:0]
+   127/167: $3\i[31:0]
+   128/167: $2\y[15:0]
+   129/167: $2\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.mask[10:0]$40
+   130/167: $2\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$39
+   131/167: $2\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.amount[31:0]$38
+   132/167: $2\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.value[10:0]$37
+   133/167: $2\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.$result[10:0]$36
+   134/167: $2\round_up[0:0]
+   135/167: $2\exponent[31:0]
+   136/167: $2\rounded[8:0]
+   137/167: $2\sum[11:0]
+   138/167: $2\work[10:0]
+   139/167: $2\small_value[10:0]
+   140/167: $2\large_value[10:0]
+   141/167: $2\result_sign[0:0]
+   142/167: $2\large_sign[0:0]
+   143/167: $2\small_value_sig[7:0]
+   144/167: $2\large_sig[7:0]
+   145/167: $2\small_value_exp[7:0]
+   146/167: $2\large_exp[7:0]
+   147/167: $2\i[31:0]
+   148/167: $1\y[15:0]
+   149/167: $1\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.mask[10:0]$34
+   150/167: $1\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.result[10:0]$33
+   151/167: $1\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.amount[31:0]$32
+   152/167: $1\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.value[10:0]$31
+   153/167: $1\right_sticky$func$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$2.$result[10:0]$30
+   154/167: $1\round_up[0:0]
+   155/167: $1\exponent[31:0]
+   156/167: $1\rounded[8:0]
+   157/167: $1\sum[11:0]
+   158/167: $1\work[10:0]
+   159/167: $1\small_value[10:0]
+   160/167: $1\large_value[10:0]
+   161/167: $1\result_sign[0:0]
+   162/167: $1\large_sign[0:0]
+   163/167: $1\small_value_sig[7:0]
+   164/167: $1\large_sig[7:0]
+   165/167: $1\small_value_exp[7:0]
+   166/167: $1\large_exp[7:0]
+   167/167: $1\i[31:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\bf16_add_comb.\i' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\y' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\exp_a' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\exp_b' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\sig_a' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\sig_b' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\large_exp' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\small_value_exp' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\large_sig' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\small_value_sig' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\large_sign' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\result_sign' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\large_value' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\small_value' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\work' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\sum' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\rounded' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\exponent' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\shift' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+No latch inferred for signal `\bf16_add_comb.\round_up' from process `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 26 empty switches in `\bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+Removing empty process `bf16_add_comb.$proc$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:33$3'.
+Cleaned up 26 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+<suppressed ~35 debug messages>
+
+4.3. Executing CHECK pass (checking for obvious problems).
+Checking module bf16_add_comb...
+Found and reported 0 problems.
+
+4.4. Executing FLATTEN pass (flatten design).
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+Removed 449 unused cells and 1454 unused wires.
+<suppressed ~466 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module bf16_add_comb...
+Found and reported 0 problems.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 453 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Computing hashes of 449 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_add_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$890: $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:71$88_Y [11:2] -> { 1'1 $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:71$88_Y [10:2] }
+      Replacing known input bits on port A of cell $procmux$253: $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:93$173_Y -> { 1'0 $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:93$173_Y [7:0] }
+      Replacing known input bits on port B of cell $procmux$253: { 1'0 $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:93$173_Y [8:1] } -> { 2'01 $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:93$173_Y [7:1] }
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2167.
+    dead port 1/2 on $mux $procmux$2170.
+    dead port 1/2 on $mux $procmux$1636.
+    dead port 1/2 on $mux $procmux$1633.
+    dead port 1/2 on $mux $procmux$1630.
+    dead port 1/2 on $mux $procmux$1627.
+    dead port 1/2 on $mux $procmux$1279.
+    dead port 1/2 on $mux $procmux$1090.
+    dead port 1/2 on $mux $procmux$1087.
+    dead port 1/2 on $mux $procmux$1084.
+    dead port 1/2 on $mux $procmux$1081.
+    dead port 1/2 on $mux $procmux$1078.
+    dead port 1/2 on $mux $procmux$1075.
+    dead port 1/2 on $mux $procmux$1072.
+    dead port 1/2 on $mux $procmux$1066.
+    dead port 1/2 on $mux $procmux$1063.
+    dead port 1/2 on $mux $procmux$1060.
+    dead port 1/2 on $mux $procmux$1057.
+    dead port 1/2 on $mux $procmux$1054.
+    dead port 1/2 on $mux $procmux$1051.
+    dead port 1/2 on $mux $procmux$1048.
+    dead port 1/2 on $mux $procmux$1276.
+    dead port 1/2 on $mux $procmux$1273.
+    dead port 1/2 on $mux $procmux$1270.
+    dead port 1/2 on $mux $procmux$1267.
+    dead port 1/2 on $mux $procmux$958.
+    dead port 1/2 on $mux $procmux$955.
+    dead port 1/2 on $mux $procmux$952.
+    dead port 1/2 on $mux $procmux$949.
+    dead port 1/2 on $mux $procmux$946.
+    dead port 1/2 on $mux $procmux$943.
+    dead port 2/2 on $mux $procmux$940.
+    dead port 1/2 on $mux $procmux$934.
+    dead port 1/2 on $mux $procmux$931.
+    dead port 1/2 on $mux $procmux$928.
+    dead port 1/2 on $mux $procmux$925.
+    dead port 1/2 on $mux $procmux$922.
+    dead port 1/2 on $mux $procmux$919.
+    dead port 2/2 on $mux $procmux$916.
+    dead port 1/2 on $mux $procmux$910.
+    dead port 1/2 on $mux $procmux$907.
+    dead port 1/2 on $mux $procmux$904.
+    dead port 1/2 on $mux $procmux$901.
+    dead port 1/2 on $mux $procmux$898.
+    dead port 1/2 on $mux $procmux$895.
+    dead port 2/2 on $mux $procmux$892.
+    dead port 1/2 on $mux $procmux$406.
+    dead port 1/2 on $mux $procmux$403.
+    dead port 1/2 on $mux $procmux$400.
+    dead port 1/2 on $mux $procmux$397.
+    dead port 1/2 on $mux $procmux$394.
+    dead port 1/2 on $mux $procmux$391.
+    dead port 1/2 on $mux $procmux$388.
+    dead port 1/2 on $mux $procmux$382.
+    dead port 1/2 on $mux $procmux$379.
+    dead port 1/2 on $mux $procmux$376.
+    dead port 1/2 on $mux $procmux$373.
+    dead port 1/2 on $mux $procmux$370.
+    dead port 1/2 on $mux $procmux$367.
+    dead port 1/2 on $mux $procmux$364.
+    dead port 1/2 on $mux $procmux$1219.
+    dead port 1/2 on $mux $procmux$1216.
+    dead port 1/2 on $mux $procmux$1213.
+    dead port 1/2 on $mux $procmux$1210.
+    dead port 1/2 on $mux $procmux$1207.
+    dead port 1/2 on $mux $procmux$1204.
+    dead port 1/2 on $mux $procmux$295.
+    dead port 1/2 on $mux $procmux$292.
+    dead port 1/2 on $mux $procmux$289.
+    dead port 1/2 on $mux $procmux$286.
+    dead port 1/2 on $mux $procmux$283.
+    dead port 1/2 on $mux $procmux$280.
+    dead port 1/2 on $mux $procmux$226.
+    dead port 1/2 on $mux $procmux$223.
+    dead port 1/2 on $mux $procmux$220.
+    dead port 1/2 on $mux $procmux$217.
+    dead port 1/2 on $mux $procmux$214.
+    dead port 1/2 on $mux $procmux$211.
+    dead port 1/2 on $mux $procmux$208.
+    dead port 1/2 on $mux $procmux$202.
+    dead port 1/2 on $mux $procmux$199.
+    dead port 1/2 on $mux $procmux$196.
+    dead port 1/2 on $mux $procmux$193.
+    dead port 1/2 on $mux $procmux$190.
+    dead port 1/2 on $mux $procmux$187.
+    dead port 1/2 on $mux $procmux$184.
+    dead port 1/2 on $mux $procmux$181.
+    dead port 1/2 on $mux $procmux$1930.
+    dead port 1/2 on $mux $procmux$1933.
+    dead port 1/2 on $mux $procmux$1927.
+    dead port 1/2 on $mux $procmux$2347.
+Removed 91 multiplexer ports.
+<suppressed ~389 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_add_comb.
+    New input vector for $reduce_or cell $reduce_or$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:23$80: $7\small_value_sig[7:0]
+  Optimizing cells in module \bf16_add_comb.
+Performed a total of 1 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 358 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+Removed 0 unused cells and 95 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_add_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~280 debug messages>
+
+4.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_add_comb.
+Performed a total of 0 changes.
+
+4.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 358 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing FSM pass (extract and optimize FSM).
+
+4.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.10. Executing OPT pass (performing simple optimizations).
+
+4.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 358 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_add_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~280 debug messages>
+
+4.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_add_comb.
+Performed a total of 0 changes.
+
+4.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 358 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.10.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 bits (of 32) from mux cell bf16_add_comb.$ternary$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:34$11 ($mux).
+Removed top 24 bits (of 32) from mux cell bf16_add_comb.$ternary$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:35$14 ($mux).
+Removed top 23 bits (of 32) from port Y of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$73 ($sub).
+Removed top 23 bits (of 32) from port A of cell bf16_add_comb.$ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:22$77 ($ge).
+Removed top 27 bits (of 32) from port B of cell bf16_add_comb.$ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:22$77 ($ge).
+Removed top 10 bits (of 11) from port A of cell bf16_add_comb.$shl$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$81 ($shl).
+Removed top 31 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$82 ($sub).
+Removed top 21 bits (of 32) from port Y of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$82 ($sub).
+Removed top 21 bits (of 32) from port A of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$82 ($sub).
+Removed top 23 bits (of 32) from port A of cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90 ($add).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90 ($add).
+Converting cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90 ($add) from signed to unsigned.
+Removed top 22 bits (of 32) from port Y of cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90 ($add).
+Removed top 1 bits (of 9) from port A of cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90 ($add).
+Removed top 1 bits (of 2) from port B of cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90 ($add).
+Removed top 1 bits (of 10) from port Y of cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90 ($add).
+Removed top 23 bits (of 32) from port A of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$95 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$95 ($gt).
+Converting cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$95 ($gt) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$95 ($gt).
+Removed top 1 bits (of 2) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$95 ($gt).
+Removed top 23 bits (of 32) from port A of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98 ($sub).
+Converting cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98 ($sub) from signed to unsigned.
+Removed top 22 bits (of 32) from port Y of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98 ($sub).
+Removed top 1 bits (of 9) from port A of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98 ($sub).
+Removed top 1 bits (of 2) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98 ($sub).
+Removed top 1 bits (of 10) from port Y of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$102 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$105 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$109 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$112 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$116 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$119 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$123 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$126 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$130 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$133 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$137 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$140 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$144 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$147 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$151 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$154 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$158 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$161 ($sub).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$165 ($gt).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$168 ($sub).
+Removed top 1 bits (of 9) from port A of cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:93$173 ($add).
+Removed top 30 bits (of 32) from port B of cell bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:96$175 ($add).
+Removed top 23 bits (of 32) from port B of cell bf16_add_comb.$ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:98$176 ($ge).
+Removed top 1 bits (of 16) from mux cell bf16_add_comb.$procmux$178 ($mux).
+Removed top 1 bits (of 16) from mux cell bf16_add_comb.$procmux$205 ($mux).
+Removed top 1 bits (of 9) from mux cell bf16_add_comb.$procmux$253 ($mux).
+Removed top 1 bits (of 9) from mux cell bf16_add_comb.$procmux$274 ($mux).
+Removed top 23 bits (of 32) from mux cell bf16_add_comb.$procmux$914 ($mux).
+Removed top 21 bits (of 32) from port Y of cell bf16_add_comb.$shl$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$81 ($shl).
+Removed top 1 bits (of 9) from mux cell bf16_add_comb.$procmux$271 ($mux).
+Removed top 1 bits (of 9) from mux cell bf16_add_comb.$procmux$268 ($mux).
+Removed top 1 bits (of 9) from mux cell bf16_add_comb.$procmux$265 ($mux).
+Removed top 1 bits (of 9) from mux cell bf16_add_comb.$procmux$262 ($mux).
+Removed top 1 bits (of 9) from mux cell bf16_add_comb.$procmux$259 ($mux).
+Removed top 1 bits (of 9) from mux cell bf16_add_comb.$procmux$256 ($mux).
+Removed top 1 bits (of 9) from wire bf16_add_comb.$procmux$253_Y.
+Removed top 1 bits (of 9) from wire bf16_add_comb.$procmux$256_Y.
+Removed top 1 bits (of 9) from wire bf16_add_comb.$procmux$259_Y.
+Removed top 1 bits (of 9) from wire bf16_add_comb.$procmux$262_Y.
+Removed top 1 bits (of 9) from wire bf16_add_comb.$8\rounded[8:0].
+Removed top 23 bits (of 32) from wire bf16_add_comb.$add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90_Y.
+Removed top 23 bits (of 32) from wire bf16_add_comb.$8\exponent[31:0].
+Removed top 1 bits (of 9) from wire bf16_add_comb.$procmux$265_Y.
+Removed top 21 bits (of 32) from wire bf16_add_comb.$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$82_Y.
+Removed top 21 bits (of 32) from wire bf16_add_comb.$shl$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$81_Y.
+Removed top 1 bits (of 9) from wire bf16_add_comb.$procmux$268_Y.
+Removed top 1 bits (of 9) from wire bf16_add_comb.$procmux$271_Y.
+
+4.12. Executing PEEPOPT pass (run peephole optimizers).
+
+4.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+Removed 0 unused cells and 14 unused wires.
+<suppressed ~1 debug messages>
+
+4.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module bf16_add_comb:
+  creating $macc model for $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:96$175 ($add).
+  creating $macc model for $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:93$173 ($add).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$168 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$161 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$154 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$147 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$140 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$133 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$126 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$119 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$112 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$105 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:80$91 ($sub).
+  creating $macc model for $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90 ($add).
+  creating $macc model for $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:71$88 ($add).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$82 ($sub).
+  creating $macc model for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$73 ($sub).
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$73.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$82.
+  creating $alu model for $macc $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:71$88.
+  creating $alu model for $macc $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:80$91.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$105.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$112.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$119.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$126.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$133.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$140.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$147.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$154.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$161.
+  creating $alu model for $macc $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$168.
+  creating $alu model for $macc $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:93$173.
+  creating $alu model for $macc $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:96$175.
+  creating $alu model for $ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:98$176 ($ge): new $alu
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$165 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$168.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$158 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$161.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$151 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$154.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$144 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$147.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$137 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$140.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$130 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$133.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$123 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$126.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$116 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$119.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$109 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$112.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$102 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$105.
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$95 ($gt): merged with $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98.
+  creating $alu model for $ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:22$77 ($ge): new $alu
+  creating $alu model for $ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:58$70 ($ge): new $alu
+  creating $alu model for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:58$68 ($gt): new $alu
+  creating $alu model for $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:58$69 ($eq): merged with $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:58$68.
+  creating $alu cell for $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:58$68, $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:58$69: $auto$alumacc.cc:548:replace_alu$2539
+  creating $alu cell for $ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:58$70: $auto$alumacc.cc:548:replace_alu$2550
+  creating $alu cell for $ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:22$77: $auto$alumacc.cc:548:replace_alu$2563
+  creating $alu cell for $ge$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:98$176: $auto$alumacc.cc:548:replace_alu$2578
+  creating $alu cell for $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:96$175: $auto$alumacc.cc:548:replace_alu$2593
+  creating $alu cell for $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:93$173: $auto$alumacc.cc:548:replace_alu$2596
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$168, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$165: $auto$alumacc.cc:548:replace_alu$2599
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$161, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$158: $auto$alumacc.cc:548:replace_alu$2612
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$154, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$151: $auto$alumacc.cc:548:replace_alu$2625
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$147, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$144: $auto$alumacc.cc:548:replace_alu$2638
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$140, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$137: $auto$alumacc.cc:548:replace_alu$2651
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$133, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$130: $auto$alumacc.cc:548:replace_alu$2664
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$126, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$123: $auto$alumacc.cc:548:replace_alu$2677
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$119, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$116: $auto$alumacc.cc:548:replace_alu$2690
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$112, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$109: $auto$alumacc.cc:548:replace_alu$2703
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$105, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$102: $auto$alumacc.cc:548:replace_alu$2716
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98, $gt$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:82$95: $auto$alumacc.cc:548:replace_alu$2729
+  creating $alu cell for $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:75$90: $auto$alumacc.cc:548:replace_alu$2740
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:80$91: $auto$alumacc.cc:548:replace_alu$2743
+  creating $alu cell for $add$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:71$88: $auto$alumacc.cc:548:replace_alu$2746
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$82: $auto$alumacc.cc:548:replace_alu$2749
+  creating $alu cell for $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:68$73: $auto$alumacc.cc:548:replace_alu$2752
+  created 22 $alu and 0 $macc cells.
+
+4.15. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module bf16_add_comb that may be considered for resource sharing.
+  Analyzing resource sharing options for $shl$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:25$81 ($shl):
+    Found 4 activation_patterns using ctrl signal { $8\rounded[8:0] [7] $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:89$169_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:20$74_Y $logic_and$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:51$49_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:51$48_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:51$47_Y $logic_or$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:43$29_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:44$20_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:43$17_Y $auto$rtlil.cc:3255:ReduceOr$2577 $auto$rtlil.cc:3255:ReduceOr$2592 }.
+    No candidates found.
+  Analyzing resource sharing options for $shr$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:26$83 ($shr):
+    Found 4 activation_patterns using ctrl signal { $8\rounded[8:0] [7] $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:89$169_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:20$74_Y $logic_and$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:51$49_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:51$48_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:51$47_Y $logic_or$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:43$29_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:44$20_Y $eq$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:43$17_Y $auto$rtlil.cc:3255:ReduceOr$2577 $auto$rtlil.cc:3255:ReduceOr$2592 }.
+    No candidates found.
+
+4.16. Executing OPT pass (performing simple optimizations).
+
+4.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 421 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_add_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~276 debug messages>
+
+4.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_add_comb.
+Performed a total of 0 changes.
+
+4.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 421 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+4.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_add_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~276 debug messages>
+
+4.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_add_comb.
+Performed a total of 0 changes.
+
+4.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 421 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.17. Executing MEMORY pass.
+
+4.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+<suppressed ~206 debug messages>
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 225 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+Removed 0 unused cells and 198 unused wires.
+<suppressed ~1 debug messages>
+
+4.19.5. Finished fast OPT passes.
+
+4.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 225 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_add_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+4.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_add_comb.
+    Consolidated identical input bits for $mux cell $procmux$841:
+      Old ports: A={ 24'000000000000000000000000 $7\large_exp[7:0] }, B={ $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8] $sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8:0] }, Y=$9\exponent[31:0]
+      New ports: A={ 1'0 $7\large_exp[7:0] }, B=$sub$/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv:84$98_Y [8:0], Y=$9\exponent[31:0] [8:0]
+      New connections: $9\exponent[31:0] [31:9] = { $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] $9\exponent[31:0] [8] }
+    Consolidated identical input bits for $mux cell $procmux$178:
+      Old ports: A={ 8'00000000 $8\rounded[8:0] [6:0] }, B={ $21\exponent[31:0] [7:0] $8\rounded[8:0] [6:0] }, Y=$9\y[15:0] [14:0]
+      New ports: A=8'00000000, B=$21\exponent[31:0] [7:0], Y=$9\y[15:0] [14:7]
+      New connections: $9\y[15:0] [6:0] = $8\rounded[8:0] [6:0]
+  Optimizing cells in module \bf16_add_comb.
+Performed a total of 2 changes.
+
+4.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 225 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.21.6. Executing OPT_SHARE pass.
+
+4.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_add_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+4.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_add_comb.
+Performed a total of 0 changes.
+
+4.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 225 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Removed a total of 0 cells.
+
+4.21.14. Executing OPT_SHARE pass.
+
+4.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+
+4.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+
+4.21.18. Finished fast OPT passes. (There is nothing left to do.)
+
+4.22. Executing TECHMAP pass (map to technology primitives).
+
+4.22.1. Executing Verilog-2005 frontend: /home/yunhao.ma/ISA/simulator/JSA/.tools/yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/home/yunhao.ma/ISA/simulator/JSA/.tools/yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$4ccbe221165818e15f326ddee3d1183c7924e12f\_90_alu for cells of type $alu.
+Using template $paramod$constmap:7b6da58b1d90593bafae96b259994795cce0e404$paramod$66af0d2250ad95090ce44b97e1cb8464d31d497e\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$d4fbf181fbf74ad2c33c84c81168c20bdbe88f93\_90_alu for cells of type $alu.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+Using template $paramod$a2af9b43308e3114c3b5dd3f4dc3329b2387395d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$19189243523493d505a4933d1bad417c570ea8a6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$050f15daba5036a0512adf25d3c6631f629623f7\_90_alu for cells of type $alu.
+Using template $paramod$6412f7f13655de512a17af2c71a87b50b4a57324\_90_alu for cells of type $alu.
+Using template $paramod$251dce7c157e9048c4b59aa3ffe9da5b787c11e7\_90_alu for cells of type $alu.
+Using template $paramod$a4f91f6caa7ebd83dab5e4c7113d46a247ccb174\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$constmap:ce1e8b7dd97983f7d993e04df093a6cf8e15550e$paramod$75afcd7873048b1a9588986549b0bab77b21b3a6\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3721 debug messages>
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_add_comb.
+<suppressed ~3652 debug messages>
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_add_comb'.
+Computing hashes of 4456 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Computing hashes of 4184 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Computing hashes of 4081 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Computing hashes of 4034 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Computing hashes of 4013 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Computing hashes of 4010 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+Computing hashes of 4008 cells of `\bf16_add_comb'.
+Finding duplicate cells in `\bf16_add_comb'.
+<suppressed ~1344 debug messages>
+Removed a total of 448 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+Removed 174 unused cells and 1874 unused wires.
+<suppressed ~175 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `bf16_add_comb'. Setting top module to bf16_add_comb.
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \bf16_add_comb
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \bf16_add_comb
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== bf16_add_comb ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1423 wires
+     4360 wire bits
+       12 public wires
+      177 public wire bits
+        3 ports
+       48 port bits
+     3834 cells
+     1169   $_AND_
+      856   $_MUX_
+      434   $_NOT_
+      913   $_OR_
+      462   $_XOR_
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module bf16_add_comb...
+Found and reported 0 problems.
+
+5. Executing SETUNDEF pass (replace undef values with defined constants).
+
+6. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell DFFLQx4_ASAP7_75t_R (noninv, pins=3, area=0.36) is a direct match for cell type $_DFF_N_.
+  cell DFFHQx4_ASAP7_75t_R (noninv, pins=3, area=0.36) is a direct match for cell type $_DFF_P_.
+  cell DFFASRHQNx1_ASAP7_75t_R (inv, pins=5, area=0.38) is a direct match for cell type $_DFFSR_PNN_.
+  cell DLLx1_ASAP7_75t_R (noninv, pins=3, area=0.22) is a direct match for cell type $_DLATCH_N_.
+  cell DHLx1_ASAP7_75t_R (noninv, pins=3, area=0.22) is a direct match for cell type $_DLATCH_P_.
+  final dff/dlatch cell mappings:
+    \DFFLQx4_ASAP7_75t_R _DFF_N_ (.CLK( C), .D( D), .Q( Q));
+    \DFFHQx4_ASAP7_75t_R _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff/dlatch cell: $_DFF_NN0_
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    unmapped dff/dlatch cell: $_DFF_PN0_
+    unmapped dff/dlatch cell: $_DFF_PN1_
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    unmapped dff/dlatch cell: $_DFFE_PP_
+    unmapped dff/dlatch cell: $_DFFSR_NNN_
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \DFFASRHQNx1_ASAP7_75t_R _DFFSR_PNN_ (.CLK( C), .D( D), .QN(~Q), .RESETN( R), .SETN( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \DLLx1_ASAP7_75t_R _DLATCH_N_ (.CLK( E), .D( D), .Q( Q));
+    \DHLx1_ASAP7_75t_R _DLATCH_P_ (.CLK( E), .D( D), .Q( Q));
+    unmapped dff/dlatch cell: $_DLATCH_NN0_
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    unmapped dff/dlatch cell: $_DLATCH_PN0_
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+6.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~8 debug messages>
+Mapping DFF/DLATCH cells in module `\bf16_add_comb':
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\bf16_add_comb' to `<abc-temp-dir>/input.blif'..
+
+7.1.1. Executed ABC.
+Extracted 3834 gates and 3868 wires to a netlist network with 32 inputs and 16 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Sep  9 2026 12:41:08)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-1009/yosys_merged_9893d07b.scl 
+ABC: Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+ABC: + read_constr -v /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/bf16_add_comb/abc.constr 
+ABC: Setting driving cell to be "BUFx2_ASAP7_75t_R".
+ABC: Setting output load to be 3.898000.
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + buffer 
+ABC: + upsize 
+ABC: + dnsize 
+ABC: + stime -p 
+ABC: WireLoad = "none"  Gates =    771 ( 11.5 %)   Cap =  1.4 ff (  7.8 %)   Area =       64.43 ( 78.6 %)   Delay =  1990.21 ps  ( 18.5 %)               
+ABC: Path  0 --      21 : 0    8 pi                        A =   0.00  Df =  10.4   -1.2 ps  S =  24.0 ps  Cin =  0.0 ff  Cout =   4.6 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --      53 : 4    3 OR4x1_ASAP7_75t_R         A =   0.10  Df =  52.1  -18.5 ps  S =  18.9 ps  Cin =  0.6 ff  Cout =   1.4 ff  Cmax =  46.1 ff  G =  247  
+ABC: Path  2 --      56 : 3    6 OA21x2_ASAP7_75t_R        A =   0.10  Df =  84.9  -21.1 ps  S =  22.6 ps  Cin =  0.6 ff  Cout =   3.9 ff  Cmax =  92.2 ff  G =  686  
+ABC: Path  3 --     127 : 3    3 OR3x2_ASAP7_75t_R         A =   0.10  Df = 205.3   -2.1 ps  S =  18.4 ps  Cin =  0.6 ff  Cout =   2.5 ff  Cmax =  92.2 ff  G =  444  
+ABC: Path  4 --     134 : 4    2 AOI31xp67_ASAP7_75t_R     A =   0.19  Df = 222.5   -5.3 ps  S =  29.2 ps  Cin =  1.0 ff  Cout =   1.0 ff  Cmax =  23.0 ff  G =   98  
+ABC: Path  5 --     138 : 4    3 A2O1A1Ixp33_ASAP7_75t_R   A =   0.09  Df = 245.3   -3.9 ps  S =  43.9 ps  Cin =  0.5 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  276  
+ABC: Path  6 --     145 : 4    1 A2O1A1Ixp33_ASAP7_75t_R   A =   0.09  Df = 270.2   -2.0 ps  S =  32.2 ps  Cin =  0.5 ff  Cout =   1.0 ff  Cmax =  23.0 ff  G =  178  
+ABC: Path  7 --     146 : 2    6 XOR2x2_ASAP7_75t_R        A =   0.16  Df = 316.2   -6.6 ps  S =  24.6 ps  Cin =  0.9 ff  Cout =   4.2 ff  Cmax =  92.2 ff  G =  448  
+ABC: Path  8 --     186 : 2    4 NAND2x1_ASAP7_75t_R       A =   0.09  Df = 330.8   -1.2 ps  S =  23.5 ps  Cin =  1.0 ff  Cout =   1.7 ff  Cmax =  46.1 ff  G =  170  
+ABC: Path  9 --     187 : 2    6 NOR2xp33_ASAP7_75t_R      A =   0.06  Df = 376.3   -6.0 ps  S =  83.4 ps  Cin =  0.3 ff  Cout =   2.9 ff  Cmax =  23.0 ff  G =  859  
+ABC: Path 10 --     220 : 4    1 OA211x2_ASAP7_75t_R       A =   0.12  Df = 431.3  -17.7 ps  S =  15.2 ps  Cin =  0.4 ff  Cout =   1.0 ff  Cmax =  92.2 ff  G =  219  
+ABC: Path 11 --     223 : 2    3 NOR2x1_ASAP7_75t_R        A =   0.09  Df = 446.6  -18.9 ps  S =  20.3 ps  Cin =  1.0 ff  Cout =   1.4 ff  Cmax =  46.1 ff  G =  140  
+ABC: Path 12 --     318 : 2    1 NOR2xp33_ASAP7_75t_R      A =   0.06  Df = 461.3  -19.5 ps  S =  21.4 ps  Cin =  0.3 ff  Cout =   0.3 ff  Cmax =  23.0 ff  G =  102  
+ABC: Path 13 --     319 : 2    3 NOR2xp33_ASAP7_75t_R      A =   0.06  Df = 501.2   -1.7 ps  S =  65.9 ps  Cin =  0.3 ff  Cout =   2.5 ff  Cmax =  23.0 ff  G =  717  
+ABC: Path 14 --     320 : 5    4 A2O1A1O1Ixp25_ASAP7_75t_R A =   0.13  Df = 550.7   -6.5 ps  S =  85.9 ps  Cin =  0.5 ff  Cout =   2.8 ff  Cmax =  23.0 ff  G =  511  
+ABC: Path 15 --     323 : 4    2 O2A1O1Ixp5_ASAP7_75t_R    A =   0.12  Df = 580.4   -6.3 ps  S =  38.2 ps  Cin =  0.7 ff  Cout =   1.2 ff  Cmax =  23.0 ff  G =  172  
+ABC: Path 16 --     328 : 4    3 O2A1O1Ixp5_ASAP7_75t_R    A =   0.12  Df = 610.3   -2.6 ps  S =  52.1 ps  Cin =  0.7 ff  Cout =   2.3 ff  Cmax =  23.0 ff  G =  330  
+ABC: Path 17 --     332 : 2    3 XNOR2x2_ASAP7_75t_R       A =   0.16  Df = 657.9   -6.7 ps  S =  20.7 ps  Cin =  0.9 ff  Cout =   3.1 ff  Cmax =  92.2 ff  G =  335  
+ABC: Path 18 --     354 : 4    6 OAI31xp67_ASAP7_75t_R     A =   0.19  Df = 691.4  -20.7 ps  S =  66.2 ps  Cin =  1.0 ff  Cout =   3.5 ff  Cmax =  23.0 ff  G =  342  
+ABC: Path 19 --     363 : 2    8 NOR2x1_ASAP7_75t_R        A =   0.09  Df = 730.6  -30.0 ps  S =  43.8 ps  Cin =  1.0 ff  Cout =   4.0 ff  Cmax =  46.1 ff  G =  395  
+ABC: Path 20 --     372 : 2    2 XNOR2xp5_ASAP7_75t_R      A =   0.13  Df = 765.6  -33.8 ps  S =  39.8 ps  Cin =  0.9 ff  Cout =   1.4 ff  Cmax =  23.0 ff  G =  151  
+ABC: Path 21 --     373 : 5    2 NOR5xp2_ASAP7_75t_R       A =   0.10  Df = 813.2  -36.9 ps  S =  72.9 ps  Cin =  0.5 ff  Cout =   1.1 ff  Cmax =  23.0 ff  G =  228  
+ABC: Path 22 --     379 : 4    4 AOI211xp5_ASAP7_75t_R     A =   0.09  Df = 856.1  -38.0 ps  S =  60.3 ps  Cin =  0.5 ff  Cout =   1.8 ff  Cmax =  23.0 ff  G =  368  
+ABC: Path 23 --     381 : 5    2 AOI32xp33_ASAP7_75t_R     A =   0.10  Df = 904.0  -53.0 ps  S =  66.0 ps  Cin =  0.4 ff  Cout =   1.8 ff  Cmax =  23.0 ff  G =  411  
+ABC: Path 24 --     382 : 2    3 XNOR2x2_ASAP7_75t_R       A =   0.16  Df = 947.3  -51.5 ps  S =  16.3 ps  Cin =  0.9 ff  Cout =   2.0 ff  Cmax =  92.2 ff  G =  210  
+ABC: Path 25 --     383 : 2    5 OR2x2_ASAP7_75t_R         A =   0.09  Df = 971.1   -6.4 ps  S =  16.8 ps  Cin =  0.5 ff  Cout =   2.4 ff  Cmax =  92.2 ff  G =  459  
+ABC: Path 26 --     408 : 5    5 OAI311xp33_ASAP7_75t_R    A =   0.10  Df =1010.4   -7.0 ps  S =  80.5 ps  Cin =  0.5 ff  Cout =   2.6 ff  Cmax =  23.0 ff  G =  508  
+ABC: Path 27 --     441 : 5    2 NOR5xp2_ASAP7_75t_R       A =   0.10  Df =1063.9  -17.3 ps  S =  88.9 ps  Cin =  0.5 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  295  
+ABC: Path 28 --     442 : 2    5 XNOR2x2_ASAP7_75t_R       A =   0.16  Df =1114.3  -20.5 ps  S =  23.5 ps  Cin =  0.9 ff  Cout =   3.6 ff  Cmax =  92.2 ff  G =  389  
+ABC: Path 29 --     449 : 4    6 OAI31xp67_ASAP7_75t_R     A =   0.19  Df =1133.7   -0.6 ps  S =  63.1 ps  Cin =  1.0 ff  Cout =   3.3 ff  Cmax =  23.0 ff  G =  323  
+ABC: Path 30 --     470 : 2    2 XNOR2xp5_ASAP7_75t_R      A =   0.13  Df =1169.7   -1.2 ps  S =  45.2 ps  Cin =  0.9 ff  Cout =   1.4 ff  Cmax =  23.0 ff  G =  151  
+ABC: Path 31 --     480 : 5    2 NOR5xp2_ASAP7_75t_R       A =   0.10  Df =1214.2  -19.8 ps  S =  71.7 ps  Cin =  0.5 ff  Cout =   1.0 ff  Cmax =  23.0 ff  G =  204  
+ABC: Path 32 --     481 : 4    2 AOI31xp33_ASAP7_75t_R     A =   0.09  Df =1243.5  -12.8 ps  S =  55.1 ps  Cin =  0.5 ff  Cout =   1.6 ff  Cmax =  23.0 ff  G =  335  
+ABC: Path 33 --     484 : 2    3 XNOR2x2_ASAP7_75t_R       A =   0.16  Df =1287.3  -15.3 ps  S =  15.5 ps  Cin =  0.9 ff  Cout =   1.9 ff  Cmax =  92.2 ff  G =  203  
+ABC: Path 34 --     488 : 5    3 OR5x1_ASAP7_75t_R         A =   0.12  Df =1339.5  -35.1 ps  S =  25.8 ps  Cin =  0.5 ff  Cout =   2.0 ff  Cmax =  46.1 ff  G =  412  
+ABC: Path 35 --     511 : 4    2 OAI211xp5_ASAP7_75t_R     A =   0.09  Df =1367.0  -40.0 ps  S =  43.6 ps  Cin =  0.5 ff  Cout =   1.0 ff  Cmax =  23.0 ff  G =  199  
+ABC: Path 36 --     515 : 4    1 OAI31xp33_ASAP7_75t_R     A =   0.09  Df =1391.0  -36.0 ps  S =  39.7 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  195  
+ABC: Path 37 --     516 : 2    8 XNOR2x2_ASAP7_75t_R       A =   0.16  Df =1437.8  -39.2 ps  S =  24.4 ps  Cin =  0.9 ff  Cout =   4.2 ff  Cmax =  92.2 ff  G =  450  
+ABC: Path 38 --     543 : 4    2 NOR4xp25_ASAP7_75t_R      A =   0.09  Df =1566.6   -4.1 ps  S =  84.6 ps  Cin =  0.5 ff  Cout =   1.9 ff  Cmax =  23.0 ff  G =  387  
+ABC: Path 39 --     563 : 2    2 XNOR2xp5_ASAP7_75t_R      A =   0.13  Df =1597.8   -0.0 ps  S =  42.2 ps  Cin =  0.9 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =   97  
+ABC: Path 40 --     566 : 5    1 NAND5xp2_ASAP7_75t_R      A =   0.10  Df =1625.8  -10.5 ps  S =  41.9 ps  Cin =  0.5 ff  Cout =   0.5 ff  Cmax =  92.2 ff  G =  106  
+ABC: Path 41 --     586 : 5    4 OAI311xp33_ASAP7_75t_R    A =   0.10  Df =1668.0  -24.1 ps  S =  62.5 ps  Cin =  0.5 ff  Cout =   1.8 ff  Cmax =  23.0 ff  G =  353  
+ABC: Path 42 --     587 : 5    4 NOR5xp2_ASAP7_75t_R       A =   0.10  Df =1713.7   -9.0 ps  S = 112.2 ps  Cin =  0.5 ff  Cout =   2.1 ff  Cmax =  23.0 ff  G =  433  
+ABC: Path 43 --     692 : 3    1 NOR3xp33_ASAP7_75t_R      A =   0.07  Df =1745.8  -13.5 ps  S =  35.9 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  175  
+ABC: Path 44 --     698 : 4    3 O2A1O1Ixp5_ASAP7_75t_R    A =   0.12  Df =1775.4   -1.2 ps  S =  42.1 ps  Cin =  0.7 ff  Cout =   1.8 ff  Cmax =  23.0 ff  G =  252  
+ABC: Path 45 --     699 : 5    5 NAND5xp2_ASAP7_75t_R      A =   0.10  Df =1823.0  -13.3 ps  S =  79.8 ps  Cin =  0.5 ff  Cout =   2.0 ff  Cmax =  92.2 ff  G =  421  
+ABC: Path 46 --     706 : 2    1 NAND2xp33_ASAP7_75t_R     A =   0.06  Df =1868.4  -35.8 ps  S =  51.1 ps  Cin =  0.3 ff  Cout =   1.1 ff  Cmax =  23.0 ff  G =  328  
+ABC: Path 47 --     717 : 4    6 AOI31xp67_ASAP7_75t_R     A =   0.19  Df =1904.5  -32.0 ps  S =  54.6 ps  Cin =  1.0 ff  Cout =   3.7 ff  Cmax =  23.0 ff  G =  359  
+ABC: Path 48 --     718 : 1   10 BUFx6f_ASAP7_75t_R        A =   0.15  Df =1936.8  -36.9 ps  S =  13.1 ps  Cin =  1.2 ff  Cout =   5.2 ff  Cmax = 184.3 ff  G =  434  
+ABC: Path 49 --     784 : 4    1 A2O1A1Ixp33_ASAP7_75t_R   A =   0.09  Df =1952.5  -36.8 ps  S =  35.4 ps  Cin =  0.5 ff  Cout =   0.5 ff  Cmax =  23.0 ff  G =   97  
+ABC: Path 50 --     787 : 3    1 AOI21xp5_ASAP7_75t_R      A =   0.07  Df =1990.2  -29.2 ps  S =  76.3 ps  Cin =  0.5 ff  Cout =   3.9 ff  Cmax =  23.0 ff  G =  740  
+ABC: Start-point = pi20 (\a [8]).  End-point = po10 (\y [4]).
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:   A2O1A1Ixp33_ASAP7_75t_R cells:       20
+ABC RESULTS:   A2O1A1O1Ixp25_ASAP7_75t_R cells:        4
+ABC RESULTS:   AND2x2_ASAP7_75t_R cells:       17
+ABC RESULTS:   AND3x1_ASAP7_75t_R cells:        5
+ABC RESULTS:   AND4x1_ASAP7_75t_R cells:        2
+ABC RESULTS:   AND5x1_ASAP7_75t_R cells:        5
+ABC RESULTS:   AO21x1_ASAP7_75t_R cells:        8
+ABC RESULTS:   AOI211x1_ASAP7_75t_R cells:        1
+ABC RESULTS:   AOI211xp5_ASAP7_75t_R cells:        9
+ABC RESULTS:   AOI21xp33_ASAP7_75t_R cells:       43
+ABC RESULTS:   AOI21xp5_ASAP7_75t_R cells:        6
+ABC RESULTS:   AOI221xp5_ASAP7_75t_R cells:        3
+ABC RESULTS:   AOI22xp33_ASAP7_75t_R cells:        7
+ABC RESULTS:   AOI311xp33_ASAP7_75t_R cells:        2
+ABC RESULTS:   AOI31xp33_ASAP7_75t_R cells:        6
+ABC RESULTS:   AOI31xp67_ASAP7_75t_R cells:        3
+ABC RESULTS:   AOI32xp33_ASAP7_75t_R cells:        2
+ABC RESULTS:   AOI33xp33_ASAP7_75t_R cells:        1
+ABC RESULTS:   BUFx2_ASAP7_75t_R cells:        1
+ABC RESULTS:   BUFx3_ASAP7_75t_R cells:        3
+ABC RESULTS:   BUFx6f_ASAP7_75t_R cells:        1
+ABC RESULTS:   HB1xp67_ASAP7_75t_R cells:       15
+ABC RESULTS:   INVx1_ASAP7_75t_R cells:        1
+ABC RESULTS:   INVxp33_ASAP7_75t_R cells:       65
+ABC RESULTS:   INVxp67_ASAP7_75t_R cells:        3
+ABC RESULTS:   MAJIxp5_ASAP7_75t_R cells:        4
+ABC RESULTS:   MAJx2_ASAP7_75t_R cells:        1
+ABC RESULTS:   NAND2x1_ASAP7_75t_R cells:        2
+ABC RESULTS:   NAND2xp33_ASAP7_75t_R cells:       72
+ABC RESULTS:   NAND2xp5_ASAP7_75t_R cells:        7
+ABC RESULTS:   NAND3x1_ASAP7_75t_R cells:        3
+ABC RESULTS:   NAND3xp33_ASAP7_75t_R cells:       11
+ABC RESULTS:   NAND4xp25_ASAP7_75t_R cells:        8
+ABC RESULTS:   NAND4xp75_ASAP7_75t_R cells:        1
+ABC RESULTS:   NAND5xp2_ASAP7_75t_R cells:        5
+ABC RESULTS:   NOR2x1_ASAP7_75t_R cells:        3
+ABC RESULTS:   NOR2x1p5_ASAP7_75t_R cells:        1
+ABC RESULTS:   NOR2xp33_ASAP7_75t_R cells:       80
+ABC RESULTS:   NOR2xp67_ASAP7_75t_R cells:        1
+ABC RESULTS:   NOR3xp33_ASAP7_75t_R cells:       35
+ABC RESULTS:   NOR4xp25_ASAP7_75t_R cells:        9
+ABC RESULTS:   NOR4xp75_ASAP7_75t_R cells:        1
+ABC RESULTS:   NOR5xp2_ASAP7_75t_R cells:        8
+ABC RESULTS:   O2A1O1Ixp33_ASAP7_75t_R cells:       20
+ABC RESULTS:   O2A1O1Ixp5_ASAP7_75t_R cells:        5
+ABC RESULTS:   OA211x2_ASAP7_75t_R cells:        7
+ABC RESULTS:   OA21x2_ASAP7_75t_R cells:       15
+ABC RESULTS:   OA22x2_ASAP7_75t_R cells:        2
+ABC RESULTS:   OAI211xp5_ASAP7_75t_R cells:       13
+ABC RESULTS:   OAI21x1_ASAP7_75t_R cells:        4
+ABC RESULTS:   OAI21xp33_ASAP7_75t_R cells:       58
+ABC RESULTS:   OAI21xp5_ASAP7_75t_R cells:        6
+ABC RESULTS:   OAI221xp5_ASAP7_75t_R cells:        2
+ABC RESULTS:   OAI22xp33_ASAP7_75t_R cells:        8
+ABC RESULTS:   OAI22xp5_ASAP7_75t_R cells:        3
+ABC RESULTS:   OAI311xp33_ASAP7_75t_R cells:        3
+ABC RESULTS:   OAI31xp33_ASAP7_75t_R cells:        9
+ABC RESULTS:   OAI31xp67_ASAP7_75t_R cells:        3
+ABC RESULTS:   OAI32xp33_ASAP7_75t_R cells:        1
+ABC RESULTS:   OR2x2_ASAP7_75t_R cells:       14
+ABC RESULTS:   OR3x1_ASAP7_75t_R cells:       12
+ABC RESULTS:   OR3x2_ASAP7_75t_R cells:        1
+ABC RESULTS:   OR4x1_ASAP7_75t_R cells:        6
+ABC RESULTS:   OR5x1_ASAP7_75t_R cells:        7
+ABC RESULTS:   XNOR2x1_ASAP7_75t_R cells:        1
+ABC RESULTS:   XNOR2x2_ASAP7_75t_R cells:       11
+ABC RESULTS:   XNOR2xp5_ASAP7_75t_R cells:       56
+ABC RESULTS:   XOR2x2_ASAP7_75t_R cells:        1
+ABC RESULTS:   XOR2xp5_ASAP7_75t_R cells:       18
+ABC RESULTS:        internal signals:     3820
+ABC RESULTS:           input signals:       32
+ABC RESULTS:          output signals:       16
+Removing temp directory.
+Removing global temp directory.
+
+8. Executing HILOMAP pass (mapping to constant drivers).
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_add_comb..
+Removed 2 unused cells and 1470 unused wires.
+<suppressed ~12 debug messages>
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module bf16_add_comb...
+Found and reported 0 problems.
+
+11. Printing statistics.
+
+=== bf16_add_comb ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      758        - wires
+      803        - wire bits
+        3        - public wires
+       48        - public wire bits
+        3        - ports
+       48        - port bits
+      771   64.429 cells
+       20     1.75   A2O1A1Ixp33_ASAP7_75t_R
+        4    0.525   A2O1A1O1Ixp25_ASAP7_75t_R
+       17    1.487   AND2x2_ASAP7_75t_R
+        5    0.437   AND3x1_ASAP7_75t_R
+        2    0.204   AND4x1_ASAP7_75t_R
+        5    0.583   AND5x1_ASAP7_75t_R
+        8      0.7   AO21x1_ASAP7_75t_R
+        1    0.175   AOI211x1_ASAP7_75t_R
+        9    0.787   AOI211xp5_ASAP7_75t_R
+       43    3.135   AOI21xp33_ASAP7_75t_R
+        6    0.437   AOI21xp5_ASAP7_75t_R
+        3    0.306   AOI221xp5_ASAP7_75t_R
+        7    0.612   AOI22xp33_ASAP7_75t_R
+        2    0.204   AOI311xp33_ASAP7_75t_R
+        6    0.525   AOI31xp33_ASAP7_75t_R
+        3    0.569   AOI31xp67_ASAP7_75t_R
+        2    0.204   AOI32xp33_ASAP7_75t_R
+        1    0.117   AOI33xp33_ASAP7_75t_R
+        1    0.073   BUFx2_ASAP7_75t_R
+        3    0.262   BUFx3_ASAP7_75t_R
+        1    0.146   BUFx6f_ASAP7_75t_R
+       15    0.875   HB1xp67_ASAP7_75t_R
+        1    0.044   INVx1_ASAP7_75t_R
+       65    2.843   INVxp33_ASAP7_75t_R
+        3    0.131   INVxp67_ASAP7_75t_R
+        4    0.408   MAJIxp5_ASAP7_75t_R
+        1    0.131   MAJx2_ASAP7_75t_R
+        2    0.175   NAND2x1_ASAP7_75t_R
+       72    4.199   NAND2xp33_ASAP7_75t_R
+        7    0.408   NAND2xp5_ASAP7_75t_R
+        3    0.481   NAND3x1_ASAP7_75t_R
+       11    0.802   NAND3xp33_ASAP7_75t_R
+        8      0.7   NAND4xp25_ASAP7_75t_R
+        1    0.204   NAND4xp75_ASAP7_75t_R
+        5     0.51   NAND5xp2_ASAP7_75t_R
+        3    0.262   NOR2x1_ASAP7_75t_R
+        1    0.117   NOR2x1p5_ASAP7_75t_R
+       80    4.666   NOR2xp33_ASAP7_75t_R
+        1    0.087   NOR2xp67_ASAP7_75t_R
+       35    2.552   NOR3xp33_ASAP7_75t_R
+        9    0.787   NOR4xp25_ASAP7_75t_R
+        1    0.204   NOR4xp75_ASAP7_75t_R
+        8    0.816   NOR5xp2_ASAP7_75t_R
+       20     1.75   O2A1O1Ixp33_ASAP7_75t_R
+        5    0.583   O2A1O1Ixp5_ASAP7_75t_R
+        7    0.816   OA211x2_ASAP7_75t_R
+       15    1.531   OA21x2_ASAP7_75t_R
+        2    0.292   OA22x2_ASAP7_75t_R
+       13    1.137   OAI211xp5_ASAP7_75t_R
+        4    0.467   OAI21x1_ASAP7_75t_R
+       58    4.228   OAI21xp33_ASAP7_75t_R
+        6    0.437   OAI21xp5_ASAP7_75t_R
+        2    0.204   OAI221xp5_ASAP7_75t_R
+        8      0.7   OAI22xp33_ASAP7_75t_R
+        3    0.262   OAI22xp5_ASAP7_75t_R
+        3    0.306   OAI311xp33_ASAP7_75t_R
+        9    0.787   OAI31xp33_ASAP7_75t_R
+        3    0.569   OAI31xp67_ASAP7_75t_R
+        1    0.102   OAI32xp33_ASAP7_75t_R
+       14    1.225   OR2x2_ASAP7_75t_R
+       12     1.05   OR3x1_ASAP7_75t_R
+        1    0.102   OR3x2_ASAP7_75t_R
+        6    0.612   OR4x1_ASAP7_75t_R
+        7    0.816   OR5x1_ASAP7_75t_R
+        1    0.175   XNOR2x1_ASAP7_75t_R
+       11    1.764   XNOR2x2_ASAP7_75t_R
+       56    7.348   XNOR2xp5_ASAP7_75t_R
+        1     0.16   XOR2x2_ASAP7_75t_R
+       18    2.362   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\bf16_add_comb': 64.429020
+     of which used for sequential elements: 0.000000 (0.00%)
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `\bf16_add_comb'.
+
+13. Executing JSON backend.
+
+End of script. Logfile hash: a1a77ec429, time: 1.70s, user: 0.92s, system: 0.11s, MEM: 205.92 MB peak
+Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+Time spent: 46% 1x abc (0 sec), 12% 2x stat (0 sec), ...

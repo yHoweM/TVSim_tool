@@ -1,0 +1,60 @@
+{
+  "p_cores": 8,
+  "sa_count": 2,
+  "history_tokens": 1152,
+  "cycles": 71363209,
+  "dynamic_energy_j": 0.5302998928993883,
+  "active_energy_j": 0.9585774568561066,
+  "dram_total_bytes": 8905949184.0,
+  "noc_leaf_bytes": 57335480320.0,
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 5240782848,
+      "gdn_recurrent": 37748736,
+      "gqa_linear": 1677721600,
+      "gqa_attention": 75563008,
+      "lm_head_padded": 1019215872,
+      "body": 7031816192,
+      "total_padded": 8051032064
+    },
+    "independent": {
+      "gdn_linear_per_layer": 218365952,
+      "gdn_recurrent_per_layer": 1572864,
+      "gqa_linear_per_layer": 209715200,
+      "gqa_attention_per_layer": 9445376,
+      "body": 7031816192,
+      "lm_head_padded": 1019215872,
+      "total_padded": 8051032064,
+      "lm_head_logical_all_cores": 8136949760
+    }
+  },
+  "energy_breakdown_j": {
+    "sa_linear_fp8": 0.01230955872256,
+    "sa_lm_head_fp8": 0.00179381993472,
+    "sa_gdn_recurrence": 6.643777536e-05,
+    "fp32_vector": 5.111808e-05,
+    "fp32_exp_sfu": 1.2288e-08,
+    "bf16_add": 1.22673408e-06,
+    "bf16_mul": 5.06032128e-06,
+    "bf16_compare": 2.1247897600000003e-07,
+    "bf16_exp_recip_sfu": 7.3395839999999996e-06,
+    "bf16_narrow": 6.555648e-07,
+    "sram_read": 0.00384154911506432,
+    "sram_write": 0.006515648049028,
+    "dram_body_weight": 0.036529703485440004,
+    "dram_lm_head_weight": 0.00538145980416,
+    "dram_activation_read": 6.9206016e-06,
+    "dram_gdn_state_read": 0.00215092297728,
+    "dram_gqa_kv_read": 0.00079725330432,
+    "dram_write_gdn_state_store": 0.00215092297728,
+    "dram_write_x_store": 5.53648128e-06,
+    "dram_write_kv_store": 6.9206016e-07,
+    "noc_body_weight": 0.442784284672,
+    "noc_lm_head_weight": 0.008153726976,
+    "noc_activation": 1.8874368e-05,
+    "noc_gdn_state": 0.006517948416,
+    "noc_gqa_kv": 0.001209008128,
+    "sram_leakage": 0.42827756395671834
+  },
+  "source": "new P63 operation-level event replay with two SA slots and shared banks"
+}

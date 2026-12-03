@@ -1,0 +1,233 @@
+{
+  "schema": "tvsim.asap7.fp_operator_calibration.v1",
+  "arithmetic_contract": {
+    "multiplier": "E4M3FN inputs, exact BF16 product, one registered cycle",
+    "adder": "BF16 input/output, combinational, round-to-nearest-even",
+    "divider": "BF16 input/output, one registered cycle, round-to-nearest-even",
+    "nan_output": "canonical BF16 quiet NaN 0x7fc0"
+  },
+  "results": [
+    {
+      "operator": "fp8_e4m3_mul_bf16",
+      "verification": {
+        "vectors": 65536,
+        "passed": true,
+        "log": "PASS 65536 vectors\n- /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/fp8_e4m3_mul_bf16/tb.sv:31: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 655us; walltime 0.059 s; speed 10.221 ms/s\n- Verilator: cpu 0.064 s on 1 threads; alloced 4089 MB"
+      },
+      "synthesis": {
+        "schema": "tvsim.asap7.synthesis_area.v1",
+        "top": "fp8_e4m3_mul_bf16",
+        "rtl_files": [
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/fp8_e4m3_mul_bf16.sv"
+        ],
+        "corner": "TT",
+        "vt": "RVT",
+        "voltage_v": 0.7,
+        "device_model": "/home/yunhao.ma/ISA/simulator/JSA/third_party/asap7/pdk/models/hspice/7nm_TT_160803.pm",
+        "pdk_commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+        "cell_library_commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+        "yosys_version": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+        "cell_count": 195,
+        "area_um2": 21.60756,
+        "area_mm2": 2.1607559999999997e-05,
+        "scope": "post-synthesis standard-cell area from ASAP7 NLDM Liberty views",
+        "timing_status": "not_evaluated; Yosys stat supplies area, not timing closure",
+        "exclusions": [
+          "placement, routing, congestion, clock tree and top-level interconnect",
+          "FP8/BF16 numerical correctness unless separately proven for the input RTL",
+          "foundry SRAM macros and foundry signoff"
+        ],
+        "artifacts": {
+          "log": "yosys.log",
+          "report": "stat.rpt",
+          "netlist": "netlist.v",
+          "netlist_json": "netlist.json"
+        }
+      },
+      "post_synthesis_sta": {
+        "schema": "tvsim.asap7.post_synthesis_sta.v1",
+        "top": "fp8_e4m3_mul_bf16",
+        "clock_period_ns": 2.0,
+        "frequency_mhz": 500.0,
+        "corner": "TT",
+        "vt": "RVT",
+        "wns_ns": 0.0,
+        "tns_ns": 0.0,
+        "worst_slack_ns": 1.4558760990000001,
+        "critical_path": {
+          "startpoint": "b[4] (input port clocked by clk)",
+          "endpoint": "_370_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "timing_pass": true,
+        "opensta_version": "3.1.0",
+        "scope": "post-synthesis STA with Liberty timing and ideal wires",
+        "constraints": {
+          "input_delay_ns": 0.0,
+          "output_delay_ns": 0.0,
+          "driving_cell": "BUFx2_ASAP7_75t_R",
+          "output_load_ff": 3.898
+        },
+        "exclusions": [
+          "placement and routing parasitics",
+          "clock-tree insertion, jitter, skew and uncertainty",
+          "on-chip variation and foundry timing signoff"
+        ],
+        "artifacts": {
+          "script": "sta.tcl",
+          "checks": "checks.rpt",
+          "log": "opensta.log"
+        }
+      }
+    },
+    {
+      "operator": "bf16_add_comb",
+      "verification": {
+        "vectors": 4391,
+        "passed": true,
+        "log": "PASS 4391 vectors\n- /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/bf16_add_comb/tb.sv:29: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 4us; walltime 0.019 s; speed 174.671 us/s\n- Verilator: cpu 0.025 s on 1 threads; alloced 4089 MB"
+      },
+      "synthesis": {
+        "schema": "tvsim.asap7.synthesis_area.v1",
+        "top": "bf16_add_comb",
+        "rtl_files": [
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv"
+        ],
+        "corner": "TT",
+        "vt": "RVT",
+        "voltage_v": 0.7,
+        "device_model": "/home/yunhao.ma/ISA/simulator/JSA/third_party/asap7/pdk/models/hspice/7nm_TT_160803.pm",
+        "pdk_commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+        "cell_library_commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+        "yosys_version": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+        "cell_count": 771,
+        "area_um2": 64.42902,
+        "area_mm2": 6.442901999999999e-05,
+        "scope": "post-synthesis standard-cell area from ASAP7 NLDM Liberty views",
+        "timing_status": "not_evaluated; Yosys stat supplies area, not timing closure",
+        "exclusions": [
+          "placement, routing, congestion, clock tree and top-level interconnect",
+          "FP8/BF16 numerical correctness unless separately proven for the input RTL",
+          "foundry SRAM macros and foundry signoff"
+        ],
+        "artifacts": {
+          "log": "yosys.log",
+          "report": "stat.rpt",
+          "netlist": "netlist.v",
+          "netlist_json": "netlist.json"
+        }
+      },
+      "post_synthesis_sta": {
+        "schema": "tvsim.asap7.post_synthesis_sta.v1",
+        "top": "bf16_add_comb",
+        "clock_period_ns": 2.0,
+        "frequency_mhz": 500.0,
+        "corner": "TT",
+        "vt": "RVT",
+        "wns_ns": -0.006303624,
+        "tns_ns": -0.012607248,
+        "worst_slack_ns": -0.006303624,
+        "critical_path": {
+          "startpoint": "a[8] (input port clocked by vclk)",
+          "endpoint": "y[3] (output port clocked by vclk)"
+        },
+        "timing_pass": false,
+        "opensta_version": "3.1.0",
+        "scope": "post-synthesis STA with Liberty timing and ideal wires",
+        "constraints": {
+          "input_delay_ns": 0.0,
+          "output_delay_ns": 0.0,
+          "driving_cell": "BUFx2_ASAP7_75t_R",
+          "output_load_ff": 3.898
+        },
+        "exclusions": [
+          "placement and routing parasitics",
+          "clock-tree insertion, jitter, skew and uncertainty",
+          "on-chip variation and foundry timing signoff"
+        ],
+        "artifacts": {
+          "script": "sta.tcl",
+          "checks": "checks.rpt",
+          "log": "opensta.log"
+        }
+      }
+    },
+    {
+      "operator": "bf16_div_1cycle",
+      "verification": {
+        "vectors": 4391,
+        "passed": true,
+        "log": "PASS 4391 vectors\n- /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/fp_operators/bf16_div_1cycle/tb.sv:31: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 44us; walltime 0.022 s; speed 1.610 ms/s\n- Verilator: cpu 0.027 s on 1 threads; alloced 4089 MB"
+      },
+      "synthesis": {
+        "schema": "tvsim.asap7.synthesis_area.v1",
+        "top": "bf16_div_1cycle",
+        "rtl_files": [
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_div_1cycle.sv"
+        ],
+        "corner": "TT",
+        "vt": "RVT",
+        "voltage_v": 0.7,
+        "device_model": "/home/yunhao.ma/ISA/simulator/JSA/third_party/asap7/pdk/models/hspice/7nm_TT_160803.pm",
+        "pdk_commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+        "cell_library_commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+        "yosys_version": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+        "cell_count": 1614,
+        "area_um2": 146.49984,
+        "area_mm2": 0.00014649984,
+        "scope": "post-synthesis standard-cell area from ASAP7 NLDM Liberty views",
+        "timing_status": "not_evaluated; Yosys stat supplies area, not timing closure",
+        "exclusions": [
+          "placement, routing, congestion, clock tree and top-level interconnect",
+          "FP8/BF16 numerical correctness unless separately proven for the input RTL",
+          "foundry SRAM macros and foundry signoff"
+        ],
+        "artifacts": {
+          "log": "yosys.log",
+          "report": "stat.rpt",
+          "netlist": "netlist.v",
+          "netlist_json": "netlist.json"
+        }
+      },
+      "post_synthesis_sta": {
+        "schema": "tvsim.asap7.post_synthesis_sta.v1",
+        "top": "bf16_div_1cycle",
+        "clock_period_ns": 2.0,
+        "frequency_mhz": 500.0,
+        "corner": "TT",
+        "vt": "RVT",
+        "wns_ns": -2.984282715,
+        "tns_ns": -45.186523437999995,
+        "worst_slack_ns": -2.984282715,
+        "critical_path": {
+          "startpoint": "a[13] (input port clocked by clk)",
+          "endpoint": "_3210_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "timing_pass": false,
+        "opensta_version": "3.1.0",
+        "scope": "post-synthesis STA with Liberty timing and ideal wires",
+        "constraints": {
+          "input_delay_ns": 0.0,
+          "output_delay_ns": 0.0,
+          "driving_cell": "BUFx2_ASAP7_75t_R",
+          "output_load_ff": 3.898
+        },
+        "exclusions": [
+          "placement and routing parasitics",
+          "clock-tree insertion, jitter, skew and uncertainty",
+          "on-chip variation and foundry timing signoff"
+        ],
+        "artifacts": {
+          "script": "sta.tcl",
+          "checks": "checks.rpt",
+          "log": "opensta.log"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Area is post-synthesis standard-cell area without P&R or timing closure",
+    "STA uses post-synthesis ideal wires, not post-route parasitics or signoff",
+    "One-cycle registered operators require the reported STA check at the target frequency",
+    "The FP8 multiplier emits BF16 exactly and does not perform an FP8 output quantization"
+  ]
+}

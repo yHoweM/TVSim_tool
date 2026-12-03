@@ -1,0 +1,31 @@
+action_counts:
+  local:
+  - action_counts:
+    - arguments:
+        address_delta: 0
+        data_delta: 0
+      counts: 4096
+      name: read
+    - arguments:
+        address_delta: 0
+        data_delta: 0
+      counts: 2048
+      name: write
+    name: xcheck.GlobalBuffer
+  - action_counts:
+    - arguments:
+        address_delta: 0
+        data_delta: 0
+      counts: 8323072
+      name: read
+    - arguments:
+        address_delta: 0
+        data_delta: 0
+      counts: 8388608
+      name: write
+    name: xcheck.RF
+  - action_counts:
+    - counts: 8388608
+      name: mac_random
+    name: xcheck.MACC
+  version: 0.2

@@ -1,0 +1,63 @@
+
+11. Printing statistics.
+
+=== mul8 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      278        - wires
+      307        - wire bits
+        3        - public wires
+       32        - public wire bits
+        3        - ports
+       32        - port bits
+      291   27.979 cells
+        1    0.131   A2O1A1O1Ixp25_ASAP7_75t_R
+        8      0.7   AND2x2_ASAP7_75t_R
+        3    0.262   AND3x1_ASAP7_75t_R
+        7    0.714   AND4x1_ASAP7_75t_R
+        2    0.175   AO21x1_ASAP7_75t_R
+        3    0.394   AO22x1_ASAP7_75t_R
+        1    0.087   AOI211xp5_ASAP7_75t_R
+        7     0.51   AOI21xp33_ASAP7_75t_R
+        2    0.146   AOI21xp5_ASAP7_75t_R
+        1    0.146   AOI22x1_ASAP7_75t_R
+        5    0.437   AOI22xp33_ASAP7_75t_R
+        2    0.175   AOI22xp5_ASAP7_75t_R
+        3    0.262   AOI31xp33_ASAP7_75t_R
+        1    0.073   BUFx2_ASAP7_75t_R
+        3    0.262   BUFx3_ASAP7_75t_R
+        2    0.292   BUFx6f_ASAP7_75t_R
+        3    0.175   HB1xp67_ASAP7_75t_R
+        1    0.044   INVx1_ASAP7_75t_R
+        8     0.35   INVxp33_ASAP7_75t_R
+       22    2.245   MAJIxp5_ASAP7_75t_R
+       35    2.041   NAND2xp33_ASAP7_75t_R
+       20    1.166   NAND2xp5_ASAP7_75t_R
+        3    0.219   NAND3xp33_ASAP7_75t_R
+        2    0.175   NAND4xp25_ASAP7_75t_R
+        3    0.612   NAND4xp75_ASAP7_75t_R
+        2    0.175   NOR2x1_ASAP7_75t_R
+       22    1.283   NOR2xp33_ASAP7_75t_R
+        4    0.292   NOR3xp33_ASAP7_75t_R
+        1    0.087   O2A1O1Ixp33_ASAP7_75t_R
+        2    0.233   O2A1O1Ixp5_ASAP7_75t_R
+        2    0.233   OA211x2_ASAP7_75t_R
+        2    0.204   OA21x2_ASAP7_75t_R
+        1    0.087   OAI211xp5_ASAP7_75t_R
+        5    0.365   OAI21xp33_ASAP7_75t_R
+        2    0.146   OAI21xp5_ASAP7_75t_R
+        1    0.087   OAI22xp5_ASAP7_75t_R
+        6    0.525   OR2x2_ASAP7_75t_R
+        2    0.175   OR3x1_ASAP7_75t_R
+        3    0.525   XNOR2x1_ASAP7_75t_R
+        1     0.16   XNOR2x2_ASAP7_75t_R
+       53    6.955   XNOR2xp5_ASAP7_75t_R
+        3    0.525   XOR2x1_ASAP7_75t_R
+        2    0.321   XOR2x2_ASAP7_75t_R
+       29    3.805   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\mul8': 27.979020
+     of which used for sequential elements: 0.000000 (0.00%)
+

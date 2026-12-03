@@ -1,0 +1,30 @@
+{
+  "schema": "tvsim_tool.naming_audit.v1",
+  "date": "2026-12-02",
+  "scope": "Project-owned and vendored paths, excluding .git, .tools, .pytest_cache, CUDD build tree and Python caches",
+  "scanned_paths": 109180,
+  "forbidden_path_components": {
+    "values": ["tvsim", "tvsim1", "tvsim2", "jsa_wan", "hybrid3d", "hybird3d", "dramstacker", "dramstacker_paper", "tvsim_paper", "papers", "paper"],
+    "matches": 0
+  },
+  "readme_files_reviewed": [
+    "README.md",
+    "tvsim_core/README.md",
+    "model_validation/README.md",
+    "model_validation/cacti_calibration/README.md",
+    "simulator_tests/README.md",
+    "third_party/README.md",
+    "third_party/asap7/README.md",
+    "third_party/hotspot/README.md",
+    "third_party/llmcompass/README.md",
+    "third_party/ramulator/README.md"
+  ],
+  "stale_readme_references": 0,
+  "stale_python_imports_and_output_paths": 0,
+  "canonical_core": "tvsim_core",
+  "canonical_experiment_targets": ["tvsim1_wan", "tvsim2_qwen35"],
+  "candidate_figures": "process/tvsim2_qwen35/figures/candidates",
+  "published_paper": "published paper/TVSim: An event-driven simulator for text-to-video diffusion transformer.pdf",
+  "evidence_compatibility": "Numeric results and tvsim.* schemas are unchanged; the obsolete hybrid3d figure schema was renamed to tvsim2_qwen35",
+  "full_regression": "632 collected: 628 passed, 4 skipped"
+}

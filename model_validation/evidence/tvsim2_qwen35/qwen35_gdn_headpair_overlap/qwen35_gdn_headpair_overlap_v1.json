@@ -1,0 +1,190 @@
+{
+  "schema": "tvsim.qwen35_gdn_headpair_overlap.v1",
+  "algorithm_reference": {
+    "transformers_commit": "42cd3d9b5c7be7adc3e0578a9a7cb1c4b40b0e55",
+    "key_heads": 16,
+    "value_heads": 32,
+    "head_dim": 128,
+    "observation": "Q/K repeat across two value heads; raw QK^T can be computed once, then each value head applies its own pairwise decay"
+  },
+  "per_macroblock_sa_work": {
+    "unshared_reference_recurrence_cycles_per_p_core": 109824,
+    "paired_head_shared_qk_cycles_per_p_core": 101696,
+    "qk_gemm_mac_saved_per_p_core": 16777216,
+    "qk_sa_cycles_saved_per_p_core": 8128,
+    "qk_decay_hadamard_fp32_elements_per_p_core": 262144
+  },
+  "schedule": {
+    "paired_value_head_stages": [
+      "share Q/K projection tiles and compute raw QK^T once",
+      "run head-0 FP32 paired-RHS triangular solve on vector unit",
+      "use SA to form head-1 K_beta K^T while head-0 solves; vector unit forms each decay-specific A_h",
+      "run head-0 post-solve SA work while head-1 solve/vector work is queued, subject to live buffers"
+    ],
+    "scope": "one SA, one FP32 vector solver, unlimited task queue in the overlap endpoint; non-overlapped GDN vector/SFU and memory work excluded"
+  },
+  "sensitivity": [
+    {
+      "fp32_mac_lanes_per_cycle": 128,
+      "row_dependency_latency_cycles": 0,
+      "solver_cycles_per_head_chunk": 4032,
+      "hadamard_cycles_per_128_token_macroblock": 2048,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 260096,
+      "six_gemm_scope_increment_cycles_per_prefill": 28852224,
+      "six_gemm_scope_time_s": 1.030627172,
+      "serialized_increment_cycles_per_prefill": 48377856,
+      "serialized_partial_time_s": 1.069678436
+    },
+    {
+      "fp32_mac_lanes_per_cycle": 128,
+      "row_dependency_latency_cycles": 2,
+      "solver_cycles_per_head_chunk": 4158,
+      "hadamard_cycles_per_128_token_macroblock": 2048,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 268160,
+      "six_gemm_scope_increment_cycles_per_prefill": 30400512,
+      "six_gemm_scope_time_s": 1.033723748,
+      "serialized_increment_cycles_per_prefill": 49926144,
+      "serialized_partial_time_s": 1.072775012
+    },
+    {
+      "fp32_mac_lanes_per_cycle": 128,
+      "row_dependency_latency_cycles": 4,
+      "solver_cycles_per_head_chunk": 4284,
+      "hadamard_cycles_per_128_token_macroblock": 2048,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 276224,
+      "six_gemm_scope_increment_cycles_per_prefill": 31948800,
+      "six_gemm_scope_time_s": 1.036820324,
+      "serialized_increment_cycles_per_prefill": 51474432,
+      "serialized_partial_time_s": 1.075871588
+    },
+    {
+      "fp32_mac_lanes_per_cycle": 256,
+      "row_dependency_latency_cycles": 0,
+      "solver_cycles_per_head_chunk": 2016,
+      "hadamard_cycles_per_128_token_macroblock": 1024,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 130048,
+      "six_gemm_scope_increment_cycles_per_prefill": 3883008,
+      "six_gemm_scope_time_s": 0.9806887400000001,
+      "serialized_increment_cycles_per_prefill": 23408640,
+      "serialized_partial_time_s": 1.019740004
+    },
+    {
+      "fp32_mac_lanes_per_cycle": 256,
+      "row_dependency_latency_cycles": 2,
+      "solver_cycles_per_head_chunk": 2142,
+      "hadamard_cycles_per_128_token_macroblock": 1024,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 138112,
+      "six_gemm_scope_increment_cycles_per_prefill": 5431296,
+      "six_gemm_scope_time_s": 0.983785316,
+      "serialized_increment_cycles_per_prefill": 24956928,
+      "serialized_partial_time_s": 1.02283658
+    },
+    {
+      "fp32_mac_lanes_per_cycle": 256,
+      "row_dependency_latency_cycles": 4,
+      "solver_cycles_per_head_chunk": 2268,
+      "hadamard_cycles_per_128_token_macroblock": 1024,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 146176,
+      "six_gemm_scope_increment_cycles_per_prefill": 6979584,
+      "six_gemm_scope_time_s": 0.986881892,
+      "serialized_increment_cycles_per_prefill": 26505216,
+      "serialized_partial_time_s": 1.025933156
+    },
+    {
+      "fp32_mac_lanes_per_cycle": 512,
+      "row_dependency_latency_cycles": 0,
+      "solver_cycles_per_head_chunk": 1024,
+      "hadamard_cycles_per_128_token_macroblock": 512,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 66048,
+      "six_gemm_scope_increment_cycles_per_prefill": -1560576,
+      "six_gemm_scope_time_s": 0.9698015720000001,
+      "serialized_increment_cycles_per_prefill": 11120640,
+      "serialized_partial_time_s": 0.995164004
+    },
+    {
+      "fp32_mac_lanes_per_cycle": 512,
+      "row_dependency_latency_cycles": 2,
+      "solver_cycles_per_head_chunk": 1150,
+      "hadamard_cycles_per_128_token_macroblock": 512,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 74112,
+      "six_gemm_scope_increment_cycles_per_prefill": -1560576,
+      "six_gemm_scope_time_s": 0.9698015720000001,
+      "serialized_increment_cycles_per_prefill": 12668928,
+      "serialized_partial_time_s": 0.9982605800000001
+    },
+    {
+      "fp32_mac_lanes_per_cycle": 512,
+      "row_dependency_latency_cycles": 4,
+      "solver_cycles_per_head_chunk": 1276,
+      "hadamard_cycles_per_128_token_macroblock": 512,
+      "paired_sa_cycles_per_128_token_macroblock": 101696,
+      "vector_cycles_per_128_token_macroblock": 82176,
+      "six_gemm_scope_increment_cycles_per_prefill": -1560576,
+      "six_gemm_scope_time_s": 0.9698015720000001,
+      "serialized_increment_cycles_per_prefill": 14217216,
+      "serialized_partial_time_s": 1.001357156
+    }
+  ],
+  "sram_bank_tradeoff": {
+    "one_head_serial_scratch_kib": 337,
+    "second_head_prefetch_extra_kib": 176,
+    "shared_raw_qk_matrix_kib": 16,
+    "paired_pipeline_scratch_upper_candidate_kib": 529,
+    "other_buffer_pools": {
+      "X": {
+        "kib": 512,
+        "64kib_banks": 8
+      },
+      "FP32_state_pool": {
+        "kib": 2048,
+        "64kib_banks": 32
+      },
+      "Yg": {
+        "kib": 512,
+        "64kib_banks": 8
+      },
+      "QKV": {
+        "kib": 64,
+        "64kib_banks": 1
+      },
+      "Z": {
+        "kib": 32,
+        "64kib_banks": 1
+      },
+      "weights": {
+        "kib": 32,
+        "64kib_banks_capacity_pack": 1,
+        "64kib_banks_conflict_free_pingpong": 2
+      },
+      "b_a": {
+        "kib": 8,
+        "64kib_banks": 1
+      },
+      "conv_weights_history": {
+        "kib": 56,
+        "64kib_banks": 1
+      }
+    },
+    "total_banks_one_head_capacity_pack": 59,
+    "total_banks_pair_pipeline_capacity_pack": 62,
+    "total_banks_one_head_conflict_free_weight_pingpong": 60,
+    "total_banks_pair_pipeline_conflict_free_weight_pingpong": 63,
+    "available_banks_in_4mib": 64,
+    "note": "A 64 KiB bank count is a capacity partition only. It does not establish SRAM ports, bank conflicts, prefetch FIFO capacity, or that this overlap schedule fits its scratch live ranges."
+  },
+  "limitations": [
+    "QK sharing is an algebraically valid implementation optimization but not the operation schedule executed by the Python fallback",
+    "The paired pipeline scratch bound conservatively adds a second-head prefetch set and one raw QK tile; overlap live ranges need an event-level buffer audit",
+    "The overlap endpoint is a resource-demand bound, not a full event-queue makespan",
+    "Elementwise decay multiply is charged to the assumed FP32 vector MAC lanes; pairwise-decay exponent generation and actual SFU/vector mapping are not frozen",
+    "All times remain partial Prefill-path sensitivities and exclude other GDN vector/SFU, DRAM/NoC/SRAM stalls, and thermal effects"
+  ]
+}

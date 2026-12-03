@@ -1,0 +1,54 @@
+{
+  "schema": "tvsim.asap7.dtree64_power.v1",
+  "top": "bf16_dtree64",
+  "corner": "TT",
+  "vt": "RVT",
+  "voltage_v": 0.7,
+  "clock_period_ns": 2.0,
+  "groups": {
+    "sequential": {
+      "internal_w": 0.001960380701,
+      "switching_w": 0.0002695083967,
+      "leakage_w": 9.876729337e-07,
+      "total_w": 0.002230876824
+    },
+    "combinational": {
+      "internal_w": 0.002416613279,
+      "switching_w": 0.004051982891,
+      "leakage_w": 4.435805295e-06,
+      "total_w": 0.006473031826
+    },
+    "clock": {
+      "internal_w": 0.0,
+      "switching_w": 0.0,
+      "leakage_w": 0.0,
+      "total_w": 0.0
+    },
+    "macro": {
+      "internal_w": 0.0,
+      "switching_w": 0.0,
+      "leakage_w": 0.0,
+      "total_w": 0.0
+    },
+    "pad": {
+      "internal_w": 0.0,
+      "switching_w": 0.0,
+      "leakage_w": 0.0,
+      "total_w": 0.0
+    },
+    "total": {
+      "internal_w": 0.004377093166,
+      "switching_w": 0.004321463872,
+      "leakage_w": 5.423451967e-06,
+      "total_w": 0.008703979664
+    }
+  },
+  "leakage_w_per_tree": 5.423451967e-06,
+  "p45_usage": "Only static leakage is added to Decode energy; dynamic arithmetic is already counted by action coefficients",
+  "scope": "post-synthesis OpenSTA power with default activity and ideal wires; no P&R, CTS or signoff",
+  "artifacts": {
+    "script": "power.tcl",
+    "report": "power.rpt",
+    "netlist": "netlist.v"
+  }
+}

@@ -1,0 +1,38 @@
+# Fully-specified output-stationary mapping (a mapping is the degenerate
+# constraint set with exactly one point): timeloop-model evaluates it
+# directly, so there is zero mapper freedom.
+#
+# Loop nest (outer -> inner):
+#   MainMemory   : single pass (all operands resident in GlobalBuffer)
+#   GlobalBuffer : temporal m-tile loop (MT) then n-tile loop (NT)
+#   PE           : spatial M=64 x N=64 fanout across the 64x64 mesh
+#   RegisterFile : temporal K loop; C kept (psum stationary), A/B bypassed
+# 8, 140, 1536 are substituted per shape by run_timeloop_gemm_crosscheck.py.
+mapping:
+- target: MainMemory
+  type: temporal
+  factors: M=1 N=1 K=1
+  permutation: MNK
+
+- target: GlobalBuffer
+  type: temporal
+  factors: M=8 N=140 K=1
+  permutation: MNK
+
+- target: PE
+  type: spatial
+  # OS convention: meshX (columns) holds N, meshY (rows) holds M; split: 1
+  # puts the first permutation dimension (N) on X, the rest (M, K=1) on Y.
+  factors: N=64 M=64 K=1
+  permutation: NMK
+  split: 1
+
+- target: RegisterFile
+  type: temporal
+  factors: M=1 N=1 K=1536
+  permutation: MNK
+
+- target: RegisterFile
+  type: dataspace
+  keep: [C]
+  bypass: [A, B]

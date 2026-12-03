@@ -1,0 +1,79 @@
+{
+  "files": [
+    {
+      "path": "anchors/d4_t16_b8_h1024_gdn_cache0.json",
+      "sha256": "ce49bfb5ca284fac980f3c999f720ac1eb08bdfe325fe442a5932ae0bf76be87",
+      "bytes": 10846
+    },
+    {
+      "path": "anchors/d4_t16_b8_h1024_gdn_cache1.json",
+      "sha256": "489717a0251cba2e03f055d82da4ad15afe87cc210b4a088dbb4aaa7077bdb63",
+      "bytes": 10880
+    },
+    {
+      "path": "anchors/d4_t16_b8_h1024_gdn_cache12.json",
+      "sha256": "92d5a99533d883eaefae807593d58d819bea9a537f63080f383d4bda7915d6d3",
+      "bytes": 10986
+    },
+    {
+      "path": "anchors/d4_t16_b8_h1024_gdn_cache18.json",
+      "sha256": "870beb1b37852d5c32012cb07577d4309879e2fd05b249de06b6b64e79afeb6f",
+      "bytes": 11043
+    },
+    {
+      "path": "anchors/d4_t16_b8_h1024_gdn_cache24.json",
+      "sha256": "0ff6303fd166811290ca3c59325b9f0fe8f6426a224e2826b21a57a3c49a607d",
+      "bytes": 10972
+    },
+    {
+      "path": "anchors/d4_t16_b8_h1024_gdn_cache6.json",
+      "sha256": "743dc586d658662ec8f278da07a929cd5012b8fc95d14243e89b65bc3c5b1429",
+      "bytes": 10913
+    },
+    {
+      "path": "anchors/d8_t16_b8_h1024_gdn_cache0.json",
+      "sha256": "61e97f4da4e66c19d2533ad628065ad637d6e275366705f24f1b2ccdebd2ec52",
+      "bytes": 14530
+    },
+    {
+      "path": "anchors/d8_t16_b8_h1024_gdn_cache1.json",
+      "sha256": "d5af6e59ed9f6b04445d3f51240446a4143cb171475c5adafef578b6ae453ee4",
+      "bytes": 14560
+    },
+    {
+      "path": "anchors/d8_t16_b8_h1024_gdn_cache12.json",
+      "sha256": "1959a88aa716adbbb9d1165eae7e46992acdffc43d6c87ce2afd65864713e66e",
+      "bytes": 14677
+    },
+    {
+      "path": "anchors/d8_t16_b8_h1024_gdn_cache18.json",
+      "sha256": "b5fc987865bd296f3677a55759c019ed3bc146c3537a5ca514634c9f77b9e536",
+      "bytes": 14731
+    },
+    {
+      "path": "anchors/d8_t16_b8_h1024_gdn_cache24.json",
+      "sha256": "c2d1394241d7fe0b8e9cfc8ba924993e7f8cdd7aa73113f335e31f866a669c7d",
+      "bytes": 14411
+    },
+    {
+      "path": "anchors/d8_t16_b8_h1024_gdn_cache6.json",
+      "sha256": "9a5dcfbf9ad9a83ee50fa01eb29bc2585dac71ab5620726848ccb5fd597ed95e",
+      "bytes": 14611
+    },
+    {
+      "path": "anchors/prefill_p4_baseline.json",
+      "sha256": "f637241c29a5e81dda85cfd2a3fca62171549ef4d318c32f96c78bd1c85580ff",
+      "bytes": 8106
+    },
+    {
+      "path": "anchors/prefill_p4_full_x.json",
+      "sha256": "3791dd581db5294e6d1091d8a0457f2bd5c3ebe670b3d6efb16d22912778da85",
+      "bytes": 8069
+    },
+    {
+      "path": "qwen35_sram_capacity_dse_v1.json",
+      "sha256": "c40b155d18237ce7f29593d64c2a416fc8d0d1fea0f7d971f1471e6d52741fde",
+      "bytes": 306113
+    }
+  ]
+}

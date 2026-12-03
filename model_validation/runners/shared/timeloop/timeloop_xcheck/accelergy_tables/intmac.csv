@@ -1,0 +1,5 @@
+technology,latency,datawidth,num_pipeline_stages,action,energy,area,global_cycle_seconds
+7nm,1ns,8,1,mac_random,0.077,0,1e-9
+7nm,1ns,8,1,mac_reused,0.077,0,1e-9
+7nm,1ns,8,1,mac_gated,0.077,0,1e-9
+7nm,1ns,8,1,idle,0,0,1e-9

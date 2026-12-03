@@ -1,0 +1,104 @@
+{
+  "pairs": [
+    {
+      "model": "Wan2.1-T2V-1.3B",
+      "config": "2D baseline",
+      "reference_makespan_s": 1682.453887033952,
+      "static": {
+        "makespan_s": 5419.028359377,
+        "makespan_ratio_vs_tvsim": 3.220907509643766,
+        "gemm_macs_ratio_vs_tvsim": 3.2327586206896552,
+        "traffic_total_bytes": 34468933632000,
+        "traffic_ratio_vs_tvsim": 3.2225386899467128,
+        "wall_time_s": 858.4914537179866,
+        "peak_rss_bytes": 828387328
+      },
+      "naive": {
+        "makespan_s": 1682.453887033952,
+        "makespan_ratio_vs_tvsim": 1.0,
+        "gemm_macs_ratio_vs_tvsim": 1.0,
+        "traffic_total_bytes": 10696204746752,
+        "traffic_ratio_vs_tvsim": 1.0,
+        "wall_time_s": 1022.4120830879547,
+        "peak_rss_bytes": 828387328,
+        "naive_stale_hit_executions": 37,
+        "naive_stale_tensor_loads": 111
+      }
+    },
+    {
+      "model": "Wan2.1-T2V-1.3B",
+      "config": "3D-HBF",
+      "reference_makespan_s": 1650.186479585696,
+      "static": {
+        "makespan_s": 5315.622677971,
+        "makespan_ratio_vs_tvsim": 3.22122544556635,
+        "gemm_macs_ratio_vs_tvsim": 3.2327586206896552,
+        "traffic_total_bytes": 34143350784000,
+        "traffic_ratio_vs_tvsim": 3.2224415461439513,
+        "wall_time_s": 865.6285061659999,
+        "peak_rss_bytes": 829763584
+      },
+      "naive": {
+        "makespan_s": 1650.186479585696,
+        "makespan_ratio_vs_tvsim": 1.0,
+        "gemm_macs_ratio_vs_tvsim": 1.0,
+        "traffic_total_bytes": 10595491119104,
+        "traffic_ratio_vs_tvsim": 1.0,
+        "wall_time_s": 1004.8787474749997,
+        "peak_rss_bytes": 829763584,
+        "naive_stale_hit_executions": 37,
+        "naive_stale_tensor_loads": 111
+      }
+    },
+    {
+      "model": "Wan2.1-T2V-14B",
+      "config": "2D baseline",
+      "reference_makespan_s": 6885.554738846936,
+      "static": {
+        "makespan_s": 23080.333366488,
+        "makespan_ratio_vs_tvsim": 3.3519933021915187,
+        "gemm_macs_ratio_vs_tvsim": 3.367003367003367,
+        "traffic_total_bytes": 126244257792000,
+        "traffic_ratio_vs_tvsim": 3.3569118841651617,
+        "wall_time_s": 2675.340124117967,
+        "peak_rss_bytes": 2516111360
+      },
+      "naive": {
+        "makespan_s": 6885.554738846936,
+        "makespan_ratio_vs_tvsim": 1.0,
+        "gemm_macs_ratio_vs_tvsim": 1.0,
+        "traffic_total_bytes": 37607259930624,
+        "traffic_ratio_vs_tvsim": 1.0,
+        "wall_time_s": 3213.6151529540075,
+        "peak_rss_bytes": 2516111360,
+        "naive_stale_hit_executions": 37,
+        "naive_stale_tensor_loads": 111
+      }
+    },
+    {
+      "model": "Wan2.1-T2V-14B",
+      "config": "3D-HBF",
+      "reference_makespan_s": 6624.992060386816,
+      "static": {
+        "makespan_s": 22213.373590528,
+        "makespan_ratio_vs_tvsim": 3.352966069702885,
+        "gemm_macs_ratio_vs_tvsim": 3.367003367003367,
+        "traffic_total_bytes": 123517960192000,
+        "traffic_ratio_vs_tvsim": 3.3566898264852965,
+        "wall_time_s": 2765.504733324982,
+        "peak_rss_bytes": 2516111360
+      },
+      "naive": {
+        "makespan_s": 6624.992060386816,
+        "makespan_ratio_vs_tvsim": 1.0,
+        "gemm_macs_ratio_vs_tvsim": 1.0,
+        "traffic_total_bytes": 36797549543424,
+        "traffic_ratio_vs_tvsim": 1.0,
+        "wall_time_s": 3411.1339384210296,
+        "peak_rss_bytes": 2516111360,
+        "naive_stale_hit_executions": 37,
+        "naive_stale_tensor_loads": 111
+      }
+    }
+  ]
+}

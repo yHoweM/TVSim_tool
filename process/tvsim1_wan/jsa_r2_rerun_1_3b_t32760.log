@@ -1,0 +1,147 @@
+=== [1/5] 1.3B warmup paired projection (aggregation 4096) ===
+Wan2.1-T2V-1.3B 2D baseline: 103.972462 s -> model_validation/evidence/wan21_1_3b_warmup_step_2d_hierarchical_production.json
+Wan2.1-T2V-1.3B 3D-HBF: 101.505884 s -> model_validation/evidence/wan21_1_3b_warmup_step_3d_hierarchical_production.json
+=== [2/5] 1.3B full 50-step replay (aggregation 64 MiB) ===
+Wan2.1-T2V-1.3B 2D baseline: 1682.453887 s -> model_validation/evidence/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.json
+Wan2.1-T2V-1.3B 3D-HBF: 1650.186480 s -> model_validation/evidence/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.json
+=== [3/5] energy for the four traces ===
+== Wan2.1-T2V-1.3B case
+  mac_int8_J: 21.8081
+  mac_bf16_ref_J: 90.6309
+  vec_J: 1.7036
+  vec_by_opcode_J:
+    vadd: 0.0069 J
+    vdiv: 0.0375 J
+    vexp: 0.8610 J
+    vfmul: 0.1853 J
+    vfsub: 0.0883 J
+    vmax: 0.0526 J
+    vmul: 0.0013 J
+    vquant: 0.3795 J
+    vrecip: 0.0000 J
+    vreduce_max: 0.0001 J
+    vreduce_sum: 0.0002 J
+    vrsqrt: 0.0007 J
+    vsub: 0.0019 J
+    vsum: 0.0883 J
+  lpddr5_read_J: 3.7194
+  lpddr5_write_J: 3.8256
+  hbf_read_J: 0.0000
+  hbf_write_J: 0.0000
+  local_sram_read_J: 2.4766
+  local_sram_write_J: 1.6271
+  rf_read_J: 0.1973
+  rf_write_J: 0.1356
+  weight_buffer_read_J: 0.0000
+  weight_buffer_write_J: 0.0000
+  total_J: 35.4934
+  avg_power_W: 0.3414
+  makespan_s: 103.9725
+  wrote model_validation/evidence/wan21_1_3b_warmup_step_2d_hierarchical_production.energy.json
+== Wan2.1-T2V-1.3B case
+  mac_int8_J: 21.8081
+  mac_bf16_ref_J: 90.6309
+  vec_J: 1.7036
+  vec_by_opcode_J:
+    vadd: 0.0069 J
+    vdiv: 0.0375 J
+    vexp: 0.8610 J
+    vfmul: 0.1853 J
+    vfsub: 0.0883 J
+    vmax: 0.0526 J
+    vmul: 0.0013 J
+    vquant: 0.3795 J
+    vrecip: 0.0000 J
+    vreduce_max: 0.0001 J
+    vreduce_sum: 0.0002 J
+    vrsqrt: 0.0007 J
+    vsub: 0.0019 J
+    vsum: 0.0883 J
+  lpddr5_read_J: 3.5781
+  lpddr5_write_J: 3.8256
+  hbf_read_J: 0.4167
+  hbf_write_J: 0.0000
+  local_sram_read_J: 2.4766
+  local_sram_write_J: 1.6271
+  rf_read_J: 0.1973
+  rf_write_J: 0.1356
+  weight_buffer_read_J: 0.0036
+  weight_buffer_write_J: 0.0042
+  total_J: 35.7766
+  avg_power_W: 0.3525
+  makespan_s: 101.5059
+  wrote model_validation/evidence/wan21_1_3b_warmup_step_3d_hierarchical_production.energy.json
+== Wan2.1-T2V-1.3B case
+  mac_int8_J: 337.2981
+  mac_bf16_ref_J: 1401.7581
+  vec_J: 26.3496
+  vec_by_opcode_J:
+    vadd: 0.1062 J
+    vdiv: 0.5802 J
+    vexp: 13.3171 J
+    vfmul: 2.8661 J
+    vfsub: 1.3660 J
+    vmax: 0.8133 J
+    vmul: 0.0196 J
+    vquant: 5.8700 J
+    vrecip: 0.0008 J
+    vreduce_max: 0.0016 J
+    vreduce_sum: 0.0026 J
+    vrsqrt: 0.0104 J
+    vsub: 0.0300 J
+    vsum: 1.3660 J
+  lpddr5_read_J: 58.0905
+  lpddr5_write_J: 59.1366
+  hbf_read_J: 0.0000
+  hbf_write_J: 0.0000
+  local_sram_read_J: 38.3053
+  local_sram_write_J: 25.1659
+  rf_read_J: 3.0522
+  rf_write_J: 2.0972
+  weight_buffer_read_J: 0.0000
+  weight_buffer_write_J: 0.0000
+  total_J: 549.4953
+  avg_power_W: 0.3266
+  makespan_s: 1682.4539
+  wrote model_validation/evidence/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.energy.json
+== Wan2.1-T2V-1.3B case
+  mac_int8_J: 337.2981
+  mac_bf16_ref_J: 1401.7581
+  vec_J: 26.3496
+  vec_by_opcode_J:
+    vadd: 0.1062 J
+    vdiv: 0.5802 J
+    vexp: 13.3171 J
+    vfmul: 2.8661 J
+    vfsub: 1.3660 J
+    vmax: 0.8133 J
+    vmul: 0.0196 J
+    vquant: 5.8700 J
+    vrecip: 0.0008 J
+    vreduce_max: 0.0016 J
+    vreduce_sum: 0.0026 J
+    vrsqrt: 0.0104 J
+    vsub: 0.0300 J
+    vsum: 1.3660 J
+  lpddr5_read_J: 55.9050
+  lpddr5_write_J: 59.1366
+  hbf_read_J: 6.4457
+  hbf_write_J: 0.0000
+  local_sram_read_J: 38.3053
+  local_sram_write_J: 25.1659
+  rf_read_J: 3.0522
+  rf_write_J: 2.0972
+  weight_buffer_read_J: 0.0558
+  weight_buffer_write_J: 0.0646
+  total_J: 553.8759
+  avg_power_W: 0.3356
+  makespan_s: 1650.1865
+  wrote model_validation/evidence/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.energy.json
+=== [4/5] diffusion ablation 1.3B (6 legs) ===
+[run] 1.3b_2d_static ...
+[done] 1.3b_2d_static: makespan=5419.028s wall=858.5s -> /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/diffusion_ablation/1.3b_2d_static.json
+[run] 1.3b_2d_naive ...
+[done] 1.3b_2d_naive: makespan=1682.454s wall=1022.4s -> /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/diffusion_ablation/1.3b_2d_naive.json
+[run] 1.3b_2d_tvsim ...
+[done] 1.3b_2d_tvsim: makespan=1682.454s wall=1017.1s -> /home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/diffusion_ablation/1.3b_2d_tvsim.json
+[run] 1.3b_3d_static ...

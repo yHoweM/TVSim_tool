@@ -1,0 +1,123 @@
+{
+  "schema": "tvsim.qwen35_anynet_topology_smoke.v1",
+  "scope": {
+    "coverage": "every distinct total-core count in P67 Top8 plus control",
+    "mapping": "one compute node per router, exact N routers and N nodes, near-square grid with no padded inactive endpoint",
+    "traffic": "uniform low-rate smoke; not P/D destination traces and not a performance ranking",
+    "bandwidth": "2048-bit flit, one flit per packet"
+  },
+  "input_sha256": {
+    "P67": "fc7f8259f56497bf4be7f8226f2e095aea6ea02b2222c0b9b6b15c7ae3b4418e"
+  },
+  "core_counts": [
+    5,
+    9,
+    10,
+    12,
+    16,
+    20
+  ],
+  "results": [
+    {
+      "total_nodes": 5,
+      "rows": 2,
+      "columns": 3,
+      "router_count": 5,
+      "compute_node_count": 5,
+      "undirected_router_links": 5,
+      "requested_injection_rate": 0.01,
+      "accepted_packet_rate_average": 0.00977143,
+      "packet_latency_average_cycles": 10.8626,
+      "hops_average": 2.21345,
+      "return_code": 255,
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n5.net",
+      "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n5.cfg",
+      "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n5.log"
+    },
+    {
+      "total_nodes": 9,
+      "rows": 3,
+      "columns": 3,
+      "router_count": 9,
+      "compute_node_count": 9,
+      "undirected_router_links": 12,
+      "requested_injection_rate": 0.01,
+      "accepted_packet_rate_average": 0.00969444,
+      "packet_latency_average_cycles": 13.5743,
+      "hops_average": 2.89143,
+      "return_code": 255,
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n9.net",
+      "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n9.cfg",
+      "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n9.log"
+    },
+    {
+      "total_nodes": 10,
+      "rows": 3,
+      "columns": 4,
+      "router_count": 10,
+      "compute_node_count": 10,
+      "undirected_router_links": 13,
+      "requested_injection_rate": 0.01,
+      "accepted_packet_rate_average": 0.00948,
+      "packet_latency_average_cycles": 13.9831,
+      "hops_average": 2.99367,
+      "return_code": 255,
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n10.net",
+      "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n10.cfg",
+      "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n10.log"
+    },
+    {
+      "total_nodes": 12,
+      "rows": 3,
+      "columns": 4,
+      "router_count": 12,
+      "compute_node_count": 12,
+      "undirected_router_links": 17,
+      "requested_injection_rate": 0.01,
+      "accepted_packet_rate_average": 0.00954167,
+      "packet_latency_average_cycles": 14.6674,
+      "hops_average": 3.16411,
+      "return_code": 255,
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n12.net",
+      "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n12.cfg",
+      "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n12.log"
+    },
+    {
+      "total_nodes": 16,
+      "rows": 4,
+      "columns": 4,
+      "router_count": 16,
+      "compute_node_count": 16,
+      "undirected_router_links": 24,
+      "requested_injection_rate": 0.01,
+      "accepted_packet_rate_average": 0.00954167,
+      "packet_latency_average_cycles": 16.3704,
+      "hops_average": 3.59041,
+      "return_code": 255,
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n16.net",
+      "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n16.cfg",
+      "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n16.log"
+    },
+    {
+      "total_nodes": 20,
+      "rows": 4,
+      "columns": 5,
+      "router_count": 20,
+      "compute_node_count": 20,
+      "undirected_router_links": 31,
+      "requested_injection_rate": 0.01,
+      "accepted_packet_rate_average": 0.009725,
+      "packet_latency_average_cycles": 17.3496,
+      "hops_average": 3.83611,
+      "return_code": 255,
+      "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n20.net",
+      "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n20.cfg",
+      "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_anynet_topology_smoke/artifacts/anynet_n20.log"
+    }
+  ],
+  "limitations": [
+    "Anynet grids are candidate-specific interface topologies, not a final floorplan or router-area model",
+    "Uniform traffic is not a TVSim-derived destination trace and cannot rank P/D candidates",
+    "No NoC power, area, thermal, BookSim2-TVSim feedback or Ramulator2 result is produced in this phase"
+  ]
+}

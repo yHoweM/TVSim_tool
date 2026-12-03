@@ -1,0 +1,314 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "modeled_asic_3d",
+  "provenance": {
+    "source": "paper",
+    "notes": "Canonical paper-facing 3D modeled ASIC from manuscript_jsa.tex Table 1 and Section 4. This profile is distinct from the confidential ADA300 profile.",
+    "confidential": false
+  },
+  "process_node": "7nm",
+  "clock": {
+    "hz": 1000000000,
+    "source": "1 GHz research design point; sensitivity-sweep in tvsim_core.area",
+    "status": "synthetic_assumption"
+  },
+  "compute": {
+    "cores": {
+      "value": 8,
+      "unit": "count",
+      "status": "synthetic_assumption",
+      "derivation": "Paper Table 1: 8-core digital tensor array."
+    },
+    "clusters": {
+      "value": 2,
+      "unit": "count",
+      "status": "synthetic_assumption",
+      "derivation": "Clean-room topology."
+    },
+    "cores_per_cluster": {
+      "value": 4,
+      "unit": "count",
+      "status": "synthetic_assumption",
+      "derivation": "Clean-room topology."
+    },
+    "array_rows": {
+      "value": 64,
+      "unit": "PE",
+      "status": "synthetic_assumption",
+      "derivation": "Paper Table 1: 64x64 systolic array per core."
+    },
+    "array_cols": {
+      "value": 64,
+      "unit": "PE",
+      "status": "synthetic_assumption",
+      "derivation": "Paper Table 1: 64x64 systolic array per core."
+    },
+    "mac_per_pe_cycle": {
+      "value": 1,
+      "unit": "MAC/cycle",
+      "status": "architectural_definition",
+      "derivation": "One INT8 MAC per PE per cycle."
+    },
+    "vector_units": {
+      "count": 8,
+      "vlen_bits": 2048,
+      "vector_registers_total": 32,
+      "max_in_flight_instr": 4,
+      "instruction_latency_cycles": {
+        "default": 3,
+        "vfpwnl": 8,
+        "vsoftmax": 8
+      },
+      "instruction_initiation_interval": {
+        "default": 1,
+        "vsoftmax": 8,
+        "vfpwnl": 1
+      }
+    },
+    "precision": {
+      "weight": "int8",
+      "activation": "int8",
+      "kv_cache": "int8",
+      "norm_residual": "bf16"
+    }
+  },
+  "sram": {
+    "on_chip_total_mb": {
+      "value": 40,
+      "unit": "MiB",
+      "status": "architectural_definition",
+      "derivation": "38 MiB global SRAM + 2 x 512 KiB cluster weight buffers + 8 x 128 KiB local SRAM."
+    },
+    "cluster_weight_buffer": {
+      "count": {
+        "value": 2,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "One dedicated weight landing buffer per four-core cluster."
+      },
+      "capacity_kb_each": {
+        "value": 512,
+        "unit": "KiB",
+        "status": "synthetic_assumption",
+        "derivation": "Includes two 256 KiB ping-pong regions."
+      },
+      "banks_each": {
+        "value": 4,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "One independently arbitrated weight bank per core in a cluster."
+      },
+      "ports_per_bank": {
+        "value": "1R1W",
+        "status": "synthetic_assumption"
+      },
+      "read_bandwidth_gbs_each": {
+        "value": 256,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "Four banks x 64 GB/s per bank."
+      },
+      "vertical_write_bandwidth_gbs_each": {
+        "value": 200,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "Half of the 400 GB/s aggregate HB-WMEM vertical-link bandwidth."
+      },
+      "ping_pong": true
+    },
+    "local": {
+      "kb_per_core": {
+        "value": 128,
+        "unit": "KiB",
+        "status": "synthetic_assumption",
+        "derivation": "Per-core scratchpad; includes two 64 KiB ping-pong regions."
+      },
+      "banks": {
+        "value": 4,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "Four 32 KiB physical banks per core."
+      },
+      "ports": {
+        "value": "1R1W per bank",
+        "status": "synthetic_assumption"
+      },
+      "interleave_bytes": {
+        "value": 16384,
+        "unit": "byte",
+        "status": "simulation_abstraction",
+        "derivation": "Eight 16 KiB stripes distribute both 64 KiB ping-pong regions across all four banks while keeping event count bounded."
+      },
+      "read_bandwidth_gbs_per_core": {
+        "value": 256,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "Four banks x 64 GB/s per bank."
+      },
+      "write_bandwidth_gbs_per_core": {
+        "value": 256,
+        "unit": "GB/s",
+        "status": "synthetic_assumption"
+      },
+      "ping_pong": true,
+      "read_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm",
+        "derivation": "CACTI 7.0 7nm extension, 128KB 4-bank SRAM access time = 0.307 ns (model_validation/cacti_calibration/cacti_calibration.json)."
+      },
+      "write_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm",
+        "derivation": "CACTI 7.0 7nm extension, write access parity with read for 1R1W SRAM macro."
+      }
+    },
+    "global": {
+      "capacity_mb": {
+        "value": 38,
+        "unit": "MiB",
+        "status": "synthetic_assumption",
+        "derivation": "Dynamic-data SRAM after reserving 1 MiB for cluster weight buffers and 1 MiB for per-core local SRAM."
+      },
+      "banks": {
+        "value": 4,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "Four logical bank groups: activation, output, KV/cache, and workspace. Each group may comprise multiple physical SRAM subbanks."
+      },
+      "logical_groups": [
+        "activation",
+        "output",
+        "kv_cache",
+        "workspace"
+      ],
+      "physical_subbanks": {
+        "value": 32,
+        "unit": "count",
+        "status": "simulation_assumption",
+        "derivation": "Eight physical subbanks per logical group; used to avoid modeling four unrealistically wide monolithic banks."
+      },
+      "peak_bw_gbs": {
+        "value": 1024,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "1 TiB/s aggregate global SRAM bandwidth."
+      },
+      "read_latency_ps": {
+        "value": 759,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm",
+        "derivation": "CACTI 7.0 7nm extension, 1.2MB subbank access time = 0.759 ns; 38MB array = 32 subbanks × 1.2MB with independent decoders."
+      },
+      "write_latency_ps": {
+        "value": 759,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm",
+        "derivation": "CACTI 7.0 7nm extension, write access parity with read for 1R1W SRAM macro."
+      },
+      "max_outstanding": {
+        "value": 128,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "Sufficiently large request queue."
+      },
+      "ping_pong": "software_managed_per_region"
+    }
+  },
+  "noc": {
+    "topology": "2x4_mesh",
+    "routing": "deterministic_xy",
+    "link_width_bits": 128,
+    "virtual_channels": 3,
+    "buffer_depth_flits": 4,
+    "router_latency_cycles": 2,
+    "link_latency_cycles": 1,
+    "bandwidth_gbs": 256,
+    "status": "synthetic_assumption"
+  },
+  "memory": {
+    "lpddr5": {
+      "backend": "fixed",
+      "latency_ps": 100000,
+      "bandwidth_gbs": 51.2,
+      "capacity_gb": 32,
+      "channels": 8,
+      "channel_width_bits": 8,
+      "logical_regions": [
+        "activation",
+        "output",
+        "kv_cache",
+        "workspace"
+      ],
+      "ping_pong": "software_managed_optional",
+      "max_outstanding": 128,
+      "ramulator_profile": "LPDDR5_16Gb_x16",
+      "status": "public_model",
+      "source": "Samsung LPDDR5-6400 public data reports 51.2 Gb/s per 8-bit channel (= 6.4 GB/s); the modeled SoC deploys 8 such channels (64-bit aggregate interface, 51.2 GB/s total), a typical mobile/edge LPDDR5 configuration. JEDEC JESD209-5 / Ramulator2 x16 preset. 32 GB capacity typical of mobile/edge LPDDR5 packages; insufficient to co-reside Wan2.1-14B weights (28 GB) with KV cache, motivating HBF weight staging."
+    },
+    "hb_wmem": {
+      "backend": "fixed",
+      "latency_ps": 2000,
+      "bandwidth_gbs": 100,
+      "read_bandwidth_gbs": 100,
+      "write_bandwidth_gbs": null,
+      "bandwidth_semantics": "aggregate_sequential_read",
+      "write_path": "offline_model_loading",
+      "write_bandwidth_status": "unspecified_not_on_inference_critical_path",
+      "max_outstanding": 128,
+      "capacity_gb": 35,
+      "layers": 1,
+      "layer_gb": 35,
+      "logical_channels": 1,
+      "capacity_gb_per_channel": 35,
+      "read_bandwidth_gbs_per_channel": 100,
+      "read_mostly": true,
+      "ping_pong": false,
+      "proxy": true,
+      "status": "modeled_public_proxy",
+      "source": "Single 35 GB hybrid-bonded HBF layer at 100 GB/s, sized to co-reside Wan2.1-1.3B (~2.6 GB bf16) and 14B (~28 GB bf16) weights with ~4 GB headroom for routing state. Per-layer capacity/bandwidth ratio follows hybrid-bonded HBF scaling in public 3D-IC literature; not a command-accurate HBF device model."
+    }
+  },
+  "energy": {
+    "ert_profile": "public_ert_7nm",
+    "note_tensor_compute": "Tensor MAC energy derived from ISSCC 2014 Horowitz baseline + ISCA 2021 Jouppi TPUv4i update",
+    "note_vector_compute": "Vector operation energy scaled from the same scalar baseline, multiplied by 2048-bit vector width",
+    "note_vector_rf": "Vector register file energy based on typical multi-port flip-flop array power from standard cell library",
+    "note_sram": "Sourced from CACTI 7.0 7nm extension (model_validation/cacti_calibration/cacti_calibration.json). local_* from 128KB 4-bank macro dyn_read 0.0161 nJ / dyn_write 0.0192 nJ per 64B access; global_* from 1.2MB subbank dyn_read 0.0355 nJ / dyn_write 0.0410 nJ per 64B access. 22nm→7nm scaling factors: delay ×0.65, energy ×0.27 per ITRS.",
+    "note_lpddr5": "LPDDR5 energy: 21.7 pJ/Byte from Samsung official technical blog https://semiconductor.samsung.com/news-events/tech-blog/lpddr5-unleashes-enhanced-ev-functionalities-in-response-to-consumer-demand/",
+    "note_hbf": "HB-WMEM read energy uses 64 pJ/Byte (8 pJ/bit), following the measured hybrid-bonded CBA 3D-flash read-energy value cited by FlashAccel from Yanagidaira et al., ISSCC 2025. IEEE Computer 2026 and H3 provide system-level HBF power context. The write coefficient remains a separate offline-loading assumption and is not a measured HBF program-energy value.",
+    "mac_pj_per_op": {
+      "bf16": 0.32,
+      "fp16": 0.5,
+      "int8": 0.077
+    },
+    "vector_op_pj_per_instr": {
+      "int8_add": 1.79,
+      "int8_mul": 17.92,
+      "int8_mac": 19.71,
+      "bf16_add": 14.08,
+      "bf16_mul": 26.88,
+      "bf16_mac": 40.96,
+      "vsoftmax": 107.5,
+      "vfpwnl": 42.0
+    },
+    "vector_rf_pj_per_byte": {
+      "read": 0.02,
+      "write": 0.025
+    },
+    "sram_pj_per_byte": {
+      "local_read": 0.251,
+      "local_write": 0.3,
+      "global_read": 0.554,
+      "global_write": 0.641
+    },
+    "memory_pj_per_byte": {
+      "lpddr5_read": 21.7,
+      "lpddr5_write": 22.0,
+      "hb_wmem_read": 64.0,
+      "hb_wmem_write": 69.0
+    },
+    "sram_pj_per_byte_status": "cacti_calibrated_7nm"
+  }
+}

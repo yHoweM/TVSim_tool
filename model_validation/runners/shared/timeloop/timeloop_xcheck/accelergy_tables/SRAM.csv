@@ -1,0 +1,4 @@
+technology,latency,width,depth,n_rd_ports,n_wr_ports,n_rd_wr_ports,n_banks,action,data_delta,address_delta,energy,area,global_cycle_seconds
+7nm,1ns,512,19200,0,0,2,1,read,0,0,35.4876,0,1e-9
+7nm,1ns,512,19200,0,0,2,1,write,0,0,41.0378,0,1e-9
+7nm,1ns,512,19200,0,0,2,1,idle,0,0,0,0,1e-9

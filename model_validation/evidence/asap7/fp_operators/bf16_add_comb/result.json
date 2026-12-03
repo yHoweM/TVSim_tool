@@ -1,0 +1,30 @@
+{
+  "schema": "tvsim.asap7.synthesis_area.v1",
+  "top": "bf16_add_comb",
+  "rtl_files": [
+    "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv"
+  ],
+  "corner": "TT",
+  "vt": "RVT",
+  "voltage_v": 0.7,
+  "device_model": "/home/yunhao.ma/ISA/simulator/JSA/third_party/asap7/pdk/models/hspice/7nm_TT_160803.pm",
+  "pdk_commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+  "cell_library_commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+  "yosys_version": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "cell_count": 771,
+  "area_um2": 64.42902,
+  "area_mm2": 6.442901999999999e-05,
+  "scope": "post-synthesis standard-cell area from ASAP7 NLDM Liberty views",
+  "timing_status": "not_evaluated; Yosys stat supplies area, not timing closure",
+  "exclusions": [
+    "placement, routing, congestion, clock tree and top-level interconnect",
+    "FP8/BF16 numerical correctness unless separately proven for the input RTL",
+    "foundry SRAM macros and foundry signoff"
+  ],
+  "artifacts": {
+    "log": "yosys.log",
+    "report": "stat.rpt",
+    "netlist": "netlist.v",
+    "netlist_json": "netlist.json"
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "schema": "tvsim.qwen35_ramulator_flow_feedback.v1",
+  "scope": {
+    "candidate": "P4/SA1/D12/T16; one whole DRAM-read flow and one whole DRAM-write flow",
+    "channels": "five independent x16 LPDDR5-6400 channels, 5 x 12.8 = 64 GB/s peak",
+    "requests": "real byte-addressed 32-B try_send/tick/callback requests, paced at 128 B/global-cycle",
+    "address_layout": "deterministic packed subset-private addresses with cacheline round-robin channels; not a final tensor map",
+    "feedback": "one-pass per-operation external completion delay into D12; no joint NoC or iterative reinjection"
+  },
+  "input_sha256": {
+    "P72": "bfcbf90d2d68bfa1b4986ea351b873050cfbbeec1528b5c4044a6eb23734d59f",
+    "P72_flows": "3a5ffbd650bfffa0e21bc9d1462f43d5553c5d194b5f09622c5ede1d2b382b2e"
+  },
+  "request_count": 192,
+  "request_file": "model_validation/evidence/tvsim2_qwen35/qwen35_ramulator_flow_feedback/artifacts/d12_dram_requests.jsonl",
+  "request_sha256": "197f1bc511abaafa85940f0e90402617e1359870a9b76cd54df95bf32d424565",
+  "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_ramulator_flow_feedback/artifacts/d12_dram_completions.jsonl",
+  "completion_sha256": "23da3182c48a6ae9ac5e607559c2dc09e86907ab6d4d720700f8ac7af047c51b",
+  "ramulator": {
+    "queue_retries": 0,
+    "per_channel": [
+      {
+        "channel": 0,
+        "final_memory_cycle": 10412931,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 3,
+          "cas_issued": 2,
+          "cas_skipped": 37,
+          "cycles": 10412931,
+          "num_maintenance_reqs": 3332,
+          "num_maintenance_reqs_served": 3332,
+          "num_read_reqs": 26,
+          "num_read_reqs_served": 26,
+          "num_write_reqs": 13,
+          "num_write_reqs_served": 13,
+          "read_row_conflicts": 0,
+          "read_row_hits": 24,
+          "read_row_misses": 2,
+          "row_conflicts": 0,
+          "row_hits": 36,
+          "row_misses": 3,
+          "total_num_read_requests": 26,
+          "total_num_write_requests": 13,
+          "write_row_conflicts": 0,
+          "write_row_hits": 12,
+          "write_row_misses": 1
+        },
+        "command_metrics": {
+          "avg_read_latency": 48.23077,
+          "queue_len_avg": 0.000106,
+          "read_latency": 1254.0,
+          "read_queue_len_avg": 7e-05,
+          "read_throughput_MBps": 0.063921,
+          "total_throughput_MBps": 0.095881,
+          "write_queue_len_avg": 3.4e-05,
+          "write_throughput_MBps": 0.03196
+        }
+      },
+      {
+        "channel": 1,
+        "final_memory_cycle": 10412931,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 3,
+          "cas_issued": 2,
+          "cas_skipped": 37,
+          "cycles": 10412931,
+          "num_maintenance_reqs": 3332,
+          "num_maintenance_reqs_served": 3332,
+          "num_read_reqs": 26,
+          "num_read_reqs_served": 26,
+          "num_write_reqs": 13,
+          "num_write_reqs_served": 13,
+          "read_row_conflicts": 0,
+          "read_row_hits": 24,
+          "read_row_misses": 2,
+          "row_conflicts": 0,
+          "row_hits": 36,
+          "row_misses": 3,
+          "total_num_read_requests": 26,
+          "total_num_write_requests": 13,
+          "write_row_conflicts": 0,
+          "write_row_hits": 12,
+          "write_row_misses": 1
+        },
+        "command_metrics": {
+          "avg_read_latency": 47.76923,
+          "queue_len_avg": 0.000104,
+          "read_latency": 1242.0,
+          "read_queue_len_avg": 6.9e-05,
+          "read_throughput_MBps": 0.063921,
+          "total_throughput_MBps": 0.095881,
+          "write_queue_len_avg": 3.4e-05,
+          "write_throughput_MBps": 0.03196
+        }
+      },
+      {
+        "channel": 2,
+        "final_memory_cycle": 10412929,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 3,
+          "cas_issued": 2,
+          "cas_skipped": 36,
+          "cycles": 10412929,
+          "num_maintenance_reqs": 3332,
+          "num_maintenance_reqs_served": 3332,
+          "num_read_reqs": 26,
+          "num_read_reqs_served": 26,
+          "num_write_reqs": 12,
+          "num_write_reqs_served": 12,
+          "read_row_conflicts": 0,
+          "read_row_hits": 24,
+          "read_row_misses": 2,
+          "row_conflicts": 0,
+          "row_hits": 35,
+          "row_misses": 3,
+          "total_num_read_requests": 26,
+          "total_num_write_requests": 12,
+          "write_row_conflicts": 0,
+          "write_row_hits": 11,
+          "write_row_misses": 1
+        },
+        "command_metrics": {
+          "avg_read_latency": 47.53846,
+          "queue_len_avg": 0.000102,
+          "read_latency": 1236.0,
+          "read_queue_len_avg": 6.8e-05,
+          "read_throughput_MBps": 0.063921,
+          "total_throughput_MBps": 0.093422,
+          "write_queue_len_avg": 3.2e-05,
+          "write_throughput_MBps": 0.029502
+        }
+      },
+      {
+        "channel": 3,
+        "final_memory_cycle": 10412931,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 3,
+          "cas_issued": 2,
+          "cas_skipped": 36,
+          "cycles": 10412931,
+          "num_maintenance_reqs": 3332,
+          "num_maintenance_reqs_served": 3332,
+          "num_read_reqs": 25,
+          "num_read_reqs_served": 25,
+          "num_write_reqs": 13,
+          "num_write_reqs_served": 13,
+          "read_row_conflicts": 0,
+          "read_row_hits": 23,
+          "read_row_misses": 2,
+          "row_conflicts": 0,
+          "row_hits": 35,
+          "row_misses": 3,
+          "total_num_read_requests": 25,
+          "total_num_write_requests": 13,
+          "write_row_conflicts": 0,
+          "write_row_hits": 12,
+          "write_row_misses": 1
+        },
+        "command_metrics": {
+          "avg_read_latency": 48.0,
+          "queue_len_avg": 0.000103,
+          "read_latency": 1200.0,
+          "read_queue_len_avg": 6.7e-05,
+          "read_throughput_MBps": 0.061462,
+          "total_throughput_MBps": 0.093422,
+          "write_queue_len_avg": 3.5e-05,
+          "write_throughput_MBps": 0.03196
+        }
+      },
+      {
+        "channel": 4,
+        "final_memory_cycle": 10412931,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 3,
+          "cas_issued": 2,
+          "cas_skipped": 36,
+          "cycles": 10412931,
+          "num_maintenance_reqs": 3332,
+          "num_maintenance_reqs_served": 3332,
+          "num_read_reqs": 25,
+          "num_read_reqs_served": 25,
+          "num_write_reqs": 13,
+          "num_write_reqs_served": 13,
+          "read_row_conflicts": 0,
+          "read_row_hits": 23,
+          "read_row_misses": 2,
+          "row_conflicts": 0,
+          "row_hits": 35,
+          "row_misses": 3,
+          "total_num_read_requests": 25,
+          "total_num_write_requests": 13,
+          "write_row_conflicts": 0,
+          "write_row_hits": 12,
+          "write_row_misses": 1
+        },
+        "command_metrics": {
+          "avg_read_latency": 48.48,
+          "queue_len_avg": 0.000104,
+          "read_latency": 1212.0,
+          "read_queue_len_avg": 6.8e-05,
+          "read_throughput_MBps": 0.061462,
+          "total_throughput_MBps": 0.093422,
+          "write_queue_len_avg": 3.5e-05,
+          "write_throughput_MBps": 0.03196
+        }
+      }
+    ]
+  },
+  "flows": [
+    {
+      "flow_id": "f00000000",
+      "op_id": 0,
+      "op_name": "L0_XLoad_b0",
+      "flow_type": "dram_read",
+      "bytes": 4096,
+      "requests": 128,
+      "start_cycle": 0,
+      "baseline_finish_cycle": 32,
+      "ramulator_completion_memory_cycle": 110,
+      "ramulator_completion_global_cycle": 69,
+      "extra_completion_delay_cycles": 37,
+      "read_latency_memory_cycles_min": 36,
+      "read_latency_memory_cycles_mean": 48.0,
+      "read_latency_memory_cycles_max": 62
+    },
+    {
+      "flow_id": "f00006046",
+      "op_id": 9555,
+      "op_name": "L3_KVAppend_b0",
+      "flow_type": "dram_write",
+      "bytes": 2048,
+      "requests": 64,
+      "start_cycle": 6508041,
+      "baseline_finish_cycle": 6508057,
+      "ramulator_completion_memory_cycle": 10412931,
+      "ramulator_completion_global_cycle": 6508082,
+      "extra_completion_delay_cycles": 25,
+      "read_latency_memory_cycles_min": null,
+      "read_latency_memory_cycles_mean": null,
+      "read_latency_memory_cycles_max": null
+    }
+  ],
+  "tvsim_feedback": {
+    "delays_by_op": {
+      "0": 37,
+      "9555": 25
+    },
+    "baseline_cycles": 71940033,
+    "feedback_cycles": 71940070,
+    "cycle_change": 37,
+    "cycle_change_percent": 5.143172507882099e-05,
+    "event": {
+      "makespan_cycles_per_gdn_layer": 71940070,
+      "core_count": 12,
+      "delivery": "n_head_partition",
+      "dram_bytes_per_cycle": 128,
+      "aggregate_dram_gbps": 64.0,
+      "noc_bytes_per_cycle_per_core": 256,
+      "dma_bytes_per_cycle_per_core": 256,
+      "activation_bytes_per_cycle_shared": 256,
+      "leaf_fifo_kib_per_core": 32,
+      "port_model": "1rw",
+      "noc_completion_latency_cycles": 0,
+      "noc_completion_latency_by_op": {},
+      "external_completion_latency_by_op": {
+        "0": 37,
+        "9555": 25
+      },
+      "trace_events": [],
+      "operation_count": 180015,
+      "dram_weight_bytes": 7935623168,
+      "dram_x_bytes": 1081344,
+      "dram_state_read_bytes": 407371776,
+      "dram_kv_read_bytes": 134217728,
+      "dram_write_bytes": 408551424,
+      "write_bytes_by_kind": {
+        "gdn_state_store": 407371776,
+        "x_store": 1048576,
+        "kv_store": 131072
+      },
+      "dram_read_bytes": 8478294016,
+      "dram_total_bytes": 8886845440,
+      "noc_external_bytes": 8886845440,
+      "noc_activation_bytes": 502693888,
+      "noc_leaf_bytes": 9389539328,
+      "shared_activation_read_bytes": 496369664,
+      "shared_activation_write_bytes": 6324224,
+      "shared_activation_bank_read_bytes": {
+        "0": 124092416,
+        "1": 124092416,
+        "2": 124092416,
+        "3": 124092416
+      },
+      "shared_activation_bank_write_bytes": {
+        "0": 1581056,
+        "1": 1581056,
+        "2": 1581056,
+        "3": 1581056
+      },
+      "dram_busy_cycles": 69428480,
+      "dram_utilization": 0.9650877459529856,
+      "activation_noc_busy_cycles": 1980032,
+      "activation_noc_utilization": 0.027523353813806408,
+      "fifo_throttle_cycles": 0,
+      "stall_cycles_total": {
+        "dma_dram": 77443214,
+        "dma_activation_noc": 13365402,
+        "sa_dram": 449499776,
+        "vec_local_bank": 33518502,
+        "dma_local_bank": 1071826,
+        "dma_noc": 364864
+      },
+      "completion_spread_cycles": 46416,
+      "per_core": [
+        {
+          "core": 0,
+          "completion_cycle": 71914678,
+          "sa_busy_cycles": 12022913,
+          "vector_busy_cycles": 763792,
+          "dma_busy_cycles": 1283566,
+          "noc_leaf_busy_cycles": 6271664,
+          "dma_stream_busy_cycles": 6100224,
+          "operation_count": 18989,
+          "mac_count": 5376114688,
+          "stall_cycles": {
+            "dma_dram": 6584794,
+            "dma_activation_noc": 1157902,
+            "sa_dram": 38710016,
+            "vec_local_bank": 3024896,
+            "dma_local_bank": 34920,
+            "dma_noc": 8704
+          }
+        },
+        {
+          "core": 1,
+          "completion_cycle": 71910582,
+          "sa_busy_cycles": 12055680,
+          "vector_busy_cycles": 652368,
+          "dma_busy_cycles": 1178528,
+          "noc_leaf_busy_cycles": 6189856,
+          "dma_stream_busy_cycles": 6025216,
+          "operation_count": 17114,
+          "mac_count": 5392891904,
+          "stall_cycles": {
+            "dma_activation_noc": 1189966,
+            "dma_noc": 21760,
+            "dma_local_bank": 82494,
+            "sa_dram": 38337920,
+            "vec_local_bank": 3119104,
+            "dma_dram": 7344756
+          }
+        },
+        {
+          "core": 2,
+          "completion_cycle": 71923142,
+          "sa_busy_cycles": 12055680,
+          "vector_busy_cycles": 652416,
+          "dma_busy_cycles": 1178544,
+          "noc_leaf_busy_cycles": 6189872,
+          "dma_stream_busy_cycles": 6025216,
+          "operation_count": 17146,
+          "mac_count": 5392891904,
+          "stall_cycles": {
+            "dma_dram": 9629786,
+            "dma_activation_noc": 1082232,
+            "sa_dram": 39502464,
+            "vec_local_bank": 2742272,
+            "dma_local_bank": 143208,
+            "dma_noc": 26112
+          }
+        },
+        {
+          "core": 3,
+          "completion_cycle": 71919046,
+          "sa_busy_cycles": 12022912,
+          "vector_busy_cycles": 652368,
+          "dma_busy_cycles": 1177520,
+          "noc_leaf_busy_cycles": 6172976,
+          "dma_stream_busy_cycles": 6008832,
+          "operation_count": 17130,
+          "mac_count": 5376114688,
+          "stall_cycles": {
+            "dma_dram": 9789352,
+            "dma_activation_noc": 1134724,
+            "sa_dram": 39147520,
+            "dma_noc": 92416,
+            "dma_local_bank": 287198,
+            "vec_local_bank": 2627584
+          }
+        },
+        {
+          "core": 4,
+          "completion_cycle": 71931606,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 916256,
+          "noc_leaf_busy_cycles": 5927648,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14170,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 4503540,
+            "dma_activation_noc": 984064,
+            "sa_dram": 38095680,
+            "vec_local_bank": 2717696,
+            "dma_local_bank": 28204,
+            "dma_noc": 5888
+          }
+        },
+        {
+          "core": 5,
+          "completion_cycle": 71927510,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636288,
+          "dma_busy_cycles": 916272,
+          "noc_leaf_busy_cycles": 5927664,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14202,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 7402574,
+            "dma_activation_noc": 1075072,
+            "sa_dram": 34967808,
+            "vec_local_bank": 3110912,
+            "dma_local_bank": 106248,
+            "dma_noc": 53248
+          }
+        },
+        {
+          "core": 6,
+          "completion_cycle": 71940070,
+          "sa_busy_cycles": 11758144,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 915248,
+          "noc_leaf_busy_cycles": 5910768,
+          "dma_stream_busy_cycles": 5746688,
+          "operation_count": 14186,
+          "mac_count": 5342527488,
+          "stall_cycles": {
+            "dma_dram": 7239916,
+            "dma_activation_noc": 1108098,
+            "sa_dram": 35861312,
+            "vec_local_bank": 2750464,
+            "dma_noc": 80384,
+            "dma_local_bank": 86762
+          }
+        },
+        {
+          "core": 7,
+          "completion_cycle": 71935974,
+          "sa_busy_cycles": 11790912,
+          "vector_busy_cycles": 636240,
+          "dma_busy_cycles": 916256,
+          "noc_leaf_busy_cycles": 5927648,
+          "dma_stream_busy_cycles": 5763072,
+          "operation_count": 14170,
+          "mac_count": 5359304704,
+          "stall_cycles": {
+            "dma_dram": 5234524,
+            "dma_activation_noc": 1112000,
+            "sa_dram": 37623040,
+            "vec_local_bank": 2718720,
+            "dma_local_bank": 50190,
+            "dma_noc": 14592
+          }
+        },
+        {
+          "core": 8,
+          "completion_cycle": 71897750,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437936,
+          "dma_busy_cycles": 719408,
+          "noc_leaf_busy_cycles": 5726832,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13239,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 3045428,
+            "dma_activation_noc": 1082880,
+            "sa_dram": 37109888,
+            "vec_local_bank": 2506722,
+            "dma_local_bank": 24250,
+            "dma_noc": 2560
+          }
+        },
+        {
+          "core": 9,
+          "completion_cycle": 71893654,
+          "sa_busy_cycles": 11356736,
+          "vector_busy_cycles": 437888,
+          "dma_busy_cycles": 718384,
+          "noc_leaf_busy_cycles": 5709936,
+          "dma_stream_busy_cycles": 5545984,
+          "operation_count": 13223,
+          "mac_count": 5328896000,
+          "stall_cycles": {
+            "dma_dram": 4787388,
+            "dma_activation_noc": 1130048,
+            "sa_dram": 36461056,
+            "vec_local_bank": 2793442,
+            "dma_local_bank": 76666,
+            "dma_noc": 26176
+          }
+        },
+        {
+          "core": 10,
+          "completion_cycle": 71906214,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437888,
+          "dma_busy_cycles": 719392,
+          "noc_leaf_busy_cycles": 5726816,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13207,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 5999566,
+            "dma_activation_noc": 1153920,
+            "sa_dram": 36667136,
+            "vec_local_bank": 2670562,
+            "dma_local_bank": 50714,
+            "dma_noc": 13824
+          }
+        },
+        {
+          "core": 11,
+          "completion_cycle": 71902118,
+          "sa_busy_cycles": 11389504,
+          "vector_busy_cycles": 437936,
+          "dma_busy_cycles": 719408,
+          "noc_leaf_busy_cycles": 5726832,
+          "dma_stream_busy_cycles": 5562368,
+          "operation_count": 13239,
+          "mac_count": 5345673216,
+          "stall_cycles": {
+            "dma_dram": 5881590,
+            "dma_activation_noc": 1154496,
+            "sa_dram": 37015936,
+            "dma_noc": 19200,
+            "dma_local_bank": 100972,
+            "vec_local_bank": 2736128
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Only 192 requests from two flows are evaluated; large weight/state flows and full Lout remain open",
+    "The packed subset-private address map does not model final tensor placement, address reuse or physical channel interleaving",
+    "Five independent single-channel simulations match peak bandwidth but not a shared five-channel controller/PHY implementation",
+    "No simultaneous BookSim2-Ramulator2 iteration, energy, thermal, sustained-service or candidate ranking is produced"
+  ]
+}

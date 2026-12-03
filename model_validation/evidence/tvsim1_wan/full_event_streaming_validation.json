@@ -1,0 +1,434 @@
+{
+  "evidence_type": "bounded_full_event_task_generation",
+  "event_semantics": "all task and memory events retained; only Python materialization is lazy",
+  "micro_eager_streaming_equivalence": {
+    "task_count": 8,
+    "streamed_makespan_ps": 59060,
+    "eager_makespan_ps": 59060,
+    "streamed_trace_sha256": "b34a30acfdccd8969bf3e2b30b238042fe3af23c92baa012a9b1940bd87370bb",
+    "eager_trace_sha256": "b34a30acfdccd8969bf3e2b30b238042fe3af23c92baa012a9b1940bd87370bb",
+    "stream_executor": {
+      "completed_tasks": 8,
+      "peak_active_tasks": 4,
+      "sources_exhausted": [
+        true,
+        true
+      ]
+    },
+    "checks": {
+      "task_ids": true,
+      "makespan_ps": true,
+      "gemm_macs": true,
+      "memory_bytes_by_space": true,
+      "local_sram_bytes": true,
+      "rf_bytes": true,
+      "per_core_pe_busy_ps": true,
+      "trace_digest": true
+    },
+    "all_checks_pass": true
+  },
+  "token_lifetime_scaling": {
+    "global_sram_bytes": 64,
+    "observations": [
+      {
+        "matrix_size": 8,
+        "completed_tasks": 8,
+        "peak_tokens": 45,
+        "live_tokens_after_operator": 12,
+        "retired_tokens": 1045
+      },
+      {
+        "matrix_size": 16,
+        "completed_tasks": 32,
+        "peak_tokens": 42,
+        "live_tokens_after_operator": 12,
+        "retired_tokens": 4309
+      },
+      {
+        "matrix_size": 32,
+        "completed_tasks": 128,
+        "peak_tokens": 42,
+        "live_tokens_after_operator": 12,
+        "retired_tokens": 17365
+      }
+    ],
+    "all_checks_pass": true
+  },
+  "production_preflight": {
+    "wan21_1_3b_480p": {
+      "profile": "wan21_1_3b_480p",
+      "visual_tokens": 8190,
+      "blocks": 30,
+      "cfg_branches": 2,
+      "operators_per_block": 21,
+      "tasks_per_block": 3540909,
+      "tasks_per_warmup_step": 212454540,
+      "lowering_wall_s": 0.44216093502473086,
+      "lowering_peak_tracemalloc_bytes": 7118374,
+      "max_group_tasks": 1150,
+      "max_wave_generated_tasks_bound": 9200,
+      "max_wave_active_tasks_bound": 48,
+      "all_operators_lazy": true,
+      "operators": [
+        {
+          "op_id": "block0.self_norm",
+          "kind": "vector",
+          "task_count": 24570,
+          "group_count": 24570,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_q_proj",
+          "kind": "gemm",
+          "task_count": 73728,
+          "group_count": 3072,
+          "max_group_tasks": 24,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_k_proj",
+          "kind": "gemm",
+          "task_count": 73728,
+          "group_count": 3072,
+          "max_group_tasks": 24,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_v_proj",
+          "kind": "gemm",
+          "task_count": 73728,
+          "group_count": 3072,
+          "max_group_tasks": 24,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_pv",
+          "kind": "attention",
+          "task_count": 1766400,
+          "group_count": 1536,
+          "max_group_tasks": 1150,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_out_proj",
+          "kind": "gemm",
+          "task_count": 73728,
+          "group_count": 3072,
+          "max_group_tasks": 24,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_gate_mul",
+          "kind": "vector",
+          "task_count": 24570,
+          "group_count": 24570,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_residual",
+          "kind": "vector",
+          "task_count": 24570,
+          "group_count": 24570,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_norm",
+          "kind": "vector",
+          "task_count": 24570,
+          "group_count": 24570,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_q_proj",
+          "kind": "gemm",
+          "task_count": 73728,
+          "group_count": 3072,
+          "max_group_tasks": 24,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_k_proj",
+          "kind": "gemm",
+          "task_count": 12288,
+          "group_count": 192,
+          "max_group_tasks": 64,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_v_proj",
+          "kind": "gemm",
+          "task_count": 12288,
+          "group_count": 192,
+          "max_group_tasks": 64,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_pv",
+          "kind": "attention",
+          "task_count": 107520,
+          "group_count": 1536,
+          "max_group_tasks": 70,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_out_proj",
+          "kind": "gemm",
+          "task_count": 73728,
+          "group_count": 3072,
+          "max_group_tasks": 24,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_residual",
+          "kind": "vector",
+          "task_count": 24570,
+          "group_count": 24570,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_norm",
+          "kind": "vector",
+          "task_count": 24570,
+          "group_count": 24570,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_up",
+          "kind": "gemm",
+          "task_count": 430080,
+          "group_count": 17920,
+          "max_group_tasks": 24,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.gelu",
+          "kind": "vector",
+          "task_count": 143325,
+          "group_count": 143325,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_down",
+          "kind": "gemm",
+          "task_count": 430080,
+          "group_count": 3072,
+          "max_group_tasks": 140,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_gate_mul",
+          "kind": "vector",
+          "task_count": 24570,
+          "group_count": 24570,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_residual",
+          "kind": "vector",
+          "task_count": 24570,
+          "group_count": 24570,
+          "max_group_tasks": 1,
+          "lazy": true
+        }
+      ]
+    },
+    "wan21_14b_480p": {
+      "profile": "wan21_14b_480p",
+      "visual_tokens": 32760,
+      "blocks": 40,
+      "cfg_branches": 2,
+      "operators_per_block": 21,
+      "tasks_per_block": 136707240,
+      "tasks_per_warmup_step": 10936579200,
+      "lowering_wall_s": 1.5638094620080665,
+      "lowering_peak_tracemalloc_bytes": 28545691,
+      "max_group_tasks": 4606,
+      "max_wave_generated_tasks_bound": 36848,
+      "max_wave_active_tasks_bound": 48,
+      "all_operators_lazy": true,
+      "operators": [
+        {
+          "op_id": "block0.self_norm",
+          "kind": "vector",
+          "task_count": 327600,
+          "group_count": 327600,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_q_proj",
+          "kind": "gemm",
+          "task_count": 3276800,
+          "group_count": 40960,
+          "max_group_tasks": 80,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_k_proj",
+          "kind": "gemm",
+          "task_count": 3276800,
+          "group_count": 40960,
+          "max_group_tasks": 80,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_v_proj",
+          "kind": "gemm",
+          "task_count": 3276800,
+          "group_count": 40960,
+          "max_group_tasks": 80,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_pv",
+          "kind": "attention",
+          "task_count": 94330880,
+          "group_count": 20480,
+          "max_group_tasks": 4606,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_out_proj",
+          "kind": "gemm",
+          "task_count": 3276800,
+          "group_count": 40960,
+          "max_group_tasks": 80,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_gate_mul",
+          "kind": "vector",
+          "task_count": 327600,
+          "group_count": 327600,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.self_residual",
+          "kind": "vector",
+          "task_count": 327600,
+          "group_count": 327600,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_norm",
+          "kind": "vector",
+          "task_count": 327600,
+          "group_count": 327600,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_q_proj",
+          "kind": "gemm",
+          "task_count": 3276800,
+          "group_count": 40960,
+          "max_group_tasks": 80,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_k_proj",
+          "kind": "gemm",
+          "task_count": 40960,
+          "group_count": 640,
+          "max_group_tasks": 64,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_v_proj",
+          "kind": "gemm",
+          "task_count": 40960,
+          "group_count": 640,
+          "max_group_tasks": 64,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_pv",
+          "kind": "attention",
+          "task_count": 1433600,
+          "group_count": 20480,
+          "max_group_tasks": 70,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_out_proj",
+          "kind": "gemm",
+          "task_count": 3276800,
+          "group_count": 40960,
+          "max_group_tasks": 80,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.cross_residual",
+          "kind": "vector",
+          "task_count": 327600,
+          "group_count": 327600,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_norm",
+          "kind": "vector",
+          "task_count": 327600,
+          "group_count": 327600,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_up",
+          "kind": "gemm",
+          "task_count": 8847360,
+          "group_count": 110592,
+          "max_group_tasks": 80,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.gelu",
+          "kind": "vector",
+          "task_count": 884520,
+          "group_count": 884520,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_down",
+          "kind": "gemm",
+          "task_count": 8847360,
+          "group_count": 40960,
+          "max_group_tasks": 216,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_gate_mul",
+          "kind": "vector",
+          "task_count": 327600,
+          "group_count": 327600,
+          "max_group_tasks": 1,
+          "lazy": true
+        },
+        {
+          "op_id": "block0.ffn_residual",
+          "kind": "vector",
+          "task_count": 327600,
+          "group_count": 327600,
+          "max_group_tasks": 1,
+          "lazy": true
+        }
+      ]
+    }
+  },
+  "production_checks": {
+    "wan21_1_3b_480p": true,
+    "wan21_14b_480p": true
+  },
+  "all_checks_pass": true
+}

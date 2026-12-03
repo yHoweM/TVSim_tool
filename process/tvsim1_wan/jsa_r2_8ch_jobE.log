@@ -1,0 +1,14 @@
+--- sweep T=256 ---
+--- sweep T=512 ---
+--- sweep T=1024 ---
+--- sweep T=4096 ---
+[done] T=256: analytical=4013.284us ramulator=4271.619us gap=6.05%
+[summary] 1 rows -> model_validation/evidence/dram_sweep_8ch/tokens_256.json
+[done] T=512: analytical=5887.456us ramulator=6372.345us gap=7.61%
+[summary] 1 rows -> model_validation/evidence/dram_sweep_8ch/tokens_512.json
+[done] T=1024: analytical=9752.922us ramulator=10689.713us gap=8.76%
+[summary] 1 rows -> model_validation/evidence/dram_sweep_8ch/tokens_1024.json
+[done] T=4096: analytical=36701.518us ramulator=40873.376us gap=10.21%
+[summary] 1 rows -> model_validation/evidence/dram_sweep_8ch/tokens_4096.json
+merged: [(256, 6.05), (512, 7.61), (1024, 8.76), (4096, 10.21)]
+=== JOB E DONE (rc=0) ===

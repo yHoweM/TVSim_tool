@@ -1,0 +1,242 @@
+{
+  "configuration": "d2_b2_t4_ideal_64GBps",
+  "batch": 2,
+  "history_tokens": 1024,
+  "trees_per_core": 4,
+  "activation_model": "ideal",
+  "makespan_cycles_per_gdn_layer": 65359932,
+  "core_count": 2,
+  "delivery": "n_head_partition",
+  "dram_bytes_per_cycle": 128,
+  "aggregate_dram_gbps": 64.0,
+  "noc_bytes_per_cycle_per_core": 256,
+  "dma_bytes_per_cycle_per_core": 256,
+  "activation_bytes_per_cycle_shared": 256,
+  "leaf_fifo_kib_per_core": 32,
+  "port_model": "1r1w",
+  "operation_count": 43490,
+  "dram_weight_bytes": 7935623168,
+  "dram_x_bytes": 270336,
+  "dram_state_read_bytes": 101842944,
+  "dram_kv_read_bytes": 33554432,
+  "dram_write_bytes": 102137856,
+  "write_bytes_by_kind": {
+    "gdn_state_store": 101842944,
+    "x_store": 262144,
+    "kv_store": 32768
+  },
+  "dram_read_bytes": 8071290880,
+  "dram_total_bytes": 8173428736,
+  "noc_external_bytes": 8173428736,
+  "noc_activation_bytes": 0,
+  "noc_leaf_bytes": 8173428736,
+  "dram_busy_cycles": 63854912,
+  "dram_utilization": 0.9769733542562438,
+  "activation_noc_busy_cycles": 0,
+  "activation_noc_utilization": 0.0,
+  "fifo_throttle_cycles": 0,
+  "stall_cycles_total": {
+    "dma_dram": 15754464,
+    "sa_dram": 61872870,
+    "dma_local_bank": 216,
+    "vec_local_bank": 9329240
+  },
+  "completion_spread_cycles": 4096,
+  "per_core": [
+    {
+      "core": 0,
+      "completion_cycle": 65359932,
+      "sa_busy_cycles": 32759707,
+      "vector_busy_cycles": 482968,
+      "dma_busy_cycles": 940352,
+      "noc_leaf_busy_cycles": 31938880,
+      "dma_stream_busy_cycles": 31938880,
+      "operation_count": 21922,
+      "mac_count": 8040546304,
+      "stall_cycles": {
+        "dma_dram": 13112608,
+        "sa_dram": 31108509,
+        "dma_local_bank": 216,
+        "vec_local_bank": 1492440
+      }
+    },
+    {
+      "core": 1,
+      "completion_cycle": 65355836,
+      "sa_busy_cycles": 32759706,
+      "vector_busy_cycles": 467752,
+      "dma_busy_cycles": 917504,
+      "noc_leaf_busy_cycles": 31916032,
+      "dma_stream_busy_cycles": 31916032,
+      "operation_count": 21568,
+      "mac_count": 8040546304,
+      "stall_cycles": {
+        "sa_dram": 30764361,
+        "vec_local_bank": 7836800,
+        "dma_dram": 2641856
+      }
+    }
+  ],
+  "modeled_decode_step_cycles": 65359932,
+  "modeled_decode_step_time_s": 0.130719864,
+  "modeled_tpot_proxy_s": 0.130719864,
+  "modeled_aggregate_tokens_per_second": 15.299893518861067,
+  "traffic_contract_total": {
+    "body_weight_kib": 6756352,
+    "lm_head_weight_kib": 993280,
+    "activation_read_kib": 264,
+    "gdn_state_read_kib": 99456.0,
+    "gqa_kv_read_kib": 32768.0,
+    "checkpoint_write_kib": 256,
+    "gqa_kv_append_kib": 32,
+    "gdn_state_write_kib": 99456.0,
+    "external_noc_leaf_kib": 7981864.0,
+    "linear_activation_input_kib": 0,
+    "noc_leaf_total_kib": 7981864.0
+  },
+  "traffic_audit": {
+    "expected_dram_weight_bytes": 7935623168,
+    "expected_activation_read_bytes": 270336,
+    "expected_gdn_state_read_bytes": 101842944,
+    "expected_gqa_kv_read_bytes": 33554432,
+    "expected_write_bytes": 102137856.0,
+    "expected_noc_external_bytes": 8173428736.0,
+    "expected_noc_activation_bytes": 0
+  },
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 10481565696,
+      "gdn_recurrent": 75497472,
+      "gqa_linear": 3355443200,
+      "gqa_attention": 134348800,
+      "lm_head_padded": 2034237440,
+      "body": 14046855168,
+      "total_padded": 16081092608
+    },
+    "independent": {
+      "body_per_batch": 7023427584,
+      "body": 14046855168,
+      "lm_head": 2034237440,
+      "total": 16081092608,
+      "lm_head_logical_tiles": 1940,
+      "lm_head_padding_tiles": 0
+    }
+  },
+  "aggregate_dtree_peak_macs_per_cycle": 512,
+  "dtree_end_to_end_utilization": 0.4805449307994996,
+  "per_core_dtree_utilization": [
+    {
+      "core": 0,
+      "mac_count": 8040546304,
+      "end_to_end_utilization": 0.4805449307994996,
+      "busy_service_utilization": 0.9587504552467456
+    },
+    {
+      "core": 1,
+      "mac_count": 8040546304,
+      "end_to_end_utilization": 0.4805449307994996,
+      "busy_service_utilization": 0.9587504845128952
+    }
+  ],
+  "energy_model": {
+    "configuration": "d2_b2_t4_ideal_64GBps",
+    "core_count": 2,
+    "batch": 2,
+    "history_tokens": 1024,
+    "cycles": 65359932,
+    "time_s": 0.130719864,
+    "energy_j": 0.21165597358833732,
+    "dynamic_energy_j": 0.11359356562775653,
+    "energy_per_batch_j": 0.10582798679416866,
+    "average_modeled_power_w": 1.6191569292662158,
+    "edp_j_s": 0.027667640082255043,
+    "edp_per_batch_j_s": 0.013833820041127522,
+    "dynamic_edp_per_batch_j_s": 0.0074244677250677035,
+    "sram_leakage_energy_j": 0.09806240796058079,
+    "p8_idle_sram_leakage_energy_j": 0.39224963184232314,
+    "energy_with_p8_idle_sram_leakage_j": 0.6039056054306604,
+    "energy_per_batch_with_p8_idle_sram_leakage_j": 0.3019528027153302,
+    "edp_per_batch_with_p8_idle_sram_leakage_j_s": 0.03947122930536679,
+    "breakdown_j": {
+      "dtree_linear_fp8": 0.00307369869312,
+      "dtree_lm_head_fp8": 0.0004475322368,
+      "dtree_gdn_recurrence": 1.660944384e-05,
+      "fp32_vector": 1.277952e-05,
+      "fp32_exp_sfu": 3.072e-09,
+      "bf16_add": 2.9947456e-07,
+      "bf16_mul": 1.25131776e-06,
+      "bf16_compare": 5.085568e-08,
+      "bf16_exp_recip_sfu": 1.8002208e-06,
+      "bf16_narrow": 1.573376e-07,
+      "sram_read": 0.0005620406591395201,
+      "sram_write": 0.000934209182377,
+      "dram_body_weight": 0.036529703485440004,
+      "dram_lm_head_weight": 0.0053703868416,
+      "dram_activation_read": 1.42737408e-06,
+      "dram_gdn_state_read": 0.00053773074432,
+      "dram_gqa_kv_read": 0.00017716740096,
+      "dram_write_gdn_state_store": 0.00053773074432,
+      "dram_write_x_store": 1.38412032e-06,
+      "dram_write_kv_store": 1.7301504e-07,
+      "noc_body_weight": 0.055348035584,
+      "noc_lm_head_weight": 0.00813694976,
+      "noc_activation_checkpoint": 4.25984e-06,
+      "noc_gdn_state": 0.001629487104,
+      "noc_gqa_kv": 0.0002686976,
+      "noc_linear_activation_input": 0.0,
+      "sram_leakage": 0.09806240796058079
+    },
+    "compute_actions_total": {
+      "linear_fp8_macs": 13971357696,
+      "bf16_mul_ops": 5958656,
+      "bf16_add_ops": 2722496,
+      "bf16_exp_recip_ops": 1714496,
+      "fp32_vector_ops": 25559040,
+      "fp32_exp_ops": 1536,
+      "gdn_recurrence_macs": 75497472,
+      "bf16_narrow_ops": 786688,
+      "bf16_compare_ops": 759040,
+      "lm_head_fp8_macs": 2034237440
+    },
+    "local_sram_traffic_total": {
+      "read_bytes": 8710158336,
+      "write_bytes": 8284807936,
+      "total_bytes": 16994966272
+    },
+    "physical_banks_per_core": 67,
+    "coefficients": {
+      "fp8_mac_pj": 0.22,
+      "gdn_recurrence_mac_pj": 0.22,
+      "fp32_vector_op_pj": 0.5,
+      "fp32_exp_pj": 2.0,
+      "bf16_add_pj": 0.11,
+      "bf16_mul_pj": 0.21,
+      "bf16_compare_pj": 0.067,
+      "bf16_exp_recip_pj": 1.05,
+      "bf16_narrow_pj": 0.2,
+      "sram_read_pj_per_byte": 0.06452703125,
+      "sram_write_pj_per_byte": 0.11276171875,
+      "sram_leakage_mw_per_64kib_bank": 5.5983,
+      "dram_read_pj_per_byte": 5.28,
+      "dram_write_pj_per_byte": 5.28,
+      "noc_leaf_pj_per_byte": 8.0
+    },
+    "noc_energy_share": 0.30893259840223564,
+    "dram_energy_share": 0.20389551494547553,
+    "sram_dynamic_energy_share": 0.0070692540170241925,
+    "sram_leakage_energy_share": 0.4633103724788244,
+    "activation_interconnect_energy_j": 0.0
+  },
+  "p_only_comparison": {
+    "configuration": "first_b2_lin1024",
+    "speedup": 1.0276081223585116,
+    "energy_per_batch_reduction_percent": 21.880295450214724,
+    "edp_per_batch_reduction_percent": 23.979090034351735,
+    "energy_per_batch_reduction_with_p8_idle_sram_percent": -122.89438220137217,
+    "edp_per_batch_reduction_with_p8_idle_sram_percent": -116.90601441510293
+  },
+  "partition_comparison": {
+    "explicit_over_ideal_cycle_ratio": 1.0,
+    "speedup_vs_same_activation_d1": 1.030208247462681
+  }
+}

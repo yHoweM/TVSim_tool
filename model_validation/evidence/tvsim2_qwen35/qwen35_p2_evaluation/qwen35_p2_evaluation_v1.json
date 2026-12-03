@@ -1,0 +1,491 @@
+{
+  "schema": "tvsim.qwen35_p2_evaluation.v1",
+  "scope": {
+    "candidate": "p2_sa1_d8t16_fixed_prefill",
+    "noc": "new 12-endpoint anynet and new paced BookSim2 run using the exact P1/D8 operation trace with P2 endpoint relabeling",
+    "dram": "exact reuse of P78 P1/D8 real Ramulator completions; issue cycles and addresses are unchanged",
+    "thermal": "three new P2 service-power HotSpot points"
+  },
+  "input_sha256": {
+    "P63": "641528ada5f0c4b8b79d5462955a436f51baee6ebe915176794a461b962e2e84",
+    "P66": "4a3c191ede6b1c0096ef96009725b37883db039603f4d1fe63bc0b61af40a087",
+    "P67": "fc7f8259f56497bf4be7f8226f2e095aea6ea02b2222c0b9b6b15c7ae3b4418e",
+    "P76": "76a2fba97b440f5965a1f7a53b2cc09c5b00e639ec6c74430e851071e62db28e",
+    "P78": "fcaa7b7d29117462c37d727e93554292abd3c0ae9c0674ee328d0e15c86176cd"
+  },
+  "configuration": "p2_sa1_d8t16_fixed_prefill",
+  "network": {
+    "rows": 3,
+    "columns": 4,
+    "total_nodes": 12,
+    "router_links": 17
+  },
+  "flow_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p2_evaluation/artifacts/p2_noc_flows.jsonl",
+  "flow_sha256": "ef5be77b97e6ddbe7496f9ca4f21c90c064c33f9ec50b40e543af66b1332f9db",
+  "baseline_cycles": 72408081,
+  "noc_delays_by_op": {
+    "0": 19,
+    "9": 271,
+    "144238": 12,
+    "10": 535,
+    "11": 787
+  },
+  "dram_reused_from": "p1_sa1_d8t16_fixed_prefill",
+  "dram_requests": 192,
+  "dram_queue_retries": 0,
+  "joint_feedback_cycles": 72408137,
+  "joint_cycle_change": 56,
+  "joint_cycle_change_percent": 7.73394339681488e-05,
+  "booksim": {
+    "label": "p2_paced_prefix",
+    "flow_count": 5,
+    "scheduled_packets": 3104,
+    "injected_packets_derived": 3104,
+    "accepted_packets_derived": 3104,
+    "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+    "sample_period_cycles": 10304,
+    "last_scheduled_start_cycle": 4128,
+    "packet_latency_average_cycles": 401.531,
+    "network_latency_average_cycles": 21.9613,
+    "injected_packet_rate_average": 0.0251035,
+    "accepted_packet_rate_average": 0.0251035,
+    "hops_average": 3.99485,
+    "return_code": 255,
+    "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p2_evaluation/artifacts/p2_paced_prefix.trace",
+    "trace_sha256": "f847c17d38bb9de7891c4c9b54d501650fb5c73355972078a9499a02313b202b",
+    "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p2_evaluation/artifacts/p2_paced_prefix.cfg",
+    "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p2_evaluation/artifacts/p2_paced_prefix.log",
+    "flow_results": [
+      {
+        "flow_id": "f00000000",
+        "op_id": 0,
+        "baseline_finish_cycle": 32,
+        "booksim_completion_cycle": 51,
+        "extra_completion_delay_cycles": 19
+      },
+      {
+        "flow_id": "f00000001",
+        "op_id": 9,
+        "baseline_finish_cycle": 2080,
+        "booksim_completion_cycle": 2351,
+        "extra_completion_delay_cycles": 271
+      },
+      {
+        "flow_id": "f00000002",
+        "op_id": 144238,
+        "baseline_finish_cycle": 64,
+        "booksim_completion_cycle": 76,
+        "extra_completion_delay_cycles": 12
+      },
+      {
+        "flow_id": "f00000003",
+        "op_id": 10,
+        "baseline_finish_cycle": 4128,
+        "booksim_completion_cycle": 4663,
+        "extra_completion_delay_cycles": 535
+      },
+      {
+        "flow_id": "f00000004",
+        "op_id": 11,
+        "baseline_finish_cycle": 6176,
+        "booksim_completion_cycle": 6963,
+        "extra_completion_delay_cycles": 787
+      }
+    ]
+  },
+  "thermal": [
+    {
+      "configuration": "p2_sa1_d8t16_fixed_prefill",
+      "scenario": "short",
+      "service_makespan_s": 162.71174082240293,
+      "service_energy_j": 381.11803241638967,
+      "average_power_w": 2.342289686595963,
+      "power_breakdown_w": {
+        "P_Compute": 0.39159254175367497,
+        "D_Compute": 0.06523303268813896,
+        "P_SRAM": 0.7506723239147204,
+        "D_SRAM": 0.2913056779370557,
+        "Uncore_NoC_MC": 0.5191753577238016,
+        "DRAM_die0": 0.08107768814464274,
+        "DRAM_die1": 0.08107768814464274,
+        "DRAM_die2": 0.08107768814464274,
+        "DRAM_die3": 0.08107768814464274
+      },
+      "max_temperature_c": 52.35000000000002,
+      "max_temperature_layer": "layer_5",
+      "temperatures_c": {
+        "layer_0": 52.34000000000003,
+        "layer_1": 52.34000000000003,
+        "layer_2": 52.34000000000003,
+        "layer_3": 52.34000000000003,
+        "layer_4": 52.34000000000003,
+        "layer_5": 52.35000000000002,
+        "layer_6": 52.35000000000002,
+        "layer_7": 52.35000000000002,
+        "layer_8": 52.35000000000002,
+        "layer_9": 52.110000000000014,
+        "layer_10": 52.110000000000014
+      },
+      "thermal_derating_required": false,
+      "sustained_output_tokens_per_second": 50.34670490644819,
+      "baseline_output_tokens_per_second": 50.34670490644819,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_air_thermal/artifacts/p2_sa1_d8t16_fixed_prefill/short",
+      "command": [
+        "/home/yunhao.ma/ISA/simulator/JSA/third_party/hotspot/HotSpot/hotspot",
+        "-c",
+        "hotspot.config",
+        "-f",
+        "logic.flp",
+        "-p",
+        "power.ptrace",
+        "-model_type",
+        "grid",
+        "-grid_layer_file",
+        "stack.lcf",
+        "-grid_steady_file",
+        "out.steady",
+        "-grid_map_mode",
+        "avg"
+      ]
+    },
+    {
+      "configuration": "p2_sa1_d8t16_fixed_prefill",
+      "scenario": "mixed",
+      "service_makespan_s": 312.22676771090687,
+      "service_energy_j": 679.508143860106,
+      "average_power_w": 2.1763289190158983,
+      "power_breakdown_w": {
+        "P_Compute": 0.24956968544998243,
+        "D_Compute": 0.04157430418878624,
+        "P_SRAM": 0.7506723239147204,
+        "D_SRAM": 0.2913056779370557,
+        "Uncore_NoC_MC": 0.5190035175282622,
+        "DRAM_die0": 0.08105085249927285,
+        "DRAM_die1": 0.08105085249927285,
+        "DRAM_die2": 0.08105085249927285,
+        "DRAM_die3": 0.08105085249927285
+      },
+      "max_temperature_c": 52.160000000000025,
+      "max_temperature_layer": "layer_7",
+      "temperatures_c": {
+        "layer_0": 52.129999999999995,
+        "layer_1": 52.129999999999995,
+        "layer_2": 52.129999999999995,
+        "layer_3": 52.14000000000004,
+        "layer_4": 52.14000000000004,
+        "layer_5": 52.14000000000004,
+        "layer_6": 52.150000000000034,
+        "layer_7": 52.160000000000025,
+        "layer_8": 52.160000000000025,
+        "layer_9": 51.93000000000001,
+        "layer_10": 51.93000000000001
+      },
+      "thermal_derating_required": false,
+      "sustained_output_tokens_per_second": 52.47468088697017,
+      "baseline_output_tokens_per_second": 52.47468088697017,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_air_thermal/artifacts/p2_sa1_d8t16_fixed_prefill/mixed",
+      "command": [
+        "/home/yunhao.ma/ISA/simulator/JSA/third_party/hotspot/HotSpot/hotspot",
+        "-c",
+        "hotspot.config",
+        "-f",
+        "logic.flp",
+        "-p",
+        "power.ptrace",
+        "-model_type",
+        "grid",
+        "-grid_layer_file",
+        "stack.lcf",
+        "-grid_steady_file",
+        "out.steady",
+        "-grid_map_mode",
+        "avg"
+      ]
+    },
+    {
+      "configuration": "p2_sa1_d8t16_fixed_prefill",
+      "scenario": "long",
+      "service_makespan_s": 611.6641526996947,
+      "service_energy_j": 1277.0880298532247,
+      "average_power_w": 2.0878909189243093,
+      "power_breakdown_w": {
+        "P_Compute": 0.17387303103205948,
+        "D_Compute": 0.028964456437566184,
+        "P_SRAM": 0.7506723239147204,
+        "D_SRAM": 0.2913056779370557,
+        "Uncore_NoC_MC": 0.5189225790515145,
+        "DRAM_die0": 0.08103821263784834,
+        "DRAM_die1": 0.08103821263784834,
+        "DRAM_die2": 0.08103821263784834,
+        "DRAM_die3": 0.08103821263784834
+      },
+      "max_temperature_c": 52.05000000000001,
+      "max_temperature_layer": "layer_7",
+      "temperatures_c": {
+        "layer_0": 52.02000000000004,
+        "layer_1": 52.03000000000003,
+        "layer_2": 52.03000000000003,
+        "layer_3": 52.03000000000003,
+        "layer_4": 52.03000000000003,
+        "layer_5": 52.04000000000002,
+        "layer_6": 52.04000000000002,
+        "layer_7": 52.05000000000001,
+        "layer_8": 52.05000000000001,
+        "layer_9": 51.84000000000003,
+        "layer_10": 51.84000000000003
+      },
+      "thermal_derating_required": false,
+      "sustained_output_tokens_per_second": 53.571882307263344,
+      "baseline_output_tokens_per_second": 53.571882307263344,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_air_thermal/artifacts/p2_sa1_d8t16_fixed_prefill/long",
+      "command": [
+        "/home/yunhao.ma/ISA/simulator/JSA/third_party/hotspot/HotSpot/hotspot",
+        "-c",
+        "hotspot.config",
+        "-f",
+        "logic.flp",
+        "-p",
+        "power.ptrace",
+        "-model_type",
+        "grid",
+        "-grid_layer_file",
+        "stack.lcf",
+        "-grid_steady_file",
+        "out.steady",
+        "-grid_map_mode",
+        "avg"
+      ]
+    }
+  ],
+  "joint_feedback_event": {
+    "makespan_cycles_per_gdn_layer": 72408137,
+    "core_count": 8,
+    "delivery": "n_head_partition",
+    "dram_bytes_per_cycle": 128,
+    "aggregate_dram_gbps": 64.0,
+    "noc_bytes_per_cycle_per_core": 256,
+    "dma_bytes_per_cycle_per_core": 256,
+    "activation_bytes_per_cycle_shared": 256,
+    "leaf_fifo_kib_per_core": 32,
+    "port_model": "1rw",
+    "noc_completion_latency_cycles": 0,
+    "noc_completion_latency_by_op": {
+      "0": 19,
+      "9": 271,
+      "10": 535,
+      "11": 787,
+      "144238": 12
+    },
+    "external_completion_latency_by_op": {
+      "0": 37,
+      "9363": 157
+    },
+    "trace_events": [],
+    "operation_count": 178479,
+    "dram_weight_bytes": 7935623168,
+    "dram_x_bytes": 1081344,
+    "dram_state_read_bytes": 407371776,
+    "dram_kv_read_bytes": 134217728,
+    "dram_write_bytes": 408551424,
+    "write_bytes_by_kind": {
+      "gdn_state_store": 407371776,
+      "x_store": 1048576,
+      "kv_store": 131072
+    },
+    "dram_read_bytes": 8478294016,
+    "dram_total_bytes": 8886845440,
+    "noc_external_bytes": 8886845440,
+    "noc_activation_bytes": 502693888,
+    "noc_leaf_bytes": 9389539328,
+    "shared_activation_read_bytes": 496369664,
+    "shared_activation_write_bytes": 6324224,
+    "shared_activation_bank_read_bytes": {
+      "0": 124092416,
+      "1": 124092416,
+      "2": 124092416,
+      "3": 124092416
+    },
+    "shared_activation_bank_write_bytes": {
+      "0": 1581056,
+      "1": 1581056,
+      "2": 1581056,
+      "3": 1581056
+    },
+    "dram_busy_cycles": 69428480,
+    "dram_utilization": 0.9588491414991108,
+    "activation_noc_busy_cycles": 1980032,
+    "activation_noc_utilization": 0.02734543494745625,
+    "fifo_throttle_cycles": 0,
+    "stall_cycles_total": {
+      "dma_dram": 42803268,
+      "dma_activation_noc": 7730244,
+      "sa_dram": 303995520,
+      "dma_noc": 404900,
+      "dma_local_bank": 1069888,
+      "vec_local_bank": 30793638,
+      "sa_local_bank": 68
+    },
+    "completion_spread_cycles": 29488,
+    "per_core": [
+      {
+        "core": 0,
+        "completion_cycle": 72399673,
+        "sa_busy_cycles": 17605761,
+        "vector_busy_cycles": 974704,
+        "dma_busy_cycles": 1643989,
+        "noc_leaf_busy_cycles": 9145600,
+        "dma_stream_busy_cycles": 8891648,
+        "operation_count": 24194,
+        "mac_count": 8042643456,
+        "stall_cycles": {
+          "dma_dram": 8833832,
+          "dma_activation_noc": 975544,
+          "sa_dram": 38976128,
+          "dma_noc": 99456,
+          "dma_local_bank": 149288,
+          "vec_local_bank": 3050696,
+          "sa_local_bank": 68
+        }
+      },
+      {
+        "core": 1,
+        "completion_cycle": 72395577,
+        "sa_busy_cycles": 17605760,
+        "vector_busy_cycles": 863280,
+        "dma_busy_cycles": 1538063,
+        "noc_leaf_busy_cycles": 9046912,
+        "dma_stream_busy_cycles": 8800256,
+        "operation_count": 22335,
+        "mac_count": 8042643456,
+        "stall_cycles": {
+          "dma_activation_noc": 1013868,
+          "dma_noc": 57088,
+          "dma_local_bank": 130992,
+          "sa_dram": 37554944,
+          "vec_local_bank": 4570824,
+          "dma_dram": 529520
+        }
+      },
+      {
+        "core": 2,
+        "completion_cycle": 72408137,
+        "sa_busy_cycles": 17605760,
+        "vector_busy_cycles": 863280,
+        "dma_busy_cycles": 1538327,
+        "noc_leaf_busy_cycles": 9046912,
+        "dma_stream_busy_cycles": 8800256,
+        "operation_count": 22335,
+        "mac_count": 8042643456,
+        "stall_cycles": {
+          "dma_dram": 4403276,
+          "dma_activation_noc": 942692,
+          "sa_dram": 36931328,
+          "vec_local_bank": 3129032,
+          "dma_local_bank": 187164,
+          "dma_noc": 43008
+        }
+      },
+      {
+        "core": 3,
+        "completion_cycle": 72404041,
+        "sa_busy_cycles": 17605760,
+        "vector_busy_cycles": 863280,
+        "dma_busy_cycles": 1538579,
+        "noc_leaf_busy_cycles": 9046912,
+        "dma_stream_busy_cycles": 8800256,
+        "operation_count": 22335,
+        "mac_count": 8042643456,
+        "stall_cycles": {
+          "dma_dram": 5431752,
+          "dma_activation_noc": 958212,
+          "sa_dram": 37178880,
+          "vec_local_bank": 4576968,
+          "dma_local_bank": 210060,
+          "dma_noc": 64512
+        }
+      },
+      {
+        "core": 4,
+        "completion_cycle": 72382745,
+        "sa_busy_cycles": 17597568,
+        "vector_busy_cycles": 863264,
+        "dma_busy_cycles": 1275392,
+        "noc_leaf_busy_cycles": 8780544,
+        "dma_stream_busy_cycles": 8534016,
+        "operation_count": 21820,
+        "mac_count": 8038449152,
+        "stall_cycles": {
+          "dma_dram": 5470008,
+          "dma_activation_noc": 886748,
+          "sa_dram": 38757120,
+          "vec_local_bank": 3267102,
+          "dma_local_bank": 36248,
+          "dma_noc": 6144
+        }
+      },
+      {
+        "core": 5,
+        "completion_cycle": 72378649,
+        "sa_busy_cycles": 17597568,
+        "vector_busy_cycles": 863264,
+        "dma_busy_cycles": 1275392,
+        "noc_leaf_busy_cycles": 8780544,
+        "dma_stream_busy_cycles": 8534016,
+        "operation_count": 21820,
+        "mac_count": 8038449152,
+        "stall_cycles": {
+          "dma_dram": 6339384,
+          "dma_activation_noc": 975324,
+          "sa_dram": 38808320,
+          "dma_noc": 33316,
+          "dma_local_bank": 146188,
+          "vec_local_bank": 4513912
+        }
+      },
+      {
+        "core": 6,
+        "completion_cycle": 72391209,
+        "sa_busy_cycles": 17597568,
+        "vector_busy_cycles": 863264,
+        "dma_busy_cycles": 1275392,
+        "noc_leaf_busy_cycles": 8780544,
+        "dma_stream_busy_cycles": 8534016,
+        "operation_count": 21820,
+        "mac_count": 8038449152,
+        "stall_cycles": {
+          "dma_dram": 7042176,
+          "dma_activation_noc": 1020288,
+          "sa_dram": 37288704,
+          "vec_local_bank": 3072120,
+          "dma_local_bank": 124044,
+          "dma_noc": 82944
+        }
+      },
+      {
+        "core": 7,
+        "completion_cycle": 72387113,
+        "sa_busy_cycles": 17597568,
+        "vector_busy_cycles": 863264,
+        "dma_busy_cycles": 1275392,
+        "noc_leaf_busy_cycles": 8780544,
+        "dma_stream_busy_cycles": 8534016,
+        "operation_count": 21820,
+        "mac_count": 8038449152,
+        "stall_cycles": {
+          "dma_dram": 4753320,
+          "dma_activation_noc": 957568,
+          "sa_dram": 38500096,
+          "vec_local_bank": 4612984,
+          "dma_local_bank": 85904,
+          "dma_noc": 18432
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Only the early NoC prefix is rerun; the full P2 trace is exported but not fully packet-simulated",
+    "NoC and DRAM delays remain independent one-pass sensitivities, not iterative co-simulation",
+    "P2 HotSpot uses the same steady-power and uncore attribution proxies as P77",
+    "This closes P2 coverage but does not alter the balanced candidate automatically or establish a global optimum"
+  ]
+}

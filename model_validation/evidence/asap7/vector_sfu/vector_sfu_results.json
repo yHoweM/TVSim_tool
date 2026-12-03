@@ -1,0 +1,347 @@
+{
+  "schema": "tvsim.asap7.vector_sfu_calibration.v1",
+  "vector_contract": "128 BF16 elements; two 2048-bit operand registers; two-cycle II=1 add/mul/max/MAC/FP8-convert plus pipelined reduction",
+  "sfu_contract": "Three/four/five-stage II=1 exp/recip/rsqrt LUT-interpolation pipelines; approximation error is measured",
+  "results": [
+    {
+      "operator": "vector",
+      "verification": {
+        "operations": 56,
+        "passed": true,
+        "elementwise_latency_cycles": 2,
+        "streamed_mac_operations": 8,
+        "streamed_mac_ii": 1
+      },
+      "synthesis": {
+        "schema": "tvsim.asap7.synthesis_area.v1",
+        "top": "bf16_vector_lane",
+        "rtl_files": [
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_vector_lane.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_mul_comb.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_max_comb.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/fp8_e4m3_to_bf16_comb.sv"
+        ],
+        "corner": "TT",
+        "vt": "RVT",
+        "voltage_v": 0.7,
+        "device_model": "/home/yunhao.ma/ISA/simulator/JSA/third_party/asap7/pdk/models/hspice/7nm_TT_160803.pm",
+        "pdk_commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+        "cell_library_commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+        "yosys_version": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+        "abc_mapping": {
+          "script": "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/abc_speed.script",
+          "target_delay_ps": 2000.0,
+          "flattened": false
+        },
+        "cell_count": 678808,
+        "area_um2": 61728.5853,
+        "area_mm2": 0.06172858529999999,
+        "scope": "post-synthesis standard-cell area from ASAP7 NLDM Liberty views",
+        "timing_status": "not_evaluated; Yosys stat supplies area, not timing closure",
+        "exclusions": [
+          "placement, routing, congestion, clock tree and top-level interconnect",
+          "FP8/BF16 numerical correctness unless separately proven for the input RTL",
+          "foundry SRAM macros and foundry signoff"
+        ],
+        "artifacts": {
+          "log": "yosys.log",
+          "report": "stat.rpt",
+          "netlist": "netlist.v",
+          "netlist_json": "netlist.json"
+        }
+      },
+      "post_synthesis_sta": {
+        "schema": "tvsim.asap7.post_synthesis_sta.v1",
+        "top": "bf16_vector_lane",
+        "clock_period_ns": 2.0,
+        "frequency_mhz": 500.0,
+        "corner": "TT",
+        "vt": "RVT",
+        "wns_ns": 0.0,
+        "tns_ns": 0.0,
+        "worst_slack_ns": 0.569007202,
+        "critical_path": {
+          "startpoint": "_131347_ (rising edge-triggered flip-flop clocked by clk)",
+          "endpoint": "_131342_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "timing_pass": true,
+        "opensta_version": "3.1.0",
+        "scope": "post-synthesis STA with Liberty timing and ideal wires",
+        "constraints": {
+          "input_delay_ns": 0.0,
+          "output_delay_ns": 0.0,
+          "driving_cell": "BUFx2_ASAP7_75t_R",
+          "output_load_ff": 3.898
+        },
+        "exclusions": [
+          "placement and routing parasitics",
+          "clock-tree insertion, jitter, skew and uncertainty",
+          "on-chip variation and foundry timing signoff"
+        ],
+        "artifacts": {
+          "script": "sta.tcl",
+          "checks": "checks.rpt",
+          "log": "opensta.log"
+        }
+      }
+    },
+    {
+      "operator": "sfu",
+      "verification": {
+        "operations": 1575,
+        "passed": true,
+        "initiation_interval": 1,
+        "max_relative_error_by_op": {
+          "exp": 0.013075377166788131,
+          "recip": 0.006530761718750087,
+          "rsqrt": 0.008812634978570254
+        }
+      },
+      "synthesis": {
+        "schema": "tvsim.asap7.synthesis_area.v1",
+        "top": "bf16_sfu_3stage",
+        "rtl_files": [
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_sfu_3stage.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_mul_comb.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv"
+        ],
+        "corner": "TT",
+        "vt": "RVT",
+        "voltage_v": 0.7,
+        "device_model": "/home/yunhao.ma/ISA/simulator/JSA/third_party/asap7/pdk/models/hspice/7nm_TT_160803.pm",
+        "pdk_commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+        "cell_library_commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+        "yosys_version": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+        "abc_mapping": {
+          "script": "Yosys default",
+          "target_delay_ps": null,
+          "flattened": true
+        },
+        "cell_count": 3162,
+        "area_um2": 287.05104,
+        "area_mm2": 0.00028705104,
+        "scope": "post-synthesis standard-cell area from ASAP7 NLDM Liberty views",
+        "timing_status": "not_evaluated; Yosys stat supplies area, not timing closure",
+        "exclusions": [
+          "placement, routing, congestion, clock tree and top-level interconnect",
+          "FP8/BF16 numerical correctness unless separately proven for the input RTL",
+          "foundry SRAM macros and foundry signoff"
+        ],
+        "artifacts": {
+          "log": "yosys.log",
+          "report": "stat.rpt",
+          "netlist": "netlist.v",
+          "netlist_json": "netlist.json"
+        }
+      },
+      "post_synthesis_sta": {
+        "schema": "tvsim.asap7.post_synthesis_sta.v1",
+        "top": "bf16_sfu_3stage",
+        "clock_period_ns": 2.0,
+        "frequency_mhz": 500.0,
+        "corner": "TT",
+        "vt": "RVT",
+        "wns_ns": -0.452752045,
+        "tns_ns": -6.491815918,
+        "worst_slack_ns": -0.452752045,
+        "critical_path": {
+          "startpoint": "_6188_ (rising edge-triggered flip-flop clocked by clk)",
+          "endpoint": "_6173_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "timing_pass": false,
+        "opensta_version": "3.1.0",
+        "scope": "post-synthesis STA with Liberty timing and ideal wires",
+        "constraints": {
+          "input_delay_ns": 0.0,
+          "output_delay_ns": 0.0,
+          "driving_cell": "BUFx2_ASAP7_75t_R",
+          "output_load_ff": 3.898
+        },
+        "exclusions": [
+          "placement and routing parasitics",
+          "clock-tree insertion, jitter, skew and uncertainty",
+          "on-chip variation and foundry timing signoff"
+        ],
+        "artifacts": {
+          "script": "sta.tcl",
+          "checks": "checks.rpt",
+          "log": "opensta.log"
+        }
+      }
+    },
+    {
+      "operator": "sfu4",
+      "verification": {
+        "operations": 1575,
+        "passed": true,
+        "initiation_interval": 1,
+        "max_relative_error_by_op": {
+          "exp": 0.013075377166788131,
+          "recip": 0.006530761718750087,
+          "rsqrt": 0.008812634978570254
+        }
+      },
+      "synthesis": {
+        "schema": "tvsim.asap7.synthesis_area.v1",
+        "top": "bf16_sfu_4stage",
+        "rtl_files": [
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_sfu_4stage.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_mul_comb.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv"
+        ],
+        "corner": "TT",
+        "vt": "RVT",
+        "voltage_v": 0.7,
+        "device_model": "/home/yunhao.ma/ISA/simulator/JSA/third_party/asap7/pdk/models/hspice/7nm_TT_160803.pm",
+        "pdk_commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+        "cell_library_commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+        "yosys_version": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+        "abc_mapping": {
+          "script": "Yosys default",
+          "target_delay_ps": null,
+          "flattened": true
+        },
+        "cell_count": 3281,
+        "area_um2": 322.13052,
+        "area_mm2": 0.00032213052,
+        "scope": "post-synthesis standard-cell area from ASAP7 NLDM Liberty views",
+        "timing_status": "not_evaluated; Yosys stat supplies area, not timing closure",
+        "exclusions": [
+          "placement, routing, congestion, clock tree and top-level interconnect",
+          "FP8/BF16 numerical correctness unless separately proven for the input RTL",
+          "foundry SRAM macros and foundry signoff"
+        ],
+        "artifacts": {
+          "log": "yosys.log",
+          "report": "stat.rpt",
+          "netlist": "netlist.v",
+          "netlist_json": "netlist.json"
+        }
+      },
+      "post_synthesis_sta": {
+        "schema": "tvsim.asap7.post_synthesis_sta.v1",
+        "top": "bf16_sfu_4stage",
+        "clock_period_ns": 2.0,
+        "frequency_mhz": 500.0,
+        "corner": "TT",
+        "vt": "RVT",
+        "wns_ns": -0.374227539,
+        "tns_ns": -5.450460938,
+        "worst_slack_ns": -0.374227539,
+        "critical_path": {
+          "startpoint": "_6223_ (rising edge-triggered flip-flop clocked by clk)",
+          "endpoint": "_6189_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "timing_pass": false,
+        "opensta_version": "3.1.0",
+        "scope": "post-synthesis STA with Liberty timing and ideal wires",
+        "constraints": {
+          "input_delay_ns": 0.0,
+          "output_delay_ns": 0.0,
+          "driving_cell": "BUFx2_ASAP7_75t_R",
+          "output_load_ff": 3.898
+        },
+        "exclusions": [
+          "placement and routing parasitics",
+          "clock-tree insertion, jitter, skew and uncertainty",
+          "on-chip variation and foundry timing signoff"
+        ],
+        "artifacts": {
+          "script": "sta.tcl",
+          "checks": "checks.rpt",
+          "log": "opensta.log"
+        }
+      }
+    },
+    {
+      "operator": "sfu5",
+      "verification": {
+        "operations": 1575,
+        "passed": true,
+        "initiation_interval": 1,
+        "max_relative_error_by_op": {
+          "exp": 0.013075377166788131,
+          "recip": 0.006530761718750087,
+          "rsqrt": 0.008812634978570254
+        }
+      },
+      "synthesis": {
+        "schema": "tvsim.asap7.synthesis_area.v1",
+        "top": "bf16_sfu_5stage",
+        "rtl_files": [
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_sfu_5stage.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_mul_comb.sv",
+          "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv"
+        ],
+        "corner": "TT",
+        "vt": "RVT",
+        "voltage_v": 0.7,
+        "device_model": "/home/yunhao.ma/ISA/simulator/JSA/third_party/asap7/pdk/models/hspice/7nm_TT_160803.pm",
+        "pdk_commit": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+        "cell_library_commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0",
+        "yosys_version": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957668/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+        "abc_mapping": {
+          "script": "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/abc_speed.script",
+          "target_delay_ps": 2000.0,
+          "flattened": true
+        },
+        "cell_count": 4226,
+        "area_um2": 415.18008,
+        "area_mm2": 0.00041518007999999997,
+        "scope": "post-synthesis standard-cell area from ASAP7 NLDM Liberty views",
+        "timing_status": "not_evaluated; Yosys stat supplies area, not timing closure",
+        "exclusions": [
+          "placement, routing, congestion, clock tree and top-level interconnect",
+          "FP8/BF16 numerical correctness unless separately proven for the input RTL",
+          "foundry SRAM macros and foundry signoff"
+        ],
+        "artifacts": {
+          "log": "yosys.log",
+          "report": "stat.rpt",
+          "netlist": "netlist.v",
+          "netlist_json": "netlist.json"
+        }
+      },
+      "post_synthesis_sta": {
+        "schema": "tvsim.asap7.post_synthesis_sta.v1",
+        "top": "bf16_sfu_5stage",
+        "clock_period_ns": 2.0,
+        "frequency_mhz": 500.0,
+        "corner": "TT",
+        "vt": "RVT",
+        "wns_ns": 0.0,
+        "tns_ns": 0.0,
+        "worst_slack_ns": 0.647913635,
+        "critical_path": {
+          "startpoint": "_7922_ (rising edge-triggered flip-flop clocked by clk)",
+          "endpoint": "_7981_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "timing_pass": true,
+        "opensta_version": "3.1.0",
+        "scope": "post-synthesis STA with Liberty timing and ideal wires",
+        "constraints": {
+          "input_delay_ns": 0.0,
+          "output_delay_ns": 0.0,
+          "driving_cell": "BUFx2_ASAP7_75t_R",
+          "output_load_ff": 3.898
+        },
+        "exclusions": [
+          "placement and routing parasitics",
+          "clock-tree insertion, jitter, skew and uncertainty",
+          "on-chip variation and foundry timing signoff"
+        ],
+        "artifacts": {
+          "script": "sta.tcl",
+          "checks": "checks.rpt",
+          "log": "opensta.log"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Vector MAC is multiply-then-add with two BF16 roundings, not a single-rounding fused FMA",
+    "SFU exp clamps outside [-32,31.75]; recip/rsqrt scaling flushes on exponent underflow",
+    "Area and STA are post-synthesis, without P&R, parasitics or foundry signoff"
+  ]
+}

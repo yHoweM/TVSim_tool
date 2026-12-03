@@ -1,0 +1,168 @@
+{
+  "schema": "tvsim.qwen35_gdn_chunk64_rebaseline.v1",
+  "historical_p22": {
+    "ttft_ideal_s": 0.88174592,
+    "ttft_macro_s": 0.958914404,
+    "mac_count": 57612238323712,
+    "macro_cycles_total": 479457202
+  },
+  "reference_chunk64_rebaseline": {
+    "schema": "tvsim.qwen35_gdn_chunk64_rebaseline.v1",
+    "model_scope": "P24: P21/P22 prefill audit with only the six GDN recurrence GEMMs recounted for two 64-token reference chunks per 128-token macroblock",
+    "config": {
+      "p_cores": 8,
+      "d_cores_gated": 8,
+      "batch": 8,
+      "input_tokens": 1024,
+      "sa_shape": [
+        128,
+        128
+      ],
+      "frequency_mhz": 500,
+      "sp_mib_per_p_core": 4,
+      "ffn_mode": "full_h",
+      "mac_pj": 0.22,
+      "dram_pj_per_byte": 5.28,
+      "gdn_outer_macroblock_tokens": 128,
+      "gdn_reference_chunk_tokens": 64,
+      "gdn_chunks_per_outer_macroblock": 2
+    },
+    "sram": {
+      "required_logical_kib_per_core": 3776,
+      "capacity_kib_per_core": 4096,
+      "logical_headroom_kib_per_core": 320,
+      "stage_kib": {
+        "gdn": 3776,
+        "gqa": 3330,
+        "ffn": 2240
+      },
+      "retained_next_layer_x_macroblocks_per_core": 1,
+      "checkpoint_macroblocks_per_core_per_transition": 7,
+      "p_side_total_mib": 32,
+      "leakage_w_sensitivity": 2.8663296
+    },
+    "cycles": {
+      "gdn_per_macroblock": 1726464,
+      "gqa_by_macroblock": [
+        1646592,
+        1654784,
+        1662976,
+        1671168,
+        1679360,
+        1687552,
+        1695744,
+        1703936
+      ],
+      "body": 438697984,
+      "lm_head_critical": 995328,
+      "total": 439693312
+    },
+    "macro_cycles": {
+      "assumptions": {
+        "sa": "K+M+N-2 per continuous GEMM call",
+        "vector": "512 BF16 elements/cycle, II=1, two-cycle latency",
+        "sfu": "512 elements/cycle, II=1, five-cycle latency",
+        "online_softmax_serialized_cycles_per_q_head_kv_tile": 245,
+        "ffn_silu_serialized_cycles_per_macroblock": 6816,
+        "not_included": "GDN triangular solve and GDN vector/SFU; all DRAM/NoC/SRAM backpressure"
+      },
+      "gdn_per_macroblock": 1914270,
+      "gqa_by_macroblock": [
+        1757024,
+        1781328,
+        1805632,
+        1829936,
+        1854240,
+        1878544,
+        1902848,
+        1927152
+      ],
+      "body": 485433472,
+      "lm_head_critical": 1027890,
+      "total": 486461362
+    },
+    "ttft_ideal_s": 0.879386624,
+    "ttft_macro_s": 0.972922724,
+    "mac_count": 57457619501056,
+    "ideal_aggregate_mac_utilization_including_lm_head": 0.9969832063308709,
+    "dram_bytes": {
+      "weight_read": 443801403392,
+      "activation_initial_read": 33554432,
+      "activation_checkpoint_read": 910163968,
+      "activation_checkpoint_write": 910163968,
+      "gdn_final_state_write": 402653184,
+      "gqa_kv_write": 134217728,
+      "gdn_conv_history_write": 4718592,
+      "total": 446196875264
+    },
+    "energy_j": {
+      "mac_estimated": 12.64067629023232,
+      "dram_estimated": 2.35591950139392,
+      "p_sram_leakage_sensitivity": 2.5206119102152704,
+      "p_sram_leakage_macro_sensitivity": 2.7887172023138302,
+      "partial_total": 17.51720770184151,
+      "partial_total_macro": 17.78531299394007,
+      "scope": "Nominal FP8 MAC coefficient + DRAM + P-SRAM leakage; GDN fallback arithmetic is FP32 and has no calibrated energy coefficient"
+    },
+    "gdn_chunk_rebaseline": {
+      "algorithm_source": "Hugging Face Transformers Qwen3.5 modeling_qwen3_5.py, torch_chunk_gated_delta_rule fallback, default chunk_size=64",
+      "algorithm_source_url": "https://github.com/huggingface/transformers/blob/42cd3d9b5c7be7adc3e0578a9a7cb1c4b40b0e55/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "gemm_shapes_m_n_k_per_chunk": [
+        {
+          "M": 64,
+          "N": 64,
+          "K": 128
+        },
+        {
+          "M": 64,
+          "N": 64,
+          "K": 128
+        },
+        {
+          "M": 64,
+          "N": 128,
+          "K": 128
+        },
+        {
+          "M": 64,
+          "N": 128,
+          "K": 128
+        },
+        {
+          "M": 64,
+          "N": 128,
+          "K": 64
+        },
+        {
+          "M": 128,
+          "N": 128,
+          "K": 64
+        }
+      ],
+      "main_gemm_macs_per_chunk_per_value_head": 4718592,
+      "main_gemm_sa_wavefront_cycles_per_chunk_per_value_head": 1716,
+      "old_main_gemm_macs_per_128_token_macroblock_per_core": 402653184,
+      "new_main_gemm_macs_per_128_token_macroblock_per_core": 301989888,
+      "old_main_gemm_sa_cycles_per_128_token_macroblock_per_core": 73344,
+      "new_main_gemm_sa_cycles_per_128_token_macroblock_per_core": 109824,
+      "triangular_solve_cycles_included": false,
+      "fp32_fallback_arithmetic_energy_calibrated": false,
+      "specialized_kernel_schedule_confirmed": false
+    },
+    "limitations": [
+      "Only the six main GDN GEMMs are re-counted; triangular solves and GDN vector/SFU remain untimed",
+      "DRAM efficiency, DRAM latency, NoC/SRAM service and backpressure remain untimed",
+      "Reference fallback promotes Q/K/V/beta/decay chunk arithmetic to FP32; the nominal FP8 MAC energy coefficient is not a calibrated GDN energy model",
+      "Qwen3.5 may dispatch to a specialized kernel; the 64-token fallback is the reproducible algorithm baseline, not a verified production-kernel schedule",
+      "The 3.776 MiB/core P17 logical SRAM high-water mark is not recomputed for 64-token subchunks"
+    ]
+  },
+  "delta_vs_p22": {
+    "ideal_cycles": -1179648,
+    "ideal_time_s": -0.002359295999999955,
+    "tier1_cycles": 7004160,
+    "tier1_time_s": 0.014008319999999963,
+    "mac_count": -154618822656
+  },
+  "interpretation": "The 64-token fallback changes both useful MAC count and SA wavefront cycles. The revised Tier-1 time remains a partial estimate and excludes triangular solve, FP32/vector work, memory service and backpressure."
+}

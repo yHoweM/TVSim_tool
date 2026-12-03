@@ -1,0 +1,38 @@
+{
+  "schema": "tvsim2_qwen35.qwen35_a4_demo_area.v1",
+  "scope": "first-order area estimate, not P&R or foundry signoff",
+  "cores": 16,
+  "arrays_per_core": 4,
+  "array_geometry": "64x64",
+  "clock_mhz": 500,
+  "sram_mib_per_core": 4.5,
+  "physical_banks_per_core": {
+    "64kib_1024b_1RW": 63,
+    "48kib_512b_1RW": 9,
+    "40kib_512b_1RW": 1,
+    "4kib_1024b_1RW": 8,
+    "16kib_1024b_1RW": 4,
+    "8kib_2048b_1R_1W": 1
+  },
+  "sram_capacity_kib_per_core": 4608,
+  "core_area_breakdown_mm2": {
+    "4x_64x64_SA_LLMCompass_proxy": 4.312,
+    "SRAM_4p5_MiB_CACTI": 1.7091824399267497,
+    "4x_BF16_vector_ASAP7": 0.24691434119999997,
+    "512x_SFU5_ASAP7": 0.21257220095999999,
+    "control_legacy": 1.324,
+    "regfile_legacy": 0.021
+  },
+  "core_area_mm2": 7.82566898208675,
+  "fixed_noc_hb_mc_pcie_mm2_legacy": 62.23,
+  "dma_pr_margin_mm2_assumption": 20.0,
+  "homogeneous_die_area_mm2": 207.440703713388,
+  "optional_pd_dsp128_t32_die_area_mm2": 215.14195729645004,
+  "target_80_160_mm2_met": false,
+  "limitations": [
+    "SA uses the legacy LLMCompass 1.078 mm2 FP16-PE proxy, not an FP8 P&R result",
+    "SRAM uses calibrated CACTI organization-level banks; mux/broadcast/routing excluded",
+    "62.23 mm2 fixed area and 20 mm2 margin are legacy assumptions",
+    "No latency, power, thermal, or numerical-accuracy claim is made"
+  ]
+}

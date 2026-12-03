@@ -1,0 +1,10 @@
+{
+  "renames": {},
+  "text_files_updated": [
+    "tvsim/energy/thermal.py",
+    "tvsim/memory/dram3d.py",
+    "tvsim/memory/vertical_channel.py",
+    "tvsim/inputs/hardware_config/gpu_hbm3_baseline.json",
+    "tvsim/inputs/hardware_config/dram3d_stack.json"
+  ]
+}

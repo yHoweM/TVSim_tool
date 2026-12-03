@@ -1,0 +1,34 @@
+{
+  "evidence_status": "paired_hierarchical_operator_envelope_production_projection",
+  "scope": "one full-compute warmup step, both CFG branches, same VR and hardware contracts",
+  "not_full_event": true,
+  "cases": {
+    "1.3b": {
+      "two_d_seconds": 20.61660475728,
+      "three_d_seconds": 18.150038400579998,
+      "speedup_2d_over_3d": 1.1358986852954087,
+      "gemm_macs_exact": true,
+      "vector_elements_exact": true,
+      "traffic_exact": false,
+      "fidelity_mode": "hierarchical_operator_envelope_production_projection"
+    },
+    "14b": {
+      "two_d_seconds": 461.30821614928,
+      "three_d_seconds": 439.680892594,
+      "speedup_2d_over_3d": 1.0491886818817269,
+      "gemm_macs_exact": true,
+      "vector_elements_exact": true,
+      "traffic_exact": false,
+      "fidelity_mode": "hierarchical_operator_envelope_production_projection"
+    }
+  },
+  "uncertainty_inputs": {
+    "dram_analytical_vs_ramulator_percent": [
+      6.43,
+      12.43,
+      19.1
+    ],
+    "local_full_event_to_operator_envelope_makespan_ape_percent": 68.37971661817484,
+    "transaction_aggregation_reference_percent": 28.4
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "tvsim.asap7.post_synthesis_sta.v1",
+  "top": "bf16_add_comb",
+  "clock_period_ns": 2.0,
+  "frequency_mhz": 500.0,
+  "corner": "TT",
+  "vt": "RVT",
+  "wns_ns": -0.006303624,
+  "tns_ns": -0.012607248,
+  "worst_slack_ns": -0.006303624,
+  "critical_path": {
+    "startpoint": "a[8] (input port clocked by vclk)",
+    "endpoint": "y[3] (output port clocked by vclk)"
+  },
+  "timing_pass": false,
+  "opensta_version": "3.1.0",
+  "scope": "post-synthesis STA with Liberty timing and ideal wires",
+  "constraints": {
+    "input_delay_ns": 0.0,
+    "output_delay_ns": 0.0,
+    "driving_cell": "BUFx2_ASAP7_75t_R",
+    "output_load_ff": 3.898
+  },
+  "exclusions": [
+    "placement and routing parasitics",
+    "clock-tree insertion, jitter, skew and uncertainty",
+    "on-chip variation and foundry timing signoff"
+  ],
+  "artifacts": {
+    "script": "sta.tcl",
+    "checks": "checks.rpt",
+    "log": "opensta.log"
+  }
+}

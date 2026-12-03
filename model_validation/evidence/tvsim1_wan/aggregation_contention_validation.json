@@ -1,0 +1,5067 @@
+{
+  "evidence_status": "operator_memory_envelope_approximation_error_not_silicon_validation",
+  "reference": {
+    "burst_bytes": 64,
+    "lowering": "tile_compute_operator_memory",
+    "qualification": "64-byte transaction reference within the operator-memory envelope"
+  },
+  "production_path": {
+    "burst_bytes": 67108864,
+    "lowering": "partitioned_coarse_compute_with_operator_memory_envelope"
+  },
+  "workload": {
+    "gemm_shape": [
+      512,
+      512,
+      512
+    ],
+    "vector_elements": 262144,
+    "core_count": "profile_specific"
+  },
+  "modeling_limit": {
+    "operator_memory_transfers": "scheduled as stage barriers around each operator",
+    "tile_local_sram_rf_accesses": "counted for energy but not scheduled as timing events",
+    "compute_memory_overlap": false,
+    "claim_excluded": "tile-level memory-contention equivalence"
+  },
+  "profiles": {
+    "no_contention": {
+      "runs": [
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 64,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.4293316249968484,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 64,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.4349236589623615,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 4096,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.07663915597368032,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 4096,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.06566209509037435,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 65536,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.016756391967646778,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 65536,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.0061142019694671035,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 1048576,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.01663066993933171,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 1048576,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.006014558952301741,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 67108864,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.01638753805309534,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "no_contention",
+          "burst_bytes": 67108864,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028300,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 0,
+            "by_reason": {},
+            "by_component": {}
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.006023874040693045,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        }
+      ],
+      "comparisons": {
+        "transaction_aggregation_vs_64b_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "coarse_compute_vs_same_burst_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "production_combined_vs_64b_tile_compute": {
+          "makespan_relative_error": 0.0,
+          "busy_time_relative_error": {
+            "memory": 0.0,
+            "pe_array": 0.0,
+            "pe_core0": 0.0,
+            "pe_core1": 0.0,
+            "pe_core2": 0.0,
+            "pe_core3": 0.0,
+            "vector_core0": 0.0,
+            "vector_core1": 0.0,
+            "vector_core2": 0.0,
+            "vector_core3": 0.0,
+            "vector_pipeline": 0.0
+          },
+          "operator_duration_relative_error": {
+            "contention_gemm": 0.0,
+            "contention_vector": 0.0
+          },
+          "invariants": {
+            "gemm_macs_equal": true,
+            "vector_elements_equal": true,
+            "memory_bytes_equal": true,
+            "memory_space_bytes_equal": true
+          }
+        }
+      }
+    },
+    "modeled_asic_3d": {
+      "runs": [
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 64,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 17418382,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 15597095,
+            "contention_vector": 1821287
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 45864,
+            "by_reason": {
+              "bank-queue-full": 2048,
+              "no-credit": 43816
+            },
+            "by_component": {
+              "local_dma_core0": 256,
+              "local_dma_core1": 256,
+              "local_dma_core2": 256,
+              "local_dma_core3": 256,
+              "local_dma_core4": 256,
+              "local_dma_core5": 256,
+              "local_dma_core6": 256,
+              "local_dma_core7": 256,
+              "system_dma_ch0": 2789,
+              "system_dma_ch1": 3557,
+              "system_dma_ch2": 4325,
+              "system_dma_ch3": 5093,
+              "system_dma_ch4": 5861,
+              "system_dma_ch5": 6629,
+              "system_dma_ch6": 7397,
+              "system_dma_ch7": 8165
+            }
+          },
+          "pe_issue_stalls": 15,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 224
+          },
+          "wall_s": 0.6617591000394896,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 64,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 17418382,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 15597095,
+            "contention_vector": 1821287
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 45864,
+            "by_reason": {
+              "bank-queue-full": 2048,
+              "no-credit": 43816
+            },
+            "by_component": {
+              "local_dma_core0": 256,
+              "local_dma_core1": 256,
+              "local_dma_core2": 256,
+              "local_dma_core3": 256,
+              "local_dma_core4": 256,
+              "local_dma_core5": 256,
+              "local_dma_core6": 256,
+              "local_dma_core7": 256,
+              "system_dma_ch0": 2789,
+              "system_dma_ch1": 3557,
+              "system_dma_ch2": 4325,
+              "system_dma_ch3": 5093,
+              "system_dma_ch4": 5861,
+              "system_dma_ch5": 6629,
+              "system_dma_ch6": 7397,
+              "system_dma_ch7": 8165
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.6362678919686005,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 4096,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 12472138,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 12324827,
+            "contention_vector": 147311
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 548,
+            "by_reason": {
+              "no-credit": 548
+            },
+            "by_component": {
+              "system_dma_ch0": 30,
+              "system_dma_ch1": 38,
+              "system_dma_ch2": 50,
+              "system_dma_ch3": 62,
+              "system_dma_ch4": 74,
+              "system_dma_ch5": 86,
+              "system_dma_ch6": 98,
+              "system_dma_ch7": 110
+            }
+          },
+          "pe_issue_stalls": 15,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 224
+          },
+          "wall_s": 0.03449062805157155,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 4096,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 12472138,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 12324827,
+            "contention_vector": 147311
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 548,
+            "by_reason": {
+              "no-credit": 548
+            },
+            "by_component": {
+              "system_dma_ch0": 30,
+              "system_dma_ch1": 38,
+              "system_dma_ch2": 50,
+              "system_dma_ch3": 62,
+              "system_dma_ch4": 74,
+              "system_dma_ch5": 86,
+              "system_dma_ch6": 98,
+              "system_dma_ch7": 110
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.022059304057620466,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 65536,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 12469375,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 12322985,
+            "contention_vector": 146390
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 10,
+            "by_reason": {
+              "no-credit": 10
+            },
+            "by_component": {
+              "system_dma_ch4": 1,
+              "system_dma_ch5": 2,
+              "system_dma_ch6": 3,
+              "system_dma_ch7": 4
+            }
+          },
+          "pe_issue_stalls": 15,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 224
+          },
+          "wall_s": 0.017653053044341505,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 65536,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 12469375,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 12322985,
+            "contention_vector": 146390
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 10,
+            "by_reason": {
+              "no-credit": 10
+            },
+            "by_component": {
+              "system_dma_ch4": 1,
+              "system_dma_ch5": 2,
+              "system_dma_ch6": 3,
+              "system_dma_ch7": 4
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.006523398100398481,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 1048576,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 12469375,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 12322985,
+            "contention_vector": 146390
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 10,
+            "by_reason": {
+              "no-credit": 10
+            },
+            "by_component": {
+              "system_dma_ch4": 1,
+              "system_dma_ch5": 2,
+              "system_dma_ch6": 3,
+              "system_dma_ch7": 4
+            }
+          },
+          "pe_issue_stalls": 15,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 224
+          },
+          "wall_s": 0.017630628077313304,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 1048576,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 12469375,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 12322985,
+            "contention_vector": 146390
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 10,
+            "by_reason": {
+              "no-credit": 10
+            },
+            "by_component": {
+              "system_dma_ch4": 1,
+              "system_dma_ch5": 2,
+              "system_dma_ch6": 3,
+              "system_dma_ch7": 4
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.006681719096377492,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 67108864,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 12469375,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 12322985,
+            "contention_vector": 146390
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 10,
+            "by_reason": {
+              "no-credit": 10
+            },
+            "by_component": {
+              "system_dma_ch4": 1,
+              "system_dma_ch5": 2,
+              "system_dma_ch6": 3,
+              "system_dma_ch7": 4
+            }
+          },
+          "pe_issue_stalls": 15,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 224
+          },
+          "wall_s": 0.017652972019277513,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        },
+        {
+          "pressure": "modeled_asic_3d",
+          "burst_bytes": 67108864,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 12469375,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 3840,
+            "pe_core0": 12160000,
+            "vector_core0": 8000,
+            "pe_core1": 12160000,
+            "vector_core1": 8000,
+            "pe_core2": 12160000,
+            "vector_core2": 8000,
+            "pe_core3": 12160000,
+            "vector_core3": 8000,
+            "pe_core4": 12160000,
+            "vector_core4": 8000,
+            "pe_core5": 12160000,
+            "vector_core5": 8000,
+            "pe_core6": 12160000,
+            "vector_core6": 8000,
+            "pe_core7": 12160000,
+            "vector_core7": 8000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 12322985,
+            "contention_vector": 146390
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 10,
+            "by_reason": {
+              "no-credit": 10
+            },
+            "by_component": {
+              "system_dma_ch4": 1,
+              "system_dma_ch5": 2,
+              "system_dma_ch6": 3,
+              "system_dma_ch7": 4
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.00658533105161041,
+          "resource_contract": {
+            "cores": 8,
+            "noc_credits": 12,
+            "global_sram_banks": 32,
+            "local_sram_banks": 4,
+            "system_dma_max_outstanding": 64,
+            "local_dma_max_outstanding": 8
+          }
+        }
+      ],
+      "comparisons": {
+        "transaction_aggregation_vs_64b_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.28396690347013864,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.20979983772619196,
+              "contention_vector": 0.9191170858848715
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.2841255289957471,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.20991793664140662,
+              "contention_vector": 0.9196227722484156
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.2841255289957471,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.20991793664140662,
+              "contention_vector": 0.9196227722484156
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.2841255289957471,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.20991793664140662,
+              "contention_vector": 0.9196227722484156
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "coarse_compute_vs_same_burst_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "pe_core4": 0.0,
+              "pe_core5": 0.0,
+              "pe_core6": 0.0,
+              "pe_core7": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_core4": 0.0,
+              "vector_core5": 0.0,
+              "vector_core6": 0.0,
+              "vector_core7": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "production_combined_vs_64b_tile_compute": {
+          "makespan_relative_error": 0.2841255289957471,
+          "busy_time_relative_error": {
+            "memory": 0.0,
+            "pe_array": 0.0,
+            "pe_core0": 0.0,
+            "pe_core1": 0.0,
+            "pe_core2": 0.0,
+            "pe_core3": 0.0,
+            "pe_core4": 0.0,
+            "pe_core5": 0.0,
+            "pe_core6": 0.0,
+            "pe_core7": 0.0,
+            "vector_core0": 0.0,
+            "vector_core1": 0.0,
+            "vector_core2": 0.0,
+            "vector_core3": 0.0,
+            "vector_core4": 0.0,
+            "vector_core5": 0.0,
+            "vector_core6": 0.0,
+            "vector_core7": 0.0,
+            "vector_pipeline": 0.0
+          },
+          "operator_duration_relative_error": {
+            "contention_gemm": 0.20991793664140662,
+            "contention_vector": 0.9196227722484156
+          },
+          "invariants": {
+            "gemm_macs_equal": true,
+            "vector_elements_equal": true,
+            "memory_bytes_equal": true,
+            "memory_space_bytes_equal": true
+          }
+        }
+      }
+    },
+    "shared_bus_credit_limited": {
+      "runs": [
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 64,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 88949200,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 67167400,
+            "contention_vector": 21781800
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 47092,
+            "by_reason": {
+              "no-credit": 47092
+            },
+            "by_component": {
+              "system_dma_ch0": 7165,
+              "system_dma_ch1": 10237,
+              "system_dma_ch2": 13309,
+              "system_dma_ch3": 16381
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.608414345071651,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 64,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 88949200,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 67167400,
+            "contention_vector": 21781800
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 47092,
+            "by_reason": {
+              "no-credit": 47092
+            },
+            "by_component": {
+              "system_dma_ch0": 7165,
+              "system_dma_ch1": 10237,
+              "system_dma_ch2": 13309,
+              "system_dma_ch3": 16381
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.5816325640771538,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 4096,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27259600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26041000,
+            "contention_vector": 1218600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 724,
+            "by_reason": {
+              "no-credit": 724
+            },
+            "by_component": {
+              "system_dma_ch0": 109,
+              "system_dma_ch1": 157,
+              "system_dma_ch2": 205,
+              "system_dma_ch3": 253
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.06739981996361166,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 4096,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27259600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26041000,
+            "contention_vector": 1218600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 724,
+            "by_reason": {
+              "no-credit": 724
+            },
+            "by_component": {
+              "system_dma_ch0": 109,
+              "system_dma_ch1": 157,
+              "system_dma_ch2": 205,
+              "system_dma_ch3": 253
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.053747621015645564,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 65536,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27241600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26029000,
+            "contention_vector": 1212600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 34,
+            "by_reason": {
+              "no-credit": 34
+            },
+            "by_component": {
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.016713846940547228,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 65536,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27241600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26029000,
+            "contention_vector": 1212600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 34,
+            "by_reason": {
+              "no-credit": 34
+            },
+            "by_component": {
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.005879553034901619,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 1048576,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27241600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26029000,
+            "contention_vector": 1212600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 34,
+            "by_reason": {
+              "no-credit": 34
+            },
+            "by_component": {
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.01616247498895973,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 1048576,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27241600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26029000,
+            "contention_vector": 1212600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 34,
+            "by_reason": {
+              "no-credit": 34
+            },
+            "by_component": {
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.0058511600363999605,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 67108864,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27241600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26029000,
+            "contention_vector": 1212600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 34,
+            "by_reason": {
+              "no-credit": 34
+            },
+            "by_component": {
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.01614507904741913,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "shared_bus_credit_limited",
+          "burst_bytes": 67108864,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27241600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26029000,
+            "contention_vector": 1212600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 34,
+            "by_reason": {
+              "no-credit": 34
+            },
+            "by_component": {
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.005849136970937252,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 1,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        }
+      ],
+      "comparisons": {
+        "transaction_aggregation_vs_64b_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.6935374348504539,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.6122970369554278,
+              "contention_vector": 0.944054210395835
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.6937397975473641,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.6124756950544461,
+              "contention_vector": 0.9443296697242652
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.6937397975473641,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.6124756950544461,
+              "contention_vector": 0.9443296697242652
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.6937397975473641,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.6124756950544461,
+              "contention_vector": 0.9443296697242652
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "coarse_compute_vs_same_burst_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "production_combined_vs_64b_tile_compute": {
+          "makespan_relative_error": 0.6937397975473641,
+          "busy_time_relative_error": {
+            "memory": 0.0,
+            "pe_array": 0.0,
+            "pe_core0": 0.0,
+            "pe_core1": 0.0,
+            "pe_core2": 0.0,
+            "pe_core3": 0.0,
+            "vector_core0": 0.0,
+            "vector_core1": 0.0,
+            "vector_core2": 0.0,
+            "vector_core3": 0.0,
+            "vector_pipeline": 0.0
+          },
+          "operator_duration_relative_error": {
+            "contention_gemm": 0.6124756950544461,
+            "contention_vector": 0.9443296697242652
+          },
+          "invariants": {
+            "gemm_macs_equal": true,
+            "vector_elements_equal": true,
+            "memory_bytes_equal": true,
+            "memory_space_bytes_equal": true
+          }
+        }
+      }
+    },
+    "sram_bank_limited": {
+      "runs": [
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 64,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 63464,
+            "by_reason": {
+              "bank-queue-full": 63464
+            },
+            "by_component": {
+              "local_dma_core0": 4093,
+              "local_dma_core1": 4093,
+              "local_dma_core2": 4093,
+              "local_dma_core3": 4093,
+              "system_dma_ch0": 7165,
+              "system_dma_ch1": 10237,
+              "system_dma_ch2": 13309,
+              "system_dma_ch3": 16381
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.7991447910899296,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 64,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 63464,
+            "by_reason": {
+              "bank-queue-full": 63464
+            },
+            "by_component": {
+              "local_dma_core0": 4093,
+              "local_dma_core1": 4093,
+              "local_dma_core2": 4093,
+              "local_dma_core3": 4093,
+              "system_dma_ch0": 7165,
+              "system_dma_ch1": 10237,
+              "system_dma_ch2": 13309,
+              "system_dma_ch3": 16381
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.7435877560637891,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 4096,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 968,
+            "by_reason": {
+              "bank-queue-full": 968
+            },
+            "by_component": {
+              "local_dma_core0": 61,
+              "local_dma_core1": 61,
+              "local_dma_core2": 61,
+              "local_dma_core3": 61,
+              "system_dma_ch0": 109,
+              "system_dma_ch1": 157,
+              "system_dma_ch2": 205,
+              "system_dma_ch3": 253
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.023888438940048218,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 4096,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 968,
+            "by_reason": {
+              "bank-queue-full": 968
+            },
+            "by_component": {
+              "local_dma_core0": 61,
+              "local_dma_core1": 61,
+              "local_dma_core2": 61,
+              "local_dma_core3": 61,
+              "system_dma_ch0": 109,
+              "system_dma_ch1": 157,
+              "system_dma_ch2": 205,
+              "system_dma_ch3": 253
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.01320522592868656,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 65536,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 38,
+            "by_reason": {
+              "bank-queue-full": 38
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "local_dma_core1": 1,
+              "local_dma_core2": 1,
+              "local_dma_core3": 1,
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.012137685087509453,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 65536,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 38,
+            "by_reason": {
+              "bank-queue-full": 38
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "local_dma_core1": 1,
+              "local_dma_core2": 1,
+              "local_dma_core3": 1,
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.0016413680277764797,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 1048576,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 38,
+            "by_reason": {
+              "bank-queue-full": 38
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "local_dma_core1": 1,
+              "local_dma_core2": 1,
+              "local_dma_core3": 1,
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.012141190934926271,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 1048576,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 38,
+            "by_reason": {
+              "bank-queue-full": 38
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "local_dma_core1": 1,
+              "local_dma_core2": 1,
+              "local_dma_core3": 1,
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.0016302810981869698,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 67108864,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 38,
+            "by_reason": {
+              "bank-queue-full": 38
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "local_dma_core1": 1,
+              "local_dma_core2": 1,
+              "local_dma_core3": 1,
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.011926742969080806,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        },
+        {
+          "pressure": "sram_bank_limited",
+          "burst_bytes": 67108864,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 142440600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 95148300,
+            "contention_vector": 47292300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 38,
+            "by_reason": {
+              "bank-queue-full": 38
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "local_dma_core1": 1,
+              "local_dma_core2": 1,
+              "local_dma_core3": 1,
+              "system_dma_ch0": 4,
+              "system_dma_ch1": 7,
+              "system_dma_ch2": 10,
+              "system_dma_ch3": 13
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.0016184929991140962,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 1,
+            "local_sram_banks": 1,
+            "system_dma_max_outstanding": 5000,
+            "local_dma_max_outstanding": 5000
+          }
+        }
+      ],
+      "comparisons": {
+        "transaction_aggregation_vs_64b_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "coarse_compute_vs_same_burst_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "production_combined_vs_64b_tile_compute": {
+          "makespan_relative_error": 0.0,
+          "busy_time_relative_error": {
+            "memory": 0.0,
+            "pe_array": 0.0,
+            "pe_core0": 0.0,
+            "pe_core1": 0.0,
+            "pe_core2": 0.0,
+            "pe_core3": 0.0,
+            "vector_core0": 0.0,
+            "vector_core1": 0.0,
+            "vector_core2": 0.0,
+            "vector_core3": 0.0,
+            "vector_pipeline": 0.0
+          },
+          "operator_duration_relative_error": {
+            "contention_gemm": 0.0,
+            "contention_vector": 0.0
+          },
+          "invariants": {
+            "gemm_macs_equal": true,
+            "vector_elements_equal": true,
+            "memory_bytes_equal": true,
+            "memory_space_bytes_equal": true
+          }
+        }
+      }
+    },
+    "dma_outstanding_limited": {
+      "runs": [
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 64,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 50632600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 41623000,
+            "contention_vector": 9009600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.3505636560730636,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 64,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 50632600,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 41623000,
+            "contention_vector": 9009600
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.3182065369328484,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 4096,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240700,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028400,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.06494177400600165,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 4096,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240700,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028400,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.05358146701473743,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 65536,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240700,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028400,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.016339093912392855,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 65536,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240700,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028400,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.005882758065126836,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 1048576,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240700,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028400,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.01624316698871553,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 1048576,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240700,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028400,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.005866924067959189,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 67108864,
+          "lowering": "tile_compute_operator_memory",
+          "makespan_ps": 27240700,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028400,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 31,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 480
+          },
+          "wall_s": 0.016534894006326795,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        },
+        {
+          "pressure": "dma_outstanding_limited",
+          "burst_bytes": 67108864,
+          "lowering": "partitioned_coarse_operator_memory",
+          "makespan_ps": 27240700,
+          "busy_ps_by_resource": {
+            "pe_array": 97280000,
+            "vector_pipeline": 64000,
+            "memory": 1920,
+            "pe_core0": 24320000,
+            "vector_core0": 16000,
+            "pe_core1": 24320000,
+            "vector_core1": 16000,
+            "pe_core2": 24320000,
+            "vector_core2": 16000,
+            "pe_core3": 24320000,
+            "vector_core3": 16000
+          },
+          "operator_duration_ps": {
+            "contention_gemm": 26028400,
+            "contention_vector": 1212300
+          },
+          "gemm_macs": 134217728,
+          "vector_elements": 262144,
+          "memory_bytes": 1310720,
+          "memory_bytes_by_space": {
+            "GLOBAL_SRAM": {
+              "read": 524288,
+              "write": 786432
+            },
+            "HB-WMEM": {
+              "read": 262144,
+              "write": 0
+            },
+            "LPDDR5": {
+              "read": 524288,
+              "write": 524288
+            }
+          },
+          "stall_counts": {
+            "total": 2,
+            "by_reason": {
+              "dma-queue-full": 2
+            },
+            "by_component": {
+              "local_dma_core0": 1,
+              "system_dma_ch0": 1
+            }
+          },
+          "pe_issue_stalls": 0,
+          "vector_stalls": {
+            "queue": 0,
+            "scoreboard": 0,
+            "initiation_interval": 0
+          },
+          "wall_s": 0.005848886910825968,
+          "resource_contract": {
+            "cores": 4,
+            "noc_credits": 10000,
+            "global_sram_banks": 64,
+            "local_sram_banks": 16,
+            "system_dma_max_outstanding": 1,
+            "local_dma_max_outstanding": 1
+          }
+        }
+      ],
+      "comparisons": {
+        "transaction_aggregation_vs_64b_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.46199286625612745,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.374663046873123,
+              "contention_vector": 0.8654435269046351
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.46199286625612745,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.374663046873123,
+              "contention_vector": 0.8654435269046351
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.46199286625612745,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.374663046873123,
+              "contention_vector": 0.8654435269046351
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.46199286625612745,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.374663046873123,
+              "contention_vector": 0.8654435269046351
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "coarse_compute_vs_same_burst_tile_compute": [
+          {
+            "burst_bytes": 64,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 4096,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 65536,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 1048576,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          },
+          {
+            "burst_bytes": 67108864,
+            "makespan_relative_error": 0.0,
+            "busy_time_relative_error": {
+              "memory": 0.0,
+              "pe_array": 0.0,
+              "pe_core0": 0.0,
+              "pe_core1": 0.0,
+              "pe_core2": 0.0,
+              "pe_core3": 0.0,
+              "vector_core0": 0.0,
+              "vector_core1": 0.0,
+              "vector_core2": 0.0,
+              "vector_core3": 0.0,
+              "vector_pipeline": 0.0
+            },
+            "operator_duration_relative_error": {
+              "contention_gemm": 0.0,
+              "contention_vector": 0.0
+            },
+            "invariants": {
+              "gemm_macs_equal": true,
+              "vector_elements_equal": true,
+              "memory_bytes_equal": true,
+              "memory_space_bytes_equal": true
+            }
+          }
+        ],
+        "production_combined_vs_64b_tile_compute": {
+          "makespan_relative_error": 0.46199286625612745,
+          "busy_time_relative_error": {
+            "memory": 0.0,
+            "pe_array": 0.0,
+            "pe_core0": 0.0,
+            "pe_core1": 0.0,
+            "pe_core2": 0.0,
+            "pe_core3": 0.0,
+            "vector_core0": 0.0,
+            "vector_core1": 0.0,
+            "vector_core2": 0.0,
+            "vector_core3": 0.0,
+            "vector_pipeline": 0.0
+          },
+          "operator_duration_relative_error": {
+            "contention_gemm": 0.374663046873123,
+            "contention_vector": 0.8654435269046351
+          },
+          "invariants": {
+            "gemm_macs_equal": true,
+            "vector_elements_equal": true,
+            "memory_bytes_equal": true,
+            "memory_space_bytes_equal": true
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "production_makespan_relative_error_min": 0.0,
+    "production_makespan_relative_error_max": 0.6937397975473641,
+    "all_traffic_and_work_invariants": true,
+    "threshold_status": "measurement_only_no_acceptance_threshold_predeclared"
+  }
+}

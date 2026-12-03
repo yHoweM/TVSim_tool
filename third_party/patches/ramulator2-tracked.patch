@@ -1,0 +1,2224 @@
+diff --git a/python/ramulator/__init__.py b/python/ramulator/__init__.py
+index 5eed350..5cae7d8 100644
+--- a/python/ramulator/__init__.py
++++ b/python/ramulator/__init__.py
+@@ -47,6 +47,38 @@ class Simulation:
+         """Run the simulation to completion."""
+         self._sim.run()
+ 
++    def tick(self, cycles=1):
++        """Advance an External-frontend simulation by master clock ticks."""
++        self._sim.tick(cycles)
++
++    def tick_masked(self, cycles=1, group_mask=0):
++        """Advance ticks, advancing only channel groups selected by group_mask."""
++        self._sim.tick_masked(cycles, group_mask)
++
++    def try_send(self, request_id, address, is_write=False, source_id=0, size_bytes=64):
++        """Try to inject one byte-addressed request through the External frontend."""
++        return self._sim.try_send(request_id, address, is_write, source_id, size_bytes)
++
++    def take_completions(self):
++        """Return and clear completed externally injected requests."""
++        return self._sim.take_completions()
++
++    @property
++    def pending(self):
++        return self._sim.pending()
++
++    @property
++    def master_ticks(self):
++        return self._sim.master_ticks()
++
++    @property
++    def tCK_ns(self):
++        return self._sim.get_tCK()
++
++    @property
++    def transaction_bytes(self):
++        return self._sim.get_tx_bytes()
++
+     def finalize(self):
+         """Finalize the simulation and flush final outputs."""
+         self._sim.finalize()
+diff --git a/python/ramulator/channel_mapper/__init__.py b/python/ramulator/channel_mapper/__init__.py
+index 0e90a4a..067f24a 100644
+--- a/python/ramulator/channel_mapper/__init__.py
++++ b/python/ramulator/channel_mapper/__init__.py
+@@ -7,5 +7,6 @@
+ from .cache_line_interleave import CacheLineInterleave
+ from .gem5_port_interleave import Gem5PortInterleave
+ from .pass_through_channel_mapper import PassThroughChannelMapper
++from .range_channel_mapper import RangeChannelMapper
+ 
+-__all__ = ['CacheLineInterleave', 'Gem5PortInterleave', 'PassThroughChannelMapper']
++__all__ = ['CacheLineInterleave', 'Gem5PortInterleave', 'PassThroughChannelMapper', 'RangeChannelMapper']
+diff --git a/python/ramulator/codegen.py b/python/ramulator/codegen.py
+index 29369f1..5e3984f 100644
+--- a/python/ramulator/codegen.py
++++ b/python/ramulator/codegen.py
+@@ -419,6 +419,38 @@ class Simulation:
+         \"\"\"Run the simulation to completion.\"\"\"
+         self._sim.run()
+ 
++    def tick(self, cycles=1):
++        \"\"\"Advance an External-frontend simulation by master clock ticks.\"\"\"
++        self._sim.tick(cycles)
++
++    def tick_masked(self, cycles=1, group_mask=0):
++        \"\"\"Advance ticks, advancing only channel groups selected by group_mask.\"\"\"
++        self._sim.tick_masked(cycles, group_mask)
++
++    def try_send(self, request_id, address, is_write=False, source_id=0, size_bytes=64):
++        \"\"\"Try to inject one byte-addressed request through the External frontend.\"\"\"
++        return self._sim.try_send(request_id, address, is_write, source_id, size_bytes)
++
++    def take_completions(self):
++        \"\"\"Return and clear completed externally injected requests.\"\"\"
++        return self._sim.take_completions()
++
++    @property
++    def pending(self):
++        return self._sim.pending()
++
++    @property
++    def master_ticks(self):
++        return self._sim.master_ticks()
++
++    @property
++    def tCK_ns(self):
++        return self._sim.get_tCK()
++
++    @property
++    def transaction_bytes(self):
++        return self._sim.get_tx_bytes()
++
+     def finalize(self):
+         \"\"\"Finalize the simulation and flush final outputs.\"\"\"
+         self._sim.finalize()
+diff --git a/python/ramulator/memory_system/__init__.py b/python/ramulator/memory_system/__init__.py
+index 726fcc3..49a4ea7 100644
+--- a/python/ramulator/memory_system/__init__.py
++++ b/python/ramulator/memory_system/__init__.py
+@@ -5,5 +5,6 @@
+ # Regenerate:   python -m ramulator codegen
+ ###############################################################################
+ from .generic_dram import GenericDRAM
++from .generic_dram_group_masked import GenericDRAMGroupMasked
+ 
+-__all__ = ['GenericDRAM']
++__all__ = ['GenericDRAM', 'GenericDRAMGroupMasked']
+diff --git a/src/ramulator/dram/impl/DDR3.cpp b/src/ramulator/dram/impl/DDR3.cpp
+index 2ebab2c..dd79fd6 100644
+--- a/src/ramulator/dram/impl/DDR3.cpp
++++ b/src/ramulator/dram/impl/DDR3.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen DDR3
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -14,8 +17,6 @@
+ #include "ramulator/dram/commands/REFab.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -32,30 +33,14 @@ class DDR3 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCD,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nCCD,
+-      nRRD,
+-      nWTR,
+-      nFAW,
+-      nRFC,
+-      nREFI,
+-      nCS,
+-      tCK_ps,
+-      COUNT
++    rate, nBL, nCL, nRCD, nRP, nRAS, nRC, nWR, nRTP, nCWL, nCCD, nRRD, nWTR, nFAW, nRFC, nREFI, nCS, tCK_ps, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT<DDR3>, Cmd::PREpb<DDR3>, Cmd::PREab<DDR3>, Cmd::RD<DDR3>, Cmd::WR<DDR3>,
+-                                  Cmd::RDA<DDR3>, Cmd::WRA<DDR3>, Cmd::REFab<DDR3> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<DDR3>, Cmd::PREpb<DDR3>, Cmd::PREab<DDR3>, Cmd::RD<DDR3>, Cmd::WR<DDR3>, Cmd::RDA<DDR3>,
++      Cmd::WRA<DDR3>, Cmd::REFab<DDR3>
++  >;
+ 
+   DDR3(const ConfigNode& config) {
+     // Counts
+@@ -68,22 +53,23 @@ class DDR3 : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "Rank", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate", "nBL", "nCL", "nRCD", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nCCD", "nRRD", "nWTR",
+-               "nFAW", "nRFC", "nREFI", "nCS", "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCD", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nCCD", "nRRD", "nWTR", "nFAW",
++        "nRFC", "nREFI", "nCS", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 8;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -95,7 +81,7 @@ class DDR3 : public DRAMSpec {
+ };
+ 
+ // Self-registration
+-static bool _dram_ddr3 =
+-    DRAMSpec::register_standard("DDR3", [](const ConfigNode& config) { return std::make_unique<DDR3>(config); });
++static bool _dram_ddr3 = DRAMSpec::register_standard(
++    "DDR3", [](const ConfigNode& config) { return std::make_unique<DDR3>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/DDR4.cpp b/src/ramulator/dram/impl/DDR4.cpp
+index 68bc06f..b97749f 100644
+--- a/src/ramulator/dram/impl/DDR4.cpp
++++ b/src/ramulator/dram/impl/DDR4.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen DDR4
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -14,8 +17,6 @@
+ #include "ramulator/dram/commands/REFab.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -32,33 +33,15 @@ class DDR4 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCD,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nCCDS,
+-      nCCDL,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nREFI,
+-      nCS,
+-      tCK_ps,
+-      COUNT
++    rate, nBL, nCL, nRCD, nRP, nRAS, nRC, nWR, nRTP, nCWL, nCCDS, nCCDL, nRRDS, nRRDL, nWTRS, nWTRL, nFAW, nRFC,
++    nREFI, nCS, tCK_ps, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT<DDR4>, Cmd::PREpb<DDR4>, Cmd::PREab<DDR4>, Cmd::RD<DDR4>, Cmd::WR<DDR4>,
+-                                  Cmd::RDA<DDR4>, Cmd::WRA<DDR4>, Cmd::REFab<DDR4> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<DDR4>, Cmd::PREpb<DDR4>, Cmd::PREab<DDR4>, Cmd::RD<DDR4>, Cmd::WR<DDR4>, Cmd::RDA<DDR4>,
++      Cmd::WRA<DDR4>, Cmd::REFab<DDR4>
++  >;
+ 
+   DDR4(const ConfigNode& config) {
+     // Counts
+@@ -71,23 +54,24 @@ class DDR4 : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "Rank", "BankGroup", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate",  "nBL",   "nCL",   "nRCD",  "nRP",   "nRAS", "nRC",  "nWR",   "nRTP", "nCWL",  "nCCDS",
+-               "nCCDL", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nREFI", "nCS",  "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCD", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nCCDS", "nCCDL", "nRRDS",
++        "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nREFI", "nCS", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 8;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -99,7 +83,7 @@ class DDR4 : public DRAMSpec {
+ };
+ 
+ // Self-registration
+-static bool _dram_ddr4 =
+-    DRAMSpec::register_standard("DDR4", [](const ConfigNode& config) { return std::make_unique<DDR4>(config); });
++static bool _dram_ddr4 = DRAMSpec::register_standard(
++    "DDR4", [](const ConfigNode& config) { return std::make_unique<DDR4>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/DDR4_VRR.cpp b/src/ramulator/dram/impl/DDR4_VRR.cpp
+index 842b820..ee2b255 100644
+--- a/src/ramulator/dram/impl/DDR4_VRR.cpp
++++ b/src/ramulator/dram/impl/DDR4_VRR.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen DDR4_VRR
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -15,8 +18,6 @@
+ #include "ramulator/dram/commands/VRR.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -33,35 +34,15 @@ class DDR4_VRR : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCD,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nCCDS,
+-      nCCDL,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nREFI,
+-      nCS,
+-      tCK_ps,
+-      nVRR,
+-      COUNT
++    rate, nBL, nCL, nRCD, nRP, nRAS, nRC, nWR, nRTP, nCWL, nCCDS, nCCDL, nRRDS, nRRDL, nWTRS, nWTRL, nFAW, nRFC,
++    nREFI, nCS, tCK_ps, nVRR, COUNT
+     };
+   };
+ 
+-  using CommandImpls =
+-      std::tuple<Cmd::ACT<DDR4_VRR>, Cmd::PREpb<DDR4_VRR>, Cmd::PREab<DDR4_VRR>, Cmd::RD<DDR4_VRR>, Cmd::WR<DDR4_VRR>,
+-                 Cmd::RDA<DDR4_VRR>, Cmd::WRA<DDR4_VRR>, Cmd::REFab<DDR4_VRR>, Cmd::VRR<DDR4_VRR> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<DDR4_VRR>, Cmd::PREpb<DDR4_VRR>, Cmd::PREab<DDR4_VRR>, Cmd::RD<DDR4_VRR>, Cmd::WR<DDR4_VRR>,
++      Cmd::RDA<DDR4_VRR>, Cmd::WRA<DDR4_VRR>, Cmd::REFab<DDR4_VRR>, Cmd::VRR<DDR4_VRR>
++  >;
+ 
+   DDR4_VRR(const ConfigNode& config) {
+     // Counts
+@@ -74,23 +55,24 @@ class DDR4_VRR : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "Rank", "BankGroup", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "VRR"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate",  "nBL",   "nCL",   "nRCD",  "nRP",   "nRAS", "nRC",  "nWR",   "nRTP", "nCWL",   "nCCDS",
+-               "nCCDL", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nREFI", "nCS",  "tCK_ps", "nVRR"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCD", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nCCDS", "nCCDL", "nRRDS",
++        "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nREFI", "nCS", "tCK_ps", "nVRR"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 8;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+diff --git a/src/ramulator/dram/impl/DDR5.cpp b/src/ramulator/dram/impl/DDR5.cpp
+index ddd23d2..b348771 100644
+--- a/src/ramulator/dram/impl/DDR5.cpp
++++ b/src/ramulator/dram/impl/DDR5.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen DDR5
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -14,8 +17,6 @@
+ #include "ramulator/dram/commands/REFab.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -32,36 +33,15 @@ class DDR5 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCD,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nPPD,
+-      nCCDS,
+-      nCCDL,
+-      nCCDS_WR,
+-      nCCDL_WR,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nREFI,
+-      nCS,
+-      tCK_ps,
+-      COUNT
++    rate, nBL, nCL, nRCD, nRP, nRAS, nRC, nWR, nRTP, nCWL, nPPD, nCCDS, nCCDL, nCCDS_WR, nCCDL_WR, nRRDS, nRRDL,
++    nWTRS, nWTRL, nFAW, nRFC, nREFI, nCS, tCK_ps, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT<DDR5>, Cmd::PREpb<DDR5>, Cmd::PREab<DDR5>, Cmd::RD<DDR5>, Cmd::WR<DDR5>,
+-                                  Cmd::RDA<DDR5>, Cmd::WRA<DDR5>, Cmd::REFab<DDR5> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<DDR5>, Cmd::PREpb<DDR5>, Cmd::PREab<DDR5>, Cmd::RD<DDR5>, Cmd::WR<DDR5>, Cmd::RDA<DDR5>,
++      Cmd::WRA<DDR5>, Cmd::REFab<DDR5>
++  >;
+ 
+   DDR5(const ConfigNode& config) {
+     // Counts
+@@ -74,23 +54,24 @@ class DDR5 : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "Rank", "BankGroup", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names, {"rate",  "nBL",   "nCL",   "nRCD",  "nRP",   "nRAS",     "nRC",      "nWR",
+-                                      "nRTP",  "nCWL",  "nPPD",  "nCCDS", "nCCDL", "nCCDS_WR", "nCCDL_WR", "nRRDS",
+-                                      "nRRDL", "nWTRS", "nWTRL", "nFAW",  "nRFC",  "nREFI",    "nCS",      "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCD", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nPPD", "nCCDS", "nCCDL",
++        "nCCDS_WR", "nCCDL_WR", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nREFI", "nCS", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 16;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -102,7 +83,7 @@ class DDR5 : public DRAMSpec {
+ };
+ 
+ // Self-registration
+-static bool _dram_ddr5 =
+-    DRAMSpec::register_standard("DDR5", [](const ConfigNode& config) { return std::make_unique<DDR5>(config); });
++static bool _dram_ddr5 = DRAMSpec::register_standard(
++    "DDR5", [](const ConfigNode& config) { return std::make_unique<DDR5>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/DDR5_RFM.cpp b/src/ramulator/dram/impl/DDR5_RFM.cpp
+index 014f29e..ff8dea4 100644
+--- a/src/ramulator/dram/impl/DDR5_RFM.cpp
++++ b/src/ramulator/dram/impl/DDR5_RFM.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen DDR5_RFM
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -16,8 +19,6 @@
+ #include "ramulator/dram/commands/RFMpb.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -34,39 +35,15 @@ class DDR5_RFM : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCD,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nPPD,
+-      nCCDS,
+-      nCCDL,
+-      nCCDS_WR,
+-      nCCDL_WR,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nREFI,
+-      nCS,
+-      tCK_ps,
+-      nRFM,
+-      nRFMpb,
+-      COUNT
++    rate, nBL, nCL, nRCD, nRP, nRAS, nRC, nWR, nRTP, nCWL, nPPD, nCCDS, nCCDL, nCCDS_WR, nCCDL_WR, nRRDS, nRRDL,
++    nWTRS, nWTRL, nFAW, nRFC, nREFI, nCS, tCK_ps, nRFM, nRFMpb, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT<DDR5_RFM>, Cmd::PREpb<DDR5_RFM>, Cmd::PREab<DDR5_RFM>, Cmd::RD<DDR5_RFM>,
+-                                  Cmd::WR<DDR5_RFM>, Cmd::RDA<DDR5_RFM>, Cmd::WRA<DDR5_RFM>, Cmd::REFab<DDR5_RFM>,
+-                                  Cmd::RFMab<DDR5_RFM>, Cmd::RFMpb<DDR5_RFM> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<DDR5_RFM>, Cmd::PREpb<DDR5_RFM>, Cmd::PREab<DDR5_RFM>, Cmd::RD<DDR5_RFM>, Cmd::WR<DDR5_RFM>,
++      Cmd::RDA<DDR5_RFM>, Cmd::WRA<DDR5_RFM>, Cmd::REFab<DDR5_RFM>, Cmd::RFMab<DDR5_RFM>, Cmd::RFMpb<DDR5_RFM>
++  >;
+ 
+   DDR5_RFM(const ConfigNode& config) {
+     // Counts
+@@ -79,24 +56,25 @@ class DDR5_RFM : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "Rank", "BankGroup", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "RFMab", "RFMpb"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate",  "nBL",  "nCL",   "nRCD",  "nRP",      "nRAS",     "nRC",   "nWR",   "nRTP",
+-               "nCWL",  "nPPD", "nCCDS", "nCCDL", "nCCDS_WR", "nCCDL_WR", "nRRDS", "nRRDL", "nWTRS",
+-               "nWTRL", "nFAW", "nRFC",  "nREFI", "nCS",      "tCK_ps",   "nRFM",  "nRFMpb"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCD", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nPPD", "nCCDS", "nCCDL",
++        "nCCDS_WR", "nCCDL_WR", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nREFI", "nCS", "tCK_ps", "nRFM",
++        "nRFMpb"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 16;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+diff --git a/src/ramulator/dram/impl/DDR5_RFM_VRR.cpp b/src/ramulator/dram/impl/DDR5_RFM_VRR.cpp
+index b25d199..26669d7 100644
+--- a/src/ramulator/dram/impl/DDR5_RFM_VRR.cpp
++++ b/src/ramulator/dram/impl/DDR5_RFM_VRR.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen DDR5_RFM_VRR
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -17,8 +20,6 @@
+ #include "ramulator/dram/commands/VRR.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -35,41 +36,16 @@ class DDR5_RFM_VRR : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCD,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nPPD,
+-      nCCDS,
+-      nCCDL,
+-      nCCDS_WR,
+-      nCCDL_WR,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nREFI,
+-      nCS,
+-      tCK_ps,
+-      nRFM,
+-      nRFMpb,
+-      nVRR,
+-      COUNT
++    rate, nBL, nCL, nRCD, nRP, nRAS, nRC, nWR, nRTP, nCWL, nPPD, nCCDS, nCCDL, nCCDS_WR, nCCDL_WR, nRRDS, nRRDL,
++    nWTRS, nWTRL, nFAW, nRFC, nREFI, nCS, tCK_ps, nRFM, nRFMpb, nVRR, COUNT
+     };
+   };
+ 
+-  using CommandImpls =
+-      std::tuple<Cmd::ACT<DDR5_RFM_VRR>, Cmd::PREpb<DDR5_RFM_VRR>, Cmd::PREab<DDR5_RFM_VRR>, Cmd::RD<DDR5_RFM_VRR>,
+-                 Cmd::WR<DDR5_RFM_VRR>, Cmd::RDA<DDR5_RFM_VRR>, Cmd::WRA<DDR5_RFM_VRR>, Cmd::REFab<DDR5_RFM_VRR>,
+-                 Cmd::RFMab<DDR5_RFM_VRR>, Cmd::RFMpb<DDR5_RFM_VRR>, Cmd::VRR<DDR5_RFM_VRR> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<DDR5_RFM_VRR>, Cmd::PREpb<DDR5_RFM_VRR>, Cmd::PREab<DDR5_RFM_VRR>, Cmd::RD<DDR5_RFM_VRR>,
++      Cmd::WR<DDR5_RFM_VRR>, Cmd::RDA<DDR5_RFM_VRR>, Cmd::WRA<DDR5_RFM_VRR>, Cmd::REFab<DDR5_RFM_VRR>,
++      Cmd::RFMab<DDR5_RFM_VRR>, Cmd::RFMpb<DDR5_RFM_VRR>, Cmd::VRR<DDR5_RFM_VRR>
++  >;
+ 
+   DDR5_RFM_VRR(const ConfigNode& config) {
+     // Counts
+@@ -80,27 +56,27 @@ class DDR5_RFM_VRR : public DRAMSpec {
+ 
+     // String name maps + reverse lookup vectors
+     set_names(levels, level_names, {"Channel", "Rank", "BankGroup", "Bank", "Row", "Column"});
+-    set_names(commands, command_names,
+-              {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "RFMab", "RFMpb", "VRR"});
++    set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "RFMab", "RFMpb", "VRR"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate",  "nBL",  "nCL",   "nRCD",  "nRP",      "nRAS",     "nRC",   "nWR",    "nRTP",
+-               "nCWL",  "nPPD", "nCCDS", "nCCDL", "nCCDS_WR", "nCCDL_WR", "nRRDS", "nRRDL",  "nWTRS",
+-               "nWTRL", "nFAW", "nRFC",  "nREFI", "nCS",      "tCK_ps",   "nRFM",  "nRFMpb", "nVRR"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCD", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nPPD", "nCCDS", "nCCDL",
++        "nCCDS_WR", "nCCDL_WR", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nREFI", "nCS", "tCK_ps", "nRFM",
++        "nRFMpb", "nVRR"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 16;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+diff --git a/src/ramulator/dram/impl/DDR5_VRR.cpp b/src/ramulator/dram/impl/DDR5_VRR.cpp
+index 3b6e7df..c5d0440 100644
+--- a/src/ramulator/dram/impl/DDR5_VRR.cpp
++++ b/src/ramulator/dram/impl/DDR5_VRR.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen DDR5_VRR
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -15,8 +18,6 @@
+ #include "ramulator/dram/commands/VRR.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -33,38 +34,15 @@ class DDR5_VRR : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCD,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nPPD,
+-      nCCDS,
+-      nCCDL,
+-      nCCDS_WR,
+-      nCCDL_WR,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nREFI,
+-      nCS,
+-      tCK_ps,
+-      nVRR,
+-      COUNT
++    rate, nBL, nCL, nRCD, nRP, nRAS, nRC, nWR, nRTP, nCWL, nPPD, nCCDS, nCCDL, nCCDS_WR, nCCDL_WR, nRRDS, nRRDL,
++    nWTRS, nWTRL, nFAW, nRFC, nREFI, nCS, tCK_ps, nVRR, COUNT
+     };
+   };
+ 
+-  using CommandImpls =
+-      std::tuple<Cmd::ACT<DDR5_VRR>, Cmd::PREpb<DDR5_VRR>, Cmd::PREab<DDR5_VRR>, Cmd::RD<DDR5_VRR>, Cmd::WR<DDR5_VRR>,
+-                 Cmd::RDA<DDR5_VRR>, Cmd::WRA<DDR5_VRR>, Cmd::REFab<DDR5_VRR>, Cmd::VRR<DDR5_VRR> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<DDR5_VRR>, Cmd::PREpb<DDR5_VRR>, Cmd::PREab<DDR5_VRR>, Cmd::RD<DDR5_VRR>, Cmd::WR<DDR5_VRR>,
++      Cmd::RDA<DDR5_VRR>, Cmd::WRA<DDR5_VRR>, Cmd::REFab<DDR5_VRR>, Cmd::VRR<DDR5_VRR>
++  >;
+ 
+   DDR5_VRR(const ConfigNode& config) {
+     // Counts
+@@ -77,24 +55,24 @@ class DDR5_VRR : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "Rank", "BankGroup", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "VRR"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate",  "nBL",  "nCL",   "nRCD",  "nRP",      "nRAS",     "nRC",   "nWR",   "nRTP",
+-               "nCWL",  "nPPD", "nCCDS", "nCCDL", "nCCDS_WR", "nCCDL_WR", "nRRDS", "nRRDL", "nWTRS",
+-               "nWTRL", "nFAW", "nRFC",  "nREFI", "nCS",      "tCK_ps",   "nVRR"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCD", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nPPD", "nCCDS", "nCCDL",
++        "nCCDS_WR", "nCCDL_WR", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nREFI", "nCS", "tCK_ps", "nVRR"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 16;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+diff --git a/src/ramulator/dram/impl/GDDR6.cpp b/src/ramulator/dram/impl/GDDR6.cpp
+index 0116ea5..3594bcb 100644
+--- a/src/ramulator/dram/impl/GDDR6.cpp
++++ b/src/ramulator/dram/impl/GDDR6.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen GDDR6
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -15,8 +18,6 @@
+ #include "ramulator/dram/commands/REFpb.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -33,36 +34,15 @@ class GDDR6 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCDRD,
+-      nRCDWR,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nCCDS,
+-      nCCDL,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFCpb,
+-      nRREFD,
+-      nREFI,
+-      tCK_ps,
+-      nRFCab,
+-      nPPD,
+-      COUNT
++    rate, nBL, nCL, nRCDRD, nRCDWR, nRP, nRAS, nRC, nWR, nRTP, nCWL, nCCDS, nCCDL, nRRDS, nRRDL, nWTRS, nWTRL, nFAW,
++    nRFCpb, nRREFD, nREFI, tCK_ps, nRFCab, nPPD, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT<GDDR6>, Cmd::PREab<GDDR6>, Cmd::PREpb<GDDR6>, Cmd::RD<GDDR6>, Cmd::WR<GDDR6>,
+-                                  Cmd::RDA<GDDR6>, Cmd::WRA<GDDR6>, Cmd::REFab<GDDR6>, Cmd::REFpb<GDDR6> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<GDDR6>, Cmd::PREab<GDDR6>, Cmd::PREpb<GDDR6>, Cmd::RD<GDDR6>, Cmd::WR<GDDR6>, Cmd::RDA<GDDR6>,
++      Cmd::WRA<GDDR6>, Cmd::REFab<GDDR6>, Cmd::REFpb<GDDR6>
++  >;
+ 
+   GDDR6(const ConfigNode& config) {
+     // Counts
+@@ -75,22 +55,23 @@ class GDDR6 : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "BankGroup", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREab", "PREpb", "RD", "WR", "RDA", "WRA", "REFab", "REFpb"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names, {"rate",  "nBL",  "nCL",    "nRCDRD", "nRCDWR", "nRP",    "nRAS",   "nRC",
+-                                      "nWR",   "nRTP", "nCWL",   "nCCDS",  "nCCDL",  "nRRDS",  "nRRDL",  "nWTRS",
+-                                      "nWTRL", "nFAW", "nRFCpb", "nRREFD", "nREFI",  "tCK_ps", "nRFCab", "nPPD"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCDRD", "nRCDWR", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nCCDS", "nCCDL",
++        "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFCpb", "nRREFD", "nREFI", "tCK_ps", "nRFCab", "nPPD"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 16;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -102,7 +83,7 @@ class GDDR6 : public DRAMSpec {
+ };
+ 
+ // Self-registration
+-static bool _dram_gddr6 =
+-    DRAMSpec::register_standard("GDDR6", [](const ConfigNode& config) { return std::make_unique<GDDR6>(config); });
++static bool _dram_gddr6 = DRAMSpec::register_standard(
++    "GDDR6", [](const ConfigNode& config) { return std::make_unique<GDDR6>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/GDDR7.cpp b/src/ramulator/dram/impl/GDDR7.cpp
+index 19b9f64..c37abfc 100644
+--- a/src/ramulator/dram/impl/GDDR7.cpp
++++ b/src/ramulator/dram/impl/GDDR7.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen GDDR7
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -19,8 +22,6 @@
+ #include "ramulator/dram/commands/RFMpb.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -37,51 +38,17 @@ class GDDR7 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nRL,
+-      nWL,
+-      nDQERL,
+-      nRCDRD,
+-      nRCDWR,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nRRD,
+-      nRREFD,
+-      nRPD,
+-      nRTPSB,
+-      nPPD,
+-      nWR,
+-      nCCD,
+-      nCCDSB,
+-      nWTR,
+-      nWTRSB,
+-      nRTW,
+-      nREFI,
+-      nREFIpb,
+-      nRFCab,
+-      nRFCpb,
+-      nRDREFab,
+-      nRFMab,
+-      nRFMpb,
+-      nRCKSTRT2RD,
+-      nRD2RCKSTOP,
+-      nRCKSP2ST,
+-      nRCKST2SP,
+-      nRCKSTOP_LAT,
+-      nRCKEN,
+-      nRCK_LS,
+-      nRCKPST,
+-      nRCK_HS,
+-      tCK_ps,
+-      COUNT
++    rate, nBL, nRL, nWL, nDQERL, nRCDRD, nRCDWR, nRP, nRAS, nRC, nRRD, nRREFD, nRPD, nRTPSB, nPPD, nWR, nCCD, nCCDSB,
++    nWTR, nWTRSB, nRTW, nREFI, nREFIpb, nRFCab, nRFCpb, nRDREFab, nRFMab, nRFMpb, nRCKSTRT2RD, nRD2RCKSTOP,
++    nRCKSP2ST, nRCKST2SP, nRCKSTOP_LAT, nRCKEN, nRCK_LS, nRCKPST, nRCK_HS, tCK_ps, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT<GDDR7>, Cmd::PREpb<GDDR7>, Cmd::PREab<GDDR7>, Cmd::RD<GDDR7>, Cmd::WR<GDDR7>,
+-                                  Cmd::RDA<GDDR7>, Cmd::WRA<GDDR7>, Cmd::REFab<GDDR7>, Cmd::REFpb<GDDR7>,
+-                                  Cmd::RFMab<GDDR7>, Cmd::RFMpb<GDDR7>, Cmd::RCKSTRT<GDDR7>, Cmd::RCKSTOP<GDDR7> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<GDDR7>, Cmd::PREpb<GDDR7>, Cmd::PREab<GDDR7>, Cmd::RD<GDDR7>, Cmd::WR<GDDR7>, Cmd::RDA<GDDR7>,
++      Cmd::WRA<GDDR7>, Cmd::REFab<GDDR7>, Cmd::REFpb<GDDR7>, Cmd::RFMab<GDDR7>, Cmd::RFMpb<GDDR7>,
++      Cmd::RCKSTRT<GDDR7>, Cmd::RCKSTOP<GDDR7>
++  >;
+ 
+   GDDR7(const ConfigNode& config) {
+     // Counts
+@@ -92,28 +59,26 @@ class GDDR7 : public DRAMSpec {
+ 
+     // String name maps + reverse lookup vectors
+     set_names(levels, level_names, {"Channel", "Bank", "Row", "Column"});
+-    set_names(
+-        commands, command_names,
+-        {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "REFpb", "RFMab", "RFMpb", "RCKSTRT", "RCKSTOP"});
++    set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "REFpb", "RFMab", "RFMpb", "RCKSTRT", "RCKSTOP"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate",         "nBL",      "nRL",     "nWL",     "nDQERL",      "nRCDRD",      "nRCDWR",    "nRP",
+-               "nRAS",         "nRC",      "nRRD",    "nRREFD",  "nRPD",        "nRTPSB",      "nPPD",      "nWR",
+-               "nCCD",         "nCCDSB",   "nWTR",    "nWTRSB",  "nRTW",        "nREFI",       "nREFIpb",   "nRFCab",
+-               "nRFCpb",       "nRDREFab", "nRFMab",  "nRFMpb",  "nRCKSTRT2RD", "nRD2RCKSTOP", "nRCKSP2ST", "nRCKST2SP",
+-               "nRCKSTOP_LAT", "nRCKEN",   "nRCK_LS", "nRCKPST", "nRCK_HS",     "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nRL", "nWL", "nDQERL", "nRCDRD", "nRCDWR", "nRP", "nRAS", "nRC", "nRRD", "nRREFD", "nRPD",
++        "nRTPSB", "nPPD", "nWR", "nCCD", "nCCDSB", "nWTR", "nWTRSB", "nRTW", "nREFI", "nREFIpb", "nRFCab", "nRFCpb",
++        "nRDREFab", "nRFMab", "nRFMpb", "nRCKSTRT2RD", "nRD2RCKSTOP", "nRCKSP2ST", "nRCKST2SP", "nRCKSTOP_LAT",
++        "nRCKEN", "nRCK_LS", "nRCKPST", "nRCK_HS", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 32;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -122,25 +87,25 @@ class GDDR7 : public DRAMSpec {
+     // Command handlers (function pointers, metadata, bank targets)
+     populate_commands(CommandImpls{}, *this);
+ 
+-    // Bus classification (for dual-bus controllers)
+-    command_meta[Command::ACT].is_row_command = true;
+-    command_meta[Command::PREpb].is_row_command = true;
+-    command_meta[Command::PREab].is_row_command = true;
+-    command_meta[Command::REFab].is_row_command = true;
+-    command_meta[Command::REFpb].is_row_command = true;
+-    command_meta[Command::RFMab].is_row_command = true;
+-    command_meta[Command::RFMpb].is_row_command = true;
+-    command_meta[Command::RD].is_column_command = true;
+-    command_meta[Command::WR].is_column_command = true;
+-    command_meta[Command::RDA].is_column_command = true;
+-    command_meta[Command::WRA].is_column_command = true;
+-    command_meta[Command::RCKSTRT].is_column_command = true;
+-    command_meta[Command::RCKSTOP].is_column_command = true;
++      // Bus classification (for dual-bus controllers)
++      command_meta[Command::ACT].is_row_command = true;
++      command_meta[Command::PREpb].is_row_command = true;
++      command_meta[Command::PREab].is_row_command = true;
++      command_meta[Command::REFab].is_row_command = true;
++      command_meta[Command::REFpb].is_row_command = true;
++      command_meta[Command::RFMab].is_row_command = true;
++      command_meta[Command::RFMpb].is_row_command = true;
++      command_meta[Command::RD].is_column_command = true;
++      command_meta[Command::WR].is_column_command = true;
++      command_meta[Command::RDA].is_column_command = true;
++      command_meta[Command::WRA].is_column_command = true;
++      command_meta[Command::RCKSTRT].is_column_command = true;
++      command_meta[Command::RCKSTOP].is_column_command = true;
+   }
+ };
+ 
+ // Self-registration
+-static bool _dram_gddr7 =
+-    DRAMSpec::register_standard("GDDR7", [](const ConfigNode& config) { return std::make_unique<GDDR7>(config); });
++static bool _dram_gddr7 = DRAMSpec::register_standard(
++    "GDDR7", [](const ConfigNode& config) { return std::make_unique<GDDR7>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/HBM1.cpp b/src/ramulator/dram/impl/HBM1.cpp
+index 3b477b2..3705bfb 100644
+--- a/src/ramulator/dram/impl/HBM1.cpp
++++ b/src/ramulator/dram/impl/HBM1.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen HBM1
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -15,8 +18,6 @@
+ #include "ramulator/dram/commands/REFpb.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -33,36 +34,15 @@ class HBM1 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCDRD,
+-      nRCDWR,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTPL,
+-      nCWL,
+-      nCCDS,
+-      nCCDL,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nRFCpb,
+-      nRREFD,
+-      nREFI,
+-      nREFIpb,
+-      tCK_ps,
+-      COUNT
++    rate, nBL, nCL, nRCDRD, nRCDWR, nRP, nRAS, nRC, nWR, nRTPL, nCWL, nCCDS, nCCDL, nRRDS, nRRDL, nWTRS, nWTRL, nFAW,
++    nRFC, nRFCpb, nRREFD, nREFI, nREFIpb, tCK_ps, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT<HBM1>, Cmd::PREpb<HBM1>, Cmd::PREab<HBM1>, Cmd::RD<HBM1>, Cmd::WR<HBM1>,
+-                                  Cmd::RDA<HBM1>, Cmd::WRA<HBM1>, Cmd::REFab<HBM1>, Cmd::REFpb<HBM1> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<HBM1>, Cmd::PREpb<HBM1>, Cmd::PREab<HBM1>, Cmd::RD<HBM1>, Cmd::WR<HBM1>, Cmd::RDA<HBM1>,
++      Cmd::WRA<HBM1>, Cmd::REFab<HBM1>, Cmd::REFpb<HBM1>
++  >;
+ 
+   HBM1(const ConfigNode& config) {
+     // Counts
+@@ -75,22 +55,23 @@ class HBM1 : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "BankGroup", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "REFpb"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names, {"rate",  "nBL",   "nCL",  "nRCDRD", "nRCDWR", "nRP",   "nRAS",    "nRC",
+-                                      "nWR",   "nRTPL", "nCWL", "nCCDS",  "nCCDL",  "nRRDS", "nRRDL",   "nWTRS",
+-                                      "nWTRL", "nFAW",  "nRFC", "nRFCpb", "nRREFD", "nREFI", "nREFIpb", "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCDRD", "nRCDWR", "nRP", "nRAS", "nRC", "nWR", "nRTPL", "nCWL", "nCCDS", "nCCDL",
++        "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nRFCpb", "nRREFD", "nREFI", "nREFIpb", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 2;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -99,21 +80,21 @@ class HBM1 : public DRAMSpec {
+     // Command handlers (function pointers, metadata, bank targets)
+     populate_commands(CommandImpls{}, *this);
+ 
+-    // Bus classification (for dual-bus controllers)
+-    command_meta[Command::ACT].is_row_command = true;
+-    command_meta[Command::PREpb].is_row_command = true;
+-    command_meta[Command::PREab].is_row_command = true;
+-    command_meta[Command::REFab].is_row_command = true;
+-    command_meta[Command::REFpb].is_row_command = true;
+-    command_meta[Command::RD].is_column_command = true;
+-    command_meta[Command::WR].is_column_command = true;
+-    command_meta[Command::RDA].is_column_command = true;
+-    command_meta[Command::WRA].is_column_command = true;
++      // Bus classification (for dual-bus controllers)
++      command_meta[Command::ACT].is_row_command = true;
++      command_meta[Command::PREpb].is_row_command = true;
++      command_meta[Command::PREab].is_row_command = true;
++      command_meta[Command::REFab].is_row_command = true;
++      command_meta[Command::REFpb].is_row_command = true;
++      command_meta[Command::RD].is_column_command = true;
++      command_meta[Command::WR].is_column_command = true;
++      command_meta[Command::RDA].is_column_command = true;
++      command_meta[Command::WRA].is_column_command = true;
+   }
+ };
+ 
+ // Self-registration
+-static bool _dram_hbm1 =
+-    DRAMSpec::register_standard("HBM1", [](const ConfigNode& config) { return std::make_unique<HBM1>(config); });
++static bool _dram_hbm1 = DRAMSpec::register_standard(
++    "HBM1", [](const ConfigNode& config) { return std::make_unique<HBM1>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/HBM2.cpp b/src/ramulator/dram/impl/HBM2.cpp
+index a1ac3cb..8575255 100644
+--- a/src/ramulator/dram/impl/HBM2.cpp
++++ b/src/ramulator/dram/impl/HBM2.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen HBM2
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -15,8 +18,6 @@
+ #include "ramulator/dram/commands/REFpb.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -33,36 +34,15 @@ class HBM2 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCDRD,
+-      nRCDWR,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTPL,
+-      nCWL,
+-      nCCDS,
+-      nCCDL,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nRFCpb,
+-      nRREFD,
+-      nREFI,
+-      nREFIpb,
+-      tCK_ps,
+-      COUNT
++    rate, nBL, nCL, nRCDRD, nRCDWR, nRP, nRAS, nRC, nWR, nRTPL, nCWL, nCCDS, nCCDL, nRRDS, nRRDL, nWTRS, nWTRL, nFAW,
++    nRFC, nRFCpb, nRREFD, nREFI, nREFIpb, tCK_ps, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT<HBM2>, Cmd::PREpb<HBM2>, Cmd::PREab<HBM2>, Cmd::RD<HBM2>, Cmd::WR<HBM2>,
+-                                  Cmd::RDA<HBM2>, Cmd::WRA<HBM2>, Cmd::REFab<HBM2>, Cmd::REFpb<HBM2> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<HBM2>, Cmd::PREpb<HBM2>, Cmd::PREab<HBM2>, Cmd::RD<HBM2>, Cmd::WR<HBM2>, Cmd::RDA<HBM2>,
++      Cmd::WRA<HBM2>, Cmd::REFab<HBM2>, Cmd::REFpb<HBM2>
++  >;
+ 
+   HBM2(const ConfigNode& config) {
+     // Counts
+@@ -75,23 +55,24 @@ class HBM2 : public DRAMSpec {
+     set_names(levels, level_names, {"Channel", "PseudoChannel", "BankGroup", "Bank", "Row", "Column"});
+     set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "REFpb"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names, {"rate",  "nBL",   "nCL",  "nRCDRD", "nRCDWR", "nRP",   "nRAS",    "nRC",
+-                                      "nWR",   "nRTPL", "nCWL", "nCCDS",  "nCCDL",  "nRRDS", "nRRDL",   "nWTRS",
+-                                      "nWTRL", "nFAW",  "nRFC", "nRFCpb", "nRREFD", "nREFI", "nREFIpb", "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCDRD", "nRCDWR", "nRP", "nRAS", "nRC", "nWR", "nRTPL", "nCWL", "nCCDS", "nCCDL",
++        "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nRFCpb", "nRREFD", "nREFI", "nREFIpb", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 4;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // PseudoChannel
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // PseudoChannel
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -100,21 +81,21 @@ class HBM2 : public DRAMSpec {
+     // Command handlers (function pointers, metadata, bank targets)
+     populate_commands(CommandImpls{}, *this);
+ 
+-    // Bus classification (for dual-bus controllers)
+-    command_meta[Command::ACT].is_row_command = true;
+-    command_meta[Command::PREpb].is_row_command = true;
+-    command_meta[Command::PREab].is_row_command = true;
+-    command_meta[Command::REFab].is_row_command = true;
+-    command_meta[Command::REFpb].is_row_command = true;
+-    command_meta[Command::RD].is_column_command = true;
+-    command_meta[Command::WR].is_column_command = true;
+-    command_meta[Command::RDA].is_column_command = true;
+-    command_meta[Command::WRA].is_column_command = true;
++      // Bus classification (for dual-bus controllers)
++      command_meta[Command::ACT].is_row_command = true;
++      command_meta[Command::PREpb].is_row_command = true;
++      command_meta[Command::PREab].is_row_command = true;
++      command_meta[Command::REFab].is_row_command = true;
++      command_meta[Command::REFpb].is_row_command = true;
++      command_meta[Command::RD].is_column_command = true;
++      command_meta[Command::WR].is_column_command = true;
++      command_meta[Command::RDA].is_column_command = true;
++      command_meta[Command::WRA].is_column_command = true;
+   }
+ };
+ 
+ // Self-registration
+-static bool _dram_hbm2 =
+-    DRAMSpec::register_standard("HBM2", [](const ConfigNode& config) { return std::make_unique<HBM2>(config); });
++static bool _dram_hbm2 = DRAMSpec::register_standard(
++    "HBM2", [](const ConfigNode& config) { return std::make_unique<HBM2>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/HBM3.cpp b/src/ramulator/dram/impl/HBM3.cpp
+index e1c5f5f..c683cdc 100644
+--- a/src/ramulator/dram/impl/HBM3.cpp
++++ b/src/ramulator/dram/impl/HBM3.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen HBM3
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -17,8 +20,6 @@
+ #include "ramulator/dram/commands/RFMpb.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -35,42 +36,15 @@ class HBM3 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCDRD,
+-      nRCDWR,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nCCDS,
+-      nCCDL,
+-      nCCDR,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nRTW,
+-      nFAW,
+-      nPPD,
+-      nRFC,
+-      nRFCpb,
+-      nRFMab,
+-      nRFMpb,
+-      nRREFD,
+-      nREFI,
+-      nREFIpb,
+-      tCK_ps,
+-      COUNT
++    rate, nBL, nCL, nRCDRD, nRCDWR, nRP, nRAS, nRC, nWR, nRTP, nCWL, nCCDS, nCCDL, nCCDR, nRRDS, nRRDL, nWTRS, nWTRL,
++    nRTW, nFAW, nPPD, nRFC, nRFCpb, nRFMab, nRFMpb, nRREFD, nREFI, nREFIpb, tCK_ps, COUNT
+     };
+   };
+ 
+-  using CommandImpls =
+-      std::tuple<Cmd::ACT<HBM3>, Cmd::PREpb<HBM3>, Cmd::PREab<HBM3>, Cmd::RD<HBM3>, Cmd::WR<HBM3>, Cmd::RDA<HBM3>,
+-                 Cmd::WRA<HBM3>, Cmd::REFab<HBM3>, Cmd::REFpb<HBM3>, Cmd::RFMab<HBM3>, Cmd::RFMpb<HBM3> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<HBM3>, Cmd::PREpb<HBM3>, Cmd::PREab<HBM3>, Cmd::RD<HBM3>, Cmd::WR<HBM3>, Cmd::RDA<HBM3>,
++      Cmd::WRA<HBM3>, Cmd::REFab<HBM3>, Cmd::REFpb<HBM3>, Cmd::RFMab<HBM3>, Cmd::RFMpb<HBM3>
++  >;
+ 
+   HBM3(const ConfigNode& config) {
+     // Counts
+@@ -81,28 +55,28 @@ class HBM3 : public DRAMSpec {
+ 
+     // String name maps + reverse lookup vectors
+     set_names(levels, level_names, {"Channel", "PseudoChannel", "Sid", "BankGroup", "Bank", "Row", "Column"});
+-    set_names(commands, command_names,
+-              {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "REFpb", "RFMab", "RFMpb"});
++    set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "REFpb", "RFMab", "RFMpb"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate", "nBL",   "nCL",    "nRCDRD", "nRCDWR", "nRP",    "nRAS",  "nRC",     "nWR",   "nRTP",
+-               "nCWL", "nCCDS", "nCCDL",  "nCCDR",  "nRRDS",  "nRRDL",  "nWTRS", "nWTRL",   "nRTW",  "nFAW",
+-               "nPPD", "nRFC",  "nRFCpb", "nRFMab", "nRFMpb", "nRREFD", "nREFI", "nREFIpb", "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCDRD", "nRCDWR", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nCCDS", "nCCDL",
++        "nCCDR", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nRTW", "nFAW", "nPPD", "nRFC", "nRFCpb", "nRFMab", "nRFMpb",
++        "nRREFD", "nREFI", "nREFIpb", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 8;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // PseudoChannel
+-        State::N_A,     // Sid
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // PseudoChannel
++        State::N_A,           // Sid
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -111,23 +85,23 @@ class HBM3 : public DRAMSpec {
+     // Command handlers (function pointers, metadata, bank targets)
+     populate_commands(CommandImpls{}, *this);
+ 
+-    // Bus classification (for dual-bus controllers)
+-    command_meta[Command::ACT].is_row_command = true;
+-    command_meta[Command::PREpb].is_row_command = true;
+-    command_meta[Command::PREab].is_row_command = true;
+-    command_meta[Command::REFab].is_row_command = true;
+-    command_meta[Command::REFpb].is_row_command = true;
+-    command_meta[Command::RFMab].is_row_command = true;
+-    command_meta[Command::RFMpb].is_row_command = true;
+-    command_meta[Command::RD].is_column_command = true;
+-    command_meta[Command::WR].is_column_command = true;
+-    command_meta[Command::RDA].is_column_command = true;
+-    command_meta[Command::WRA].is_column_command = true;
++      // Bus classification (for dual-bus controllers)
++      command_meta[Command::ACT].is_row_command = true;
++      command_meta[Command::PREpb].is_row_command = true;
++      command_meta[Command::PREab].is_row_command = true;
++      command_meta[Command::REFab].is_row_command = true;
++      command_meta[Command::REFpb].is_row_command = true;
++      command_meta[Command::RFMab].is_row_command = true;
++      command_meta[Command::RFMpb].is_row_command = true;
++      command_meta[Command::RD].is_column_command = true;
++      command_meta[Command::WR].is_column_command = true;
++      command_meta[Command::RDA].is_column_command = true;
++      command_meta[Command::WRA].is_column_command = true;
+   }
+ };
+ 
+ // Self-registration
+-static bool _dram_hbm3 =
+-    DRAMSpec::register_standard("HBM3", [](const ConfigNode& config) { return std::make_unique<HBM3>(config); });
++static bool _dram_hbm3 = DRAMSpec::register_standard(
++    "HBM3", [](const ConfigNode& config) { return std::make_unique<HBM3>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/HBM4.cpp b/src/ramulator/dram/impl/HBM4.cpp
+index 247af11..634089d 100644
+--- a/src/ramulator/dram/impl/HBM4.cpp
++++ b/src/ramulator/dram/impl/HBM4.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen HBM4
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT.h"
+ #include "ramulator/dram/commands/PREab.h"
+ #include "ramulator/dram/commands/PREpb.h"
+@@ -17,8 +20,6 @@
+ #include "ramulator/dram/commands/RFMpb.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -35,42 +36,15 @@ class HBM4 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL,
+-      nCL,
+-      nRCDRD,
+-      nRCDWR,
+-      nRP,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nCCDS,
+-      nCCDL,
+-      nCCDR,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nRTW,
+-      nFAW,
+-      nPPD,
+-      nRFC,
+-      nRFCpb,
+-      nRFMab,
+-      nRFMpb,
+-      nRREFD,
+-      nREFI,
+-      nREFIpb,
+-      tCK_ps,
+-      COUNT
++    rate, nBL, nCL, nRCDRD, nRCDWR, nRP, nRAS, nRC, nWR, nRTP, nCWL, nCCDS, nCCDL, nCCDR, nRRDS, nRRDL, nWTRS, nWTRL,
++    nRTW, nFAW, nPPD, nRFC, nRFCpb, nRFMab, nRFMpb, nRREFD, nREFI, nREFIpb, tCK_ps, COUNT
+     };
+   };
+ 
+-  using CommandImpls =
+-      std::tuple<Cmd::ACT<HBM4>, Cmd::PREpb<HBM4>, Cmd::PREab<HBM4>, Cmd::RD<HBM4>, Cmd::WR<HBM4>, Cmd::RDA<HBM4>,
+-                 Cmd::WRA<HBM4>, Cmd::REFab<HBM4>, Cmd::REFpb<HBM4>, Cmd::RFMab<HBM4>, Cmd::RFMpb<HBM4> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT<HBM4>, Cmd::PREpb<HBM4>, Cmd::PREab<HBM4>, Cmd::RD<HBM4>, Cmd::WR<HBM4>, Cmd::RDA<HBM4>,
++      Cmd::WRA<HBM4>, Cmd::REFab<HBM4>, Cmd::REFpb<HBM4>, Cmd::RFMab<HBM4>, Cmd::RFMpb<HBM4>
++  >;
+ 
+   HBM4(const ConfigNode& config) {
+     // Counts
+@@ -81,28 +55,28 @@ class HBM4 : public DRAMSpec {
+ 
+     // String name maps + reverse lookup vectors
+     set_names(levels, level_names, {"Channel", "PseudoChannel", "Sid", "BankGroup", "Bank", "Row", "Column"});
+-    set_names(commands, command_names,
+-              {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "REFpb", "RFMab", "RFMpb"});
++    set_names(commands, command_names, {"ACT", "PREpb", "PREab", "RD", "WR", "RDA", "WRA", "REFab", "REFpb", "RFMab", "RFMpb"});
+     set_names(states, state_names, {"Opened", "Closed", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate", "nBL",   "nCL",    "nRCDRD", "nRCDWR", "nRP",    "nRAS",  "nRC",     "nWR",   "nRTP",
+-               "nCWL", "nCCDS", "nCCDL",  "nCCDR",  "nRRDS",  "nRRDL",  "nWTRS", "nWTRL",   "nRTW",  "nFAW",
+-               "nPPD", "nRFC",  "nRFCpb", "nRFMab", "nRFMpb", "nRREFD", "nREFI", "nREFIpb", "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL", "nCL", "nRCDRD", "nRCDWR", "nRP", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nCCDS", "nCCDL",
++        "nCCDR", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nRTW", "nFAW", "nPPD", "nRFC", "nRFCpb", "nRFMab", "nRFMpb",
++        "nRREFD", "nREFI", "nREFIpb", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 8;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // PseudoChannel
+-        State::N_A,     // Sid
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // PseudoChannel
++        State::N_A,           // Sid
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -111,23 +85,23 @@ class HBM4 : public DRAMSpec {
+     // Command handlers (function pointers, metadata, bank targets)
+     populate_commands(CommandImpls{}, *this);
+ 
+-    // Bus classification (for dual-bus controllers)
+-    command_meta[Command::ACT].is_row_command = true;
+-    command_meta[Command::PREpb].is_row_command = true;
+-    command_meta[Command::PREab].is_row_command = true;
+-    command_meta[Command::REFab].is_row_command = true;
+-    command_meta[Command::REFpb].is_row_command = true;
+-    command_meta[Command::RFMab].is_row_command = true;
+-    command_meta[Command::RFMpb].is_row_command = true;
+-    command_meta[Command::RD].is_column_command = true;
+-    command_meta[Command::WR].is_column_command = true;
+-    command_meta[Command::RDA].is_column_command = true;
+-    command_meta[Command::WRA].is_column_command = true;
++      // Bus classification (for dual-bus controllers)
++      command_meta[Command::ACT].is_row_command = true;
++      command_meta[Command::PREpb].is_row_command = true;
++      command_meta[Command::PREab].is_row_command = true;
++      command_meta[Command::REFab].is_row_command = true;
++      command_meta[Command::REFpb].is_row_command = true;
++      command_meta[Command::RFMab].is_row_command = true;
++      command_meta[Command::RFMpb].is_row_command = true;
++      command_meta[Command::RD].is_column_command = true;
++      command_meta[Command::WR].is_column_command = true;
++      command_meta[Command::RDA].is_column_command = true;
++      command_meta[Command::WRA].is_column_command = true;
+   }
+ };
+ 
+ // Self-registration
+-static bool _dram_hbm4 =
+-    DRAMSpec::register_standard("HBM4", [](const ConfigNode& config) { return std::make_unique<HBM4>(config); });
++static bool _dram_hbm4 = DRAMSpec::register_standard(
++    "HBM4", [](const ConfigNode& config) { return std::make_unique<HBM4>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/LPDDR5.cpp b/src/ramulator/dram/impl/LPDDR5.cpp
+index 020b826..2301354 100644
+--- a/src/ramulator/dram/impl/LPDDR5.cpp
++++ b/src/ramulator/dram/impl/LPDDR5.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen LPDDR5
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT1.h"
+ #include "ramulator/dram/commands/ACT2.h"
+ #include "ramulator/dram/commands/CAS_RD.h"
+@@ -18,8 +21,6 @@
+ #include "ramulator/dram/commands/REFpb.h"
+ #include "ramulator/dram/commands/WR.h"
+ #include "ramulator/dram/commands/WRA.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -36,46 +37,17 @@ class LPDDR5 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL_min,
+-      nBL_max,
+-      nCL,
+-      nRCD,
+-      nRP,
+-      nRPab,
+-      nRAS,
+-      nRC,
+-      nWR,
+-      nRTP,
+-      nCWL,
+-      nPPD,
+-      nCCDS,
+-      nCCDL,
+-      nCCDS_WR,
+-      nCCDL_WR,
+-      nRRDS,
+-      nRRDL,
+-      nWTRS,
+-      nWTRL,
+-      nFAW,
+-      nRFC,
+-      nRFCpb,
+-      nREFI,
+-      nREFIpb,
+-      nWCKPST,
+-      nCAS,
+-      nAAD,
+-      nCS,
+-      tCK_ps,
+-      nPBR2PBR,
+-      nPBR2ACT,
+-      COUNT
++    rate, nBL_min, nBL_max, nCL, nRCD, nRP, nRPab, nRAS, nRC, nWR, nRTP, nCWL, nPPD, nCCDS, nCCDL, nCCDS_WR,
++    nCCDL_WR, nRRDS, nRRDL, nWTRS, nWTRL, nFAW, nRFC, nRFCpb, nREFI, nREFIpb, nWCKPST, nCAS, nAAD, nCS, tCK_ps,
++    nPBR2PBR, nPBR2ACT, COUNT
+     };
+   };
+ 
+-  using CommandImpls = std::tuple<Cmd::ACT1<LPDDR5>, Cmd::ACT2<LPDDR5>, Cmd::PREpb<LPDDR5>, Cmd::PREab<LPDDR5>,
+-                                  Cmd::CAS_RD<LPDDR5>, Cmd::CAS_WR<LPDDR5>, Cmd::RD<LPDDR5>, Cmd::WR<LPDDR5>,
+-                                  Cmd::RDA<LPDDR5>, Cmd::WRA<LPDDR5>, Cmd::REFab<LPDDR5>, Cmd::REFpb<LPDDR5> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT1<LPDDR5>, Cmd::ACT2<LPDDR5>, Cmd::PREpb<LPDDR5>, Cmd::PREab<LPDDR5>, Cmd::CAS_RD<LPDDR5>,
++      Cmd::CAS_WR<LPDDR5>, Cmd::RD<LPDDR5>, Cmd::WR<LPDDR5>, Cmd::RDA<LPDDR5>, Cmd::WRA<LPDDR5>, Cmd::REFab<LPDDR5>,
++      Cmd::REFpb<LPDDR5>
++  >;
+ 
+   LPDDR5(const ConfigNode& config) {
+     // Counts
+@@ -86,28 +58,27 @@ class LPDDR5 : public DRAMSpec {
+ 
+     // String name maps + reverse lookup vectors
+     set_names(levels, level_names, {"Channel", "Rank", "BankGroup", "Bank", "Row", "Column"});
+-    set_names(commands, command_names,
+-              {"ACT1", "ACT2", "PREpb", "PREab", "CAS_RD", "CAS_WR", "RD", "WR", "RDA", "WRA", "REFab", "REFpb"});
++    set_names(commands, command_names, {"ACT1", "ACT2", "PREpb", "PREab", "CAS_RD", "CAS_WR", "RD", "WR", "RDA", "WRA", "REFab", "REFpb"});
+     set_names(states, state_names, {"Opened", "Closed", "Activating", "N_A"});
+-    set_names(timings, timing_names,
+-              {"rate",  "nBL_min", "nBL_max", "nCL",    "nRCD",     "nRP",     "nRPab",    "nRAS",     "nRC",
+-               "nWR",   "nRTP",    "nCWL",    "nPPD",   "nCCDS",    "nCCDL",   "nCCDS_WR", "nCCDL_WR", "nRRDS",
+-               "nRRDL", "nWTRS",   "nWTRL",   "nFAW",   "nRFC",     "nRFCpb",  "nREFI",    "nREFIpb",  "nWCKPST",
+-               "nCAS",  "nAAD",    "nCS",     "tCK_ps", "nPBR2PBR", "nPBR2ACT"});
++    set_names(timings, timing_names, {
++        "rate", "nBL_min", "nBL_max", "nCL", "nRCD", "nRP", "nRPab", "nRAS", "nRC", "nWR", "nRTP", "nCWL", "nPPD",
++        "nCCDS", "nCCDL", "nCCDS_WR", "nCCDL_WR", "nRRDS", "nRRDL", "nWTRS", "nWTRL", "nFAW", "nRFC", "nRFCpb",
++        "nREFI", "nREFIpb", "nWCKPST", "nCAS", "nAAD", "nCS", "tCK_ps", "nPBR2PBR", "nPBR2ACT"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 16;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD,  // Read -> RD
+-        Command::WR,  // Write -> WR
++        Command::RD,        // Read -> RD
++        Command::WR,        // Write -> WR
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -119,7 +90,7 @@ class LPDDR5 : public DRAMSpec {
+ };
+ 
+ // Self-registration
+-static bool _dram_lpddr5 =
+-    DRAMSpec::register_standard("LPDDR5", [](const ConfigNode& config) { return std::make_unique<LPDDR5>(config); });
++static bool _dram_lpddr5 = DRAMSpec::register_standard(
++    "LPDDR5", [](const ConfigNode& config) { return std::make_unique<LPDDR5>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/dram/impl/LPDDR6.cpp b/src/ramulator/dram/impl/LPDDR6.cpp
+index 8f5b5be..e6c0b05 100644
+--- a/src/ramulator/dram/impl/LPDDR6.cpp
++++ b/src/ramulator/dram/impl/LPDDR6.cpp
+@@ -6,6 +6,9 @@
+  *
+  * Regenerate:   python -m ramulator codegen LPDDR6
+  ******************************************************************************/
++#include "ramulator/dram/dram_spec.h"
++
++#include "ramulator/dram/commands/populate.h"
+ #include "ramulator/dram/commands/ACT1.h"
+ #include "ramulator/dram/commands/ACT2.h"
+ #include "ramulator/dram/commands/CAS.h"
+@@ -20,8 +23,6 @@
+ #include "ramulator/dram/commands/WRA_S.h"
+ #include "ramulator/dram/commands/WR_L.h"
+ #include "ramulator/dram/commands/WR_S.h"
+-#include "ramulator/dram/commands/populate.h"
+-#include "ramulator/dram/dram_spec.h"
+ 
+ namespace Ramulator {
+ 
+@@ -38,57 +39,18 @@ class LPDDR6 : public DRAMSpec {
+   };
+   struct Timing {
+     enum : int {
+-      rate,
+-      nBL_min,
+-      nBL_max,
+-      nBL_min_L,
+-      nBL_max_L,
+-      nRL,
+-      nWL,
+-      nACU,
+-      nRCDr,
+-      nRCDw,
+-      nRP,
+-      nRPab,
+-      nRAS,
+-      nRC,
+-      nWTP,
+-      nRTP,
+-      nRTP_L,
+-      nPPD,
+-      nCCDS,
+-      nCCDL,
+-      nCCDL_L,
+-      nCCDS_WR,
+-      nCCDL_WR,
+-      nCCDL_WR_L,
+-      nRRD,
+-      nWTRS,
+-      nWTRL,
+-      nRTW_S,
+-      nRTW_L,
+-      nRTW_S_L,
+-      nRTW_L_L,
+-      nWCK2DQO,
+-      nRPST,
+-      nODTLon,
+-      nODTon_min,
+-      nFAW,
+-      nRFC,
+-      nREFI,
+-      nWCKPST,
+-      nCAS,
+-      nAAD,
+-      nCS,
+-      tCK_ps,
+-      COUNT
++    rate, nBL_min, nBL_max, nBL_min_L, nBL_max_L, nRL, nWL, nACU, nRCDr, nRCDw, nRP, nRPab, nRAS, nRC, nWTP, nRTP,
++    nRTP_L, nPPD, nCCDS, nCCDL, nCCDL_L, nCCDS_WR, nCCDL_WR, nCCDL_WR_L, nRRD, nWTRS, nWTRL, nRTW_S, nRTW_L,
++    nRTW_S_L, nRTW_L_L, nWCK2DQO, nRPST, nODTLon, nODTon_min, nFAW, nRFC, nREFI, nWCKPST, nCAS, nAAD, nCS, tCK_ps,
++    COUNT
+     };
+   };
+ 
+-  using CommandImpls =
+-      std::tuple<Cmd::ACT1<LPDDR6>, Cmd::ACT2<LPDDR6>, Cmd::PREpb<LPDDR6>, Cmd::PREab<LPDDR6>, Cmd::CAS<LPDDR6>,
+-                 Cmd::RD_S<LPDDR6>, Cmd::WR_S<LPDDR6>, Cmd::RDA_S<LPDDR6>, Cmd::WRA_S<LPDDR6>, Cmd::RD_L<LPDDR6>,
+-                 Cmd::WR_L<LPDDR6>, Cmd::RDA_L<LPDDR6>, Cmd::WRA_L<LPDDR6>, Cmd::REFab<LPDDR6> >;
++  using CommandImpls = std::tuple<
++      Cmd::ACT1<LPDDR6>, Cmd::ACT2<LPDDR6>, Cmd::PREpb<LPDDR6>, Cmd::PREab<LPDDR6>, Cmd::CAS<LPDDR6>,
++      Cmd::RD_S<LPDDR6>, Cmd::WR_S<LPDDR6>, Cmd::RDA_S<LPDDR6>, Cmd::WRA_S<LPDDR6>, Cmd::RD_L<LPDDR6>,
++      Cmd::WR_L<LPDDR6>, Cmd::RDA_L<LPDDR6>, Cmd::WRA_L<LPDDR6>, Cmd::REFab<LPDDR6>
++  >;
+ 
+   LPDDR6(const ConfigNode& config) {
+     // Counts
+@@ -99,31 +61,28 @@ class LPDDR6 : public DRAMSpec {
+ 
+     // String name maps + reverse lookup vectors
+     set_names(levels, level_names, {"Channel", "Rank", "BankGroup", "Bank", "Row", "Column"});
+-    set_names(commands, command_names,
+-              {"ACT1", "ACT2", "PREpb", "PREab", "CAS", "RD_S", "WR_S", "RDA_S", "WRA_S", "RD_L", "WR_L", "RDA_L",
+-               "WRA_L", "REFab"});
++    set_names(commands, command_names, {"ACT1", "ACT2", "PREpb", "PREab", "CAS", "RD_S", "WR_S", "RDA_S", "WRA_S", "RD_L", "WR_L", "RDA_L", "WRA_L", "REFab"});
+     set_names(states, state_names, {"Opened", "Closed", "Activating", "N_A"});
+-    set_names(
+-        timings, timing_names,
+-        {"rate",   "nBL_min", "nBL_max",  "nBL_min_L", "nBL_max_L", "nRL",        "nWL",     "nACU",       "nRCDr",
+-         "nRCDw",  "nRP",     "nRPab",    "nRAS",      "nRC",       "nWTP",       "nRTP",    "nRTP_L",     "nPPD",
+-         "nCCDS",  "nCCDL",   "nCCDL_L",  "nCCDS_WR",  "nCCDL_WR",  "nCCDL_WR_L", "nRRD",    "nWTRS",      "nWTRL",
+-         "nRTW_S", "nRTW_L",  "nRTW_S_L", "nRTW_L_L",  "nWCK2DQO",  "nRPST",      "nODTLon", "nODTon_min", "nFAW",
+-         "nRFC",   "nREFI",   "nWCKPST",  "nCAS",      "nAAD",      "nCS",        "tCK_ps"});
++    set_names(timings, timing_names, {
++        "rate", "nBL_min", "nBL_max", "nBL_min_L", "nBL_max_L", "nRL", "nWL", "nACU", "nRCDr", "nRCDw", "nRP",
++        "nRPab", "nRAS", "nRC", "nWTP", "nRTP", "nRTP_L", "nPPD", "nCCDS", "nCCDL", "nCCDL_L", "nCCDS_WR",
++        "nCCDL_WR", "nCCDL_WR_L", "nRRD", "nWTRS", "nWTRL", "nRTW_S", "nRTW_L", "nRTW_S_L", "nRTW_L_L", "nWCK2DQO",
++        "nRPST", "nODTLon", "nODTon_min", "nFAW", "nRFC", "nREFI", "nWCKPST", "nCAS", "nAAD", "nCS", "tCK_ps"
++    });
+ 
+     // Static spec data
+     internal_prefetch_size = 16;
+     init_states = {
+-        State::N_A,     // Channel
+-        State::N_A,     // Rank
+-        State::N_A,     // BankGroup
+-        State::Closed,  // Bank
+-        State::Closed,  // Row
+-        State::N_A,     // Column
++        State::N_A,           // Channel
++        State::N_A,           // Rank
++        State::N_A,           // BankGroup
++        State::Closed,        // Bank
++        State::Closed,        // Row
++        State::N_A,           // Column
+     };
+     supported_requests = {
+-        Command::RD_S,  // Read -> RD_S
+-        Command::WR_S,  // Write -> WR_S
++        Command::RD_S,      // Read -> RD_S
++        Command::WR_S,      // Write -> WR_S
+     };
+ 
+     // Runtime config (organization, timing values, timing constraints)
+@@ -135,7 +94,7 @@ class LPDDR6 : public DRAMSpec {
+ };
+ 
+ // Self-registration
+-static bool _dram_lpddr6 =
+-    DRAMSpec::register_standard("LPDDR6", [](const ConfigNode& config) { return std::make_unique<LPDDR6>(config); });
++static bool _dram_lpddr6 = DRAMSpec::register_standard(
++    "LPDDR6", [](const ConfigNode& config) { return std::make_unique<LPDDR6>(config); });
+ 
+ }  // namespace Ramulator
+diff --git a/src/ramulator/memory_system/CMakeLists.txt b/src/ramulator/memory_system/CMakeLists.txt
+index d55d707..cf9fe8b 100644
+--- a/src/ramulator/memory_system/CMakeLists.txt
++++ b/src/ramulator/memory_system/CMakeLists.txt
+@@ -8,8 +8,10 @@ target_sources(
+   channel_mapper/impl/cache_line_interleave.cpp
+   channel_mapper/impl/gem5_port_interleave.cpp
+   channel_mapper/impl/passthrough_channel_mapper.cpp
++  channel_mapper/impl/range_channel_mapper.cpp
+ 
+   impl/generic_dram_system.cpp
++  impl/generic_dram_group_masked.cpp
+ )
+ 
+ target_link_libraries(
+diff --git a/src/ramulator/memory_system/i_memory_system.h b/src/ramulator/memory_system/i_memory_system.h
+index 0e8a971..f2af023 100644
+--- a/src/ramulator/memory_system/i_memory_system.h
++++ b/src/ramulator/memory_system/i_memory_system.h
+@@ -56,6 +56,10 @@ class IMemorySystem : public TopLevel<IMemorySystem> {
+   virtual bool send(Request& req) = 0;
+   virtual void tick() = 0;
+ 
++  // Tick only the channel groups selected by group_mask (one bit per group).
++  // Default: ignore the mask and tick everything (standard behavior).
++  virtual void tick_masked(uint64_t group_mask) { tick(); }
++
+   // Returns the clock ratio for the memory system (forwarded from controllers).
+   virtual int get_clock_ratio() = 0;
+ 
+diff --git a/src/ramulator/python/bindings.cpp b/src/ramulator/python/bindings.cpp
+index fb1dd34..b750cf4 100644
+--- a/src/ramulator/python/bindings.cpp
++++ b/src/ramulator/python/bindings.cpp
+@@ -4,6 +4,8 @@
+ #include <memory>
+ #include <sstream>
+ #include <stdexcept>
++#include <string>
++#include <vector>
+ 
+ #include "ramulator/base/factory.h"
+ #include "ramulator/frontend/i_frontend.h"
+@@ -13,9 +15,23 @@
+ // ---- Simulation wrapper ----
+ 
+ class Simulation {
++  struct Completion {
++    std::string request_id;
++    long long arrive;
++    long long depart;
++    int type_id;
++    int source_id;
++    int size_bytes;
++  };
++
+   std::unique_ptr<IFrontEnd> m_frontend;
+   std::unique_ptr<IMemorySystem> m_memory_system;
+   bool m_finalized = false;
++  int m_fe_count = 0;
++  int m_mem_count = 0;
++  long long m_master_ticks = 0;
++  std::size_t m_pending = 0;
++  std::vector<Completion> m_completions;
+ 
+   void update_stats() {
+     m_frontend->update_stats_recursive();
+@@ -31,6 +47,8 @@ class Simulation {
+ 
+     m_frontend->connect_memory_system(m_memory_system.get());
+     m_memory_system->connect_frontend(m_frontend.get());
++    m_fe_count = m_memory_system->get_clock_ratio() - 1;
++    m_mem_count = m_frontend->get_clock_ratio() - 1;
+   }
+ 
+   Simulation(const Simulation&) = delete;
+@@ -43,31 +61,118 @@ class Simulation {
+     }
+   }
+ 
+-  void run() {
++  void tick_once() {
+     int fe_tick = m_frontend->get_clock_ratio();
+     int mem_tick = m_memory_system->get_clock_ratio();
+     if (fe_tick <= 0 || mem_tick <= 0) {
+       throw std::runtime_error("clock_ratio must be > 0 for both frontend and memory system");
+     }
+ 
+-    int fe_count = mem_tick - 1, mem_count = fe_tick - 1;
+-    for (;;) {
+-      if (++fe_count >= mem_tick) {
+-        fe_count = 0;
+-        m_frontend->tick();
+-      }
++    if (++m_fe_count >= mem_tick) {
++      m_fe_count = 0;
++      m_frontend->tick();
++    }
++    if (++m_mem_count >= fe_tick) {
++      m_mem_count = 0;
++      m_memory_system->tick();
++    }
++    ++m_master_ticks;
++  }
++
++  void tick(int cycles = 1) {
++    if (cycles < 0) {
++      throw std::invalid_argument("cycles must be non-negative");
++    }
++    for (int i = 0; i < cycles; ++i) {
++      tick_once();
++    }
++  }
+ 
++  void tick_once_masked(uint64_t group_mask) {
++    int fe_tick = m_frontend->get_clock_ratio();
++    int mem_tick = m_memory_system->get_clock_ratio();
++    if (fe_tick <= 0 || mem_tick <= 0) {
++      throw std::runtime_error("clock_ratio must be > 0 for both frontend and memory system");
++    }
++
++    if (++m_fe_count >= mem_tick) {
++      m_fe_count = 0;
++      m_frontend->tick();
++    }
++    if (++m_mem_count >= fe_tick) {
++      m_mem_count = 0;
++      m_memory_system->tick_masked(group_mask);
++    }
++    ++m_master_ticks;
++  }
++
++  void tick_masked(int cycles, uint64_t group_mask) {
++    if (cycles < 0) {
++      throw std::invalid_argument("cycles must be non-negative");
++    }
++    for (int i = 0; i < cycles; ++i) {
++      tick_once_masked(group_mask);
++    }
++  }
++
++  void run() {
++    for (;;) {
+       if (m_frontend->is_finished()) {
+         break;
+       }
++      tick_once();
++    }
++  }
+ 
+-      if (++mem_count >= fe_tick) {
+-        mem_count = 0;
+-        m_memory_system->tick();
++  bool try_send(const std::string& request_id, unsigned long long address,
++                bool is_write, int source_id, int size_bytes) {
++    if (request_id.empty()) {
++      throw std::invalid_argument("request_id must be non-empty");
++    }
++    if (size_bytes <= 0) {
++      throw std::invalid_argument("size_bytes must be positive");
++    }
++    const int type_id = is_write ? Request::Type::Write : Request::Type::Read;
++    auto callback = [this, request_id](Request& req) {
++      m_completions.push_back(Completion{
++          request_id, static_cast<long long>(req.arrive),
++          static_cast<long long>(req.depart), req.type_id, req.source_id,
++          req.size_bytes});
++      if (m_pending == 0) {
++        throw std::runtime_error("Ramulator completion underflow");
+       }
++      --m_pending;
++    };
++    const bool accepted = m_frontend->receive_external_requests(
++        type_id, static_cast<Addr_t>(address), source_id, std::move(callback),
++        size_bytes);
++    if (accepted) {
++      ++m_pending;
+     }
++    return accepted;
+   }
+ 
++  nb::list take_completions() {
++    nb::list result;
++    for (const auto& completion : m_completions) {
++      nb::dict item;
++      item["request_id"] = completion.request_id;
++      item["arrive"] = completion.arrive;
++      item["depart"] = completion.depart;
++      item["type_id"] = completion.type_id;
++      item["source_id"] = completion.source_id;
++      item["size_bytes"] = completion.size_bytes;
++      result.append(item);
++    }
++    m_completions.clear();
++    return result;
++  }
++
++  std::size_t pending() const { return m_pending; }
++  long long master_ticks() const { return m_master_ticks; }
++  float get_tCK() const { return m_memory_system->get_tCK(); }
++  int get_tx_bytes() const { return m_memory_system->get_tx_bytes(); }
++
+   void finalize() {
+     if (m_finalized) {
+       return;
+@@ -103,6 +208,24 @@ NB_MODULE(_ramulator, m) {
+   nb::class_<Simulation>(m, "Simulation")
+       .def(nb::init<nb::dict>(), nb::arg("config"), "Create a simulation from a configuration dict.")
+       .def("run", &Simulation::run, "Run the simulation to completion.")
++      .def("tick", &Simulation::tick, nb::arg("cycles") = 1,
++           "Advance an externally driven simulation by master clock ticks.")
++      .def("tick_masked", &Simulation::tick_masked, nb::arg("cycles") = 1,
++           nb::arg("group_mask") = 0,
++           "Advance ticks, advancing only the channel groups selected by group_mask.")
++      .def("try_send", &Simulation::try_send, nb::arg("request_id"),
++           nb::arg("address"), nb::arg("is_write"), nb::arg("source_id") = 0,
++           nb::arg("size_bytes") = 64,
++           "Try to inject one request through the External frontend.")
++      .def("take_completions", &Simulation::take_completions,
++           "Return and clear completed external requests.")
++      .def("pending", &Simulation::pending,
++           "Return the number of accepted requests not yet completed.")
++      .def("master_ticks", &Simulation::master_ticks,
++           "Return externally advanced master ticks.")
++      .def("get_tCK", &Simulation::get_tCK, "Return DRAM tCK in nanoseconds.")
++      .def("get_tx_bytes", &Simulation::get_tx_bytes,
++           "Return bytes per DRAM transaction.")
+       .def("finalize", &Simulation::finalize, "Finalize the simulation and flush final outputs.")
+       .def("get_stats", &Simulation::get_stats, "Update derived stats and return them as a dict.")
+       .def("get_stats_yaml", &Simulation::get_stats_yaml, "Update derived stats and return them as a YAML string.");

@@ -1,0 +1,48 @@
+{
+  "schema": "tvsim_tool.reorganization.v3",
+  "date": "2026-12-02",
+  "canonical_core_package": "tvsim_core",
+  "canonical_experiment_targets": {
+    "tvsim1_wan": "Wan runners, evidence, tests, process records and preserved hardware profiles",
+    "tvsim2_qwen35": "Qwen3.5 runners, evidence, tests, process records and active hardware profiles"
+  },
+  "core_merge_audit": {
+    "shared_files_compared": 96,
+    "byte_identical_files": 33,
+    "identical_after_namespace_normalization": 55,
+    "substantially_identical_percent": 91.7,
+    "substantive_hardware_profile_differences": 5,
+    "legacy_duplicate_removed_only_after_normalized_file_audit": true
+  },
+  "preserved_wan_hardware_profiles": [
+    "dram3d_stack.json",
+    "dram3d_stack_pd.json",
+    "dram3d_stack_pd_noc2t.json",
+    "gpu_hbm3_baseline.json",
+    "gpu_hbm3_baseline_pd.json"
+  ],
+  "wan_profile_loader": "tvsim_core.inputs.load_hardware_config(name, target='tvsim1_wan')",
+  "papers_directory": "Old papers/ removed by the user; published paper/ now contains the user-supplied TVSim1 PDF",
+  "candidate_figure_directory": "process/tvsim2_qwen35/figures/candidates",
+  "p83_naming_audit": "model_validation/evidence/shared/tvsim_core_naming_audit_v1.json",
+  "evidence_compatibility": "No numeric result or tvsim.* schema changes",
+  "recovered_sources": [
+    "model_validation/runners/tvsim1_wan/run_2d_3d_case_study.py",
+    "model_validation/runners/tvsim1_wan/scalesim_adapter.py"
+  ],
+  "known_reproduction_gaps": [
+    "Other historical experiments/ scripts are not present in the current Git snapshot",
+    "The origin URL returned Repository not found during the read-only ls-remote audit"
+  ],
+  "validation": {
+    "non_paper_tracked_files_checked_before_core_merge": 2221,
+    "non_paper_tracked_files_missing_before_core_merge": 0,
+    "python_compileall": "passed",
+    "key_tests_after_core_merge": "20 passed",
+    "collected_tests_after_core_merge": 632,
+    "current_core_merge_regression": "632 collected: 628 passed, 4 skipped",
+    "non_paper_tracked_files_missing_after_core_merge": 0
+  },
+  "root_directory": "/home/yunhao.ma/ISA/simulator/TVSim_tool",
+  "git_mutation_or_publication": "No commit, push, repository creation, or publication performed"
+}

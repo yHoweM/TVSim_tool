@@ -1,0 +1,59 @@
+{
+  "p_cores": 4,
+  "history_tokens": 1664,
+  "cycles": 68565657,
+  "dynamic_energy_j": 0.2907303736243246,
+  "active_energy_j": 0.4964745726488662,
+  "dram_total_bytes": 8453226496.0,
+  "noc_leaf_bytes": 29208739840.0,
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 5240782848,
+      "gdn_recurrent": 37748736,
+      "gqa_linear": 1677721600,
+      "gqa_attention": 109117440,
+      "lm_head_padded": 1017118720,
+      "body": 7065370624,
+      "total_padded": 8082489344
+    },
+    "independent": {
+      "gdn_linear_per_layer": 218365952,
+      "gdn_recurrent_per_layer": 1572864,
+      "gqa_linear_per_layer": 209715200,
+      "gqa_attention_per_layer": 13639680,
+      "body": 7065370624,
+      "lm_head_padded": 1017118720,
+      "total_padded": 8082489344,
+      "lm_head_logical_all_cores": 4068474880
+    }
+  },
+  "energy_breakdown_j": {
+    "sa_linear_fp8": 0.00618430726144,
+    "sa_lm_head_fp8": 0.0008950644736,
+    "sa_gdn_recurrence": 3.321888768e-05,
+    "fp32_vector": 2.555904e-05,
+    "fp32_exp_sfu": 6.144e-09,
+    "bf16_add": 6.7103872e-07,
+    "bf16_mul": 2.64026112e-06,
+    "bf16_compare": 1.2366592000000002e-07,
+    "bf16_exp_recip_sfu": 3.9471936e-06,
+    "bf16_narrow": 3.802112e-07,
+    "sram_read": 0.0019623480538745602,
+    "sram_write": 0.00331915277429,
+    "dram_body_weight": 0.036529703485440004,
+    "dram_lm_head_weight": 0.0053703868416,
+    "dram_activation_read": 3.11427072e-06,
+    "dram_gdn_state_read": 0.00107546148864,
+    "dram_gqa_kv_read": 0.00057579405312,
+    "dram_write_gdn_state_store": 0.00107546148864,
+    "dram_write_x_store": 2.76824064e-06,
+    "dram_write_kv_store": 3.4603008e-07,
+    "noc_body_weight": 0.221392142336,
+    "noc_lm_head_weight": 0.00813694976,
+    "noc_activation": 8.912896e-06,
+    "noc_gdn_state": 0.003258974208,
+    "noc_gqa_kv": 0.00087293952,
+    "sram_leakage": 0.2057441990245416
+  },
+  "source": "new P60 operation-level event replay"
+}

@@ -1,0 +1,368 @@
+{
+  "schema_version": "2.0",
+  "profile_name": "dram3d_stack",
+  "provenance": {
+    "source": "top/tvsim_core/planning/next_paper_plan.md design freeze 2026-09-22",
+    "notes": "Hybrid-bonding 3D-DRAM-on-logic platform for LLM serving (Qwen3-8B/14B, prefill 2048 + decode 512). Follow-up work to the JSA TVSim paper; distinct from modeled_asic_3d (HBF-based T2V DiT platform). User-frozen: 64 GB / 16 TB/s / 4 DRAM dies. Precision re-frozen 2026-09-23: W16A16 BF16 (was W8A8 FP8), peak 262.144 TFLOPS BF16 native full-rate (option B re-freeze 2026-09-23 evening: the array silicon IS the LLMCompass fp16-calibrated full-rate array, so BF16 sustains 1 MAC/PE/cycle; the earlier same-day 131.072 half-rate point was superseded before any evidence was published), clock unchanged at 1 GHz. Full impact analysis: top/tvsim_core/planning/model_choice_and_pd_split_w16a16.md. REALIGNED 2026-10-20 to the hand-drawn architecture figure (top/tvsim_core/architecture/overall_architecture_16core.png): 32 -> 16 cores (4x4), and the DRAM org re-based on vertical channels (128 channels x 1024 pins x 0.5 Gbps = 8.192 TB/s; dies multiply capacity, not bandwidth), retiring the 262,144-pin per-die-independent-IO assumption behind the old 16.384 TB/s figure. Per-core compute (8.192 TFLOPS) and feed (512 GB/s) unchanged - a clean half-scaling. Paired arms (dram3d_stack_pd, gpu_hbm3_baseline) carry the same core count.",
+    "confidential": false
+  },
+  "process_node": "7nm",
+  "clock": {
+    "hz": 1000000000,
+    "source": "1 GHz design point, consistent with modeled_asic_3d so the CACTI 7nm calibration chain is reused",
+    "status": "synthetic_assumption"
+  },
+  "compute": {
+    "cores": {
+      "value": 16,
+      "unit": "count",
+      "status": "architectural_definition",
+      "derivation": "131.072 TFLOPS BF16 = 16 cores x 64x64 systolic x 1 MAC/PE/cycle x 2 ops x 1 GHz, native full-rate BF16 array (option B, re-frozen 2026-09-23 evening). REALIGNED 2026-10-20 to the hand-drawn architecture figure (top/tvsim_core/architecture/overall_architecture_16core.png): 32 -> 16 cores, 4x4 grid; per-core compute (8.192 TFLOPS) and per-core DRAM feed (512 GB/s) unchanged, a clean half-scaling; same core count as the PD arm (dram3d_stack_pd.json) so the paired ablation isolates engine organization. Homogeneous organization; PD-partitioned floorplan is an ablation axis, not a separate profile."
+    },
+    "clusters": {
+      "value": 4,
+      "unit": "count",
+      "status": "synthetic_assumption",
+      "derivation": "Four cores per cluster, 4 clusters x 4 = 16 (2026-10-20 realignment)."
+    },
+    "cores_per_cluster": {
+      "value": 4,
+      "unit": "count",
+      "status": "synthetic_assumption"
+    },
+    "array_rows": {
+      "value": 64,
+      "unit": "PE",
+      "status": "synthetic_assumption",
+      "derivation": "64x64 systolic per core; this array geometry is the one cross-validated against SCALE-Sim v2.0.2."
+    },
+    "array_cols": {
+      "value": 64,
+      "unit": "PE",
+      "status": "synthetic_assumption"
+    },
+    "mac_per_pe_cycle": {
+      "value": 1,
+      "unit": "MAC/cycle",
+      "status": "architectural_definition",
+      "derivation": "Native full-rate BF16: 1 MAC/PE/cycle, peak 131.072 TFLOPS = 16 cores x 4096 PEs x 1 x 2 ops x 1 GHz (option B, user decision 2026-09-23; core count halved 2026-10-20 per the architecture figure). Feasibility of full-rate BF16 at 1 GHz on 7nm is silicon-proven with margin: A100 (TSMC 7nm) closes BF16 tensor cores at 1.41 GHz boost; TPUv4 (7nm) runs full-rate BF16 at ~1.05 GHz; Gemmini's 7nm tapeout runs ~1 GHz+. Our 64x64 PE is smaller and shorter-pathed than those large cores, so 1 GHz is conservative; no downclocking needed. FP8 mode on the same native-BF16 silicon would reach 2x rate (262.144 TOPS); the earlier half-rate composed-BF16 interpretation is superseded."
+    },
+    "vector_units": {
+      "count": 16,
+      "vlen_bits": 2048,
+      "vector_registers_total": 32,
+      "max_in_flight_instr": 4,
+      "instruction_latency_cycles": {
+        "default": 3,
+        "vfpwnl": 8,
+        "vsoftmax": 8
+      },
+      "instruction_initiation_interval": {
+        "default": 1,
+        "vsoftmax": 8,
+        "vfpwnl": 1
+      }
+    },
+    "precision": {
+      "weight": "bf16",
+      "activation": "bf16",
+      "kv_cache": "bf16",
+      "norm_residual": "bf16",
+      "accumulator": "fp32",
+      "note": "W16A16 BF16 re-frozen 2026-09-23 (was W8A8 FP8): BF16 removes the quantization-accuracy caveat entirely and MAC energy uses the existing ERT chain entry (0.32 pJ) instead of an INT8 proxy. Costs: peak 131.072 TFLOPS BF16 native full-rate (option B; 16 cores since 2026-10-20); weight/KV DRAM traffic doubles (Qwen3-8B weights 16.4 GB, KV 144 KiB/token); Qwen3-30B-A3B no longer fits 64 GB (61 GB weights + KV) - MoE option closed. Full impact: top/tvsim_core/planning/model_choice_and_pd_split_w16a16.md."
+    }
+  },
+  "sram": {
+    "on_chip_total_mb": {
+      "value": 44,
+      "unit": "MiB",
+      "status": "architectural_definition",
+      "derivation": "40 MiB global SRAM + 16 x 256 KiB local SRAM (16 cores since 2026-10-20). Two-level hierarchy since 2026-09-23: the cluster weight buffers were removed (user decision) - weights now land directly in global and stream global -> local. Capacity is a DSE axis."
+    },
+    "local": {
+      "kb_per_core": {
+        "value": 256,
+        "unit": "KiB",
+        "status": "synthetic_assumption",
+        "derivation": "Per-core scratchpad; 256 KiB = two CACTI-calibrated 128 KiB 4-bank macros (enlarged from 128 KiB on 2026-09-23 when the cluster weight buffers were removed, so each macro keeps the calibrated 307 ps / 0.251-0.3 pJ/B caliber unchanged); includes two 128 KiB ping-pong regions."
+      },
+      "banks": {
+        "value": 8,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "Two 4-bank macros per core."
+      },
+      "ports": {
+        "value": "1R1W per bank",
+        "status": "synthetic_assumption"
+      },
+      "interleave_bytes": {
+        "value": 16384,
+        "unit": "byte",
+        "status": "simulation_abstraction"
+      },
+      "read_bandwidth_gbs_per_core": {
+        "value": 512,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "Two macros x 256 GB/s (8 banks x 64 GB/s); equals the per-core DRAM feed (8.192 TB/s / 16 cores), so the local level never bottlenecks below the DRAM supply."
+      },
+      "write_bandwidth_gbs_per_core": {
+        "value": 512,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "Same construction as read."
+      },
+      "ping_pong": true,
+      "read_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm",
+        "derivation": "CACTI 7.0 7nm extension, 128KB 4-bank SRAM macro access time = 0.307 ns (model_validation/cacti_calibration/cacti_calibration.json); per macro - two instances per core since 2026-09-23."
+      },
+      "write_latency_ps": {
+        "value": 307,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      }
+    },
+    "global": {
+      "capacity_mb": {
+        "value": 40,
+        "unit": "MiB",
+        "status": "synthetic_assumption",
+        "derivation": "Dynamic-data + weight-landing SRAM; KV staging, activations, workspace, and (since the cluster weight buffers were removed on 2026-09-23) weight landing: DRAM -> global -> local directly. 40 MiB / 32 subbanks = 1.25 MiB per subbank, within 4% of the 1.2 MB CACTI-calibrated subbank."
+      },
+      "banks": {
+        "value": 4,
+        "unit": "count",
+        "status": "synthetic_assumption"
+      },
+      "logical_groups": [
+        "weights",
+        "activation",
+        "output",
+        "kv_cache",
+        "workspace"
+      ],
+      "physical_subbanks": {
+        "value": 32,
+        "unit": "count",
+        "status": "simulation_assumption"
+      },
+      "peak_bw_gbs": {
+        "value": 8192,
+        "unit": "GB/s",
+        "status": "synthetic_assumption",
+        "derivation": "8.192 TB/s aggregate = 32 subbanks x 256 GB/s (halved 2026-10-20 with the vertical-channel realignment: 128 channels x 64 GB/s = 8.192 TB/s DRAM feed, 16 cores x 512 GB/s local draw). Organization follows the five 3D-stack references (top/tvsim_core/parameters/3d_stacking_parameters.md section 2): none of ATLAS/Tasa/Stratum/FlashAccel/Lincoln has a monolithic global staging level - DRAM channels/banks are physically distributed and land near their compute units. Our equivalent: each 1.25 MiB subbank is a channel-group-attached slice with 4 vertical channels in (4 x 64 GB/s = 256 GB/s), a core-pair's local feed out (2 x 512 GB/s demand), so DRAM supply, global aggregate, and local aggregate all equal 8.192 TB/s by construction. Bandwidth comes from subbank parallelism, not wider macros: capacity, latency, per-byte energy, and area (94.80 mm2) are unchanged."
+      },
+      "read_latency_ps": {
+        "value": 759,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm",
+        "derivation": "CACTI 7.0 7nm extension, 1.2MB subbank access time = 0.759 ns."
+      },
+      "write_latency_ps": {
+        "value": 759,
+        "unit": "ps",
+        "status": "cacti_calibrated_7nm"
+      },
+      "max_outstanding": {
+        "value": 256,
+        "unit": "count",
+        "status": "synthetic_assumption"
+      },
+      "ping_pong": "software_managed_per_region"
+    }
+  },
+  "noc": {
+    "topology": "4x4_mesh",
+    "routing": "deterministic_xy",
+    "link_width_bits": 128,
+    "virtual_channels": 3,
+    "buffer_depth_flits": 4,
+    "router_latency_cycles": 2,
+    "link_latency_cycles": 1,
+    "bandwidth_gbs": 256,
+    "status": "synthetic_assumption",
+    "derivation": "16-core 4x4 mesh (2026-10-20 realignment; was 4x8 at 32 cores)."
+  },
+  "interface": {
+    "type": "pcie",
+    "generation": "PCIe 5.0 x16",
+    "bandwidth_gbs": {
+      "value": 64,
+      "unit": "GB/s",
+      "status": "design_point_with_literature_anchor",
+      "derivation": "Off-package path for prefill input, decode output, and KV overflow. PCIe per Tasa (ICCAD'25), whose 3D stack exposes PCIe to the host; PCIe 5.0 x16 ~= 64 GB/s per direction. Internal HB bandwidth (8.192 TB/s at the 128-vertical-channel org) and this interface bandwidth are two separate calibers and must be reported separately (internal vs interface discipline, see top/tvsim_core/parameters/3d_stacking_primer.md section 5)."
+    }
+  },
+  "area": {
+    "logic_die_content_mm2": {
+      "value": 210.5,
+      "unit": "mm2",
+      "status": "llmcompass_7nm_estimated_pending_rerun",
+      "derivation": "Sum of functional content on the logic die (7nm) at the 16-core realignment (2026-10-20): compute 53.64 (LLMCompass, 16 cores x 64x64, fp16 full-rate array caliber - exact under option B; includes the baseline 4 MiB of local SRAM) + local SRAM increment 4.74 (net +2 MiB at 2.37 mm2/MiB, 128->256 KiB per core x 16) + global buffer 94.80 (40 MiB @ 2.37 mm2/MiB, unchanged design parameter of this arm) + HB bond pads 1.19 (131,072 pins / 110,000 per mm2, vertical-channel convention) + memory controllers 40.0 (128 ch x 0.3125 mm2/ch, ATLAS anchor: 5.00 mm2 per 16 channels with the same 1024-pin 0.5 Gbps channel construction) + NoC 7.8 (ATLAS NoC share 14.5% of core area) + PCIe PHY+controller 8.34 (LLMCompass PCIe4 x16). Evidence pending re-run post-realignment (supersedes the 32-core 317.9 mm2 figure). Raw LLMCompass run: tvsim_core/energy/modeled/output/dram3d_stack_ppa.json (its HBM2e default io_breakdown is superseded by the HB corrections here)."
+    },
+    "die_outline_mm2": {
+      "value": 400,
+      "unit": "mm2",
+      "status": "design_point_open_for_thermal",
+      "derivation": "Die outline = content at minimum, enlarged (whitespace) to relax DRAM density and power density. 16-core realignment (2026-10-20): content 210.5 mm2; the outline-matched 16 GB DRAM die needs 0.608 Gb/mm2 at content minimum - above the 32 Gb DDR5 frontier 0.417 Gb/mm2 (cited by Stratum), so the outline floor is ~307 mm2 (0.417). Anchor band 400-512 mm2: 400 mm2 -> 0.32 Gb/mm2 and package 163.25 W (120 logic + 43.25 DRAM at 0.66 pJ/bit) / 400 = 40.8 W/cm2, exactly ATLAS's cooled design point; 512 mm2 -> 0.25 Gb/mm2, 31.9 W/cm2 (full comfort). Final outline is a P3' thermal-loop output, not an input."
+    },
+    "dram_die_outline_matching": {
+      "rule": "face_to_face_outline_matched",
+      "dram_die_density_gbit_per_mm2": {
+        "value": 0.32,
+        "unit": "Gb/mm2",
+        "status": "derived_requirement",
+        "derivation": "16 GB = 128 Gb per die over the matched outline: 0.32 at the 400 mm2 anchor (0.25 at 512; 0.417 = DDR5 frontier at the 307 mm2 floor). Anchors: 32 Gb DDR5 die 0.417 (Stratum's citation), LPDDR5X ~0.30 (Lincoln), Mono3D 2.156 (Stratum, not used - we are HB). At the 400 mm2 anchor the requirement sits at 77% of the DDR5 frontier: standard-process, no Mono3D needed. ATLAS/Tasa do not report DRAM die area (only logic 800/480 mm2 plus bank organization); Stratum/FlashAccel/Lincoln report die/layer areas explicitly."
+      }
+    },
+    "power_density_flag": {
+      "package_w_per_mm2_at_anchor_outline": 0.408,
+      "note": "16-core realignment (2026-10-20): 120 W logic + 43.25 W DRAM (0.66 pJ/bit design point) = 163.25 W over the 400 mm2 anchor = 40.8 W/cm2 - exactly ATLAS's cooled 41 W/cm2 design point (the 32-core figure was 103 W/cm2 at 317.9 mm2, 2.5x ATLAS, the primary P3' thermal risk; the realignment dissolves it). At the 0.88 pJ/bit sensitivity endpoint: 177.7 W / 400 mm2 = 44.4 W/cm2."
+    }
+  },
+  "memory": {
+    "dram3d": {
+      "backend": "ramulator",
+      "ramulator_profile": "custom_3d_dram_tasa_timing",
+      "stack": {
+        "dram_dies": {
+          "value": 4,
+          "unit": "count",
+          "status": "literature_silicon_measured",
+          "derivation": "4-die HB stack, same stacking form factor as ATLAS (MICRO'26) and Tasa (ICCAD'25)."
+        },
+        "bonding": "hybrid_bonding_cu_cu",
+        "bond_pitch_um": {
+          "value": 3.0,
+          "unit": "um",
+          "status": "literature_silicon_measured",
+          "derivation": "HB Cu-Cu <=3 um pitch, 110,000 IO/mm^2 (VLSI'23 measurements cited by ATLAS/Tasa)."
+        },
+        "inter_die": "mini_tsv_1p5um_with_dummy_hb",
+        "skew_ps": {
+          "value": 50,
+          "unit": "ps",
+          "status": "literature_silicon_measured",
+          "derivation": "ATLAS reports <50 ps inter-die timing skew."
+        }
+      },
+      "capacity_gb": 64,
+      "capacity_detail": {
+        "status": "design_point",
+        "derivation": "User-frozen 2026-09-22. 4 dies x 16 GB; between Tasa 48 GB and ATLAS 80 GB. Motivation under W16A16 (2026-09-23): Qwen3-14B BF16 weights 29.6 GB + KV at 128K context 21.5 GB = 51.1 GB fits; Qwen3-8B fits to ~316K context; Qwen3-30B-A3B (61 GB weights) does not fit - MoE option closed. Capacity-wall table: top/tvsim_core/planning/model_choice_and_pd_split_w16a16.md section 8."
+      },
+      "bandwidth_gbs": 8192,
+      "bandwidth_detail": {
+        "status": "design_point",
+        "derivation": "RE-BASED 2026-10-20 on the vertical-channel convention (retires the per-die-independent-IO assumption): a channel is a 4-die vertical slice (1024 pins, 64 GB/s); dies multiply capacity, not bandwidth. 128 vertical channels x 1024 pins x 0.5 Gbps = 8192 GB/s = 8.192 TB/s; 131,072 HB pins on the logic die. The old '16 TB/s' chain (256 independent channels / 262,144 pins) is superseded."
+      },
+      "organization_design": {
+        "status": "architectural_definition_2026_10_20",
+        "convention": "VERTICAL CHANNEL: 8 banks x 16 MB = 128 MB per die segment, 512 MB per channel, 64 GB/s shared across the 4 die segments of a channel. Per die: 128 segments x 8 banks x 16 MB = 16 GB. The stack is the sole main memory (weights + KV + activations/spill).",
+        "sim_interim_note": "IMPLEMENTED (Step 2, 2026-10-20, gate G10): the homogeneous tiered backend now builds 128 segment controllers per die (128 MiB each) with a token-bucket SharedChannelBus per vertical channel (64 GB/s shared across the 4 die segments, decoded as (addr//2048)%128); dies multiply capacity only. Evidence: model_validation/evidence/vertical_channel_backend.json, process/p35_vertical_channel_backend.md. The old per-die-independent-IO sim org (64 independent 64 GB/s channels per die) is retired; DRAM3D_ORG_PRESET is kept for Step-1 evidence reproducibility only."
+      },
+      "channels_total": 128,
+      "channels_per_die": 128,
+      "channel_width_bits": 1024,
+      "pin_rate_gbps": 0.5,
+      "banks_per_die": {
+        "value": 1024,
+        "unit": "count",
+        "status": "synthetic_assumption",
+        "derivation": "1024 banks/die = 128 channel-segments x 8 banks x 16 MB = 16 GB per die (2026-10-20 vertical-channel org; supersedes 512 banks of 32 MB)."
+      },
+      "bank_capacity_mb": 16,
+      "timing_ns": {
+        "tRCD": 16.4,
+        "tRAS": 33.6,
+        "tRP": 11.7,
+        "tRC": 45.3,
+        "tCL": 1.7,
+        "status": "literature",
+        "derivation": "Tasa (ICCAD'25) injected DRAM timing, directly usable as Ramulator2 parameters."
+      },
+      "thermal_tiering": {
+        "mechanism": "per_die_temperature_derating",
+        "refresh_ms": [
+          {
+            "temp_c_max": 85,
+            "refresh_ms": 32
+          },
+          {
+            "temp_c_max": 115,
+            "refresh_ms": 4
+          }
+        ],
+        "status": "literature",
+        "derivation": "Tasa temperature-graded refresh. Per-die temperature comes from the HotSpot feedback loop (P3'); hotter dies derate refresh and timing, which is the placement/scheduling input of the paper's core mechanism."
+      },
+      "read_only_regions": false,
+      "max_outstanding": 256,
+      "status": "design_point_with_literature_anchor"
+    }
+  },
+  "thermal": {
+    "model": "hotspot_7_multilayer",
+    "threshold_c": {
+      "value": 85,
+      "unit": "celsius",
+      "status": "literature",
+      "derivation": "Retention limit triggering DVFS; ATLAS and Tasa use the same threshold."
+    },
+    "cooling": "copper_cold_plate",
+    "htc_w_per_m2k": {
+      "value": 10000,
+      "unit": "W/(m^2 K)",
+      "status": "literature",
+      "derivation": "ATLAS copper liquid cold plate."
+    },
+    "tim_tsv_silicon_params": "tasa_table_ii",
+    "power_budget_w": {
+      "logic_die": 120,
+      "dram_stack_full_bw": 43.25,
+      "status": "literature_anchored",
+      "derivation": "Logic die: ATLAS 242 W halved with the 16-core realignment (2026-10-20) to ~120 W. DRAM stack at full bandwidth: 8.192 TB/s x 8 bit x 0.66 pJ/bit = 43.25 W, the low end of the VLSI'23 silicon-measured 0.66-0.88 pJ/bit HB 3D-DRAM range cited by ATLAS/Tasa (design point set to 0.66 on 2026-09-23 by author decision; the high end 0.88 pJ/bit gives 57.7 W at 8.192 TB/s and is retained as the sensitivity sweep endpoint). Stratum's 104 W @ 30.34 TB/s is deliberately NOT the anchor: it corresponds to Mono3D DRAM at 0.429 pJ/bit, a different medium."
+    }
+  },
+  "energy": {
+    "ert_profile": "public_ert_7nm",
+    "note_tensor_compute": "ACTIVE PRECISION IS BF16 SINCE 2026-09-23 (W16A16 re-freeze). The BF16 entry 0.32 pJ (public ERT 7nm chain) is now the design value, not a proxy; it is ratio-consistent with Horowitz (FP16 MAC 1.5 pJ vs INT8 MAC 0.23 pJ at 45nm = 6.5x, BF16's 8-bit significand sits below FP16). Silicon cross-check: A100-class BF16 tensor cores land at 0.5-0.7 pJ/MAC including overheads, so 0.32 is the optimistic end - sensitivity uses 0.32 / 0.50. Peak MAC power: 65.536e12 MAC/s x 0.32 pJ = 21.0 W at the 16-core option-B full-rate point (the old FP8 point was 10.1 W), still far inside the 120 W logic budget. Historical FP8 note (superseded): FP8 was proxied by the INT8 entry 0.077 pJ; Horowitz component scaling bounded E4M3 at 1.2-1.5x INT8 = 0.09-0.12 pJ at 7nm; impact was second-order (MAC ~2-3% of DRAM-traffic energy at decode).",
+    "note_sram": "CACTI 7.0 7nm extension (model_validation/cacti_calibration/cacti_calibration.json), same macro calibers as modeled_asic_3d. local_* from the calibrated 128 KiB 4-bank macro - two instances per core since the 2026-09-23 restructure (256 KiB total), so the per-access latency (307 ps) and per-byte energy (0.251/0.3 pJ/B) calibers are unchanged; global_* from the 1.2 MB subbank (40 MiB / 32 subbanks = 1.25 MiB, within 4%). Data path simplified the same day: the cluster weight-buffer level was removed, so weights flow DRAM -> global -> local with one SRAM hop fewer.",
+    "note_dram3d": "0.66 pJ/bit = 5.28 pJ/B, low end of the VLSI'23 silicon-measured 0.66-0.88 pJ/bit range cited by ATLAS/Tasa. Design point set to 0.66 on 2026-09-23 by author decision (optimistic end; the previous 0.88 = 7.04 pJ/B conservative end is retained as the sensitivity sweep endpoint, 57.7 W at full 8.192 TB/s).",
+    "mac_pj_per_op": {
+      "fp8": 0.077,
+      "bf16": 0.32,
+      "fp16": 0.5
+    },
+    "vector_op_pj_per_instr": {
+      "fp8_add": 1.79,
+      "fp8_mul": 17.92,
+      "fp8_mac": 19.71,
+      "bf16_add": 14.08,
+      "bf16_mul": 26.88,
+      "bf16_mac": 40.96,
+      "vsoftmax": 107.5,
+      "vfpwnl": 42.0
+    },
+    "vector_rf_pj_per_byte": {
+      "read": 0.02,
+      "write": 0.025
+    },
+    "sram_pj_per_byte": {
+      "local_read": 0.251,
+      "local_write": 0.3,
+      "global_read": 0.554,
+      "global_write": 0.641
+    },
+    "memory_pj_per_byte": {
+      "dram3d_read": 5.28,
+      "dram3d_write": 5.28
+    },
+    "sram_pj_per_byte_status": "cacti_calibrated_7nm",
+    "dram3d_energy_status": "literature_silicon_measured_low_end"
+  }
+}

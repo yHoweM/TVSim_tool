@@ -1,0 +1,753 @@
+{
+  "evidence_status": "full_event_to_hierarchical_calibration",
+  "generated_at": "2026-10-13T21:04:24+00:00",
+  "scope": "one warmup block, one CFG branch, modeled 2D ASIC, fused tiled attention",
+  "calibration_policy": "leave-one-scale-out validation must precede production use",
+  "summary": {
+    "uncalibrated_makespan_mape_percent": 97.08264438026471,
+    "uncalibrated_makespan_max_ape_percent": 98.78307367496329,
+    "all_exact_fields": false,
+    "exact_fields": {
+      "gemm_macs": true,
+      "vector_elements": false,
+      "vector_ops_by_opcode": false,
+      "memory_bytes": true,
+      "traffic_bytes": false,
+      "local_sram_read_bytes": false,
+      "local_sram_write_bytes": false,
+      "rf_read_bytes": false,
+      "rf_write_bytes": false,
+      "weight_buffer_read_bytes": true,
+      "weight_buffer_write_bytes": true,
+      "executed_blocks_by_state": true,
+      "operator_executions": true
+    }
+  },
+  "cases": {
+    "tokens512": {
+      "workload": {
+        "tokens": 512,
+        "hidden": 256,
+        "heads": 4,
+        "head_dim": 64,
+        "ffn": 1024
+      },
+      "full_event": {
+        "wall_seconds": 476.16504059600993,
+        "makespan_ps": 6832041255,
+        "gemm_macs": 616562688,
+        "vector_elements": 8097792,
+        "vector_ops_by_opcode": {
+          "vadd": 2228224,
+          "vdiv": 1310720,
+          "vexp": 2162688,
+          "vfmul": 5308416,
+          "vfsub": 1900544,
+          "vmax": 1132544,
+          "vmul": 262144,
+          "vquant": 1458176,
+          "vrecip": 18432,
+          "vrsqrt": 393216,
+          "vsub": 524288,
+          "vsum": 1900544
+        },
+        "memory_bytes": 15925248,
+        "traffic_bytes": {
+          "GLOBAL_SRAM": {
+            "read": 36798464,
+            "write": 14606336
+          },
+          "HB-WMEM": {
+            "read": 2097152,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 5922816,
+            "write": 7372800
+          }
+        },
+        "local_sram_read_bytes": 56913920,
+        "local_sram_write_bytes": 55779328,
+        "rf_read_bytes": 25567232,
+        "rf_write_bytes": 50327552,
+        "weight_buffer_read_bytes": 0,
+        "weight_buffer_write_bytes": 0,
+        "busy_ps_by_resource": {
+          "pe_array": 454976000,
+          "vector_pipeline": 133888000,
+          "memory": 7772160000,
+          "pe_core0": 56872000,
+          "vector_core0": 16736000,
+          "pe_core1": 56872000,
+          "vector_core1": 16736000,
+          "pe_core2": 56872000,
+          "vector_core2": 16736000,
+          "pe_core3": 56872000,
+          "vector_core3": 16736000,
+          "pe_core4": 56872000,
+          "vector_core4": 16736000,
+          "pe_core5": 56872000,
+          "vector_core5": 16736000,
+          "pe_core6": 56872000,
+          "vector_core6": 16736000,
+          "pe_core7": 56872000,
+          "vector_core7": 16736000
+        },
+        "executed_blocks_by_state": {
+          "W": 1,
+          "H": 0,
+          "M": 0
+        },
+        "operator_executions": {
+          "block0.cross_k_proj": 1,
+          "block0.cross_norm": 1,
+          "block0.cross_out_proj": 1,
+          "block0.cross_pv": 1,
+          "block0.cross_q_proj": 1,
+          "block0.cross_qk": 1,
+          "block0.cross_residual": 1,
+          "block0.cross_softmax": 1,
+          "block0.cross_v_proj": 1,
+          "block0.ffn_down": 1,
+          "block0.ffn_gate_mul": 1,
+          "block0.ffn_norm": 1,
+          "block0.ffn_residual": 1,
+          "block0.ffn_up": 1,
+          "block0.gelu": 1,
+          "block0.self_gate_mul": 1,
+          "block0.self_k_proj": 1,
+          "block0.self_norm": 1,
+          "block0.self_out_proj": 1,
+          "block0.self_pv": 1,
+          "block0.self_q_proj": 1,
+          "block0.self_qk": 1,
+          "block0.self_residual": 1,
+          "block0.self_softmax": 1,
+          "block0.self_v_proj": 1
+        },
+        "run_contract": {
+          "memory_timing_mode": "tile_events",
+          "pe_backend": "event_driven",
+          "coarse_gemm": false,
+          "coarse_vector": false,
+          "aggregate_folds": false,
+          "transaction_bytes": 4096,
+          "tile_buffer_slots": 2,
+          "cores": 8
+        }
+      },
+      "hierarchical": {
+        "wall_seconds": 1.119165244002943,
+        "makespan_ps": 378187698,
+        "gemm_macs": 616562688,
+        "vector_elements": 7147520,
+        "vector_ops_by_opcode": {
+          "vadd": 2228224,
+          "vdiv": 1310720,
+          "vexp": 2162688,
+          "vfmul": 4390912,
+          "vfsub": 1900544,
+          "vmax": 1114112,
+          "vmul": 262144,
+          "vquant": 3112960,
+          "vrecip": 4096,
+          "vrsqrt": 393216,
+          "vsub": 524288,
+          "vsum": 1900544
+        },
+        "memory_bytes": 15925248,
+        "traffic_bytes": {
+          "GLOBAL_SRAM": {
+            "read": 6586368,
+            "write": 8552448
+          },
+          "HB-WMEM": {
+            "read": 2097152,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 6455296,
+            "write": 7372800
+          }
+        },
+        "local_sram_read_bytes": 36016128,
+        "local_sram_write_bytes": 25399296,
+        "rf_read_bytes": 36016128,
+        "rf_write_bytes": 25399296,
+        "weight_buffer_read_bytes": 0,
+        "weight_buffer_write_bytes": 0,
+        "busy_ps_by_resource": {
+          "pe_array": 454976000,
+          "vector_pipeline": 27648000,
+          "memory": 312960000,
+          "pe_core0": 56872000,
+          "vector_core0": 3456000,
+          "pe_core1": 56872000,
+          "vector_core1": 3456000,
+          "pe_core2": 56872000,
+          "vector_core2": 3456000,
+          "pe_core3": 56872000,
+          "vector_core3": 3456000,
+          "pe_core4": 56872000,
+          "vector_core4": 3456000,
+          "pe_core5": 56872000,
+          "vector_core5": 3456000,
+          "pe_core6": 56872000,
+          "vector_core6": 3456000,
+          "pe_core7": 56872000,
+          "vector_core7": 3456000
+        },
+        "executed_blocks_by_state": {
+          "W": 1,
+          "H": 0,
+          "M": 0
+        },
+        "operator_executions": {
+          "block0.cross_k_proj": 1,
+          "block0.cross_norm": 1,
+          "block0.cross_out_proj": 1,
+          "block0.cross_pv": 1,
+          "block0.cross_q_proj": 1,
+          "block0.cross_qk": 1,
+          "block0.cross_residual": 1,
+          "block0.cross_softmax": 1,
+          "block0.cross_v_proj": 1,
+          "block0.ffn_down": 1,
+          "block0.ffn_gate_mul": 1,
+          "block0.ffn_norm": 1,
+          "block0.ffn_residual": 1,
+          "block0.ffn_up": 1,
+          "block0.gelu": 1,
+          "block0.self_gate_mul": 1,
+          "block0.self_k_proj": 1,
+          "block0.self_norm": 1,
+          "block0.self_out_proj": 1,
+          "block0.self_pv": 1,
+          "block0.self_q_proj": 1,
+          "block0.self_qk": 1,
+          "block0.self_residual": 1,
+          "block0.self_softmax": 1,
+          "block0.self_v_proj": 1
+        },
+        "run_contract": {
+          "memory_timing_mode": "operator_envelope",
+          "pe_backend": "hierarchical",
+          "coarse_gemm": false,
+          "coarse_vector": false,
+          "aggregate_folds": false,
+          "transaction_bytes": 4096,
+          "tile_buffer_slots": 2,
+          "cores": 8
+        }
+      },
+      "comparison": {
+        "makespan_ratio_hierarchical_over_full_event": 0.05535500795215851,
+        "makespan_signed_error_percent": -94.46449920478415,
+        "makespan_absolute_error_percent": 94.46449920478415,
+        "exact_checks": {
+          "gemm_macs": true,
+          "vector_elements": false,
+          "vector_ops_by_opcode": false,
+          "memory_bytes": true,
+          "traffic_bytes": false,
+          "local_sram_read_bytes": false,
+          "local_sram_write_bytes": false,
+          "rf_read_bytes": false,
+          "rf_write_bytes": false,
+          "weight_buffer_read_bytes": true,
+          "weight_buffer_write_bytes": true,
+          "executed_blocks_by_state": true,
+          "operator_executions": true
+        }
+      }
+    },
+    "tokens1024": {
+      "workload": {
+        "tokens": 1024,
+        "hidden": 512,
+        "heads": 8,
+        "head_dim": 64,
+        "ffn": 2048
+      },
+      "full_event": {
+        "wall_seconds": 2428.2965289529966,
+        "makespan_ps": 86220218043,
+        "gemm_macs": 4873781248,
+        "vector_elements": 57688064,
+        "vector_ops_by_opcode": {
+          "vadd": 8912896,
+          "vdiv": 5242880,
+          "vexp": 12845056,
+          "vfmul": 29622272,
+          "vfsub": 11796480,
+          "vmax": 8790016,
+          "vmul": 1048576,
+          "vquant": 5783552,
+          "vrecip": 139264,
+          "vrsqrt": 1572864,
+          "vsub": 2097152,
+          "vsum": 11796480
+        },
+        "memory_bytes": 63029248,
+        "traffic_bytes": {
+          "GLOBAL_SRAM": {
+            "read": 247136256,
+            "write": 145334272
+          },
+          "HB-WMEM": {
+            "read": 94371840,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 24682496,
+            "write": 29425664
+          }
+        },
+        "local_sram_read_bytes": 420069376,
+        "local_sram_write_bytes": 411205632,
+        "rf_read_bytes": 190349312,
+        "rf_write_bytes": 393789440,
+        "weight_buffer_read_bytes": 0,
+        "weight_buffer_write_bytes": 0,
+        "busy_ps_by_resource": {
+          "pe_array": 3558784000,
+          "vector_pipeline": 1002496000,
+          "memory": 98199040000,
+          "pe_core0": 444848000,
+          "vector_core0": 125312000,
+          "pe_core1": 444848000,
+          "vector_core1": 125312000,
+          "pe_core2": 444848000,
+          "vector_core2": 125312000,
+          "pe_core3": 444848000,
+          "vector_core3": 125312000,
+          "pe_core4": 444848000,
+          "vector_core4": 125312000,
+          "pe_core5": 444848000,
+          "vector_core5": 125312000,
+          "pe_core6": 444848000,
+          "vector_core6": 125312000,
+          "pe_core7": 444848000,
+          "vector_core7": 125312000
+        },
+        "executed_blocks_by_state": {
+          "W": 1,
+          "H": 0,
+          "M": 0
+        },
+        "operator_executions": {
+          "block0.cross_k_proj": 1,
+          "block0.cross_norm": 1,
+          "block0.cross_out_proj": 1,
+          "block0.cross_pv": 1,
+          "block0.cross_q_proj": 1,
+          "block0.cross_qk": 1,
+          "block0.cross_residual": 1,
+          "block0.cross_softmax": 1,
+          "block0.cross_v_proj": 1,
+          "block0.ffn_down": 1,
+          "block0.ffn_gate_mul": 1,
+          "block0.ffn_norm": 1,
+          "block0.ffn_residual": 1,
+          "block0.ffn_up": 1,
+          "block0.gelu": 1,
+          "block0.self_gate_mul": 1,
+          "block0.self_k_proj": 1,
+          "block0.self_norm": 1,
+          "block0.self_out_proj": 1,
+          "block0.self_pv": 1,
+          "block0.self_q_proj": 1,
+          "block0.self_qk": 1,
+          "block0.self_residual": 1,
+          "block0.self_softmax": 1,
+          "block0.self_v_proj": 1
+        },
+        "run_contract": {
+          "memory_timing_mode": "tile_events",
+          "pe_backend": "event_driven",
+          "coarse_gemm": false,
+          "coarse_vector": false,
+          "aggregate_folds": false,
+          "transaction_bytes": 4096,
+          "tile_buffer_slots": 2,
+          "cores": 8
+        }
+      },
+      "hierarchical": {
+        "wall_seconds": 9.24741635400278,
+        "makespan_ps": 1724093743,
+        "gemm_macs": 4873781248,
+        "vector_elements": 49594368,
+        "vector_ops_by_opcode": {
+          "vadd": 8912896,
+          "vdiv": 5242880,
+          "vexp": 12845056,
+          "vfmul": 21757952,
+          "vfsub": 11796480,
+          "vmax": 8650752,
+          "vmul": 1048576,
+          "vquant": 16564224,
+          "vrecip": 16384,
+          "vreduce_max": 16384,
+          "vreduce_sum": 16384,
+          "vrsqrt": 1572864,
+          "vsub": 2097152,
+          "vsum": 11796480
+        },
+        "memory_bytes": 63029248,
+        "traffic_bytes": {
+          "GLOBAL_SRAM": {
+            "read": 26279936,
+            "write": 33603584
+          },
+          "HB-WMEM": {
+            "read": 7864320,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 25739264,
+            "write": 29425664
+          }
+        },
+        "local_sram_read_bytes": 248528896,
+        "local_sram_write_bytes": 159612928,
+        "rf_read_bytes": 248528896,
+        "rf_write_bytes": 159612928,
+        "weight_buffer_read_bytes": 0,
+        "weight_buffer_write_bytes": 0,
+        "busy_ps_by_resource": {
+          "pe_array": 3558784000,
+          "vector_pipeline": 167936000,
+          "memory": 1233600000,
+          "pe_core0": 444848000,
+          "vector_core0": 20992000,
+          "pe_core1": 444848000,
+          "vector_core1": 20992000,
+          "pe_core2": 444848000,
+          "vector_core2": 20992000,
+          "pe_core3": 444848000,
+          "vector_core3": 20992000,
+          "pe_core4": 444848000,
+          "vector_core4": 20992000,
+          "pe_core5": 444848000,
+          "vector_core5": 20992000,
+          "pe_core6": 444848000,
+          "vector_core6": 20992000,
+          "pe_core7": 444848000,
+          "vector_core7": 20992000
+        },
+        "executed_blocks_by_state": {
+          "W": 1,
+          "H": 0,
+          "M": 0
+        },
+        "operator_executions": {
+          "block0.cross_k_proj": 1,
+          "block0.cross_norm": 1,
+          "block0.cross_out_proj": 1,
+          "block0.cross_pv": 1,
+          "block0.cross_q_proj": 1,
+          "block0.cross_qk": 1,
+          "block0.cross_residual": 1,
+          "block0.cross_softmax": 1,
+          "block0.cross_v_proj": 1,
+          "block0.ffn_down": 1,
+          "block0.ffn_gate_mul": 1,
+          "block0.ffn_norm": 1,
+          "block0.ffn_residual": 1,
+          "block0.ffn_up": 1,
+          "block0.gelu": 1,
+          "block0.self_gate_mul": 1,
+          "block0.self_k_proj": 1,
+          "block0.self_norm": 1,
+          "block0.self_out_proj": 1,
+          "block0.self_pv": 1,
+          "block0.self_q_proj": 1,
+          "block0.self_qk": 1,
+          "block0.self_residual": 1,
+          "block0.self_softmax": 1,
+          "block0.self_v_proj": 1
+        },
+        "run_contract": {
+          "memory_timing_mode": "operator_envelope",
+          "pe_backend": "hierarchical",
+          "coarse_gemm": false,
+          "coarse_vector": false,
+          "aggregate_folds": false,
+          "transaction_bytes": 4096,
+          "tile_buffer_slots": 2,
+          "cores": 8
+        }
+      },
+      "comparison": {
+        "makespan_ratio_hierarchical_over_full_event": 0.01999639738953287,
+        "makespan_signed_error_percent": -98.00036026104671,
+        "makespan_absolute_error_percent": 98.00036026104671,
+        "exact_checks": {
+          "gemm_macs": true,
+          "vector_elements": false,
+          "vector_ops_by_opcode": false,
+          "memory_bytes": true,
+          "traffic_bytes": false,
+          "local_sram_read_bytes": false,
+          "local_sram_write_bytes": false,
+          "rf_read_bytes": false,
+          "rf_write_bytes": false,
+          "weight_buffer_read_bytes": true,
+          "weight_buffer_write_bytes": true,
+          "executed_blocks_by_state": true,
+          "operator_executions": true
+        }
+      }
+    },
+    "tokens4096": {
+      "workload": {
+        "tokens": 4096,
+        "hidden": 1024,
+        "heads": 16,
+        "head_dim": 64,
+        "ffn": 4096
+      },
+      "full_event": {
+        "wall_seconds": 34882.79453290299,
+        "makespan_ps": 1533290075341,
+        "gemm_macs": 94774493184,
+        "vector_elements": 1675755520,
+        "vector_ops_by_opcode": {
+          "vadd": 71303168,
+          "vdiv": 41943040,
+          "vexp": 304087040,
+          "vfmul": 639631360,
+          "vfsub": 295698432,
+          "vmax": 274792448,
+          "vmul": 8388608,
+          "vquant": 46153728,
+          "vrecip": 4259840,
+          "vrsqrt": 12582912,
+          "vsub": 16777216,
+          "vsum": 295698432
+        },
+        "memory_bytes": 471023616,
+        "traffic_bytes": {
+          "GLOBAL_SRAM": {
+            "read": 3986030592,
+            "write": 2308120576
+          },
+          "HB-WMEM": {
+            "read": 1880096768,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 218177536,
+            "write": 235012096
+          }
+        },
+        "local_sram_read_bytes": 7937327104,
+        "local_sram_write_bytes": 7658799104,
+        "rf_read_bytes": 3882614784,
+        "rf_write_bytes": 7727480832,
+        "weight_buffer_read_bytes": 0,
+        "weight_buffer_write_bytes": 0,
+        "busy_ps_by_resource": {
+          "pe_array": 68865792000,
+          "vector_pipeline": 30433280000,
+          "memory": 1696504320000,
+          "pe_core0": 8608224000,
+          "vector_core0": 3804160000,
+          "pe_core1": 8608224000,
+          "vector_core1": 3804160000,
+          "pe_core2": 8608224000,
+          "vector_core2": 3804160000,
+          "pe_core3": 8608224000,
+          "vector_core3": 3804160000,
+          "pe_core4": 8608224000,
+          "vector_core4": 3804160000,
+          "pe_core5": 8608224000,
+          "vector_core5": 3804160000,
+          "pe_core6": 8608224000,
+          "vector_core6": 3804160000,
+          "pe_core7": 8608224000,
+          "vector_core7": 3804160000
+        },
+        "executed_blocks_by_state": {
+          "W": 1,
+          "H": 0,
+          "M": 0
+        },
+        "operator_executions": {
+          "block0.cross_k_proj": 1,
+          "block0.cross_norm": 1,
+          "block0.cross_out_proj": 1,
+          "block0.cross_pv": 1,
+          "block0.cross_q_proj": 1,
+          "block0.cross_qk": 1,
+          "block0.cross_residual": 1,
+          "block0.cross_softmax": 1,
+          "block0.cross_v_proj": 1,
+          "block0.ffn_down": 1,
+          "block0.ffn_gate_mul": 1,
+          "block0.ffn_norm": 1,
+          "block0.ffn_residual": 1,
+          "block0.ffn_up": 1,
+          "block0.gelu": 1,
+          "block0.self_gate_mul": 1,
+          "block0.self_k_proj": 1,
+          "block0.self_norm": 1,
+          "block0.self_out_proj": 1,
+          "block0.self_pv": 1,
+          "block0.self_q_proj": 1,
+          "block0.self_qk": 1,
+          "block0.self_residual": 1,
+          "block0.self_softmax": 1,
+          "block0.self_v_proj": 1
+        },
+        "run_contract": {
+          "memory_timing_mode": "tile_events",
+          "pe_backend": "event_driven",
+          "coarse_gemm": false,
+          "coarse_vector": false,
+          "aggregate_folds": false,
+          "transaction_bytes": 4096,
+          "tile_buffer_slots": 2,
+          "cores": 8
+        }
+      },
+      "hierarchical": {
+        "wall_seconds": 171.4912184450077,
+        "makespan_ps": 18659010566,
+        "gemm_macs": 94774493184,
+        "vector_elements": 1404174336,
+        "vector_ops_by_opcode": {
+          "vadd": 71303168,
+          "vdiv": 41943040,
+          "vexp": 304087040,
+          "vfmul": 375390208,
+          "vfsub": 295698432,
+          "vmax": 270532608,
+          "vmul": 8388608,
+          "vquant": 333529088,
+          "vrecip": 131072,
+          "vreduce_max": 524288,
+          "vreduce_sum": 524288,
+          "vrsqrt": 12582912,
+          "vsub": 16777216,
+          "vsum": 295698432
+        },
+        "memory_bytes": 471023616,
+        "traffic_bytes": {
+          "GLOBAL_SRAM": {
+            "read": 209846272,
+            "write": 236011520
+          },
+          "HB-WMEM": {
+            "read": 30408704,
+            "write": 0
+          },
+          "LPDDR5": {
+            "read": 205602816,
+            "write": 235012096
+          }
+        },
+        "local_sram_read_bytes": 5147459584,
+        "local_sram_write_bytes": 3123134464,
+        "rf_read_bytes": 5147459584,
+        "rf_write_bytes": 3123134464,
+        "weight_buffer_read_bytes": 0,
+        "weight_buffer_write_bytes": 0,
+        "busy_ps_by_resource": {
+          "pe_array": 68865792000,
+          "vector_pipeline": 3309568000,
+          "memory": 9201280000,
+          "pe_core0": 8608224000,
+          "vector_core0": 413696000,
+          "pe_core1": 8608224000,
+          "vector_core1": 413696000,
+          "pe_core2": 8608224000,
+          "vector_core2": 413696000,
+          "pe_core3": 8608224000,
+          "vector_core3": 413696000,
+          "pe_core4": 8608224000,
+          "vector_core4": 413696000,
+          "pe_core5": 8608224000,
+          "vector_core5": 413696000,
+          "pe_core6": 8608224000,
+          "vector_core6": 413696000,
+          "pe_core7": 8608224000,
+          "vector_core7": 413696000
+        },
+        "executed_blocks_by_state": {
+          "W": 1,
+          "H": 0,
+          "M": 0
+        },
+        "operator_executions": {
+          "block0.cross_k_proj": 1,
+          "block0.cross_norm": 1,
+          "block0.cross_out_proj": 1,
+          "block0.cross_pv": 1,
+          "block0.cross_q_proj": 1,
+          "block0.cross_qk": 1,
+          "block0.cross_residual": 1,
+          "block0.cross_softmax": 1,
+          "block0.cross_v_proj": 1,
+          "block0.ffn_down": 1,
+          "block0.ffn_gate_mul": 1,
+          "block0.ffn_norm": 1,
+          "block0.ffn_residual": 1,
+          "block0.ffn_up": 1,
+          "block0.gelu": 1,
+          "block0.self_gate_mul": 1,
+          "block0.self_k_proj": 1,
+          "block0.self_norm": 1,
+          "block0.self_out_proj": 1,
+          "block0.self_pv": 1,
+          "block0.self_q_proj": 1,
+          "block0.self_qk": 1,
+          "block0.self_residual": 1,
+          "block0.self_softmax": 1,
+          "block0.self_v_proj": 1
+        },
+        "run_contract": {
+          "memory_timing_mode": "operator_envelope",
+          "pe_backend": "hierarchical",
+          "coarse_gemm": false,
+          "coarse_vector": false,
+          "aggregate_folds": false,
+          "transaction_bytes": 4096,
+          "tile_buffer_slots": 2,
+          "cores": 8
+        }
+      },
+      "comparison": {
+        "makespan_ratio_hierarchical_over_full_event": 0.01216926325036721,
+        "makespan_signed_error_percent": -98.78307367496329,
+        "makespan_absolute_error_percent": 98.78307367496329,
+        "exact_checks": {
+          "gemm_macs": true,
+          "vector_elements": false,
+          "vector_ops_by_opcode": false,
+          "memory_bytes": true,
+          "traffic_bytes": false,
+          "local_sram_read_bytes": false,
+          "local_sram_write_bytes": false,
+          "rf_read_bytes": false,
+          "rf_write_bytes": false,
+          "weight_buffer_read_bytes": true,
+          "weight_buffer_write_bytes": true,
+          "executed_blocks_by_state": true,
+          "operator_executions": true
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "target_mape_percent": 5.0,
+    "target_max_ape_percent": 10.0,
+    "requires_exact_work_and_traffic_counts": true
+  },
+  "not_established": [
+    "production Wan 1.3B or 14B makespan",
+    "production 2D/3D speedup",
+    "production energy or average power"
+  ]
+}

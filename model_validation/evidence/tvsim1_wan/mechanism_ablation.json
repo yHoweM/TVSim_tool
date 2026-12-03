@@ -1,0 +1,80 @@
+{
+  "description": "Equal-caliber mechanism ablation (Wan2.1-1.3B single block)",
+  "config": {
+    "model": "wan2.1-1.3B",
+    "tokens": 8190,
+    "hidden": 1536,
+    "heads": 12,
+    "head_dim": 128,
+    "ffn_hidden": 8960,
+    "blocks": 1,
+    "cfg_branches": 1,
+    "dtype": "bf16"
+  },
+  "invariants_passed": true,
+  "invariant_errors": [],
+  "results": [
+    {
+      "level": "aggregate_roofline",
+      "makespan_ps": 31245410000,
+      "gemm_macs": 566748524544,
+      "vector_elements": 1029253680,
+      "memory_bytes": 1599764992
+    },
+    {
+      "level": "per_operator_roofline",
+      "makespan_ps": 38342584375,
+      "gemm_macs": 566748524544,
+      "vector_elements": 1029253680,
+      "memory_bytes": 1599764992
+    },
+    {
+      "level": "single_core_event_dispatch",
+      "makespan_ps": 796440259202,
+      "gemm_macs": 566748524544,
+      "vector_elements": 1029253680,
+      "memory_bytes": 1599764992
+    },
+    {
+      "level": "multicore_tile_scheduler",
+      "makespan_ps": 80919212996,
+      "gemm_macs": 566748524544,
+      "vector_elements": 1029253680,
+      "memory_bytes": 1599764992
+    },
+    {
+      "level": "banked_sram_contention",
+      "makespan_ps": 80920094604,
+      "gemm_macs": 566748524544,
+      "vector_elements": 1029253680,
+      "memory_bytes": 1599764992
+    },
+    {
+      "level": "noc_dma_contention",
+      "makespan_ps": 80981219926,
+      "gemm_macs": 566748524544,
+      "vector_elements": 1029253680,
+      "memory_bytes": 1599764992
+    },
+    {
+      "level": "offchip_bandwidth_queue",
+      "makespan_ps": 110398849926,
+      "gemm_macs": 566748524544,
+      "vector_elements": 1029253680,
+      "memory_bytes": 1599764992
+    },
+    {
+      "level": "ramulator_lpddr5",
+      "makespan_ps": null,
+      "skipped": true,
+      "reason": "command-level DRAM is validated by run_dram_backend_validation.py; pass --include-ramulator for this full-block stress case"
+    },
+    {
+      "level": "hierarchical_dispatch",
+      "makespan_ps": 592852049202,
+      "gemm_macs": 566748524544,
+      "vector_elements": 1029253680,
+      "memory_bytes": 1599764992
+    }
+  ]
+}

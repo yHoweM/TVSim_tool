@@ -1,0 +1,111 @@
+{
+  "evidence_status": "paired_full_event_ramulator_microcase",
+  "scope": "one-block tile-event Wan-shaped workload with identical workload and resource graph",
+  "workload": {
+    "visual_tokens": 64,
+    "hidden": 16,
+    "heads": 1,
+    "head_dim": 16,
+    "ffn_hidden": 32,
+    "blocks": 2
+  },
+  "analytical": {
+    "backend": "fixed",
+    "makespan_ps": 320099380,
+    "makespan_us": 320.09938,
+    "memory_bytes": 191392,
+    "traffic_bytes": {
+      "GLOBAL_SRAM": {
+        "read": 332160,
+        "write": 158096
+      },
+      "HB-WMEM": {
+        "read": 10752,
+        "write": 0
+      },
+      "LPDDR5": {
+        "read": 71824,
+        "write": 92416
+      }
+    },
+    "memory_bytes_by_space": {
+      "GLOBAL_SRAM": {
+        "read": 332160,
+        "write": 158096
+      },
+      "HB-WMEM": {
+        "read": 10752,
+        "write": 0
+      },
+      "LPDDR5": {
+        "read": 71824,
+        "write": 92416
+      }
+    },
+    "gemm_macs": 598528,
+    "vector_elements": 97792,
+    "busy_ps_by_resource": {
+      "pe_array": 94624000,
+      "vector_pipeline": 28032000,
+      "memory": 245704000,
+      "pe_core0": 94624000,
+      "vector_core0": 28032000
+    }
+  },
+  "ramulator": {
+    "backend": "ramulator",
+    "makespan_ps": 340688690,
+    "makespan_us": 340.68869,
+    "memory_bytes": 191392,
+    "traffic_bytes": {
+      "GLOBAL_SRAM": {
+        "read": 332160,
+        "write": 158096
+      },
+      "HB-WMEM": {
+        "read": 10752,
+        "write": 0
+      },
+      "LPDDR5": {
+        "read": 71824,
+        "write": 92416
+      }
+    },
+    "memory_bytes_by_space": {
+      "GLOBAL_SRAM": {
+        "read": 332160,
+        "write": 158096
+      },
+      "HB-WMEM": {
+        "read": 10752,
+        "write": 0
+      },
+      "LPDDR5": {
+        "read": 71824,
+        "write": 92416
+      }
+    },
+    "gemm_macs": 598528,
+    "vector_elements": 97792,
+    "busy_ps_by_resource": {
+      "pe_array": 94624000,
+      "vector_pipeline": 28032000,
+      "memory": 478236000,
+      "pe_core0": 94624000,
+      "vector_core0": 28032000
+    }
+  },
+  "makespan_gap_percent": 6.432161786755102,
+  "invariants_exact": {
+    "memory_bytes": true,
+    "memory_bytes_by_space": true,
+    "gemm_macs": true,
+    "vector_elements": true
+  },
+  "not_established": [
+    "production Wan 1.3B/14B timing",
+    "3D HBF command accuracy",
+    "paired production-scale speedup or energy"
+  ],
+  "all_checks_pass": true
+}

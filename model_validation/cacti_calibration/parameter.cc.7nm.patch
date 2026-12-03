@@ -1,0 +1,23 @@
+--- parameter.cc.bak	2026-08-03 17:35:49.016243159 +0800
++++ parameter.cc	2026-08-03 17:35:49.025398371 +0800
+@@ -781,15 +781,13 @@
+ 		tech_hi = 22;
+ 		in_file_hi = "tech_params/22nm.dat";
+ 	}
+-	/**
+-	else if (technology < 22 && technology > 16)
++	else if (technology < 8 && technology > 6)
+ 	{
+-		tech_lo = 22;
+-		in_file_lo = "tech_params/22nm.dat";
+-		tech_hi = 16;
+-		in_file_hi = "tech_params/16nm.dat";
++		tech_lo = 7;
++		in_file_lo = "tech_params/7nm.dat";
++		tech_hi = 7;
++		in_file_hi = "tech_params/7nm.dat";
+ 	}
+-	**/
+ 	else
+ 	{
+ 		cout<<"Invalid technology nodes"<<endl;

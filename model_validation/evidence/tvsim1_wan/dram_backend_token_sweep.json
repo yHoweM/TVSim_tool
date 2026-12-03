@@ -1,0 +1,32 @@
+[
+  {
+    "T": 256,
+    "bandwidth_queue_us": 4013.283641,
+    "ramulator_us": 4271.618641,
+    "gap_pct": 6.047707478388636
+  },
+  {
+    "T": 512,
+    "bandwidth_queue_us": 5887.456486,
+    "ramulator_us": 6372.345236,
+    "gap_pct": 7.609266793341077
+  },
+  {
+    "T": 1024,
+    "bandwidth_queue_us": 9752.922176,
+    "ramulator_us": 10689.713426,
+    "gap_pct": 8.763483291530477
+  },
+  {
+    "T": 4096,
+    "bandwidth_queue_us": 36701.5184,
+    "ramulator_us": 40873.3759,
+    "gap_pct": 10.206784754473873
+  },
+  {
+    "T": 8192,
+    "bandwidth_queue_us": 82499.859896,
+    "ramulator_us": 90801.894896,
+    "gap_pct": 9.143019547674356
+  }
+]

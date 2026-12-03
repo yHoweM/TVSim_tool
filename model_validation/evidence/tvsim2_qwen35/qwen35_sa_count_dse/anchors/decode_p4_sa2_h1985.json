@@ -1,0 +1,60 @@
+{
+  "p_cores": 4,
+  "sa_count": 2,
+  "history_tokens": 1985,
+  "cycles": 68887673,
+  "dynamic_energy_j": 0.29103674864060014,
+  "active_energy_j": 0.4977472174697625,
+  "dram_total_bytes": 8474263552.0,
+  "noc_leaf_bytes": 29229776896.0,
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 5240782848,
+      "gdn_recurrent": 37748736,
+      "gqa_linear": 1677721600,
+      "gqa_attention": 130154496,
+      "lm_head_padded": 1017118720,
+      "body": 7086407680,
+      "total_padded": 8103526400
+    },
+    "independent": {
+      "gdn_linear_per_layer": 218365952,
+      "gdn_recurrent_per_layer": 1572864,
+      "gqa_linear_per_layer": 209715200,
+      "gqa_attention_per_layer": 16269312,
+      "body": 7086407680,
+      "lm_head_padded": 1017118720,
+      "total_padded": 8103526400,
+      "lm_head_logical_all_cores": 4068474880
+    }
+  },
+  "energy_breakdown_j": {
+    "sa_linear_fp8": 0.0062028198707200005,
+    "sa_lm_head_fp8": 0.0008950644736,
+    "sa_gdn_recurrence": 3.321888768e-05,
+    "fp32_vector": 2.555904e-05,
+    "fp32_exp_sfu": 6.144e-09,
+    "bf16_add": 7.0719616e-07,
+    "bf16_mul": 2.7228364799999998e-06,
+    "bf16_compare": 1.34677504e-07,
+    "bf16_exp_recip_sfu": 4.121376e-06,
+    "bf16_narrow": 4.130816e-07,
+    "sram_read": 0.00196789642872416,
+    "sram_write": 0.003321757905572,
+    "dram_body_weight": 0.036529703485440004,
+    "dram_lm_head_weight": 0.0053703868416,
+    "dram_activation_read": 3.11427072e-06,
+    "dram_gdn_state_read": 0.00107546148864,
+    "dram_gqa_kv_read": 0.0006868697088,
+    "dram_write_gdn_state_store": 0.00107546148864,
+    "dram_write_x_store": 2.76824064e-06,
+    "dram_write_kv_store": 3.4603008e-07,
+    "noc_body_weight": 0.221392142336,
+    "noc_lm_head_weight": 0.00813694976,
+    "noc_activation": 8.912896e-06,
+    "noc_gdn_state": 0.003258974208,
+    "noc_gqa_kv": 0.001041235968,
+    "sram_leakage": 0.20671046882916239
+  },
+  "source": "new P63 operation-level event replay with two SA slots and shared banks"
+}

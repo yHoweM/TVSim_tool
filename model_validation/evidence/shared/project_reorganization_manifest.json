@@ -1,0 +1,2281 @@
+{
+  "schema": "project_reorganization_v1",
+  "moves": [
+    {
+      "old": "model_validation/runners/ffn_p_side_dse.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/ffn_p_side_dse.py",
+      "sha256": "1bcb28d6ce107112ae9be00f64b3ba105fbb44b21dce92dd38c0e62d7910fd01"
+    },
+    {
+      "old": "model_validation/runners/ffn_p_side_full_dse.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/ffn_p_side_full_dse.py",
+      "sha256": "3544fdb8df59a9dac742d7b81331a7fee81e89c04c3eb157a011e0c80ae6a45a"
+    },
+    {
+      "old": "model_validation/runners/run_ffn_p_side_dse.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_dse.py",
+      "sha256": "4e46b907ec8c705166effe0ae4b85d666343952b37738edee6f25c32708c57e9"
+    },
+    {
+      "old": "model_validation/runners/run_ffn_p_side_full_dse.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_full_dse.py",
+      "sha256": "0039d4962619af9604fd3a0c81d581de382f420763c2c9457d52c9a0528fd116"
+    },
+    {
+      "old": "model_validation/runners/run_ffn_p_side_full_validated.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_full_validated.py",
+      "sha256": "01e0457d7b1f7822abb6397a0a05d4bf4cb3e19dcb49e39d4edc6b97e39dbf8e"
+    },
+    {
+      "old": "model_validation/runners/run_ffn_p_side_ramulator.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_ramulator.py",
+      "sha256": "73ad3677c0abe1457e8e8d01ca74c9968fb3120cd3e522c40850c9a6ff5a44c1"
+    },
+    {
+      "old": "model_validation/runners/run_ffn_p_side_timeloop.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_timeloop.py",
+      "sha256": "954ec3b5faef16084f9042d890589d6978432f79703794eb79b25cd2bb8361aa"
+    },
+    {
+      "old": "model_validation/runners/run_ffn_sram_area_cacti.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_sram_area_cacti.py",
+      "sha256": "80d03fa6737b2e1cd5edbc8aaa43a877c53685365870d602ae52245ce40264b7"
+    },
+    {
+      "old": "model_validation/runners/run_ffn_p_side_area.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_area.py",
+      "sha256": "045e3025e43e697e79066c860e77e330346cfb2cd1677ebe504fd7c128b217ee"
+    },
+    {
+      "old": "model_validation/runners/run_ffn_p_side_booksim.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_booksim.py",
+      "sha256": "375c5ba6f0fdd7a6afb474332f7315cd0181787a3e4974f09176ccddc2525e45"
+    },
+    {
+      "old": "model_validation/runners/booksim_ffn_driver.cpp",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/booksim_ffn_driver.cpp",
+      "sha256": "3611df6faa5b2fc26aa5cb788be59ba3470e03fef4f47b9f0cf1104adfcc2d7c"
+    },
+    {
+      "old": "model_validation/runners/ffn_mesh_4x4_booksim.cfg",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/ffn_mesh_4x4_booksim.cfg",
+      "sha256": "7405ddb0d597e80c7e303589c9d76517d38b7b58d9ebfa385b1e5315289ea9b7"
+    },
+    {
+      "old": "model_validation/runners/run_noc2t_ffn_case.py",
+      "new": "model_validation/runners/qwen3_8b_ffn_dse/run_noc2t_ffn_case.py",
+      "sha256": "96eb73f85f41eb9e25cf482f2e7cd3e2e987d14cad88a59b75c334adf9f4d566"
+    },
+    {
+      "old": "model_validation/runners/dse81_ledger.py",
+      "new": "model_validation/runners/dse81/dse81_ledger.py",
+      "sha256": "76304596aed2e04d56f3c5ee1dff7a5507779c1bff5a08f4efd6137944d4cf93"
+    },
+    {
+      "old": "model_validation/runners/dse81_multibatch_v4.py",
+      "new": "model_validation/runners/dse81/dse81_multibatch_v4.py",
+      "sha256": "75582eaf48cbd5d31f6b9ac9a2e694f12ef062b61e36389dafbebbcf5727616e"
+    },
+    {
+      "old": "model_validation/runners/dse81_kcomplete_v5.py",
+      "new": "model_validation/runners/dse81/dse81_kcomplete_v5.py",
+      "sha256": "cbd3cea8a2bf997b6c28f8dab5328000b450883a15f1aadee2780fddf5ecae48"
+    },
+    {
+      "old": "model_validation/runners/dse81_kcomplete_double_v6.py",
+      "new": "model_validation/runners/dse81/dse81_kcomplete_double_v6.py",
+      "sha256": "00e4eba8fe5f5ec04cfdd1ca951b4da3d5fc82119231807461e50ca0f62c075e"
+    },
+    {
+      "old": "model_validation/runners/build_dse81_v3.py",
+      "new": "model_validation/runners/dse81/build_dse81_v3.py",
+      "sha256": "55f496ff70eb21632941d0183cfc72858142a3aecdcfe937f15065eab255af7a"
+    },
+    {
+      "old": "model_validation/runners/build_dse81_v4.py",
+      "new": "model_validation/runners/dse81/build_dse81_v4.py",
+      "sha256": "e57c0919137d29461e6fe9c9a51e83806c550659ed9ad1d5f3eacd4723430f3d"
+    },
+    {
+      "old": "model_validation/runners/generate_dse81_area_energy.py",
+      "new": "model_validation/runners/dse81/generate_dse81_area_energy.py",
+      "sha256": "9262e97b266d2e5f4d5f75a29e2c37964ad686d4fc4fcf1d2357024be0797bbc"
+    },
+    {
+      "old": "model_validation/runners/run_dse81_multibatch_v4.py",
+      "new": "model_validation/runners/dse81/run_dse81_multibatch_v4.py",
+      "sha256": "48d777c5c7643e5a914f0493b2da362af7d66fd20408170ac6bf6cee28176aa4"
+    },
+    {
+      "old": "model_validation/runners/run_dse81_density_reclaim_v4.py",
+      "new": "model_validation/runners/dse81/run_dse81_density_reclaim_v4.py",
+      "sha256": "94244d5a7929935c048b5c5b4b99d7740a8fb642ce45b8d78c16f6a5e3e6c41a"
+    },
+    {
+      "old": "model_validation/runners/run_dse81_reclaim_hotspot_v4.py",
+      "new": "model_validation/runners/dse81/run_dse81_reclaim_hotspot_v4.py",
+      "sha256": "dd929b1858c695ac327d85f403416ab8bc8173088908d92245f317ae2a71dd7c"
+    },
+    {
+      "old": "model_validation/runners/run_dse81_spacing_thermal.py",
+      "new": "model_validation/runners/dse81/run_dse81_spacing_thermal.py",
+      "sha256": "960b3f1c2fddaedf50ce61fee9e30ad4fad63e228f8980df41d3526234dd223a"
+    },
+    {
+      "old": "model_validation/runners/run_dse81_thermal_v2.py",
+      "new": "model_validation/runners/dse81/run_dse81_thermal_v2.py",
+      "sha256": "2cbf398608695339429dbd2ba1a6fcda93dfdd13a94fb5d447a4a4310a2c919f"
+    },
+    {
+      "old": "model_validation/runners/run_dse81_kcomplete_v5.py",
+      "new": "model_validation/runners/dse81/run_dse81_kcomplete_v5.py",
+      "sha256": "92c9f5ff33c5dd4372330a502f3ccf3b7112f959c2c28230187f9b14be78be10"
+    },
+    {
+      "old": "model_validation/runners/run_dse81_kcomplete_double_v6.py",
+      "new": "model_validation/runners/dse81/run_dse81_kcomplete_double_v6.py",
+      "sha256": "cbe481262c33fea3da3bf7ef004454f24c34d36f09cae91c0fad674ecad82af9"
+    },
+    {
+      "old": "model_validation/runners/run_dse81_kcomplete_double_thermal_v6.py",
+      "new": "model_validation/runners/dse81/run_dse81_kcomplete_double_thermal_v6.py",
+      "sha256": "4bc42c78796757b6cdc1a5ea5fbd33eb2ca9bb6dce870ba866e6dad16f3b1b10"
+    },
+    {
+      "old": "model_validation/runners/run_qwen3_8b_traffic_audit.py",
+      "new": "model_validation/runners/dse81/run_qwen3_8b_traffic_audit.py",
+      "sha256": "77f7f22b4cc43e14dedcddea8d1b86e403422f08cbd851baf87220e0c0af2bdb"
+    },
+    {
+      "old": "model_validation/runners/compute_qwen3_workload_baseline.py",
+      "new": "model_validation/runners/dse81/compute_qwen3_workload_baseline.py",
+      "sha256": "58ba471c91e353b7606e9f408f5ab73efacf3a78b251e3640de5dac1dcef889f"
+    },
+    {
+      "old": "model_validation/runners/run_oe_v4_confirmation.py",
+      "new": "model_validation/runners/dse81/run_oe_v4_confirmation.py",
+      "sha256": "aaf4a7ea49dd162739b76f69aabaacdc33cb586a4e2578dcb743f6ee1ffcc08d"
+    },
+    {
+      "old": "model_validation/runners/run_oe_v4_kpartition.py",
+      "new": "model_validation/runners/dse81/run_oe_v4_kpartition.py",
+      "sha256": "f3fbb572df701c08dffc9d09c7874e4ac706c5bf018b74608463eab06ddae78e"
+    },
+    {
+      "old": "model_validation/runners/generate_step3b_queue.py",
+      "new": "model_validation/runners/dse81/generate_step3b_queue.py",
+      "sha256": "6a2685f4b32821c8224b2df9b7971f72fca044c378c3193688f081cef1dcd515"
+    },
+    {
+      "old": "model_validation/runners/check_step3b_queue.py",
+      "new": "model_validation/runners/dse81/check_step3b_queue.py",
+      "sha256": "c4c5b3d0c86893b9785be1a6783574e1e966eb5b6a5265bc5f3cc4bbd94136e5"
+    },
+    {
+      "old": "model_validation/runners/step3b_queue_daemon.py",
+      "new": "model_validation/runners/dse81/step3b_queue_daemon.py",
+      "sha256": "31a85ccb7b1ec1ad96083622be2bea766d3ed11419c4079f657a51cc918258c0"
+    },
+    {
+      "old": "model_validation/runners/run_dram3d_backend_validation.py",
+      "new": "model_validation/runners/dram3d_llm/run_dram3d_backend_validation.py",
+      "sha256": "34deadf616f4a8ab7ac2bda7ec51066efc34067d7a2fe229afe8ba85275bbcd5"
+    },
+    {
+      "old": "model_validation/runners/run_dram3d_bandwidth_cal.py",
+      "new": "model_validation/runners/dram3d_llm/run_dram3d_bandwidth_cal.py",
+      "sha256": "edf3c750cbddd0708af3589509a03a9c2dbcaeaa7d2954d278072835d23a5c49"
+    },
+    {
+      "old": "model_validation/runners/run_vertical_channel_backend.py",
+      "new": "model_validation/runners/dram3d_llm/run_vertical_channel_backend.py",
+      "sha256": "f6ff90f2f2fe397826e8957d8cf41c0874c74452a59e2bc88c2df031a06d456a"
+    },
+    {
+      "old": "model_validation/runners/run_hbm3_stack_check.py",
+      "new": "model_validation/runners/dram3d_llm/run_hbm3_stack_check.py",
+      "sha256": "51750d0e8f267c4de5c57c11f1c02df16c9f40e464593aad473f52ff5fa42695"
+    },
+    {
+      "old": "model_validation/runners/run_llm_ir_baseline_check.py",
+      "new": "model_validation/runners/dram3d_llm/run_llm_ir_baseline_check.py",
+      "sha256": "cec008a45f3abd432eda4437fb81ffc6dd9f1bc97734efdb6908bcb53356b522"
+    },
+    {
+      "old": "model_validation/runners/run_llm_layer_event_check.py",
+      "new": "model_validation/runners/dram3d_llm/run_llm_layer_event_check.py",
+      "sha256": "c568c894569e3441202a814ee8105b166674748d920b8265760a8728d2c80484"
+    },
+    {
+      "old": "model_validation/runners/run_llm_layer_event_check_batch16.py",
+      "new": "model_validation/runners/dram3d_llm/run_llm_layer_event_check_batch16.py",
+      "sha256": "e6dfc6735602105e053c730d3e8eded6204c33ed96b84c9ec12e56bbec8ba92d"
+    },
+    {
+      "old": "model_validation/runners/run_llm_granularity_check.py",
+      "new": "model_validation/runners/dram3d_llm/run_llm_granularity_check.py",
+      "sha256": "e4f3eb451e4a1f5132bee75c5564cee8f7a003e3fb29cde3e5f3604315af7a74"
+    },
+    {
+      "old": "model_validation/runners/run_llm_perf_opt_check.py",
+      "new": "model_validation/runners/dram3d_llm/run_llm_perf_opt_check.py",
+      "sha256": "d4822f7a022899eaeff90f60519dc5763e4c84c64255666689b2583859505ceb"
+    },
+    {
+      "old": "model_validation/runners/run_llm_fullmodel_feasibility.py",
+      "new": "model_validation/runners/dram3d_llm/run_llm_fullmodel_feasibility.py",
+      "sha256": "944a257dbf88ae8ace745d474085d83542c6fe1f40ac8a320febf5b7cac1c88e"
+    },
+    {
+      "old": "model_validation/runners/run_llm_fullmodel_stream.py",
+      "new": "model_validation/runners/dram3d_llm/run_llm_fullmodel_stream.py",
+      "sha256": "f403bd032d928ef7190ac99847ca46109bd112c8a389bf11f48346169af7bfb1"
+    },
+    {
+      "old": "model_validation/runners/run_llm_fullmodel_stream_sampled.py",
+      "new": "model_validation/runners/dram3d_llm/run_llm_fullmodel_stream_sampled.py",
+      "sha256": "7b3d01272e7aa781d2189de879a32b27ce7326222bf60d24412d81ae850ef96a"
+    },
+    {
+      "old": "model_validation/runners/run_thermal_feedback_check.py",
+      "new": "model_validation/runners/dram3d_llm/run_thermal_feedback_check.py",
+      "sha256": "c94c0129505229b331e804430c10e6bd62372095061d9dc2eef18eec4dc97c40"
+    },
+    {
+      "old": "model_validation/runners/run_hotspot_xval.py",
+      "new": "model_validation/runners/dram3d_llm/run_hotspot_xval.py",
+      "sha256": "39ff4e013d910fa0e90701c05f9e774d3528c56a6189b6f0087c78961aaaa9ef"
+    },
+    {
+      "old": "model_validation/runners/run_hotspot_sustained.py",
+      "new": "model_validation/runners/dram3d_llm/run_hotspot_sustained.py",
+      "sha256": "dbdecff076b327da4128bf599e4bf89b94383b9ae36655dc7016d766e5f4ed12"
+    },
+    {
+      "old": "model_validation/runners/profile_pd_bundle_layer.py",
+      "new": "model_validation/runners/dram3d_llm/profile_pd_bundle_layer.py",
+      "sha256": "bb250d94f0eade4386616f26c994d782220bb8a6f084841f7d4963e35f3dbc36"
+    },
+    {
+      "old": "model_validation/runners/run_pd_area_estimate.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_area_estimate.py",
+      "sha256": "e99e19df585b04c3025d5973160d15a87a6a66fae46d2987819667e5a8df82f9"
+    },
+    {
+      "old": "model_validation/runners/run_pd_energy_calibration.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_energy_calibration.py",
+      "sha256": "6e88b9f1ab008fe47b5838a96ff1ee40cae10542f5d2227e56a39659b5a957d8"
+    },
+    {
+      "old": "model_validation/runners/run_pd_engine_probe.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_engine_probe.py",
+      "sha256": "d558499c86872c0a2b0a368c56677d0a4dc1484524702c80c2d5c2eee69ceb20"
+    },
+    {
+      "old": "model_validation/runners/run_pd_datapath_probe.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_datapath_probe.py",
+      "sha256": "935c2799d81b5350fb482406da020f3b6ab15aa8ab36f36dae439421f0ba2d09"
+    },
+    {
+      "old": "model_validation/runners/run_pd_noc_probe.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_noc_probe.py",
+      "sha256": "ebd86160abf4a27fc8e575e5d308645f96202c8872fa7a391e667bf379c8e9d2"
+    },
+    {
+      "old": "model_validation/runners/run_pd_weight_sp_probe.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_weight_sp_probe.py",
+      "sha256": "873aa01011aa5a50ea234da733632f915d2ac3deb81c26ef7e640dd2f09d827f"
+    },
+    {
+      "old": "model_validation/runners/run_pd_weight_reread_probe.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_weight_reread_probe.py",
+      "sha256": "c3e8af78d79e0884a876369193da779a6c4968d4abe4f2ed2dcc635f6cb93d05"
+    },
+    {
+      "old": "model_validation/runners/run_pd_bundle_perf_check.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_bundle_perf_check.py",
+      "sha256": "a732951234801a8b553cf621674f8ff3500030efa8c86d5e0a3b82c73539bc1c"
+    },
+    {
+      "old": "model_validation/runners/run_pd_bundle_merged_equivalence.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_bundle_merged_equivalence.py",
+      "sha256": "893ffe5ee84964dc02812e599b2fb26abfe5ca95ac6c3de64b26ecb90507dae7"
+    },
+    {
+      "old": "model_validation/runners/run_pd_mthreshold_sweep.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_mthreshold_sweep.py",
+      "sha256": "6d4f2c4fcb43af1deabb17988cd2c238e57ad0c69b725192de9c83b1bd39e1d4"
+    },
+    {
+      "old": "model_validation/runners/run_pd_d_engine_sizing.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_d_engine_sizing.py",
+      "sha256": "1e702a17b66d937703773771b5311950342758c34bd7081f30a2a6703b23967a"
+    },
+    {
+      "old": "model_validation/runners/run_pd_sp_capacity_sweep.py",
+      "new": "model_validation/runners/dram3d_llm/run_pd_sp_capacity_sweep.py",
+      "sha256": "c36c81b7ef912a4df2824f6c5013c16436568923e1366d76f26db16c34f3ff50"
+    },
+    {
+      "old": "model_validation/runners/run_aggregation_contention_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_aggregation_contention_validation.py",
+      "sha256": "cf9048b012e1069eff07cb2617d3f73cffcba94c6c01fc24ed30cde222c18954"
+    },
+    {
+      "old": "model_validation/runners/run_cacti_calibration.py",
+      "new": "model_validation/runners/jsa_wan/run_cacti_calibration.py",
+      "sha256": "a556e51f53bb0929e3005290c30c3ea9fa6977a426a0bbb356c72a842a6626b8"
+    },
+    {
+      "old": "model_validation/runners/run_calibrated_hierarchical_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_calibrated_hierarchical_validation.py",
+      "sha256": "96228297c338305dc87f037b39e4381ab85cd54170285d5b264bde0a3cd3d9ea"
+    },
+    {
+      "old": "model_validation/runners/run_deterministic_cycle_skip_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_deterministic_cycle_skip_validation.py",
+      "sha256": "4db5ddaa7f811d0c6e1fbcc859cf724fec087360b3b6ea0a9a1e2de3ad616530"
+    },
+    {
+      "old": "model_validation/runners/run_dram_backend_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_dram_backend_validation.py",
+      "sha256": "8f3413ec2eb3cddeac895369f870c898d7fbdadfcecaa7ca5d0d6075cbc1b7b4"
+    },
+    {
+      "old": "model_validation/runners/run_edgedrnn_system_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_edgedrnn_system_validation.py",
+      "sha256": "73bbb7172bd541ded625a1a8e17923a6e308044d9e94f2224125d134787c4534"
+    },
+    {
+      "old": "model_validation/runners/run_full_event_streaming_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_full_event_streaming_validation.py",
+      "sha256": "e27919b0f3a333c4847444e16b9c552a46dcb83662449b144dca4edb9803e0ee"
+    },
+    {
+      "old": "model_validation/runners/run_hierarchical_equivalence.py",
+      "new": "model_validation/runners/jsa_wan/run_hierarchical_equivalence.py",
+      "sha256": "1e4ed57e5118ab617817b5d88e7e2d1fea11bec78e3a926654afe7505f82e2b4"
+    },
+    {
+      "old": "model_validation/runners/run_production_equivalence.py",
+      "new": "model_validation/runners/jsa_wan/run_production_equivalence.py",
+      "sha256": "ba621084f5c56cc8ce71268409937a56b1f6f897a0ed0008a3d9d2979c300a81"
+    },
+    {
+      "old": "model_validation/runners/run_ramulator_paired_microcase.py",
+      "new": "model_validation/runners/jsa_wan/run_ramulator_paired_microcase.py",
+      "sha256": "ef3f56d95857c04bf77c7e24d5449e5ffa9462c283b30490c84f89b3672660ec"
+    },
+    {
+      "old": "model_validation/runners/run_scalesim_os_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_scalesim_os_validation.py",
+      "sha256": "014d6f38cef4f7ddc0198ca65cfc02675343d6c110a33d4b34d5dbba7bf8e880"
+    },
+    {
+      "old": "model_validation/runners/run_scalesim_ws_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_scalesim_ws_validation.py",
+      "sha256": "6d32723fd488ebf467982a809c0c565ebee60c8baab8a0433f6e56c734c86984"
+    },
+    {
+      "old": "model_validation/runners/run_scalesim_multifold_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_scalesim_multifold_validation.py",
+      "sha256": "af7ca348b0b98d7038f189f8e1fbc652979ec5315987180680dfe857f329260c"
+    },
+    {
+      "old": "model_validation/runners/run_simulator_comparison.py",
+      "new": "model_validation/runners/jsa_wan/run_simulator_comparison.py",
+      "sha256": "4751eb7cf2e9dd9a1f72406467930b767a242cb4ebe3ee620b2019020e582963"
+    },
+    {
+      "old": "model_validation/runners/run_system_path_golden_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_system_path_golden_validation.py",
+      "sha256": "8b98a68c54eab9e0ed73c47f9acf99954cbb24ae657edd705a7d74a8b1f29dd6"
+    },
+    {
+      "old": "model_validation/runners/run_tile_event_memory_validation.py",
+      "new": "model_validation/runners/jsa_wan/run_tile_event_memory_validation.py",
+      "sha256": "4be66147bf1954fadfdc163ffe28efa2d4cd5f71cbdd3482bb2673c163228501"
+    },
+    {
+      "old": "model_validation/runners/run_timeloop_gemm_crosscheck.py",
+      "new": "model_validation/runners/shared/timeloop/run_timeloop_gemm_crosscheck.py",
+      "sha256": "1acd7c0d64f61475dd2f4b3d42195105f1567e41227bff81d2bbff5d5f2111a5"
+    },
+    {
+      "old": "model_validation/runners/run_timeloop_accelergy_energy_annex.py",
+      "new": "model_validation/runners/shared/timeloop/run_timeloop_accelergy_energy_annex.py",
+      "sha256": "4dbde78706dbe464dcfc69dbe81e14c63676ae0b5f8f3a1e81f06f764a1e32ec"
+    },
+    {
+      "old": "model_validation/runners/timeloop_xcheck",
+      "new": "model_validation/runners/shared/timeloop/timeloop_xcheck",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/runners/generate_evidence_manifest.py",
+      "new": "model_validation/runners/shared/generate_evidence_manifest.py",
+      "sha256": "90db6d00b9bf0ce3180417ad5d2bf86ee367e2b4d677874c7dcbd1bb5f699d02"
+    },
+    {
+      "old": "model_validation/runners/archive",
+      "new": "model_validation/runners/shared/archive",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_full_validated.csv",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_full_validated.csv",
+      "sha256": "52d40eae4b7a4b91e86b8ea03aee92dd648b9878022974f1b58b9dbdee423657"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_area.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_area.json",
+      "sha256": "a2c9b98659a3bcee8c7392f8fe896e9ed9de113bc14f1aab1ae6e8746fa7e947"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_full_validated.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_full_validated.json",
+      "sha256": "3f184edfdd81f2064836b34801dc4a808440ccd9a8af206236e798001ae286f9"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_booksim_multitile.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_booksim_multitile.json",
+      "sha256": "8368d557c3b6462f6571c6ddeb610b6c3f2c7e5fbebe189a05e202be068f0d2f"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_booksim.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_booksim.json",
+      "sha256": "736bb38ef1410bdd78201917af5222e453a2980e8e326d17cc35442669efa2e1"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_ramulator.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_ramulator.json",
+      "sha256": "4996da10ef99b686b6e8c76df79bee8708fbcf3e81fe71c7eb4b35263bc39904"
+    },
+    {
+      "old": "model_validation/evidence/noc2t_ffn_tree_reduce.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/noc2t_ffn_tree_reduce.json",
+      "sha256": "9a04841a8ba1dc10b6f5e804dbcbcaa4f1c51be58b7ca5f61671568d215cb7b2"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_dse.csv",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_dse.csv",
+      "sha256": "b6b06ad3d745624cff552a1bb8a3d4f2534638ae2c4220850725fad046f156b9"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_ramulator_smoke.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_ramulator_smoke.json",
+      "sha256": "b4049bcd967e8c1e8e0048d191ab2ce1cdb35986c15647cc615e51e7086f3296"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_dse.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_dse.json",
+      "sha256": "ee4a4cbaac1c050b54f54a66239945c8fbb3713d23f43a0f5e1b79c1b28ecdeb"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_full_dse.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_full_dse.json",
+      "sha256": "896cb49569c965168fe5d57db3011389e59389ffa2abca39bf4e28567007c46e"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_full_dse.csv",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_full_dse.csv",
+      "sha256": "8a523e3909ea72f0dff4dbc79b764dee1efedde784c09312d769df7a7071ecf7"
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_dse_cacti",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_dse_cacti",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/ffn_sram_area_cacti7",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_sram_area_cacti7",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/ffn_p_side_timeloop.json",
+      "new": "model_validation/evidence/qwen3_8b_ffn_dse/ffn_p_side_timeloop.json",
+      "sha256": "4e6f4f952682ed8f9df2ef066a367a9cd5fc3ec39a6aa2e1ef1030474b606585"
+    },
+    {
+      "old": "model_validation/evidence/dse81_spacing_density.json",
+      "new": "model_validation/evidence/dse81/dse81_spacing_density.json",
+      "sha256": "9092570bfeaf92435013a9373be180f5d06044a15452403f96a98472e8e6d0ce"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_full_50_step_3d_hierarchical_64MiB.energy.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_full_50_step_3d_hierarchical_64MiB.energy.json",
+      "sha256": "ba4c44963e0e11f9be77e4b77f8eb51c90c9e75d9de8701ebca0a897ebd89cb2"
+    },
+    {
+      "old": "model_validation/evidence/dse81_multibatch_kcomplete_double_v6.csv",
+      "new": "model_validation/evidence/dse81/dse81_multibatch_kcomplete_double_v6.csv",
+      "sha256": "726ff339173b2caf27c48474abacd84dbea720893fe47de3c6a22f9525e209ce"
+    },
+    {
+      "old": "model_validation/evidence/ramulator_paired_large_microcase.json",
+      "new": "model_validation/evidence/jsa_wan/ramulator_paired_large_microcase.json",
+      "sha256": "c0dc67cae3d353fef966ca849a60939f68a4ec2c63d12f51d3a0dbea509212d8"
+    },
+    {
+      "old": "model_validation/evidence/dse81_multibatch_v4.csv",
+      "new": "model_validation/evidence/dse81/dse81_multibatch_v4.csv",
+      "sha256": "91b9de5c115c3d6d842f8ed630701da7b34afbf2279a579fe4d751e6a429448a"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp3072_mblk1528.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp3072_mblk1528.jsonl",
+      "sha256": "b2de0f22cf382fd6cb3fba1f8dd0a27cc17441bd37999def3da11533487e02c0"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp1536_mblk760.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp1536_mblk760.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "model_validation/evidence/dse81_area_energy.csv",
+      "new": "model_validation/evidence/dse81/dse81_area_energy.csv",
+      "sha256": "1b382b7f131325f79ecd3c2d7df4c3abd4ca7e4000d9eb01d64f096f9ae4d828"
+    },
+    {
+      "old": "model_validation/evidence/pd_energy_calibration.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_energy_calibration.json",
+      "sha256": "a294524b21ac83398fd99fe6b976e8c888f6dce101f35e16e9c6ad75acb72c44"
+    },
+    {
+      "old": "model_validation/evidence/dse81_spacing_density_v6.csv",
+      "new": "model_validation/evidence/dse81/dse81_spacing_density_v6.csv",
+      "sha256": "734ce759ae954d78c9bd3fa3b70875c5654c12aa48586c0380d0c48afc683d69"
+    },
+    {
+      "old": "model_validation/evidence/scalesim_differential.json",
+      "new": "model_validation/evidence/jsa_wan/scalesim_differential.json",
+      "sha256": "95f6b987411d51080930bfc8f5d7592c1e5de2c279718649d5630f1155bd2664"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_feasibility.json",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_feasibility.json",
+      "sha256": "02183ffed55409b952046523bd68752e540dd66ba6151b1b02ef457afc84c71f"
+    },
+    {
+      "old": "model_validation/evidence/production_projection_summary.json",
+      "new": "model_validation/evidence/jsa_wan/production_projection_summary.json",
+      "sha256": "d01a75c0b335dac87437106e2a60cb8d53a49deb0a33cbcee985a7b1033bbf37"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_warmup_step_2d_hierarchical_production.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_warmup_step_2d_hierarchical_production.json",
+      "sha256": "8c5a400dd485af11b1a87bd194fe81dc1071fe623e1087027142e8a0736aede9"
+    },
+    {
+      "old": "model_validation/evidence/hbm3_stack_check.json",
+      "new": "model_validation/evidence/dram3d_llm/hbm3_stack_check.json",
+      "sha256": "81bab25d4019fdabc433597771b24598528ba8a8d58646d9ee1220c6d5614b80"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b_p9p_dual_writer_quarantine.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_p9p_dual_writer_quarantine.jsonl",
+      "sha256": "005e0476b254bb4c4cd4a3cfe42ef77df68da592c7605a2c92c967f8582174b7"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_full_50_step_2d_hierarchical_64MiB.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_full_50_step_2d_hierarchical_64MiB.json",
+      "sha256": "6aff9d629d25a5205ac33fdcc2beb6fdd220bfbf556161ab70acb3c9fa4fd907"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp2048_mblk1016.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp2048_mblk1016.jsonl",
+      "sha256": "5c94fb2911dde7c6421cddee7fcb4bfe3a0a6138952b8a6987e7f12d20c2168d"
+    },
+    {
+      "old": "model_validation/evidence/scalesim_differential_ws.json",
+      "new": "model_validation/evidence/jsa_wan/scalesim_differential_ws.json",
+      "sha256": "306518461a66f57e58e02e93df048ab17720506dc1df684362098256cbc60509"
+    },
+    {
+      "old": "model_validation/evidence/thermal_feedback_check.json",
+      "new": "model_validation/evidence/dram3d_llm/thermal_feedback_check.json",
+      "sha256": "063b9edbf48c6c7223580c2dd990448edf70da57ae063ff11f4ef826e6475145"
+    },
+    {
+      "old": "model_validation/evidence/dse81_multibatch_kcomplete_double_v6.json",
+      "new": "model_validation/evidence/dse81/dse81_multibatch_kcomplete_double_v6.json",
+      "sha256": "43fabd1549ca1b2252f49119faff6bad4242426fb8d7879ea56fd73c55b4917a"
+    },
+    {
+      "old": "model_validation/evidence/dse81_area_energy.json",
+      "new": "model_validation/evidence/dse81/dse81_area_energy.json",
+      "sha256": "f3b563a4899ea3710849067892fb4b59a92c7bfb9053c53b96b51d0204dc0f9a"
+    },
+    {
+      "old": "model_validation/evidence/dse81_density_reclaim_v4.csv",
+      "new": "model_validation/evidence/dse81/dse81_density_reclaim_v4.csv",
+      "sha256": "c1b274d9da005f5a22ad481b2cc746491bb22f8c4a529454472689f33601d07b"
+    },
+    {
+      "old": "model_validation/evidence/superseded_t8190",
+      "new": "model_validation/evidence/jsa_wan/superseded_t8190",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_full_50_step_3d_hierarchical_64MiB.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_full_50_step_3d_hierarchical_64MiB.json",
+      "sha256": "65b264bd2e013132e341c51b8e9ca0fa43b934a841a67139a92e6ee144a3e7d6"
+    },
+    {
+      "old": "model_validation/evidence/dram3d_bandwidth_cal.json",
+      "new": "model_validation/evidence/dram3d_llm/dram3d_bandwidth_cal.json",
+      "sha256": "1468f3199d690425148124762c06e583d6b69846b3d86e810ee42f380f577fbb"
+    },
+    {
+      "old": "model_validation/evidence/archive_32core",
+      "new": "model_validation/evidence/dse81/archive_32core",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/pd_d_engine_sizing.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_d_engine_sizing.json",
+      "sha256": "a05f05b8d783ee5efe58546cbbc31a3efbcd0aa2e3fbbad00554764b93e3f73d"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b.jsonl",
+      "sha256": "54c8a93e1206f8f0e1ce3c4d4a8ca7bcfe64e2e2c775bf8825c0b96aa68e976c"
+    },
+    {
+      "old": "model_validation/evidence/dse81_hotspot_v2.json",
+      "new": "model_validation/evidence/dse81/dse81_hotspot_v2.json",
+      "sha256": "e7dfdf15ab37b7c6f3dbeb7dbd9b1bce103cf4e819ae701e16f3f348a5116db3"
+    },
+    {
+      "old": "model_validation/evidence/paired_hierarchical_production_projection.json",
+      "new": "model_validation/evidence/jsa_wan/paired_hierarchical_production_projection.json",
+      "sha256": "e83939d03865e595adf7eb0ebdcb2fcd0234bad6ad9178b1437719ae5f12daa3"
+    },
+    {
+      "old": "model_validation/evidence/calibrated_hierarchical_validation.json",
+      "new": "model_validation/evidence/jsa_wan/calibrated_hierarchical_validation.json",
+      "sha256": "3abda836d1263152f2a96919a160e39694d26efd5982234f0d499a017d365508"
+    },
+    {
+      "old": "model_validation/evidence/llm_layer_event_check_batch16.json",
+      "new": "model_validation/evidence/dram3d_llm/llm_layer_event_check_batch16.json",
+      "sha256": "923f5c901c4f25081026ad421c76c3929fce6bab4e56d5b4d52f0fe726f46e22"
+    },
+    {
+      "old": "model_validation/evidence/pre_reorganization_pytest.log",
+      "new": "model_validation/evidence/shared/pre_reorganization_pytest.log",
+      "sha256": "e34b3700f55dddf69e50925aaa9b6dfd682f9649afbfac3264f8f51298a81111"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_warmup_step_2d_hierarchical_production.energy.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_warmup_step_2d_hierarchical_production.energy.json",
+      "sha256": "2f30373ef732d71f45e27188b9b1bbd6b64ff744bd205e352eb223116acef056"
+    },
+    {
+      "old": "model_validation/evidence/full_event_streaming_validation.json",
+      "new": "model_validation/evidence/jsa_wan/full_event_streaming_validation.json",
+      "sha256": "adecc2748e995f832b9bfb5b28637082bdde1e38f740e16748977984e128b512"
+    },
+    {
+      "old": "model_validation/evidence/ramulator_component.json",
+      "new": "model_validation/evidence/jsa_wan/ramulator_component.json",
+      "sha256": "4d30f30c771a493dba4e6ad4d751a0db2cab7cac395f93bb0995c3e7d176ee65"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_480p_warmup_step_2d_lpddr5.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_480p_warmup_step_2d_lpddr5.json",
+      "sha256": "1ea0000b1d3475915dad1b4c0afa131ddf28a3c4b27407c975d94d002ef4c081"
+    },
+    {
+      "old": "model_validation/evidence/pd_sp_capacity_sweep.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_sp_capacity_sweep.json",
+      "sha256": "d69b2033845e72c9dada173b7df07db69aa6944087b2711c1f9cda9088c7e386"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_llama3_1_8b_hbm3_pd_sp3584_mblk1585.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_llama3_1_8b_hbm3_pd_sp3584_mblk1585.jsonl",
+      "sha256": "4c837084087f668e8369491ea869f980c7cda0964c7dd5c8f8789cb75f943810"
+    },
+    {
+      "old": "model_validation/evidence/llm_granularity_check.json",
+      "new": "model_validation/evidence/dram3d_llm/llm_granularity_check.json",
+      "sha256": "96e38e57ddd80c10497c640074d11e57a5694e9aae92cd1ac77c94c15f8fdb68"
+    },
+    {
+      "old": "model_validation/evidence/scalesim_differential.md",
+      "new": "model_validation/evidence/jsa_wan/scalesim_differential.md",
+      "sha256": "d3c473eebae429b310bc4d868fa85918e7c7ad7060cb7cc2e1af620f70d520a8"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp2560_mblk1272.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp2560_mblk1272.jsonl",
+      "sha256": "68c7843eb8874b7932638242bc16e889fe96cc421a7cfb2cbf7985b4cbaf9f23"
+    },
+    {
+      "old": "model_validation/evidence/pd_area_estimate.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_area_estimate.json",
+      "sha256": "4d67674be4042414843269de5d5d4e98c5fd2a6578c9fc5af21977530c231bca"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp3584_mblk1784.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp3584_mblk1784.jsonl",
+      "sha256": "a137e60462d33c8f3157c4d5e8ecfc438b0d9a08d930b0b56e83758bb0e002f9"
+    },
+    {
+      "old": "model_validation/evidence/pd_weight_reread.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_weight_reread.json",
+      "sha256": "0d64f110db7393dea5f5a9ee5e4c3356a62883e97ef71e377563abaf52b9af91"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b.jsonl.bak",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b.jsonl.bak",
+      "sha256": "e12ccde530ca2efaf7e33b52619c79214f21bba15724c363617b266871a1d5d9"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_warmup_step_2d_hierarchical_production.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_warmup_step_2d_hierarchical_production.json",
+      "sha256": "314a6d76ff92174efd9e1449d0967ba99e488cc0a7363a2a806a7599aa1f35b6"
+    },
+    {
+      "old": "model_validation/evidence/dse81_kcomplete_v5.json",
+      "new": "model_validation/evidence/dse81/dse81_kcomplete_v5.json",
+      "sha256": "79b7a8f2c181cd17913ea98f5d4a3087a916e78b6af07e42aa5a7e25ba479a10"
+    },
+    {
+      "old": "model_validation/evidence/deterministic_cycle_skip_validation.json",
+      "new": "model_validation/evidence/jsa_wan/deterministic_cycle_skip_validation.json",
+      "sha256": "a096b17e3225dc3d812ae5dd380686ab01367d80787afe1bb5e308883e066acc"
+    },
+    {
+      "old": "model_validation/evidence/superseded_lpddr5_1ch",
+      "new": "model_validation/evidence/jsa_wan/superseded_lpddr5_1ch",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.energy.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.energy.json",
+      "sha256": "27149c65586db2e852311954b9f111331d6dd2fdb5333f5149229cce607d69fa"
+    },
+    {
+      "old": "model_validation/evidence/reorganization_dry_run.log",
+      "new": "model_validation/evidence/jsa_wan/reorganization_dry_run.log",
+      "sha256": "b2a58ac9b5760a3cedd4a1ef722b7cc106c864734dcf8b8d43bc8e5e85adee5d"
+    },
+    {
+      "old": "model_validation/evidence/qwen3_ir_acceptance_batch.json",
+      "new": "model_validation/evidence/dram3d_llm/qwen3_ir_acceptance_batch.json",
+      "sha256": "82e5e84d43867d712681f98f6a7b5ea27d26c28bf322420a6bb8d7c0055bc2f0"
+    },
+    {
+      "old": "model_validation/evidence/dse81_kcomplete_double_v6.csv",
+      "new": "model_validation/evidence/dse81/dse81_kcomplete_double_v6.csv",
+      "sha256": "06f3c116f19a6d3be88978832c8d91cea51d90d8ab40ed364919c7d2a2eaee14"
+    },
+    {
+      "old": "model_validation/evidence/pd_noc_probe.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_noc_probe.json",
+      "sha256": "c8a62717cd569695ed458c5efdff08140a3436746022ee66d519b826960f04d8"
+    },
+    {
+      "old": "model_validation/evidence/archive",
+      "new": "model_validation/evidence/shared/archive",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b_b16.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_b16.jsonl",
+      "sha256": "2779f548f0b87e275534baeff265f4bf14f3e3e6ec21af86247dcf55debd0e99"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_llama3_1_8b_dram3d_pd_sp3584_mblk1585.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_llama3_1_8b_dram3d_pd_sp3584_mblk1585.jsonl",
+      "sha256": "2ac98d6cab0cc3f57b6ee540108e58af980220eb7e66c1878b228b79a380bebc"
+    },
+    {
+      "old": "model_validation/evidence/vertical_channel_backend.json",
+      "new": "model_validation/evidence/dram3d_llm/vertical_channel_backend.json",
+      "sha256": "74f52c96db332d79684bf90a7167d439172175203c661e3cbb0274432e6c963a"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_full_50_step_2d_hierarchical_64MiB.energy.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_full_50_step_2d_hierarchical_64MiB.energy.json",
+      "sha256": "1a2971b0d14c76cbc46f3da504a6d60466f65ea77911ace36a92a1c948652e82"
+    },
+    {
+      "old": "model_validation/evidence/pd_weight_sp_probe.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_weight_sp_probe.json",
+      "sha256": "d9a98443e2748792622e7ff4d99df4cf337a7cdd12ce475c8d618672b5d4d50e"
+    },
+    {
+      "old": "model_validation/evidence/qwen3_workload_baseline_batch.json",
+      "new": "model_validation/evidence/dse81/qwen3_workload_baseline_batch.json",
+      "sha256": "8844d6147021d2ee576b7554515c0cf96872924ce9b4708a13ff1bf8590cf06d"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_llama3_1_8b_dram3d_pd_sp1536_mblk675.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_llama3_1_8b_dram3d_pd_sp1536_mblk675.jsonl",
+      "sha256": "f50027562e51bcefbec625a00a7472a38c7da8ec7a8d39dbac8744075f932b9e"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.json",
+      "sha256": "20220847cb54a6dea72e738f94be776c8fecc6e0047190627003be76ac58f36b"
+    },
+    {
+      "old": "model_validation/evidence/system_path_golden_validation.json",
+      "new": "model_validation/evidence/jsa_wan/system_path_golden_validation.json",
+      "sha256": "f7dfc814fde38e9c3bcd183d503a44e3fef2797606d551e6558853088e0e5b92"
+    },
+    {
+      "old": "model_validation/evidence/evidence_manifest.json",
+      "new": "model_validation/evidence/shared/evidence_manifest.json",
+      "sha256": "24e5eb9911b6d283849c7d93da782d392a7266c4338629432b5a014b0d23de11"
+    },
+    {
+      "old": "model_validation/evidence/reorganization_apply.log",
+      "new": "model_validation/evidence/jsa_wan/reorganization_apply.log",
+      "sha256": "685e96b83bb874ace3eb91ee96cd6442139a8b20563e6f77e3eef5041b85e8f1"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b_pd.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_pd.jsonl",
+      "sha256": "75a8dfa7a34ef3ce23d19d994c321534fb211a75051fcbfc9ce2ed700eb3c59c"
+    },
+    {
+      "old": "model_validation/evidence/dse81_kcomplete_double_v6.json",
+      "new": "model_validation/evidence/dse81/dse81_kcomplete_double_v6.json",
+      "sha256": "7a4387688e85805e23b032b809017ddc6fef9217c2bef4946e50792afd7a5b7d"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b_fp8.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_fp8.jsonl",
+      "sha256": "97deb88159c9d9407ed7fca55adac4ce553b64bf130459ed1eae9f48c9f8d69c"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b_bf16_halfrate_partial.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_bf16_halfrate_partial.jsonl",
+      "sha256": "bb67c32948338479430bb87584ab69e034dfdde20be46767def88afc9d649848"
+    },
+    {
+      "old": "model_validation/evidence/qwen3_workload_baseline.json",
+      "new": "model_validation/evidence/dse81/qwen3_workload_baseline.json",
+      "sha256": "155bbdee1bb22b80ee0cbf395969a426d693fe13c44ddf36667c20b236a72175"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_2d_3d_memory_sensitivity.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_2d_3d_memory_sensitivity.json",
+      "sha256": "8a6f8c1b7f91a7a3d8ff0de3ec53b0d678e463825c2c2e0eef90f09f07c2cfea"
+    },
+    {
+      "old": "model_validation/evidence/dram_backend_token_sweep.json",
+      "new": "model_validation/evidence/jsa_wan/dram_backend_token_sweep.json",
+      "sha256": "c164e4d314f08de0d174f96cd9c5e22bf8d3fa8f3af2e47ac9c0c64889880169"
+    },
+    {
+      "old": "model_validation/evidence/dram_sweep_8ch",
+      "new": "model_validation/evidence/jsa_wan/dram_sweep_8ch",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/oe_v4_confirmation.jsonl",
+      "new": "model_validation/evidence/dse81/oe_v4_confirmation.jsonl",
+      "sha256": "19d4a27c21758970565477555caa047a6d13b7d36df4ce268ab4aaf4464b3280"
+    },
+    {
+      "old": "model_validation/evidence/hotspot_xval.json",
+      "new": "model_validation/evidence/dram3d_llm/hotspot_xval.json",
+      "sha256": "5ff26d858230dffa4ff4c37e89b2084d895efc6ff7fc9a76ba58c18c124859af"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_warmup_step_3d_hierarchical_production.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_warmup_step_3d_hierarchical_production.json",
+      "sha256": "693e6312310abca2beecca2ad9feb0205d133f2e560903fff29a4e3d1355e51c"
+    },
+    {
+      "old": "model_validation/evidence/sram_occupancy_3d_t512_t1024.json",
+      "new": "model_validation/evidence/jsa_wan/sram_occupancy_3d_t512_t1024.json",
+      "sha256": "abab22a4a9bdba9faa05b1c9400a1467628a1b08402de87c300f31f883cc935b"
+    },
+    {
+      "old": "model_validation/evidence/scalesim_multifold.json",
+      "new": "model_validation/evidence/jsa_wan/scalesim_multifold.json",
+      "sha256": "091f427e7e223c67d553ff929ccf8dddb0abe8a33f00e39e586ee42e961adac0"
+    },
+    {
+      "old": "model_validation/evidence/production_equiv_hierarchical.json",
+      "new": "model_validation/evidence/jsa_wan/production_equiv_hierarchical.json",
+      "sha256": "6a9dbe869dc27fc3d7769c7b498fb8809d72245c1059b01ac30ceeb523ba2dc1"
+    },
+    {
+      "old": "model_validation/evidence/pd_bundle_merged_sim_equivalence.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_bundle_merged_sim_equivalence.json",
+      "sha256": "76cf191ee880f906deb087f1c435d4f8f52931a04b5559c1c1de023096b6bf34"
+    },
+    {
+      "old": "model_validation/evidence/dse81_multibatch_kcomplete_v5.json",
+      "new": "model_validation/evidence/dse81/dse81_multibatch_kcomplete_v5.json",
+      "sha256": "b3d29b1b586ecf811a748fc033700e890b401190418cc0eb0890e7bf12056fac"
+    },
+    {
+      "old": "model_validation/evidence/tile_event_memory_validation.json",
+      "new": "model_validation/evidence/jsa_wan/tile_event_memory_validation.json",
+      "sha256": "258ad8a9c85e55b7c82450ed28bb21d68bf765c2d2c75ae213974022bad8c8ae"
+    },
+    {
+      "old": "model_validation/evidence/qwen3_ir_acceptance.json",
+      "new": "model_validation/evidence/dram3d_llm/qwen3_ir_acceptance.json",
+      "sha256": "97ef10540f8df25e45e43aace327db448e2b9e150eadc4ca0d289683ea270b4e"
+    },
+    {
+      "old": "model_validation/evidence/dse81_hotspot_v6.csv",
+      "new": "model_validation/evidence/dse81/dse81_hotspot_v6.csv",
+      "sha256": "acb41131fafb6390257ef1230c1a704ab5319a52123ea1d22246de60ef0f618c"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp3584_mblk1784.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp3584_mblk1784.jsonl",
+      "sha256": "f657873c6ded39f254bc15acaeb30623f83cf6dbfc809365db1077090ecdc9fe"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp2048_mblk1016.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp2048_mblk1016.jsonl",
+      "sha256": "768d6b6e0cb705df1c958216141c2a6b167acb427f28e60e8dc5033973e939bd"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp3072_mblk1528.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_hbm3_pd_sp3072_mblk1528.jsonl",
+      "sha256": "87c592dbc71ba74b07d916ea76249f1885511987b8d8bec68c57d4a5a09015f4"
+    },
+    {
+      "old": "model_validation/evidence/dse81_reclaim_hotspot_v4.json",
+      "new": "model_validation/evidence/dse81/dse81_reclaim_hotspot_v4.json",
+      "sha256": "8412e256ff173ed6a3cb056557989cb6285a9da75ab5b00d94b015a45f1ea57a"
+    },
+    {
+      "old": "model_validation/evidence/scalesim_differential_ws.md",
+      "new": "model_validation/evidence/jsa_wan/scalesim_differential_ws.md",
+      "sha256": "cbeaaad7565a810495abc592c55d9a2c6b7cb6814a431b0391ca00138764c9a8"
+    },
+    {
+      "old": "model_validation/evidence/scalesim_multifold.md",
+      "new": "model_validation/evidence/jsa_wan/scalesim_multifold.md",
+      "sha256": "317e875c3e028e718fa401d9a1293159b4cf9b172d59708cff29d04bfe840538"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.energy.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_full_50_step_3d_hierarchical_64MiB.energy.json",
+      "sha256": "ef8eccc3802a80e51efec988abeeb1c1bb65591ac4c6346bb2e9873b2fefd10e"
+    },
+    {
+      "old": "model_validation/evidence/hierarchical_equivalence.json",
+      "new": "model_validation/evidence/jsa_wan/hierarchical_equivalence.json",
+      "sha256": "a59c28466ffd38a3e31fc4f8ff76567ec06588bf7733dfc011f505b602b84aa9"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_warmup_step_3d_hierarchical_production.energy.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_warmup_step_3d_hierarchical_production.energy.json",
+      "sha256": "25eada63428c6e4cd86afef7cb1df924380cf4e0b116d83d6b75ac19063f185b"
+    },
+    {
+      "old": "model_validation/evidence/llm_perf_opt_check.json",
+      "new": "model_validation/evidence/dram3d_llm/llm_perf_opt_check.json",
+      "sha256": "8a545214cf934b035427f6ce8c79cc29486734b7673db574f3ea41a0248597f9"
+    },
+    {
+      "old": "model_validation/evidence/edgedrnn_system_validation.json",
+      "new": "model_validation/evidence/jsa_wan/edgedrnn_system_validation.json",
+      "sha256": "34957c6790ecd29ead1008f932d92870c225cfc98c6130ed3f12b323b754283c"
+    },
+    {
+      "old": "model_validation/evidence/hotspot_sustained.json",
+      "new": "model_validation/evidence/dram3d_llm/hotspot_sustained.json",
+      "sha256": "5ef1158b97fe4679c5ca5cf3c3b794f674232f293c2ff15069768c1b43fcd5c0"
+    },
+    {
+      "old": "model_validation/evidence/sram_occupancy_t512_t1024.json",
+      "new": "model_validation/evidence/jsa_wan/sram_occupancy_t512_t1024.json",
+      "sha256": "3cc30793aa44b20e0955fb98efb7333a50c8aaf382e81f94004ca92694963875"
+    },
+    {
+      "old": "model_validation/evidence/dram3d_backend_validation.json",
+      "new": "model_validation/evidence/dram3d_llm/dram3d_backend_validation.json",
+      "sha256": "e8e2ec18bad920c1393a84d5cd4092730fff25b9e2419c9b6f79947a1dde327c"
+    },
+    {
+      "old": "model_validation/evidence/evidence_manifest.sha256",
+      "new": "model_validation/evidence/shared/evidence_manifest.sha256",
+      "sha256": "178eba1203cd2f4fc83e3ba436b97a5463e2dfd046e6490ad15219c64576494a"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_480p_warmup_step_2d_lpddr5.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_480p_warmup_step_2d_lpddr5.json",
+      "sha256": "ebdd32ab27b4d574da2227e6924e1c59732406e0f8788323104d5591ecceb569"
+    },
+    {
+      "old": "model_validation/evidence/test_1p3b_2d_hierarchical_projection.json",
+      "new": "model_validation/evidence/jsa_wan/test_1p3b_2d_hierarchical_projection.json",
+      "sha256": "6be3666cdf5dd88585ce316d44d9cd96589753886679f6fe4f5fd8a0b36ffc3f"
+    },
+    {
+      "old": "model_validation/evidence/dse81_kcomplete_v5.csv",
+      "new": "model_validation/evidence/dse81/dse81_kcomplete_v5.csv",
+      "sha256": "229c2b8abe17cda2b1f2f51347f9a432ae65c04e9a77d5ca49e423817c35afc9"
+    },
+    {
+      "old": "model_validation/evidence/simulator_comparison",
+      "new": "model_validation/evidence/jsa_wan/simulator_comparison",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b_hbm3.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_hbm3.jsonl",
+      "sha256": "1d66c98fcba7866c2db73223afd1fb27f75375b21c4b0043357eb32dec5c3ecf"
+    },
+    {
+      "old": "model_validation/evidence/pd_bundle_perf_equivalence.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_bundle_perf_equivalence.json",
+      "sha256": "16728fa6177d55bb64724b510e3edbb1c27e5f7b9089100ba3e0f53a202f54ff"
+    },
+    {
+      "old": "model_validation/evidence/pd_pc_datapath_probe.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_pc_datapath_probe.json",
+      "sha256": "b1cc9b6b8d8af742292346aacdaac791d2c8c073af3128bc8babe9ba17aee461"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_warmup_step_3d_hierarchical_production.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_warmup_step_3d_hierarchical_production.json",
+      "sha256": "1abafa77d609f45cf035226015d7d6168694e6d393a236c9be85fbe10f8ad478"
+    },
+    {
+      "old": "model_validation/evidence/pd_engine_probe.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_engine_probe.json",
+      "sha256": "2a68821451a9e71ad7ef8dc38e0cbfa1ed92f8b64658b8401ebc2b1b86e50783"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_warmup_step_3d_hierarchical_production.energy.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_warmup_step_3d_hierarchical_production.energy.json",
+      "sha256": "3cda8046b5d7935f9e951f4f687fa222d8d604e08fe809217778f8adb12e15bd"
+    },
+    {
+      "old": "model_validation/evidence/ramulator_paired_microcase.json",
+      "new": "model_validation/evidence/jsa_wan/ramulator_paired_microcase.json",
+      "sha256": "6dac9ed52d4d32f9d25ece715d7af8489bed084061647933d842dc88e418bffe"
+    },
+    {
+      "old": "model_validation/evidence/qwen3_8b_traffic_audit.json",
+      "new": "model_validation/evidence/dse81/qwen3_8b_traffic_audit.json",
+      "sha256": "20983d1385d7577fc5f50b092dd114d0c39b3c867ad1eecce99f21a7c9a77c38"
+    },
+    {
+      "old": "model_validation/evidence/timeloop_gemm_crosscheck.json",
+      "new": "model_validation/evidence/shared/timeloop/timeloop_gemm_crosscheck.json",
+      "sha256": "3243be6702883dc9272cec65ad3d4a6c69bdc5116e98dbefa62748951c71b067"
+    },
+    {
+      "old": "model_validation/evidence/dse81_spacing_density_v6.json",
+      "new": "model_validation/evidence/dse81/dse81_spacing_density_v6.json",
+      "sha256": "9b63e716ddd13c6a5f74b5cecb24d571fbd06142c20e9d9a4b3e30df21a52d01"
+    },
+    {
+      "old": "model_validation/evidence/dse81_hotspot.json",
+      "new": "model_validation/evidence/dse81/dse81_hotspot.json",
+      "sha256": "b112394bc3543b85c6765e0a82ab564636d4349b1140f33bc58c34ce61019e96"
+    },
+    {
+      "old": "model_validation/evidence/qwen3_8b_traffic_audit.csv",
+      "new": "model_validation/evidence/dse81/qwen3_8b_traffic_audit.csv",
+      "sha256": "0a69e4bdd55f783c599c9ec2e7f08f475a0182ba0f4935721b3cff83325b1a86"
+    },
+    {
+      "old": "model_validation/evidence/ramulator_paired_large_microcase.energy.json",
+      "new": "model_validation/evidence/jsa_wan/ramulator_paired_large_microcase.energy.json",
+      "sha256": "79bf658f9ab009a75db148fa205900c5cd67b781521353221671567107261d77"
+    },
+    {
+      "old": "model_validation/evidence/mechanism_ablation.json",
+      "new": "model_validation/evidence/jsa_wan/mechanism_ablation.json",
+      "sha256": "69fe3f253da62843c5ce7360cea90f87f2c74fa5e4c645ce9946e9b23d6cff1a"
+    },
+    {
+      "old": "model_validation/evidence/dse81_density_reclaim_v4.json",
+      "new": "model_validation/evidence/dse81/dse81_density_reclaim_v4.json",
+      "sha256": "32e8f4a6b5681dbdd55b00be3c9da9e3136aaf100cee102be70a9dc4385c6dd7"
+    },
+    {
+      "old": "model_validation/evidence/mechanism_ablation.md",
+      "new": "model_validation/evidence/jsa_wan/mechanism_ablation.md",
+      "sha256": "9ec6fd3bd67f0809c2af6058b4b7bd83790b2449d9a2e34484c9f3b18b7290ed"
+    },
+    {
+      "old": "model_validation/evidence/dse81_multibatch_v4.json",
+      "new": "model_validation/evidence/dse81/dse81_multibatch_v4.json",
+      "sha256": "e8ae04630fd0f744103ad17e0a26cc8c38e073840b1c9b542e0f80eec0dc892e"
+    },
+    {
+      "old": "model_validation/evidence/pre_reorganization_ffn_pytest.log",
+      "new": "model_validation/evidence/shared/pre_reorganization_ffn_pytest.log",
+      "sha256": "511fb971caf59261241ec2a3919d9d10c7dcb9ec044ee07d50b2db465184f057"
+    },
+    {
+      "old": "model_validation/evidence/llm_layer_event_check.json",
+      "new": "model_validation/evidence/dram3d_llm/llm_layer_event_check.json",
+      "sha256": "3f3129eb8eab1bb9d79f1549c8178a5bedcfd0d2e89ff974507b9c8cbe239f77"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp2560_mblk1272.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp2560_mblk1272.jsonl",
+      "sha256": "2c2c7ba3e651852e187f4c2d10f0d25a4bc375b8f13bfbd5120dba39efa01c88"
+    },
+    {
+      "old": "model_validation/evidence/oe_v4_kpartition.jsonl",
+      "new": "model_validation/evidence/dse81/oe_v4_kpartition.jsonl",
+      "sha256": "823e7a4cbea371818da21395cddd5f3d98bed8df22ea3443b81c11301e3ee37b"
+    },
+    {
+      "old": "model_validation/evidence/dse81_multibatch_kcomplete_v5.csv",
+      "new": "model_validation/evidence/dse81/dse81_multibatch_kcomplete_v5.csv",
+      "sha256": "bda9da7805e3d2db4623aa89d5d149c3823af38f9fb37dd3acc6a81d5cc46b84"
+    },
+    {
+      "old": "model_validation/evidence/pd_mthreshold_sweep.json",
+      "new": "model_validation/evidence/dram3d_llm/pd_mthreshold_sweep.json",
+      "sha256": "720bf205b08509c1c9fe08adb9bbceb33b674ecbe23abcfef433c0fa4f1d8cd0"
+    },
+    {
+      "old": "model_validation/evidence/diffusion_ablation",
+      "new": "model_validation/evidence/jsa_wan/diffusion_ablation",
+      "sha256": null
+    },
+    {
+      "old": "model_validation/evidence/timeloop_accelergy_energy_annex.json",
+      "new": "model_validation/evidence/shared/timeloop/timeloop_accelergy_energy_annex.json",
+      "sha256": "08d6cb7fd3654bf863fed644729cc894f670f171f196df9790b65c79e619b3ca"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp1536_mblk760.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_qwen3_8b_dram3d_pd_sp1536_mblk760.jsonl",
+      "sha256": "0d4192b725c618dca7d2904c46ad910125b3c13987cb0b4c6fda3ea73e2e798b"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_480p_warmup_step_3d_hbf.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_480p_warmup_step_3d_hbf.json",
+      "sha256": "feeee78c7d84d6d8f1a3e968204d9e233fca4fd268cc84b00ea04a17246fa3ce"
+    },
+    {
+      "old": "model_validation/evidence/dse81_hotspot_v6.json",
+      "new": "model_validation/evidence/dse81/dse81_hotspot_v6.json",
+      "sha256": "9346e989cbf1fee9d407a60b3fe7ae2b2ff5f4e6b1067d66610fd4dc73d46bef"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_full_50_step_2d_hierarchical_64MiB.json",
+      "sha256": "e3f4bb557d61fe3be9044d3f34eb6f8b95a44c822395deeb63e742b4d57eb261"
+    },
+    {
+      "old": "model_validation/evidence/llm_fullmodel_stream_8b_bf16_globalbw2048_partial.jsonl",
+      "new": "model_validation/evidence/dram3d_llm/llm_fullmodel_stream_8b_bf16_globalbw2048_partial.jsonl",
+      "sha256": "a5dabad099049191a0e83df914970a2bcb04564b1ff65607f6f7eff8e0fb9e37"
+    },
+    {
+      "old": "model_validation/evidence/ramulator_component.md",
+      "new": "model_validation/evidence/jsa_wan/ramulator_component.md",
+      "sha256": "7a7c480c527f726758bfe58477884c548b078aeb530867c47c66ee11775101db"
+    },
+    {
+      "old": "model_validation/evidence/wan21_14b_warmup_step_2d_hierarchical_production.energy.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_14b_warmup_step_2d_hierarchical_production.energy.json",
+      "sha256": "b5bc520e967d1d95a9cde688d4a1510e260dd79a78a3d8f290d553e36c5a1ee3"
+    },
+    {
+      "old": "model_validation/evidence/aggregation_contention_validation.json",
+      "new": "model_validation/evidence/jsa_wan/aggregation_contention_validation.json",
+      "sha256": "319dfc82e7462c5311bbf86844d1c2367c67107eb55477ec8c0f586ecd53c935"
+    },
+    {
+      "old": "model_validation/evidence/wan21_1_3b_480p_warmup_step_3d_hbf.json",
+      "new": "model_validation/evidence/jsa_wan/wan21_1_3b_480p_warmup_step_3d_hbf.json",
+      "sha256": "1c4a96ef571e163585e102e88c5831f45b12a23b92dd08bab266b60bdfe9f8da"
+    },
+    {
+      "old": "process/FFN demo.png",
+      "new": "process/dramstacker/qwen3_8b_ffn_dse/FFN demo.png",
+      "sha256": "8edbf86ae0bb8ad354fb6d6736d85afb1bd8c7d16477e24c8324333425767eab"
+    },
+    {
+      "old": "process/NOC_FFN.png",
+      "new": "process/dramstacker/qwen3_8b_ffn_dse/NOC_FFN.png",
+      "sha256": "603cb7069bf773f43e21c0f239c63c93c21f88bcf0849a41642f9879154a3f42"
+    },
+    {
+      "old": "process/time.png",
+      "new": "process/dramstacker/qwen3_8b_ffn_dse/time.png",
+      "sha256": "2a5a257241a03735d79b96fa0ba00d3109b560986d9689af70e6dfc3e03d659e"
+    },
+    {
+      "old": "process/ffn_detailed_pipeline.png",
+      "new": "process/dramstacker/qwen3_8b_ffn_dse/ffn_detailed_pipeline.png",
+      "sha256": "5375083d881841e5e68636193a1c86cf4d3c55102ee6ebce0f919e8855e3e90a"
+    },
+    {
+      "old": "process/ffn_detailed_pipeline.svg",
+      "new": "process/dramstacker/qwen3_8b_ffn_dse/ffn_detailed_pipeline.svg",
+      "sha256": "307e848d7e5fd367355b2c4db283d0c4d681cb7aca2cef06fec06fda40e9ce7e"
+    },
+    {
+      "old": "process/plot_ffn_detailed_pipeline.py",
+      "new": "process/dramstacker/qwen3_8b_ffn_dse/plot_ffn_detailed_pipeline.py",
+      "sha256": "fb856e77b8993f17ba64bcc738e64906da82e51bb5e998247472d47d77013296"
+    },
+    {
+      "old": "process/plot_ffn_x1_x2_timeline.py",
+      "new": "process/dramstacker/qwen3_8b_ffn_dse/plot_ffn_x1_x2_timeline.py",
+      "sha256": "a1ba2be1dde4be23bc0987bf4acc63fe2ec41a45313cb45c0e05e7884f0ee096"
+    },
+    {
+      "old": "process/p51_noc2t_tree_reduce_main_candidate.md",
+      "new": "process/dramstacker/qwen3_8b_ffn_dse/p51_noc2t_tree_reduce_main_candidate.md",
+      "sha256": "c890ed2999731e41baa03a65bf950f696f2fef9e0a74d3169a84261219bac6f7"
+    },
+    {
+      "old": "process/p3_thermal_feedback.md",
+      "new": "process/dramstacker/notes/p3_thermal_feedback.md",
+      "sha256": "b86177d633ba447c382160315f2efcc05380dfa1d3d5a3908c073bcc915b12b3"
+    },
+    {
+      "old": "process/p27_sp_capacity_sweep.md",
+      "new": "process/dramstacker/notes/p27_sp_capacity_sweep.md",
+      "sha256": "404e27d17eabdec969e0c52ff99211f75d92aeb6e473521bda3559f7822dbb6c"
+    },
+    {
+      "old": "process/p32_timeloop_crosscheck.md",
+      "new": "process/dramstacker/notes/p32_timeloop_crosscheck.md",
+      "sha256": "c80c7c6ec0e1cbbff8c9ffb760f9432edad39f3cc42fd2dd3ec2af5e39d04971"
+    },
+    {
+      "old": "process/p41_qwen3_8b_traffic_audit.md",
+      "new": "process/dramstacker/notes/p41_qwen3_8b_traffic_audit.md",
+      "sha256": "6da70562531bba6469e8203dce9f789b6317bfd048a90f06b55a324f8fbd5e36"
+    },
+    {
+      "old": "process/p2_dram3d_backend.md",
+      "new": "process/dramstacker/notes/p2_dram3d_backend.md",
+      "sha256": "a8af667c5bb478009ff84053c8309106c4034790580c9e3eafb300014efde421"
+    },
+    {
+      "old": "process/jsa_r2_sram_occupancy_20261014.md",
+      "new": "process/jsa_wan/jsa_r2_sram_occupancy_20261014.md",
+      "sha256": "87fe2d7e808a290bd9f97935118d764aaf031446db122ba211003798e7777b0b"
+    },
+    {
+      "old": "process/p38_spacing_density_thermal.md",
+      "new": "process/dramstacker/notes/p38_spacing_density_thermal.md",
+      "sha256": "c0169e25ec547e9096b5af17ee6fab96a48b452a60249fd2d082641992dec49a"
+    },
+    {
+      "old": "process/p23_bundle_backend_perf.md",
+      "new": "process/dramstacker/notes/p23_bundle_backend_perf.md",
+      "sha256": "114616b5e41e24a63c2cb6046446a957d964122754fdec2b2edd5c3b227f70ba"
+    },
+    {
+      "old": "process/p42_dse81_v4_shared_traffic.md",
+      "new": "process/dramstacker/notes/p42_dse81_v4_shared_traffic.md",
+      "sha256": "dc3de76ffa0ede8cb0e4171f991e196a8a56052bd702300cff02fc53e76d82ea"
+    },
+    {
+      "old": "process/p5_llm_granularity.md",
+      "new": "process/dramstacker/notes/p5_llm_granularity.md",
+      "sha256": "5eee2ab41ae0549507c2c2462ec58cd5ebee9fd48c0ce56f3696d2289db47ab3"
+    },
+    {
+      "old": "process/jsa_r2_8ch_sweep_t8192.log",
+      "new": "process/jsa_wan/jsa_r2_8ch_sweep_t8192.log",
+      "sha256": "4f4630d38ed475479145cda2e269c9411550c0e63d78200f2d54cc0523c358b8"
+    },
+    {
+      "old": "process/p29_d_engine_sizing.md",
+      "new": "process/dramstacker/notes/p29_d_engine_sizing.md",
+      "sha256": "34b49262b6b9df97082cf4d868d2555a16d4d24d728dc21117592d4621cabe48"
+    },
+    {
+      "old": "process/p7_hotspot_xval.md",
+      "new": "process/dramstacker/notes/p7_hotspot_xval.md",
+      "sha256": "58cefef53ee6ebaea139ee884f0fc376d8251cf7a1911dbd5e18ea14e3a0e9ee"
+    },
+    {
+      "old": "process/p48_kcomplete_p_dse_v5.md",
+      "new": "process/dramstacker/notes/p48_kcomplete_p_dse_v5.md",
+      "sha256": "1cddcb574ce55c91f2d48c33b5ce7fac66a617e9d285f34862ac75c1851523bb"
+    },
+    {
+      "old": "process/p14_b16_stream.md",
+      "new": "process/dramstacker/notes/p14_b16_stream.md",
+      "sha256": "2fedd7e84dc81a361616984b203d139e57efe9e56372a76336f841f9dc7e9c22"
+    },
+    {
+      "old": "process/p18_pd_datapath.md",
+      "new": "process/dramstacker/notes/p18_pd_datapath.md",
+      "sha256": "82fa324001ff06ba2b780ef95a52406be52cd72edb911f262506a2a5ec995c55"
+    },
+    {
+      "old": "process/p24_pd_noc_modeling.md",
+      "new": "process/dramstacker/notes/p24_pd_noc_modeling.md",
+      "sha256": "c87dbc952472664466e62d7d2fb82d777e2e2009724149572f0f6979a63616dd"
+    },
+    {
+      "old": "process/p11_fullmodel_stream.md",
+      "new": "process/dramstacker/notes/p11_fullmodel_stream.md",
+      "sha256": "33ad3bcd77adf8f6d95f7a4948ac4fd135472ec51a0b6850d46aa7bd566f5805"
+    },
+    {
+      "old": "process/p12_hbm3_paired_sampled.md",
+      "new": "process/dramstacker/notes/p12_hbm3_paired_sampled.md",
+      "sha256": "efb0e5c6cfc5922a21c7ef6f2f9a20ed709b574997b4197d0d7c24dbc46c037c"
+    },
+    {
+      "old": "process/p39_important_arch_alignment_20261023.md",
+      "new": "process/dramstacker/notes/p39_important_arch_alignment_20261023.md",
+      "sha256": "6941f611027542c1f9b3e171fc8d5006e83354c9c259d1d1be79157508a6b00e"
+    },
+    {
+      "old": "process/p36_step3b_fullmodel_queue.md",
+      "new": "process/dramstacker/notes/p36_step3b_fullmodel_queue.md",
+      "sha256": "717b7f949697d681029fa37c81a7ec120988528d75cf2dd3994ef0c6e07d3bed"
+    },
+    {
+      "old": "process/p31_range_channel_mapper.md",
+      "new": "process/dramstacker/notes/p31_range_channel_mapper.md",
+      "sha256": "6de512944a2758aba07269cb1f82a83d3110512ef7bcbcbaf6fdfd7128cb10b5"
+    },
+    {
+      "old": "process/jsa_r2_sram_occupancy_pytest.log",
+      "new": "process/jsa_wan/jsa_r2_sram_occupancy_pytest.log",
+      "sha256": "1b8858ee97e605e8f3365955fca221d829da290477b37e1d19f50b5ffc90c242"
+    },
+    {
+      "old": "process/jsa_r1",
+      "new": "process/jsa_wan/jsa_r1",
+      "sha256": null
+    },
+    {
+      "old": "process/lpddr5_buswidth_consistency_note_20261008.md",
+      "new": "process/dramstacker/notes/lpddr5_buswidth_consistency_note_20261008.md",
+      "sha256": "7e8965d057893fd27601e51452a101f9ad5e5ac0b4d600bb6ba6d7b6a605bc34"
+    },
+    {
+      "old": "process/jsa_r2_8ch_jobE.log",
+      "new": "process/jsa_wan/jsa_r2_8ch_jobE.log",
+      "sha256": "66e04e97e2bbe91399ad766b0ea502b19f1c6e6980e0e1cbcb9f3e27ee9034d8"
+    },
+    {
+      "old": "process/p1_qwen3_workload_baseline.md",
+      "new": "process/dramstacker/notes/p1_qwen3_workload_baseline.md",
+      "sha256": "d8668e83af2b0618d47882601590922809d0c1469cb10a19085b3fbaeb95fde5"
+    },
+    {
+      "old": "process/p35_vertical_channel_backend.md",
+      "new": "process/dramstacker/notes/p35_vertical_channel_backend.md",
+      "sha256": "a945318a38340f1ec78051c788c33a924934696d7ec03682c284f75ee4a17fe9"
+    },
+    {
+      "old": "process/p44_density_reclaim_v4.md",
+      "new": "process/dramstacker/notes/p44_density_reclaim_v4.md",
+      "sha256": "e8f34ed44b9620d8f536c8dd798659a3a3a506a3c78115d8b07a1d8c33366b1e"
+    },
+    {
+      "old": "process/jsa_r2_8ch_jobC.log",
+      "new": "process/jsa_wan/jsa_r2_8ch_jobC.log",
+      "sha256": "1173f1387f39e37949b37ce6f274be8d53654f2e88d9b58241eca69c027cee49"
+    },
+    {
+      "old": "process/oe_v4_profiles",
+      "new": "process/dramstacker/fullmodel_dse81/oe_v4_profiles",
+      "sha256": null
+    },
+    {
+      "old": "process/p49_kcomplete_double_p_dse_v6.md",
+      "new": "process/dramstacker/notes/p49_kcomplete_double_p_dse_v6.md",
+      "sha256": "42cdc44f601f101f7a088db0b156601ce472e6ef59fdc5d4479294f0d6d046d0"
+    },
+    {
+      "old": "process/step3b_hw_profiles",
+      "new": "process/dramstacker/fullmodel_dse81/step3b_hw_profiles",
+      "sha256": null
+    },
+    {
+      "old": "process/figures",
+      "new": "process/dramstacker/fullmodel_dse81/figures",
+      "sha256": null
+    },
+    {
+      "old": "process/p16_pd_design_freeze.md",
+      "new": "process/dramstacker/notes/p16_pd_design_freeze.md",
+      "sha256": "687e4af33a161a4fd3070d443536b2b0b325c5662ed0b0e16b393866f2011728"
+    },
+    {
+      "old": "process/step3b_queue_daemon.log",
+      "new": "process/dramstacker/fullmodel_dse81/step3b_queue_daemon.log",
+      "sha256": "b5e155c3eefffbc2413314ae776650e64c5fd2c9f48459f50f58574bf93e41bc"
+    },
+    {
+      "old": "process/p43_multibatch_v4_pareto.md",
+      "new": "process/dramstacker/notes/p43_multibatch_v4_pareto.md",
+      "sha256": "00a914f9f54e64de8faba7b6e2f3b83211790b2b6c35355902c2b117fc21755f"
+    },
+    {
+      "old": "process/p22_pd_energy_area.md",
+      "new": "process/dramstacker/notes/p22_pd_energy_area.md",
+      "sha256": "f3ba793bfe5502675e6b23964a8abd6c8f110de10da86ffc10a5d2b0b9c910e7"
+    },
+    {
+      "old": "process/p25_sp_dse_axis_and_param_table_sync.md",
+      "new": "process/dramstacker/notes/p25_sp_dse_axis_and_param_table_sync.md",
+      "sha256": "85ea9df3e99a21ed529dabe877c4be624cf4f36c6ac03acf30c225a6336ab28f"
+    },
+    {
+      "old": "process/p34_dse_plan.md",
+      "new": "process/dramstacker/notes/p34_dse_plan.md",
+      "sha256": "f187ad050fb277a0659d822355992b28c2a4c3ad56da8087bf7fc5e6d123b459"
+    },
+    {
+      "old": "process/jsa_r2_multifold_study_20261014.md",
+      "new": "process/jsa_wan/jsa_r2_multifold_study_20261014.md",
+      "sha256": "130bb6bcf8ac4d231e52b86d57ad650b3d8541e7ab6ae75c5debf012cd08df42"
+    },
+    {
+      "old": "process/jsa_r2_rerun_lpddr5_8ch.log",
+      "new": "process/jsa_wan/jsa_r2_rerun_lpddr5_8ch.log",
+      "sha256": "c6b9a22473ac2d81a8c0c64e2879f7ed7bd7844ac9822a55c6b1c04d5131fd26"
+    },
+    {
+      "old": "process/p47_oe_v4_final_comparison.md",
+      "new": "process/dramstacker/notes/p47_oe_v4_final_comparison.md",
+      "sha256": "e8faaf40fd6f4cdb41a74f99c8f2f2cb6dc6f1ccfe22aea29c9ed27020d706c9"
+    },
+    {
+      "old": "process/p4_llm_dispatcher.md",
+      "new": "process/dramstacker/notes/p4_llm_dispatcher.md",
+      "sha256": "df8f332881ae91e746df3530c9d48874d1a8aff38bb102c120c9d3892e74ee33"
+    },
+    {
+      "old": "process/p21_weight_scratchpad_staging.md",
+      "new": "process/dramstacker/notes/p21_weight_scratchpad_staging.md",
+      "sha256": "91d125ece5972c3b781fc906f3129553d4f2d7310573929c31f6cf542bf9b651"
+    },
+    {
+      "old": "process/jsa_r2_sram_occupancy_3d_run.log",
+      "new": "process/jsa_wan/jsa_r2_sram_occupancy_3d_run.log",
+      "sha256": "d284baad43bdae36ef65c063747848770c5b03d9a2ccfbfa0224c5c9f70b7768"
+    },
+    {
+      "old": "process/jsa_r2_multifold_run_20261014.log",
+      "new": "process/jsa_wan/jsa_r2_multifold_run_20261014.log",
+      "sha256": "e1cfe0f0d7c128531606f33f4f5889154cc98a926f9434614fef7058861105b1"
+    },
+    {
+      "old": "process/p2c_dram3d_bandwidth_calibration.md",
+      "new": "process/dramstacker/notes/p2c_dram3d_bandwidth_calibration.md",
+      "sha256": "dc29443a550ae8e9aabb7d30a31f6073fa26db8b05f78bb05f263c4191858660"
+    },
+    {
+      "old": "process/p45_dramstacker_stage_summary_20261026.md",
+      "new": "process/dramstacker/notes/p45_dramstacker_stage_summary_20261026.md",
+      "sha256": "2b4ebe8b95a22d9a1a46dcf87e0c6f5a0e871133a654486c11862f65c74d1c9a"
+    },
+    {
+      "old": "process/jsa_r2_rerun_1_3b_t32760.log",
+      "new": "process/jsa_wan/jsa_r2_rerun_1_3b_t32760.log",
+      "sha256": "be3a14d49ee39bfd49f0c0fdcee8709144361a4f45a92b2a245415fe8d8ffbad"
+    },
+    {
+      "old": "process/monthly_report_2026_10.txt",
+      "new": "process/shared/monthly_report_2026_10.txt",
+      "sha256": "70bf3c222f0370bd1c036fd75f8a1ebbaf07e78759611e5333e58046be218cea"
+    },
+    {
+      "old": "process/jsa_r2_sram_occupancy_run.log",
+      "new": "process/jsa_wan/jsa_r2_sram_occupancy_run.log",
+      "sha256": "3e17adf48a6cddf2c2aadd605cc36598a5b1bf1aee5f18ea43fd18cf8ec3df11"
+    },
+    {
+      "old": "process/p9_global_bw_and_energy_repoint.md",
+      "new": "process/dramstacker/notes/p9_global_bw_and_energy_repoint.md",
+      "sha256": "e2fabbe396859f9efc0818c6bd359be9d0d4146da2a313863f302ba14a6841d5"
+    },
+    {
+      "old": "process/logs_dse81_hotspot_v2.log",
+      "new": "process/dramstacker/fullmodel_dse81/logs_dse81_hotspot_v2.log",
+      "sha256": "2fe3edafa26ccaba746684a4d8d38945600d37b454c8fc714aa70d9b90234e55"
+    },
+    {
+      "old": "process/p28_mthreshold_sweep.md",
+      "new": "process/dramstacker/notes/p28_mthreshold_sweep.md",
+      "sha256": "f23c3d9e3a0d3f9d4f76874bb46b50cc40ae4c1355eced4d41333c0be7ad76f6"
+    },
+    {
+      "old": "process/p20_fullmodel_runs_backfill.md",
+      "new": "process/dramstacker/notes/p20_fullmodel_runs_backfill.md",
+      "sha256": "7102c84b6ce0ed823a9f51bf97b7dba65b9a9c2aeb2c45ad5c0e72584f6151f4"
+    },
+    {
+      "old": "process/p50_kcomplete_double_area_thermal_v6.md",
+      "new": "process/dramstacker/notes/p50_kcomplete_double_area_thermal_v6.md",
+      "sha256": "b7c88b8f1aae8d6fce2acafc4d278be72894d76e3a40b4ced877562654170924"
+    },
+    {
+      "old": "process/p8_w16a16_alignment.md",
+      "new": "process/dramstacker/notes/p8_w16a16_alignment.md",
+      "sha256": "c7a24505ba1cc9ff8c7ea1a8976df32ed5b2419d3dab23e2d4052473a4c8d592"
+    },
+    {
+      "old": "process/jsa_r2_8ch_jobB.log",
+      "new": "process/jsa_wan/jsa_r2_8ch_jobB.log",
+      "sha256": "d7b6a3a67b3ba5bb15dc4038584ae2c59e7c9582429e65be8470db1ebd39f3a1"
+    },
+    {
+      "old": "process/jsa_r2",
+      "new": "process/jsa_wan/jsa_r2",
+      "sha256": null
+    },
+    {
+      "old": "process/jsa_r2_8ch_jobA.log",
+      "new": "process/jsa_wan/jsa_r2_8ch_jobA.log",
+      "sha256": "e8c0ed4434258c6499e0a02deb97dc59a3b1894daba096b2e1ecb4410388d71e"
+    },
+    {
+      "old": "process/p10_option_b_fullrate_bf16.md",
+      "new": "process/dramstacker/notes/p10_option_b_fullrate_bf16.md",
+      "sha256": "f279f9624fa97e9222edfb286dedb201fac1f57d5df0e93dd184130074dfa8d3"
+    },
+    {
+      "old": "process/logs_dse81_hotspot.log",
+      "new": "process/dramstacker/fullmodel_dse81/logs_dse81_hotspot.log",
+      "sha256": "f818d2119afbeacecd2a9d95ebeea1dae2434248fdd84b746a8173260f83e9d6"
+    },
+    {
+      "old": "process/p17_pd_engine_implementation.md",
+      "new": "process/dramstacker/notes/p17_pd_engine_implementation.md",
+      "sha256": "f2f06153e9cd6a4e3ddc50a79c279683ecb69ad43cd55d0487ed12107cc70980"
+    },
+    {
+      "old": "process/p6_fullmodel_perf.md",
+      "new": "process/dramstacker/notes/p6_fullmodel_perf.md",
+      "sha256": "8359937b088e69a7fbc547f4599a6b9c4b44a1d9e3f2e3a2c00ac7a76596843d"
+    },
+    {
+      "old": "process/p26_weight_reread_traffic_model.md",
+      "new": "process/dramstacker/notes/p26_weight_reread_traffic_model.md",
+      "sha256": "5c227b94b87c6ce4f1314a8d9531fa3ef3ce3470b697ec1e7a63d5c31a25a248"
+    },
+    {
+      "old": "process/step3b_logs",
+      "new": "process/dramstacker/fullmodel_dse81/step3b_logs",
+      "sha256": null
+    },
+    {
+      "old": "process/literature_text",
+      "new": "process/shared/literature_text",
+      "sha256": null
+    },
+    {
+      "old": "process/jsa_r2_8ch_recal68.log",
+      "new": "process/jsa_wan/jsa_r2_8ch_recal68.log",
+      "sha256": "fd17b81a60b66f96b1470ab1f6fceb3ddd07dfd12593455f1eaa88d8a7500b09"
+    },
+    {
+      "old": "process/jsa_r2_ablation_3d.log",
+      "new": "process/jsa_wan/jsa_r2_ablation_3d.log",
+      "sha256": "c4923e33a61a18f1a9d37d186d3425862484809dec55775501dd1ad85b2148b4"
+    },
+    {
+      "old": "process/step3b_queue_manifest.json",
+      "new": "process/dramstacker/fullmodel_dse81/step3b_queue_manifest.json",
+      "sha256": "1d46721cb281475533a6e3dcc8e42298e6a3fc74aa411a3709ec0baf83c6e804"
+    },
+    {
+      "old": "process/jsa_r2_8ch_jobD.log",
+      "new": "process/jsa_wan/jsa_r2_8ch_jobD.log",
+      "sha256": "edfd9586fc4e693dab4cebb7b8aadfbc2c33457ec3121e2f129268169e53fb8e"
+    },
+    {
+      "old": "process/p33_16core_realignment.md",
+      "new": "process/dramstacker/notes/p33_16core_realignment.md",
+      "sha256": "360b93b007de5d918a5eccf2ba22c981b02d2530768da1e3f9433487d95e94b6"
+    },
+    {
+      "old": "process/jsa_r2_m33_sensitivity.log",
+      "new": "process/jsa_wan/jsa_r2_m33_sensitivity.log",
+      "sha256": "ec366183f2ecd3f25bdedf47c9541ff1c94e336ffaa5b8d30702e7524a7ad55a"
+    },
+    {
+      "old": "process/p37_dse81_area_energy.md",
+      "new": "process/dramstacker/notes/p37_dse81_area_energy.md",
+      "sha256": "b23efe9db8f01f08b7ce9fc8404114aad2956f7d23fc53d4f75448f2309b6421"
+    },
+    {
+      "old": "process/p15_dramstacker_draft.md",
+      "new": "process/dramstacker/notes/p15_dramstacker_draft.md",
+      "sha256": "4f3e20281edb648ead8e128598ad205574717d15d547430fe98016af5b199ff3"
+    },
+    {
+      "old": "process/p46_oe_lowering_audit.md",
+      "new": "process/dramstacker/notes/p46_oe_lowering_audit.md",
+      "sha256": "60b1e20f4c13bd7dbee14e0e41d084b2a499abec497906f9cd045f093eff42d4"
+    },
+    {
+      "old": "process/p30_d_vector_regfile.md",
+      "new": "process/dramstacker/notes/p30_d_vector_regfile.md",
+      "sha256": "379cc6be9c8fd79d0967600006ac7a576b14e7a71f144c5083280f43e87bc65f"
+    },
+    {
+      "old": "process/p13_batch_support.md",
+      "new": "process/dramstacker/notes/p13_batch_support.md",
+      "sha256": "81739925c50b063b39aac0369a1ed6cd11e3d1875961a7fcc36b3263c8349664"
+    },
+    {
+      "old": "process/jsa_r2_8ch_sweep_t32760.log",
+      "new": "process/jsa_wan/jsa_r2_8ch_sweep_t32760.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "top/next_paper_draft",
+      "new": "top/dramstacker/manuscript",
+      "sha256": null
+    },
+    {
+      "old": "top/next_paper_figures",
+      "new": "top/dramstacker/figures",
+      "sha256": null
+    },
+    {
+      "old": "top/core architecture.png",
+      "new": "top/dramstacker/architecture/core architecture.png",
+      "sha256": "b58d10b4be40d6b06fce7ba3803ebdbf39f7bb073f0717e9cb1b717037818cbe"
+    },
+    {
+      "old": "top/3d_stacking_primer.md",
+      "new": "top/dramstacker/parameters/3d_stacking_primer.md",
+      "sha256": "698a0d49c687ab11864937005b42bbe565c9978f6b979f808d4a5b7ec939e004"
+    },
+    {
+      "old": "top/model_choice_and_pd_split_w16a16.md",
+      "new": "top/dramstacker/planning/model_choice_and_pd_split_w16a16.md",
+      "sha256": "5e513996e121f735108d6c84ba60441541436b6a6b08563709e56ea5ab59f6cf"
+    },
+    {
+      "old": "top/pd_dse_analysis_w16a16.md",
+      "new": "top/dramstacker/planning/pd_dse_analysis_w16a16.md",
+      "sha256": "71d5e91020596a0b4416402eaf9e0c9e249092cfcf8321960916710de6f3ee9d"
+    },
+    {
+      "old": "top/dram3d_stack_parameter_table.md",
+      "new": "top/dramstacker/parameters/dram3d_stack_parameter_table.md",
+      "sha256": "996bf16169cdc47d9a3fb042c865abfa57943d2822d35591975ad555bd8a7f55"
+    },
+    {
+      "old": "top/P_dataflow_draft.png",
+      "new": "top/dramstacker/architecture/P_dataflow_draft.png",
+      "sha256": "f7d64e0aad778caa3eefbd3ffccae4e5434f00d44690d67cfedb30e3f564866e"
+    },
+    {
+      "old": "top/P dataflow.png",
+      "new": "top/dramstacker/architecture/P dataflow.png",
+      "sha256": "8757c987c46d96cd79e3d21aabc6be144bd5d17a58baa046831487ef732ef522"
+    },
+    {
+      "old": "top/3d_stacking_simulation_notes.md",
+      "new": "top/dramstacker/parameters/3d_stacking_simulation_notes.md",
+      "sha256": "5d2eb66c7c24e7bcecc2a00aa41e8b84be714f11e6c2fbf88a53fb8c1475c1fc"
+    },
+    {
+      "old": "top/ATLAS Micro 2026.pdf",
+      "new": "top/literature/ATLAS Micro 2026.pdf",
+      "sha256": "ce17b7c468fde3e889758992265c87250eb93c0e1b6fa2b95f097168fbd90d44"
+    },
+    {
+      "old": "top/Stratum Micro 2025.pdf",
+      "new": "top/literature/Stratum Micro 2025.pdf",
+      "sha256": "d1aac3bdfdea04d755a2a565523c886ba0ba0f42faf7db6e7897174d388d96f4"
+    },
+    {
+      "old": "top/D_dataflow_draft.png",
+      "new": "top/dramstacker/architecture/D_dataflow_draft.png",
+      "sha256": "6ea9c4a0981a05403212504d7c5a5207cfd09e737d10163b184904911f23cd4c"
+    },
+    {
+      "old": "top/Lincoln HPCA 2025.pdf",
+      "new": "top/literature/Lincoln HPCA 2025.pdf",
+      "sha256": "06056007c65bda297d3e6cb4f70b6134051a0504de21bd30adbfe6b61ef3c13a"
+    },
+    {
+      "old": "top/FlashAccel TCAD 2026.pdf",
+      "new": "top/literature/FlashAccel TCAD 2026.pdf",
+      "sha256": "9734db042edd438e1f6387f60ad5286c862a3ad31c4935affd3643afe9f4b978"
+    },
+    {
+      "old": "top/variable.png",
+      "new": "top/dramstacker/architecture/variable.png",
+      "sha256": "23806e1db7709b1b51303d15e35f2f3f99d2157a5ed0ebaa9cb86fb7304723af"
+    },
+    {
+      "old": "top/next_paper_plan.md",
+      "new": "top/dramstacker/planning/next_paper_plan.md",
+      "sha256": "3b2bc714334a3d53e98f0c2992898ef185651bab5c52993dc7af33a309671c8c"
+    },
+    {
+      "old": "top/flash_models_decode_traffic_w16a16.md",
+      "new": "top/dramstacker/planning/flash_models_decode_traffic_w16a16.md",
+      "sha256": "670803276c32635f20a702b1f8465d5c5c46ad2fa895cb1e4ebfbaf7e685916e"
+    },
+    {
+      "old": "top/3d_stacking_parameters.md",
+      "new": "top/dramstacker/parameters/3d_stacking_parameters.md",
+      "sha256": "a28719272e0193cfb4c8e69ca6f405ab32b8c5ae2f4d03d5f84cb9e3ec4e0792"
+    },
+    {
+      "old": "top/Tasa ICCAD 2025.pdf",
+      "new": "top/literature/Tasa ICCAD 2025.pdf",
+      "sha256": "a19c369e58699a050ec4b01689cabc735e3af1ba218170578ff1b65e45840632"
+    },
+    {
+      "old": "top/\u6574\u4f53\u67b6\u6784.png",
+      "new": "top/dramstacker/architecture/\u6574\u4f53\u67b6\u6784.png",
+      "sha256": "0a422102912d7ab6d2f23d1c4ede4271abadc1de1a7975a152ba0a6e5b3c8377"
+    },
+    {
+      "old": "top/image.png",
+      "new": "top/dramstacker/architecture/image.png",
+      "sha256": "73ab53203cdb789bbafcd80c9dc16c8e5edfb3eba03f2cf4680171fc5abfaa85"
+    },
+    {
+      "old": "simulator_tests/unit/test_d_engine.py",
+      "new": "simulator_tests/dramstacker/unit/test_d_engine.py",
+      "sha256": "81c0af29019a0cc2a8f8ea7f71d526e0ed8388c35185ea322e3efd4c6693e48b"
+    },
+    {
+      "old": "simulator_tests/unit/test_public_ert.py",
+      "new": "simulator_tests/shared/unit/test_public_ert.py",
+      "sha256": "a068ccd0e102bd0e25cbadf582861805ed3a13994f312bc1a099fe5749b6a633"
+    },
+    {
+      "old": "simulator_tests/unit/test_dse81_thermal_v2.py",
+      "new": "simulator_tests/dramstacker/unit/test_dse81_thermal_v2.py",
+      "sha256": "ac4553eddf40f92fb1ee991f228c1e9f591ac8c95b016593c1558f7666d7c00a"
+    },
+    {
+      "old": "simulator_tests/unit/test_pd_datapath.py",
+      "new": "simulator_tests/dramstacker/unit/test_pd_datapath.py",
+      "sha256": "3adbd4793a2e7a0dd5598df436d5620af77855737e3fecef807e3b2f9efb3cbd"
+    },
+    {
+      "old": "simulator_tests/unit/test_sram_live_bytes.py",
+      "new": "simulator_tests/shared/unit/test_sram_live_bytes.py",
+      "sha256": "c0fca61c95d2caa471da453fcbc988ff346db75e0ea50b53cc42271f482455e1"
+    },
+    {
+      "old": "simulator_tests/unit/test_bandwidth_memory.py",
+      "new": "simulator_tests/shared/unit/test_bandwidth_memory.py",
+      "sha256": "b5e791d622136fd6e97a3f3c19394dcdfa6f4f16b027426800928eaf94eb3f76"
+    },
+    {
+      "old": "simulator_tests/unit/test_tree_reduce.py",
+      "new": "simulator_tests/dramstacker/unit/test_tree_reduce.py",
+      "sha256": "37fdf7b9458a82caa3864db15384337f920c2041b0ea122c50aa9ac47804ac06"
+    },
+    {
+      "old": "simulator_tests/unit/test_event_kernel.py",
+      "new": "simulator_tests/shared/unit/test_event_kernel.py",
+      "sha256": "6f42ef3b4f9ca343b4fb7016cafb0d47560764b18047ac26d140e09fbf636f46"
+    },
+    {
+      "old": "simulator_tests/unit/test_pd_noc.py",
+      "new": "simulator_tests/dramstacker/unit/test_pd_noc.py",
+      "sha256": "45f934b56ff10db0e088ae10a00ac4dce619dfe5e3e83e83cdd9aadc5ebd6a80"
+    },
+    {
+      "old": "simulator_tests/unit/test_ramulator_adapter.py",
+      "new": "simulator_tests/shared/unit/test_ramulator_adapter.py",
+      "sha256": "b3c35ef0443ed655024c3563fb6f2cd1b679d2568af09d682f17ef7756be3601"
+    },
+    {
+      "old": "simulator_tests/unit/test_dse81_multibatch_v4.py",
+      "new": "simulator_tests/dramstacker/unit/test_dse81_multibatch_v4.py",
+      "sha256": "b788417cb32d8df72837b4e7127b23454d9e76ae930d9494d65f9a6852c1e49e"
+    },
+    {
+      "old": "simulator_tests/unit/test_thermal.py",
+      "new": "simulator_tests/dramstacker/unit/test_thermal.py",
+      "sha256": "584f705887cbb2af9582f4469123a9f3c9a410c6e8900256f683c08eaacd0d4d"
+    },
+    {
+      "old": "simulator_tests/unit/test_k_partition_lowering.py",
+      "new": "simulator_tests/jsa_wan/unit/test_k_partition_lowering.py",
+      "sha256": "f7d57de10b4dce7a8ff27c2afb360ed97a1ad72f60f59f39e3c51ad6e3394047"
+    },
+    {
+      "old": "simulator_tests/unit/test_dse81_kcomplete_double_thermal_v6.py",
+      "new": "simulator_tests/dramstacker/unit/test_dse81_kcomplete_double_thermal_v6.py",
+      "sha256": "044f5490ca96290511420f02b9f8c5b670c6cea9f6b98f5d92fa8c601f2d734d"
+    },
+    {
+      "old": "simulator_tests/unit/test_ffn_p_side_dse.py",
+      "new": "simulator_tests/dramstacker/unit/test_ffn_p_side_dse.py",
+      "sha256": "cd3e25d9aef8806f61168cbbfdb49807c378605e3e23ad75765d55d279a13479"
+    },
+    {
+      "old": "simulator_tests/unit/test_area.py",
+      "new": "simulator_tests/shared/unit/test_area.py",
+      "sha256": "d7aa5353b078b75351c6dcad88c595311d56f22f54190a2083fea2fdaa3ae7d2"
+    },
+    {
+      "old": "simulator_tests/unit/test_weight_reread.py",
+      "new": "simulator_tests/dramstacker/unit/test_weight_reread.py",
+      "sha256": "bb3d931ee595489590ab4e291adf70cd84c9ec3bf5a15c2321eb04aaaeed9bea"
+    },
+    {
+      "old": "simulator_tests/unit/test_ffn_p_side_full_dse.py",
+      "new": "simulator_tests/dramstacker/unit/test_ffn_p_side_full_dse.py",
+      "sha256": "310bed95903aea8af5c81ca68096aae261b9be70bc204508da4edda86cc2c53f"
+    },
+    {
+      "old": "simulator_tests/unit/test_dse81_floorplan.py",
+      "new": "simulator_tests/dramstacker/unit/test_dse81_floorplan.py",
+      "sha256": "f17e0e49db411d00acc52219ab29b5ed6ca89bd322847e7dd516ba052c3cb1d5"
+    },
+    {
+      "old": "simulator_tests/unit/test_ppa_aggregation.py",
+      "new": "simulator_tests/shared/unit/test_ppa_aggregation.py",
+      "sha256": "d44a9cd3aef65c6d5bd440587a275671c4480f67ef74d04b03b5dd7e02d33c02"
+    },
+    {
+      "old": "simulator_tests/unit/test_vertical_channel.py",
+      "new": "simulator_tests/dramstacker/unit/test_vertical_channel.py",
+      "sha256": "14ff1c7ded90f466628f3de086569faa07b6d8d920d12fde763a37e0ab05e052"
+    },
+    {
+      "old": "simulator_tests/unit/test_memory_path.py",
+      "new": "simulator_tests/shared/unit/test_memory_path.py",
+      "sha256": "0c4038ee4be1a51192f24658fa200b56d8df3e5dbc7b40011247cc5bf8b658bc"
+    },
+    {
+      "old": "simulator_tests/unit/test_compute_pipeline.py",
+      "new": "simulator_tests/shared/unit/test_compute_pipeline.py",
+      "sha256": "bc09cd83d343104c7050e6c3b9149cbfe0fb9925ed737cf5c0363ae87a204049"
+    },
+    {
+      "old": "simulator_tests/unit/test_dse81_kcomplete_double_v6.py",
+      "new": "simulator_tests/dramstacker/unit/test_dse81_kcomplete_double_v6.py",
+      "sha256": "5b4ae36d3c8755178ef414179353e40ad4ddbb71b2618cd56d77c0a51d3b3401"
+    },
+    {
+      "old": "simulator_tests/unit/test_dse81_ledger.py",
+      "new": "simulator_tests/dramstacker/unit/test_dse81_ledger.py",
+      "sha256": "0bf668f6604bc95773ee6798b34e2273b07e1078799554894a405510daceab90"
+    },
+    {
+      "old": "simulator_tests/unit/test_qwen3_8b_traffic_audit.py",
+      "new": "simulator_tests/dramstacker/unit/test_qwen3_8b_traffic_audit.py",
+      "sha256": "ec8749cedf338d8d183817772772b3c89b6950a8f2c14c2ecc5f1a615e5f8ab6"
+    },
+    {
+      "old": "simulator_tests/unit/test_dse81_kcomplete_v5.py",
+      "new": "simulator_tests/dramstacker/unit/test_dse81_kcomplete_v5.py",
+      "sha256": "f8ca0017193d076f65f722fb8afc79fcc65fb534eaed2c48429dcd9e86c3f40a"
+    },
+    {
+      "old": "simulator_tests/unit/test_paired_pd_hbm3_baseline.py",
+      "new": "simulator_tests/dramstacker/unit/test_paired_pd_hbm3_baseline.py",
+      "sha256": "7efc49ebacb29c2f66eb6f7734cf5561e4807cbe9dc475e0d1d6130442eddcfe"
+    },
+    {
+      "old": "simulator_tests/unit/test_dse81_density_reclaim_v4.py",
+      "new": "simulator_tests/dramstacker/unit/test_dse81_density_reclaim_v4.py",
+      "sha256": "854f100153108f48e43b4bfb4b20e10158a7e902aecc70844dcf28c13fc0a1d1"
+    },
+    {
+      "old": "simulator_tests/unit/test_hotspot_configs.py",
+      "new": "simulator_tests/dramstacker/unit/test_hotspot_configs.py",
+      "sha256": "4eb6c34b7d536500742d1dfb79ce51021dbffdd5c01d175ca204c02c4a1d2e8b"
+    },
+    {
+      "old": "simulator_tests/unit/test_oe_configurable_resources.py",
+      "new": "simulator_tests/dramstacker/unit/test_oe_configurable_resources.py",
+      "sha256": "f64246a8dfc0106b9c237923de00648bdb79a51f02a026032fd0a954a76df027"
+    },
+    {
+      "old": "simulator_tests/unit/test_ffn_p_side_ramulator_trace.py",
+      "new": "simulator_tests/dramstacker/unit/test_ffn_p_side_ramulator_trace.py",
+      "sha256": "16916fb0d7806640610d743ca65c0a0cf0aaa5e51176d932b96a772a7d2617f3"
+    },
+    {
+      "old": "simulator_tests/unit/test_inputs.py",
+      "new": "simulator_tests/shared/unit/test_inputs.py",
+      "sha256": "81a82140bac14097c3a5c5d8b1d766e58fa3223065686ab07849ccbd12009adf"
+    },
+    {
+      "old": "simulator_tests/unit/test_pd_merged_bundle.py",
+      "new": "simulator_tests/dramstacker/unit/test_pd_merged_bundle.py",
+      "sha256": "f2a52daf34b3a7d7b5bf13f04174c8c49d412f618d97766a04ee38655013bd63"
+    },
+    {
+      "old": "simulator_tests/unit/test_pd_energy.py",
+      "new": "simulator_tests/dramstacker/unit/test_pd_energy.py",
+      "sha256": "0555ecd78421bb9577d8b158b519fbed0ac7017ded4aa79e44ef7a4c0e97b31c"
+    },
+    {
+      "old": "simulator_tests/unit/test_llm_layer_boundary_traffic.py",
+      "new": "simulator_tests/dramstacker/unit/test_llm_layer_boundary_traffic.py",
+      "sha256": "1e7a69442ff394db4d56813e81edc51577fa36c3c43904aa4b1078915ef79f88"
+    },
+    {
+      "old": "simulator_tests/smoke/test_ffn_p_side_booksim.py",
+      "new": "simulator_tests/dramstacker/smoke/test_ffn_p_side_booksim.py",
+      "sha256": "523237658da8df961b56b330f03732fa9d3d8d428986203562471f12c907ebf8"
+    },
+    {
+      "old": "simulator_tests/smoke/test_cli.py",
+      "new": "simulator_tests/jsa_wan/smoke/test_cli.py",
+      "sha256": "78d0541bfbd79b4c0018a58e5816587707e739a5a1080202d560acc6fcaf2f76"
+    },
+    {
+      "old": "simulator_tests/integration",
+      "new": "simulator_tests/jsa_wan/integration",
+      "sha256": null
+    },
+    {
+      "old": "simulator_tests/architecture_contracts",
+      "new": "simulator_tests/jsa_wan/architecture_contracts",
+      "sha256": null
+    },
+    {
+      "old": "simulator_tests/fixtures",
+      "new": "simulator_tests/jsa_wan/fixtures",
+      "sha256": null
+    }
+  ],
+  "text_files_updated": [
+    "README.md",
+    "experiments/figure_generators/d_dataflow_draft.py",
+    "experiments/figure_generators/p_dataflow_draft.py",
+    "experiments/paper_runs/rerun_1_3b_t32760.sh",
+    "experiments/paper_runs/rerun_8ch_job_e_dram_sweep.sh",
+    "experiments/paper_runs/rerun_lpddr5_8ch.sh",
+    "experiments/paper_runs/run_mechanism_ablation.py",
+    "experiments/paper_runs/run_sram_occupancy.py",
+    "hotspot_bridge/README.md",
+    "model_validation/cacti_calibration/README.md",
+    "model_validation/runners/dram3d_llm/profile_pd_bundle_layer.py",
+    "model_validation/runners/dram3d_llm/run_dram3d_backend_validation.py",
+    "model_validation/runners/dram3d_llm/run_dram3d_bandwidth_cal.py",
+    "model_validation/runners/dram3d_llm/run_hbm3_stack_check.py",
+    "model_validation/runners/dram3d_llm/run_hotspot_sustained.py",
+    "model_validation/runners/dram3d_llm/run_hotspot_xval.py",
+    "model_validation/runners/dram3d_llm/run_llm_fullmodel_feasibility.py",
+    "model_validation/runners/dram3d_llm/run_llm_fullmodel_stream.py",
+    "model_validation/runners/dram3d_llm/run_llm_fullmodel_stream_sampled.py",
+    "model_validation/runners/dram3d_llm/run_llm_granularity_check.py",
+    "model_validation/runners/dram3d_llm/run_llm_ir_baseline_check.py",
+    "model_validation/runners/dram3d_llm/run_llm_layer_event_check.py",
+    "model_validation/runners/dram3d_llm/run_llm_layer_event_check_batch16.py",
+    "model_validation/runners/dram3d_llm/run_llm_perf_opt_check.py",
+    "model_validation/runners/dram3d_llm/run_pd_area_estimate.py",
+    "model_validation/runners/dram3d_llm/run_pd_bundle_merged_equivalence.py",
+    "model_validation/runners/dram3d_llm/run_pd_bundle_perf_check.py",
+    "model_validation/runners/dram3d_llm/run_pd_d_engine_sizing.py",
+    "model_validation/runners/dram3d_llm/run_pd_datapath_probe.py",
+    "model_validation/runners/dram3d_llm/run_pd_energy_calibration.py",
+    "model_validation/runners/dram3d_llm/run_pd_engine_probe.py",
+    "model_validation/runners/dram3d_llm/run_pd_mthreshold_sweep.py",
+    "model_validation/runners/dram3d_llm/run_pd_noc_probe.py",
+    "model_validation/runners/dram3d_llm/run_pd_sp_capacity_sweep.py",
+    "model_validation/runners/dram3d_llm/run_pd_weight_reread_probe.py",
+    "model_validation/runners/dram3d_llm/run_pd_weight_sp_probe.py",
+    "model_validation/runners/dram3d_llm/run_thermal_feedback_check.py",
+    "model_validation/runners/dram3d_llm/run_vertical_channel_backend.py",
+    "model_validation/runners/dse81/build_dse81_v3.py",
+    "model_validation/runners/dse81/build_dse81_v4.py",
+    "model_validation/runners/dse81/check_step3b_queue.py",
+    "model_validation/runners/dse81/compute_qwen3_workload_baseline.py",
+    "model_validation/runners/dse81/dse81_kcomplete_double_v6.py",
+    "model_validation/runners/dse81/dse81_kcomplete_v5.py",
+    "model_validation/runners/dse81/dse81_multibatch_v4.py",
+    "model_validation/runners/dse81/generate_dse81_area_energy.py",
+    "model_validation/runners/dse81/generate_step3b_queue.py",
+    "model_validation/runners/dse81/run_dse81_density_reclaim_v4.py",
+    "model_validation/runners/dse81/run_dse81_kcomplete_double_thermal_v6.py",
+    "model_validation/runners/dse81/run_dse81_kcomplete_double_v6.py",
+    "model_validation/runners/dse81/run_dse81_kcomplete_v5.py",
+    "model_validation/runners/dse81/run_dse81_multibatch_v4.py",
+    "model_validation/runners/dse81/run_dse81_reclaim_hotspot_v4.py",
+    "model_validation/runners/dse81/run_dse81_spacing_thermal.py",
+    "model_validation/runners/dse81/run_dse81_thermal_v2.py",
+    "model_validation/runners/dse81/run_oe_v4_confirmation.py",
+    "model_validation/runners/dse81/run_oe_v4_kpartition.py",
+    "model_validation/runners/dse81/run_qwen3_8b_traffic_audit.py",
+    "model_validation/runners/dse81/step3b_queue_daemon.py",
+    "model_validation/runners/jsa_wan/run_aggregation_contention_validation.py",
+    "model_validation/runners/jsa_wan/run_calibrated_hierarchical_validation.py",
+    "model_validation/runners/jsa_wan/run_deterministic_cycle_skip_validation.py",
+    "model_validation/runners/jsa_wan/run_dram_backend_validation.py",
+    "model_validation/runners/jsa_wan/run_edgedrnn_system_validation.py",
+    "model_validation/runners/jsa_wan/run_full_event_streaming_validation.py",
+    "model_validation/runners/jsa_wan/run_hierarchical_equivalence.py",
+    "model_validation/runners/jsa_wan/run_production_equivalence.py",
+    "model_validation/runners/jsa_wan/run_ramulator_paired_microcase.py",
+    "model_validation/runners/jsa_wan/run_scalesim_multifold_validation.py",
+    "model_validation/runners/jsa_wan/run_scalesim_os_validation.py",
+    "model_validation/runners/jsa_wan/run_scalesim_ws_validation.py",
+    "model_validation/runners/jsa_wan/run_simulator_comparison.py",
+    "model_validation/runners/jsa_wan/run_system_path_golden_validation.py",
+    "model_validation/runners/jsa_wan/run_tile_event_memory_validation.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/ffn_p_side_full_dse.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_area.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_booksim.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_dse.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_full_dse.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_full_validated.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_ramulator.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_p_side_timeloop.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_ffn_sram_area_cacti.py",
+    "model_validation/runners/qwen3_8b_ffn_dse/run_noc2t_ffn_case.py",
+    "model_validation/runners/shared/archive/dse81_multibatch_suspended_weight_only.py",
+    "model_validation/runners/shared/archive/run_dse81_multibatch_suspended_weight_only.py",
+    "model_validation/runners/shared/generate_evidence_manifest.py",
+    "model_validation/runners/shared/timeloop/run_timeloop_accelergy_energy_annex.py",
+    "model_validation/runners/shared/timeloop/run_timeloop_gemm_crosscheck.py",
+    "model_validation/runners/shared/timeloop/timeloop_xcheck/accelergy_tables/tvsim_7nm.table.yaml",
+    "model_validation/runners/shared/timeloop/timeloop_xcheck/primitive_component_libs/tvsim_xcheck.lib.yaml",
+    "paper/figures/fig11_3d_uncertainty/generate.py",
+    "paper/figures/fig12_memory_sensitivity/README.md",
+    "paper/figures/fig12_memory_sensitivity/generate.py",
+    "paper/figures/fig3_hierarchical/README.md",
+    "paper/figures/fig3_hierarchical/generate.py",
+    "paper/figures/fig6_simulator_comparison/QA.md",
+    "paper/figures/fig6_simulator_comparison/generate.py",
+    "paper/figures/fig7_edgedrnn_validation/QA.md",
+    "paper/figures/fig7_edgedrnn_validation/README.md",
+    "paper/response_letter_r1.md",
+    "process/dramstacker/fullmodel_dse81/figures/archive/dse81_mb_make_figures_suspended.py",
+    "process/dramstacker/fullmodel_dse81/figures/dse81_density_reclaim_v4_make_figures.py",
+    "process/dramstacker/fullmodel_dse81/figures/dse81_make_figures.py",
+    "process/dramstacker/fullmodel_dse81/figures/dse81_mb_v4_make_figures.py",
+    "process/dramstacker/fullmodel_dse81/figures/dse81_reclaim_hotspot_v4_make_figure.py",
+    "process/dramstacker/fullmodel_dse81/figures/dse81_v6_make_panels.py",
+    "process/dramstacker/fullmodel_dse81/oe_v4_profiles/b16_a4_sp_pressure.json",
+    "process/dramstacker/fullmodel_dse81/oe_v4_profiles/b16_mixed_t128_c16.json",
+    "process/dramstacker/fullmodel_dse81/oe_v4_profiles/b16_t128_c8.json",
+    "process/dramstacker/fullmodel_dse81/oe_v4_profiles/b32_d_t64.json",
+    "process/dramstacker/fullmodel_dse81/oe_v4_profiles/b64_a4_c8.json",
+    "process/dramstacker/fullmodel_dse81/oe_v4_profiles/b64_mixed_a4_c16.json",
+    "process/dramstacker/fullmodel_dse81/oe_v4_profiles/b64_p_a2.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama2_13b_dram3d_pd_sp1536_mblk694.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama2_13b_dram3d_pd_sp3584_mblk1630.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama2_13b_dram3d_pd_sp512_mblk226.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama2_13b_hbm3_pd_sp1536_mblk694.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama2_13b_hbm3_pd_sp3584_mblk1630.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama2_13b_hbm3_pd_sp512_mblk226.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama3_1_8b_dram3d_pd_sp1536_mblk675.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama3_1_8b_dram3d_pd_sp3584_mblk1585.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama3_1_8b_dram3d_pd_sp512_mblk220.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama3_1_8b_hbm3_pd_sp1536_mblk675.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama3_1_8b_hbm3_pd_sp3584_mblk1585.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/llama3_1_8b_hbm3_pd_sp512_mblk220.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_14b_dram3d_pd_sp1536_mblk578.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_14b_dram3d_pd_sp3584_mblk1354.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_14b_dram3d_pd_sp512_mblk188.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_14b_hbm3_pd_sp1536_mblk578.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_14b_hbm3_pd_sp3584_mblk1354.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_14b_hbm3_pd_sp512_mblk188.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_dram3d_pd_sp1024_mblk504.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_dram3d_pd_sp1536_mblk760.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_dram3d_pd_sp2048_mblk1016.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_dram3d_pd_sp2560_mblk1272.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_dram3d_pd_sp3072_mblk1528.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_dram3d_pd_sp3584_mblk1784.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_dram3d_pd_sp512_mblk248.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_hbm3_pd_sp1024_mblk504.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_hbm3_pd_sp1536_mblk760.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_hbm3_pd_sp2048_mblk1016.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_hbm3_pd_sp2560_mblk1272.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_hbm3_pd_sp3072_mblk1528.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_hbm3_pd_sp3584_mblk1784.json",
+    "process/dramstacker/fullmodel_dse81/step3b_hw_profiles/qwen3_8b_hbm3_pd_sp512_mblk248.json",
+    "process/dramstacker/fullmodel_dse81/step3b_queue_manifest.json",
+    "process/dramstacker/notes/lpddr5_buswidth_consistency_note_20261008.md",
+    "process/dramstacker/notes/p10_option_b_fullrate_bf16.md",
+    "process/dramstacker/notes/p11_fullmodel_stream.md",
+    "process/dramstacker/notes/p12_hbm3_paired_sampled.md",
+    "process/dramstacker/notes/p13_batch_support.md",
+    "process/dramstacker/notes/p14_b16_stream.md",
+    "process/dramstacker/notes/p15_dramstacker_draft.md",
+    "process/dramstacker/notes/p17_pd_engine_implementation.md",
+    "process/dramstacker/notes/p18_pd_datapath.md",
+    "process/dramstacker/notes/p1_qwen3_workload_baseline.md",
+    "process/dramstacker/notes/p20_fullmodel_runs_backfill.md",
+    "process/dramstacker/notes/p21_weight_scratchpad_staging.md",
+    "process/dramstacker/notes/p22_pd_energy_area.md",
+    "process/dramstacker/notes/p23_bundle_backend_perf.md",
+    "process/dramstacker/notes/p24_pd_noc_modeling.md",
+    "process/dramstacker/notes/p25_sp_dse_axis_and_param_table_sync.md",
+    "process/dramstacker/notes/p26_weight_reread_traffic_model.md",
+    "process/dramstacker/notes/p27_sp_capacity_sweep.md",
+    "process/dramstacker/notes/p28_mthreshold_sweep.md",
+    "process/dramstacker/notes/p29_d_engine_sizing.md",
+    "process/dramstacker/notes/p2_dram3d_backend.md",
+    "process/dramstacker/notes/p2c_dram3d_bandwidth_calibration.md",
+    "process/dramstacker/notes/p30_d_vector_regfile.md",
+    "process/dramstacker/notes/p31_range_channel_mapper.md",
+    "process/dramstacker/notes/p32_timeloop_crosscheck.md",
+    "process/dramstacker/notes/p33_16core_realignment.md",
+    "process/dramstacker/notes/p34_dse_plan.md",
+    "process/dramstacker/notes/p35_vertical_channel_backend.md",
+    "process/dramstacker/notes/p36_step3b_fullmodel_queue.md",
+    "process/dramstacker/notes/p37_dse81_area_energy.md",
+    "process/dramstacker/notes/p38_spacing_density_thermal.md",
+    "process/dramstacker/notes/p39_important_arch_alignment_20261023.md",
+    "process/dramstacker/notes/p3_thermal_feedback.md",
+    "process/dramstacker/notes/p42_dse81_v4_shared_traffic.md",
+    "process/dramstacker/notes/p43_multibatch_v4_pareto.md",
+    "process/dramstacker/notes/p45_dramstacker_stage_summary_20261026.md",
+    "process/dramstacker/notes/p4_llm_dispatcher.md",
+    "process/dramstacker/notes/p50_kcomplete_double_area_thermal_v6.md",
+    "process/dramstacker/notes/p5_llm_granularity.md",
+    "process/dramstacker/notes/p6_fullmodel_perf.md",
+    "process/dramstacker/notes/p7_hotspot_xval.md",
+    "process/dramstacker/notes/p8_w16a16_alignment.md",
+    "process/dramstacker/notes/p9_global_bw_and_energy_repoint.md",
+    "process/dramstacker/qwen3_8b_ffn_dse/p51_noc2t_tree_reduce_main_candidate.md",
+    "process/jsa_wan/jsa_r1/diffusion_ablation_r1.md",
+    "process/jsa_wan/jsa_r1/simulator_comparison_r1.md",
+    "process/jsa_wan/jsa_r2/r2_revision_process.md",
+    "process/jsa_wan/jsa_r2/simulator_literature_r2.md",
+    "process/jsa_wan/jsa_r2_multifold_study_20261014.md",
+    "process/jsa_wan/jsa_r2_sram_occupancy_20261014.md",
+    "ramulator_bridge/README.md",
+    "simulator_tests/README.md",
+    "simulator_tests/dramstacker/smoke/test_ffn_p_side_booksim.py",
+    "simulator_tests/dramstacker/unit/test_dse81_density_reclaim_v4.py",
+    "simulator_tests/dramstacker/unit/test_dse81_floorplan.py",
+    "simulator_tests/dramstacker/unit/test_dse81_kcomplete_double_thermal_v6.py",
+    "simulator_tests/dramstacker/unit/test_dse81_kcomplete_double_v6.py",
+    "simulator_tests/dramstacker/unit/test_dse81_kcomplete_v5.py",
+    "simulator_tests/dramstacker/unit/test_dse81_ledger.py",
+    "simulator_tests/dramstacker/unit/test_dse81_multibatch_v4.py",
+    "simulator_tests/dramstacker/unit/test_dse81_thermal_v2.py",
+    "simulator_tests/dramstacker/unit/test_ffn_p_side_dse.py",
+    "simulator_tests/dramstacker/unit/test_ffn_p_side_full_dse.py",
+    "simulator_tests/dramstacker/unit/test_ffn_p_side_ramulator_trace.py",
+    "simulator_tests/dramstacker/unit/test_oe_configurable_resources.py",
+    "simulator_tests/dramstacker/unit/test_paired_pd_hbm3_baseline.py",
+    "simulator_tests/dramstacker/unit/test_pd_merged_bundle.py",
+    "simulator_tests/dramstacker/unit/test_qwen3_8b_traffic_audit.py",
+    "simulator_tests/jsa_wan/architecture_contracts/test_edgedrnn_system_validation.py",
+    "simulator_tests/jsa_wan/architecture_contracts/test_system_path_golden.py",
+    "simulator_tests/jsa_wan/architecture_contracts/test_tile_event_memory.py",
+    "simulator_tests/jsa_wan/integration/test_energy_run.py",
+    "simulator_tests/shared/unit/test_inputs.py",
+    "top/dramstacker/figures/README.md",
+    "top/dramstacker/figures/generate_figures.py",
+    "top/dramstacker/manuscript/dramstacker_draft.tex",
+    "top/dramstacker/parameters/dram3d_stack_parameter_table.md",
+    "top/dramstacker/planning/flash_models_decode_traffic_w16a16.md",
+    "top/dramstacker/planning/model_choice_and_pd_split_w16a16.md",
+    "top/dramstacker/planning/next_paper_plan.md",
+    "top/dramstacker/planning/pd_dse_analysis_w16a16.md"
+  ],
+  "deleted_regenerable_files": [
+    "tvsim/__pycache__",
+    "hotspot_bridge/__pycache__",
+    "experiments/__pycache__",
+    "jsa_r2_submission_20261014/figures/fig11_3d_uncertainty/__pycache__",
+    "paper/figures/fig11_3d_uncertainty/__pycache__",
+    "experiments/paper_runs/__pycache__",
+    "tvsim/energy/__pycache__",
+    "tvsim/ir_generator/__pycache__",
+    "tvsim/area/__pycache__",
+    "tvsim/dispatch/__pycache__",
+    "tvsim/targets/__pycache__",
+    "tvsim/engine/__pycache__",
+    "tvsim/memory/__pycache__",
+    "tvsim/lowering/__pycache__",
+    "tvsim/arch/__pycache__",
+    "tvsim/inputs/__pycache__",
+    "tvsim/energy/modeled/__pycache__",
+    "tvsim/energy/modeled/smoke/__pycache__",
+    "model_validation/runners/__pycache__",
+    "archive/jsa_r1_submission_20260920/figures/fig11_3d_uncertainty/__pycache__",
+    "llmcompass_bridge/LLMCompass/cost_model/__pycache__",
+    "llmcompass_bridge/LLMCompass/cost_model/supply_chain/__pycache__",
+    "simulator_tests/smoke/__pycache__",
+    "simulator_tests/unit/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/dram/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/refresh_manager/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/translation/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/channel_mapper/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/controller_plugin/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/row_policy/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/memory_system/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/controller/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/addr_mapper/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/scheduler/__pycache__",
+    "ramulator_bridge/ramulator2/python/ramulator/frontend/__pycache__",
+    ".pytest_cache",
+    "model_validation/runners/.build",
+    "third_party/booksim2/src/traffic.o",
+    "third_party/booksim2/src/vc.o",
+    "third_party/booksim2/src/config_utils.o",
+    "third_party/booksim2/src/injection.o",
+    "third_party/booksim2/src/lex.yy.o",
+    "third_party/booksim2/src/rng_wrapper.o",
+    "third_party/booksim2/src/trafficmanager.o",
+    "third_party/booksim2/src/y.tab.o",
+    "third_party/booksim2/src/flitchannel.o",
+    "third_party/booksim2/src/flit.o",
+    "third_party/booksim2/src/packet_reply_info.o",
+    "third_party/booksim2/src/buffer_state.o",
+    "third_party/booksim2/src/buffer.o",
+    "third_party/booksim2/src/stats.o",
+    "third_party/booksim2/src/credit.o",
+    "third_party/booksim2/src/outputset.o",
+    "third_party/booksim2/src/misc_utils.o",
+    "third_party/booksim2/src/module.o",
+    "third_party/booksim2/src/routefunc.o",
+    "third_party/booksim2/src/batchtrafficmanager.o",
+    "third_party/booksim2/src/random_utils.o",
+    "third_party/booksim2/src/main.o",
+    "third_party/booksim2/src/rng_double_wrapper.o",
+    "third_party/booksim2/src/booksim_config.o",
+    "third_party/booksim2/src/arbiters/roundrobin_arb.o",
+    "third_party/booksim2/src/arbiters/arbiter.o",
+    "third_party/booksim2/src/arbiters/matrix_arb.o",
+    "third_party/booksim2/src/arbiters/tree_arb.o",
+    "third_party/booksim2/src/arbiters/prio_arb.o",
+    "third_party/booksim2/src/networks/cmesh.o",
+    "third_party/booksim2/src/networks/network.o",
+    "third_party/booksim2/src/networks/kncube.o",
+    "third_party/booksim2/src/networks/anynet.o",
+    "third_party/booksim2/src/networks/flatfly_onchip.o",
+    "third_party/booksim2/src/networks/fly.o",
+    "third_party/booksim2/src/networks/fattree.o",
+    "third_party/booksim2/src/networks/dragonfly.o",
+    "third_party/booksim2/src/networks/qtree.o",
+    "third_party/booksim2/src/networks/tree4.o",
+    "third_party/booksim2/src/routers/router.o",
+    "third_party/booksim2/src/routers/event_router.o",
+    "third_party/booksim2/src/routers/iq_router.o",
+    "third_party/booksim2/src/routers/chaos_router.o",
+    "third_party/booksim2/src/allocators/selalloc.o",
+    "third_party/booksim2/src/allocators/loa.o",
+    "third_party/booksim2/src/allocators/pim.o",
+    "third_party/booksim2/src/allocators/maxsize.o",
+    "third_party/booksim2/src/allocators/separable_input_first.o",
+    "third_party/booksim2/src/allocators/islip.o",
+    "third_party/booksim2/src/allocators/separable.o",
+    "third_party/booksim2/src/allocators/separable_output_first.o",
+    "third_party/booksim2/src/allocators/allocator.o",
+    "third_party/booksim2/src/allocators/wavefront.o",
+    "third_party/booksim2/src/power/buffer_monitor.o",
+    "third_party/booksim2/src/power/switch_monitor.o",
+    "third_party/booksim2/src/power/power_module.o"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "evidence_status": "apples_to_apples_simulator_comparison_summary",
+  "generated_at": "2026-10-13T06:23:56+00:00",
+  "probe_tokens": [
+    256,
+    1024
+  ],
+  "budget_s": 7200,
+  "cases": {
+    "tvsim_single_core_tile_events_t256": {
+      "file": "tvsim_single_core_tile_events_t256.json",
+      "makespan_cycles": 209522443,
+      "wall_clock_s": 1364.4567726840032,
+      "peak_rss_kb": 32824
+    },
+    "scalesim_calc_t256": {
+      "file": "scalesim_calc_t256.json",
+      "makespan_cycles": 4625702,
+      "wall_clock_s": 1033.0424298809958,
+      "peak_rss_kb": 6121308
+    },
+    "scalesim_user_t256": {
+      "file": "scalesim_user_t256.json",
+      "makespan_cycles": 4625702,
+      "wall_clock_s": 1040.2526225149923,
+      "peak_rss_kb": 8032524
+    },
+    "tvsim_single_core_tile_events_t1024": {
+      "file": "tvsim_single_core_tile_events_t1024.json",
+      "makespan_cycles": 616982379,
+      "wall_clock_s": 3605.0652086459886,
+      "peak_rss_kb": 32828
+    },
+    "scalesim_calc_t1024": {
+      "file": "scalesim_calc_t1024.json",
+      "makespan_cycles": 14519366,
+      "wall_clock_s": 4798.855284304009,
+      "peak_rss_kb": 23403448
+    },
+    "scalesim_user_t1024": {
+      "file": "scalesim_user_t1024.json",
+      "makespan_cycles": 15337315,
+      "wall_clock_s": 4979.937525114001,
+      "peak_rss_kb": 27596072
+    }
+  },
+  "scaling": {
+    "probe_wall_scaling": {
+      "scalesim_calc": {
+        "wall_small_s": 1033.0424298809958,
+        "wall_large_s": 4798.855284304009,
+        "small_tokens": 256,
+        "large_tokens": 1024,
+        "rows_ratio_small_to_large": 3.138819134585452,
+        "fitted_exponent": 1.3427229370138816
+      },
+      "scalesim_user": {
+        "wall_small_s": 1040.2526225149923,
+        "wall_large_s": 4979.937525114001,
+        "small_tokens": 256,
+        "large_tokens": 1024,
+        "rows_ratio_small_to_large": 3.138819134585452,
+        "fitted_exponent": 1.3690242007085385
+      }
+    },
+    "safety_factor": 1.5,
+    "budget_s": 7200,
+    "rss_cap_bytes": 68719476736,
+    "candidates": [
+      {
+        "tokens": 256,
+        "predicted_scalesim_wall_s": {
+          "scalesim_calc": 1033.0424298809958,
+          "scalesim_user": 1040.2526225149923
+        },
+        "wall_safety_margin": 1.0,
+        "predicted_demand_rows": 4625760,
+        "predicted_peak_rss_bytes": 4065384959,
+        "fits_budget_with_margin": true,
+        "fits_rss_cap": true
+      },
+      {
+        "tokens": 1024,
+        "predicted_scalesim_wall_s": {
+          "scalesim_calc": 4798.855284304009,
+          "scalesim_user": 4979.937525114001
+        },
+        "wall_safety_margin": 1.0,
+        "predicted_demand_rows": 14519424,
+        "predicted_peak_rss_bytes": 16261539839,
+        "fits_budget_with_margin": true,
+        "fits_rss_cap": true
+      }
+    ],
+    "selected_tokens": 1024
+  },
+  "dry_run_checks": {
+    "tokens": 256,
+    "mac_parity": {
+      "analytic": 17716740096,
+      "tvsim": 17716740096,
+      "scalesim_calc": 17716740096,
+      "scalesim_user": 17716740096,
+      "match": true
+    },
+    "tvsim_event_crosscheck": {
+      "events_processed": 180281678,
+      "trace_records": 180281678,
+      "match": true,
+      "note": "every TVSim leg runs a counting trace sink on the processed-event path, so trace_records counts exactly the events the kernel popped; events_processed counts EventKernel.schedule() calls"
+    },
+    "scalesim_trace_io_verification": {
+      "layer": "block0.self_q_proj",
+      "csv_trace_rows": 763706,
+      "matrix_trace_rows": 763706,
+      "match": true
+    },
+    "user_makespan_ge_calc": true,
+    "all_gates_pass": true
+  },
+  "headline": {
+    "tokens": 1024,
+    "makespan_cycles": {
+      "tvsim": 616982379,
+      "scalesim_calc": 14519366,
+      "scalesim_user": 15337315,
+      "tvsim_vs_calc_ratio": 42.49375482372991,
+      "user_vs_calc_stall_overhead": 1.0563350355656025
+    },
+    "offchip_traffic": {
+      "tvsim_bytes": {
+        "lpddr5": 428867584,
+        "hb_wmem": 1535115264,
+        "total": 1963982848
+      },
+      "scalesim_calc_words": {
+        "note": "SCALE-Sim word = 1 byte",
+        "dram_read": 317181792,
+        "dram_write": 43778111,
+        "dram_total": 360959903,
+        "sram_read": 1686110208,
+        "sram_write": 45146112
+      },
+      "scalesim_user_words": {
+        "note": "SCALE-Sim word = 1 byte",
+        "dram_read": 712841856,
+        "dram_write": 43778048,
+        "dram_total": 756619904,
+        "sram_read": 1686110208,
+        "sram_write": 45146112
+      }
+    },
+    "wall_clock_s": {
+      "tvsim": 3605.0652086459886,
+      "scalesim_calc": 4798.855284304009,
+      "scalesim_user": 4979.937525114001,
+      "speedup_calc": 1.3311424361464992,
+      "speedup_user": 1.3813723849351383
+    },
+    "peak_rss": {
+      "tvsim_kb": 32828,
+      "scalesim_calc_kb": 23403448,
+      "scalesim_user_kb": 27596072
+    },
+    "event_volume": {
+      "tvsim_events_processed": 541999886,
+      "scalesim_calc_trace_rows": 63593218,
+      "scalesim_user_trace_rows": 49515950,
+      "ratio_calc": 0.11733068519501497
+    },
+    "effective_external_bandwidth_gbs": 127.93715846994535
+  }
+}

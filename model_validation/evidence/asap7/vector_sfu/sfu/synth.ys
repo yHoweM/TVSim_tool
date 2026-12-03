@@ -1,0 +1,15 @@
+read_liberty -lib "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/asap7_R_TT_nldm.lib"
+read_verilog -sv -I "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl" "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_sfu_3stage.sv"
+read_verilog -sv -I "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl" "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_mul_comb.sv"
+read_verilog -sv -I "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl" "/home/yunhao.ma/ISA/simulator/JSA/model_validation/runners/asap7_calibration/rtl/bf16_add_comb.sv"
+hierarchy -check -top bf16_sfu_3stage
+synth -top bf16_sfu_3stage -flatten -noabc
+setundef -zero
+dfflibmap -liberty "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/asap7_R_TT_nldm.lib"
+abc -liberty "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/asap7_R_TT_nldm.lib" -constr "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/abc.constr"
+hilomap -singleton -hicell TIEHIx1_ASAP7_75t_R H -locell TIELOx1_ASAP7_75t_R L
+opt_clean -purge
+check -assert -mapped
+tee -o "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/stat.rpt" stat -liberty "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/asap7_R_TT_nldm.lib"
+write_verilog -nohex -nodec "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/netlist.v"
+write_json "/home/yunhao.ma/ISA/simulator/JSA/model_validation/evidence/asap7/vector_sfu/sfu/netlist.json"

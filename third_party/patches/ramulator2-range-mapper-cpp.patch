@@ -1,0 +1,80 @@
+diff --git a/src/ramulator/memory_system/channel_mapper/impl/range_channel_mapper.cpp b/src/ramulator/memory_system/channel_mapper/impl/range_channel_mapper.cpp
+new file mode 100644
+index 0000000..c452253
+--- /dev/null
++++ b/src/ramulator/memory_system/channel_mapper/impl/range_channel_mapper.cpp
+@@ -0,0 +1,74 @@
++#include <fmt/format.h>
++
++#include "ramulator/base/base.h"
++#include "ramulator/memory_system/channel_mapper/i_channel_mapper.h"
++
++namespace Ramulator {
++
++// Range channel mapper (DRAMStacker merged-bundle mode, stage P31).
++//
++// Pins address blocks ("ranges") of 2^block_bits bytes to fixed groups of
++// channels_per_block consecutive channels: block b is served by channels
++// [b*channels_per_block, (b+1)*channels_per_block).  Inside a block the
++// lowest channel bits interleave at transaction granularity, exactly like
++// CacheLineInterleave with interleave_bits=0 on a channels_per_block-channel
++// memory system.  The intra-channel address is computed from the block-local
++// offset with the interleave bits removed, so a group sees bit-identical
++// (address, channel) mappings as an independent channels_per_block-channel
++// simulation driven with the block-local address stream.
++class RangeChannelMapper final : public IChannelMapper, public Implementation {
++  RAMULATOR_REGISTER_IMPLEMENTATION(IChannelMapper, RangeChannelMapper, "RangeChannelMapper");
++
++  int m_block_bits = 0;
++  int m_channels_per_block = 2;
++  int m_num_channels = 1;
++  int m_tx_offset = 0;
++  int m_ch_low_bits = 0;
++
++ public:
++  void init() override {
++    RAMULATOR_PARSE_PARAM(m_block_bits, int, "block_bits").required();
++    RAMULATOR_PARSE_PARAM(m_channels_per_block, int, "channels_per_block").default_val(2);
++  }
++
++  void setup(int num_channels, int tx_offset) override {
++    m_num_channels = num_channels;
++    m_tx_offset = tx_offset;
++    if (m_channels_per_block <= 0 || (m_channels_per_block & (m_channels_per_block - 1)) != 0) {
++      throw std::runtime_error(
++          fmt::format("RangeChannelMapper requires a power-of-two channels_per_block, got {}",
++                      m_channels_per_block));
++    }
++    if (num_channels % m_channels_per_block != 0) {
++      throw std::runtime_error(
++          fmt::format("RangeChannelMapper: num_channels {} is not a multiple of channels_per_block {}",
++                      num_channels, m_channels_per_block));
++    }
++    m_ch_low_bits = calc_log2(m_channels_per_block);
++    if (m_block_bits <= tx_offset + m_ch_low_bits) {
++      throw std::runtime_error(
++          fmt::format("RangeChannelMapper: block_bits {} must exceed tx_offset {} + log2(channels_per_block) {}",
++                      m_block_bits, tx_offset, m_ch_low_bits));
++    }
++  }
++
++  void apply(Request& req) const override {
++    if (req.addr_vec.empty()) {
++      req.addr_vec.resize(1, -1);
++    }
++    Addr_t block = req.addr >> m_block_bits;
++    Addr_t low = req.addr & ((1LL << m_block_bits) - 1);
++    Addr_t channel = block * m_channels_per_block + ((low >> m_tx_offset) & (m_channels_per_block - 1));
++    if (channel >= m_num_channels) {
++      throw std::runtime_error(
++          fmt::format("RangeChannelMapper: address {:#x} maps to channel {} beyond {} channels",
++                      req.addr, channel, m_num_channels));
++    }
++    req.addr_vec[0] = static_cast<int>(channel);
++    Addr_t intra_low = low & ((1LL << m_tx_offset) - 1);
++    Addr_t intra_high = low >> (m_tx_offset + m_ch_low_bits);
++    req.intra_channel_addr = (intra_high << m_tx_offset) | intra_low;
++  }
++};
++
++}  // namespace Ramulator

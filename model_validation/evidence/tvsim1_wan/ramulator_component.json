@@ -1,0 +1,62 @@
+{
+  "evidence_status": "public_ramulator_component_execution",
+  "scope": "LPDDR5 request acceptance, command timing, callback, and deterministic replay",
+  "not_established": [
+    "HBF command accuracy",
+    "end-to-end memory-model MAPE",
+    "LPDDR5 refresh as an application bottleneck"
+  ],
+  "sequential": {
+    "requests": 16,
+    "transaction_bytes": 32,
+    "tck_ns": 1.25,
+    "master_ticks": 96,
+    "mean_request_cycles": 58.5,
+    "max_request_cycles": 81,
+    "deterministic_departures": [
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96
+    ]
+  },
+  "sequential_replay_identical": true,
+  "strided_conflict_stress": {
+    "requests": 16,
+    "transaction_bytes": 32,
+    "tck_ns": 1.25,
+    "master_ticks": 771,
+    "mean_request_cycles": 396.0,
+    "max_request_cycles": 756,
+    "deterministic_departures": [
+      36,
+      85,
+      134,
+      183,
+      232,
+      281,
+      330,
+      379,
+      428,
+      477,
+      526,
+      575,
+      624,
+      673,
+      722,
+      771
+    ]
+  }
+}

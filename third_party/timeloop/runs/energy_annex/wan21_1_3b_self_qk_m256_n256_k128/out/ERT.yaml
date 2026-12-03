@@ -1,0 +1,129 @@
+ERT:
+    version: '0.4'
+    tables:
+      - name: xcheck.GlobalBuffer
+        actions:
+          - name: read
+            arguments:
+                data_delta: 0
+                address_delta: 0
+                global_cycle_seconds: "1e-9"
+            energy: 35.4876
+          - name: read
+            arguments:
+                data_delta: 1
+                address_delta: 0
+                global_cycle_seconds: "1e-9"
+            energy: 50.7489
+          - name: read
+            arguments:
+                data_delta: 0
+                address_delta: 1
+                global_cycle_seconds: "1e-9"
+            energy: 21.7495
+          - name: read
+            arguments:
+                data_delta: 1
+                address_delta: 1
+                global_cycle_seconds: "1e-9"
+            energy: 72.4984
+          - name: write
+            arguments:
+                data_delta: 0
+                address_delta: 0
+                global_cycle_seconds: "1e-9"
+            energy: 41.0378
+          - name: write
+            arguments:
+                data_delta: 1
+                address_delta: 0
+                global_cycle_seconds: "1e-9"
+            energy: 52.2217
+          - name: write
+            arguments:
+                data_delta: 0
+                address_delta: 1
+                global_cycle_seconds: "1e-9"
+            energy: 22.3807
+          - name: write
+            arguments:
+                data_delta: 1
+                address_delta: 1
+                global_cycle_seconds: "1e-9"
+            energy: 74.6024
+          - name: idle
+            arguments:
+                global_cycle_seconds: "1e-9"
+            energy: 0.0
+      - name: xcheck.RF
+        actions:
+          - name: read
+            arguments:
+                data_delta: 0
+                address_delta: 0
+                global_cycle_seconds: "1e-9"
+            energy: 0.0288694
+          - name: read
+            arguments:
+                data_delta: 1
+                address_delta: 0
+                global_cycle_seconds: "1e-9"
+            energy: 1.0
+          - name: read
+            arguments:
+                data_delta: 0
+                address_delta: 1
+                global_cycle_seconds: "1e-9"
+            energy: 1.0
+          - name: read
+            arguments:
+                data_delta: 1
+                address_delta: 1
+                global_cycle_seconds: "1e-9"
+            energy: 1.0
+          - name: write
+            arguments:
+                data_delta: 0
+                address_delta: 0
+                global_cycle_seconds: "1e-9"
+            energy: 0.0404805
+          - name: write
+            arguments:
+                data_delta: 1
+                address_delta: 0
+                global_cycle_seconds: "1e-9"
+            energy: 1.0
+          - name: write
+            arguments:
+                data_delta: 0
+                address_delta: 1
+                global_cycle_seconds: "1e-9"
+            energy: 1.0
+          - name: write
+            arguments:
+                data_delta: 1
+                address_delta: 1
+                global_cycle_seconds: "1e-9"
+            energy: 1.0
+          - name: idle
+            arguments:
+                global_cycle_seconds: "1e-9"
+            energy: 0.0
+      - name: xcheck.MACC
+        actions:
+          - name: mac_random
+            arguments:
+                global_cycle_seconds: "1e-9"
+            energy: 0.077
+          - name: mac_reused
+            arguments:
+                global_cycle_seconds: "1e-9"
+            energy: 0.077
+          - name: mac_gated
+            arguments:
+                global_cycle_seconds: "1e-9"
+            energy: 0.077
+          - name: idle
+            arguments:
+                global_cycle_seconds: "1e-9"
+            energy: 0.0

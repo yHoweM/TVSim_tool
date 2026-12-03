@@ -1,0 +1,15 @@
+ART_summary:
+    version: '0.4'
+    table_summary:
+      - name: xcheck.GlobalBuffer
+        area: 0.0
+        primitive_estimations: DEPRECATED table-based-plug-ins. Use the Library 
+            plug-in instead.
+      - name: xcheck.RF
+        area: 0.0
+        primitive_estimations: DEPRECATED table-based-plug-ins. Use the Library 
+            plug-in instead.
+      - name: xcheck.MACC
+        area: 0.0
+        primitive_estimations: DEPRECATED table-based-plug-ins. Use the Library 
+            plug-in instead.

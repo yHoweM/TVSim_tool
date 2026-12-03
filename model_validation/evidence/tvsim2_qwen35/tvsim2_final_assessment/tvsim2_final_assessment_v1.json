@@ -1,0 +1,439 @@
+{
+  "schema": "tvsim.final_candidate_assessment.v1",
+  "title": "TVSim2.0: A Thermal-Aware Vertical Simulation Framework for Design Space Exploration of Memory-Stacked Edge Accelerators",
+  "scope": {
+    "workload": "Qwen3.5-9B, B8, Lin=1024, short/mixed/long Lout service mixes, FP8/BF16, 500 MHz",
+    "selection": "current throughput-first candidate within the explored P67 space and seven configurations with P76\u2013P82 coverage",
+    "not_claimed": "global optimum, full-trace iterative co-simulation, measured silicon power, complete logic die or thermal signoff"
+  },
+  "evidence_index": {
+    "P67_unified_top8": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_topk_pareto/qwen35_topk_pareto_v1.json",
+      "sha256": "fc7f8259f56497bf4be7f8226f2e095aea6ea02b2222c0b9b6b15c7ae3b4418e"
+    },
+    "P68_coarse_fine_rank": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_coarse_fine_rank/qwen35_coarse_fine_rank_v1.json",
+      "sha256": "fb9814332949f7e036f891f899fec13aa4c77b2359d09105e4b8ca72e01ec06d"
+    },
+    "P76_candidate_noc": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_candidate_noc_compare/qwen35_candidate_noc_compare_v1.json",
+      "sha256": "9cedc53147d47f174e989f685a0e80e1accc795409d329137d33b16fb294e540"
+    },
+    "P77_air_thermal": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_air_thermal/qwen35_air_thermal_v1.json",
+      "sha256": "4552288bc07ce5f40213da35cc3545a602972fde0974dfc2a71d36e93f8c9421"
+    },
+    "P78_candidate_dram": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_candidate_dram_compare/qwen35_candidate_dram_compare_v1.json",
+      "sha256": "9e5d9888493825c0b9d0a1e278d3c94b8c7b512dd1f2c5c12ebc71effbc55f80"
+    },
+    "P80_sa2_thermal": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_sa2_thermal/qwen35_sa2_thermal_v1.json",
+      "sha256": "19a6d1c4a255a4f98d841e8daa1a1bb957ab786e994395662bbe2974e08545b2"
+    },
+    "P81_p2_evaluation": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_p2_evaluation/qwen35_p2_evaluation_v1.json",
+      "sha256": "038be74e3a35928ddc6dd7152d11ebc4c8e6494fafbed6b275bcc5b72a8760e0"
+    },
+    "P82_uncore_reevaluation": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_uncore_reevaluation/qwen35_uncore_reevaluation_v1.json",
+      "sha256": "e2e6cb925e00a157d158e5a360718f86eb23249e55545a803fdeacb21ae53cf3"
+    }
+  },
+  "coverage_checklist": {
+    "unified_top8_and_pareto": true,
+    "coarse_fine_rank_validation": true,
+    "candidate_noc_dram_event_comparison": true,
+    "air_temperature_and_sustained_performance": true,
+    "final_candidate_and_limitations": true
+  },
+  "coarse_fine_validation": {
+    "decode_paths": 5,
+    "heldout_points_per_path": 2,
+    "max_abs_cycle_error_percent": 0.011068407744585507,
+    "max_abs_active_energy_error_percent": 0.0049434996441499734,
+    "max_abs_decode_local_edp_error_percent": 0.016012454555425215,
+    "min_spearman": 1.0,
+    "total_pairwise_inversions": 0,
+    "top1_retention": 1.0,
+    "mean_top3_retention": 1.0
+  },
+  "top8": [
+    {
+      "configuration": "p1_sa1_d8t16_fixed_prefill",
+      "selection_order": 1,
+      "roles": [
+        "balanced_mean_rank"
+      ],
+      "pareto_scenario_count": 3,
+      "mean_objective_rank": 7.733333333333333,
+      "mixed_metrics": {
+        "audited_pd_area_mm2": 10.771910921352307,
+        "energy_per_output_token_j": 0.035217318517210515,
+        "edp_j_s": 188555.77350712582,
+        "p95_tpot_cycles": 290581488.06300354,
+        "aggregate_output_tokens_per_second": 50.13676738414686
+      },
+      "detailed_backend_and_thermal_coverage": true
+    },
+    {
+      "configuration": "p1_sa2_d8t16_fixed_prefill",
+      "selection_order": 2,
+      "roles": [
+        "edp_j_s"
+      ],
+      "pareto_scenario_count": 3,
+      "mean_objective_rank": 8.133333333333333,
+      "mixed_metrics": {
+        "audited_pd_area_mm2": 15.083910921352306,
+        "energy_per_output_token_j": 0.035204936371741526,
+        "edp_j_s": 188314.01637577664,
+        "p95_tpot_cycles": 290583502.7401581,
+        "aggregate_output_tokens_per_second": 50.18348251646676
+      },
+      "detailed_backend_and_thermal_coverage": true
+    },
+    {
+      "configuration": "p1_sa1_d4t8_fixed_prefill",
+      "selection_order": 3,
+      "roles": [
+        "audited_pd_area_mm2"
+      ],
+      "pareto_scenario_count": 3,
+      "mean_objective_rank": 9.2,
+      "mixed_metrics": {
+        "audited_pd_area_mm2": 9.387304649971725,
+        "energy_per_output_token_j": 0.03512631557876253,
+        "edp_j_s": 193427.87327143387,
+        "p95_tpot_cycles": 299755793.6378021,
+        "aggregate_output_tokens_per_second": 48.74762039467429
+      },
+      "detailed_backend_and_thermal_coverage": true
+    },
+    {
+      "configuration": "p1_sa2_d4t8_fixed_prefill",
+      "selection_order": 4,
+      "roles": [
+        "energy_per_output_token_j"
+      ],
+      "pareto_scenario_count": 3,
+      "mean_objective_rank": 9.6,
+      "mixed_metrics": {
+        "audited_pd_area_mm2": 13.699304649971726,
+        "energy_per_output_token_j": 0.035115721552154984,
+        "edp_j_s": 193214.46449629447,
+        "p95_tpot_cycles": 299757671.24409485,
+        "aggregate_output_tokens_per_second": 48.78674457523614
+      },
+      "detailed_backend_and_thermal_coverage": true
+    },
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "selection_order": 5,
+      "roles": [
+        "aggregate_output_tokens_per_second",
+        "p95_tpot_cycles"
+      ],
+      "pareto_scenario_count": 3,
+      "mean_objective_rank": 14.2,
+      "mixed_metrics": {
+        "audited_pd_area_mm2": 97.01516311332493,
+        "energy_per_output_token_j": 0.12950609720065448,
+        "edp_j_s": 629679.3531410546,
+        "p95_tpot_cycles": 285811518.39369965,
+        "aggregate_output_tokens_per_second": 55.20909663533228
+      },
+      "detailed_backend_and_thermal_coverage": false
+    },
+    {
+      "configuration": "p2_sa1_d8t16_fixed_prefill",
+      "selection_order": 6,
+      "roles": [],
+      "pareto_scenario_count": 3,
+      "mean_objective_rank": 9.466666666666667,
+      "mixed_metrics": {
+        "audited_pd_area_mm2": 18.36217641611705,
+        "energy_per_output_token_j": 0.041473885733649046,
+        "edp_j_s": 212160.63139067878,
+        "p95_tpot_cycles": 290583502.7401581,
+        "aggregate_output_tokens_per_second": 52.47468088697017
+      },
+      "detailed_backend_and_thermal_coverage": true
+    },
+    {
+      "configuration": "p4_sa1_d16t16_fixed_prefill",
+      "selection_order": 7,
+      "roles": [],
+      "pareto_scenario_count": 3,
+      "mean_objective_rank": 9.733333333333333,
+      "mixed_metrics": {
+        "audited_pd_area_mm2": 35.7564979976877,
+        "energy_per_output_token_j": 0.05525208002661444,
+        "edp_j_s": 272675.2947967148,
+        "p95_tpot_cycles": 286867407.275589,
+        "aggregate_output_tokens_per_second": 54.39296327872323
+      },
+      "detailed_backend_and_thermal_coverage": true
+    },
+    {
+      "configuration": "p4_sa1_d12t16_fixed_prefill",
+      "selection_order": 8,
+      "roles": [],
+      "pareto_scenario_count": 3,
+      "mean_objective_rank": 9.866666666666667,
+      "mixed_metrics": {
+        "audited_pd_area_mm2": 34.64960270166712,
+        "energy_per_output_token_j": 0.055035159985262344,
+        "edp_j_s": 273242.18543784705,
+        "p95_tpot_cycles": 288646845.6377945,
+        "aggregate_output_tokens_per_second": 54.06701107665264
+      },
+      "detailed_backend_and_thermal_coverage": true
+    }
+  ],
+  "finalists": [
+    {
+      "configuration": "p1_sa1_d4t8_fixed_prefill",
+      "coarse_roles": [
+        "audited_pd_area_mm2"
+      ],
+      "p_d_content_area_mm2": 9.387304649971725,
+      "mixed_service": {
+        "audited_pd_area_mm2": 9.387304649971725,
+        "energy_per_output_token_j": 0.03512631557876253,
+        "edp_j_s": 193427.87327143387,
+        "p95_tpot_cycles": 299755793.6378021,
+        "aggregate_output_tokens_per_second": 48.74762039467429
+      },
+      "backend_reused_from": null,
+      "fine_backend": {
+        "noc_packets": 2080,
+        "noc_cycle_change": 19,
+        "dram_requests": 192,
+        "dram_queue_retries": 0,
+        "joint_noc_dram_cycle_change": 56,
+        "joint_noc_dram_cycle_change_percent": 7.497659892941044e-05
+      },
+      "air_thermal": {
+        "average_power_w": 1.7123242976970494,
+        "max_temperature_c": 51.89000000000004,
+        "max_temperature_layer": "layer_0",
+        "sustained_output_tokens_per_second": 48.74762039467429,
+        "thermal_derating_required": false
+      }
+    },
+    {
+      "configuration": "p1_sa1_d8t16_fixed_prefill",
+      "coarse_roles": [
+        "balanced_mean_rank"
+      ],
+      "p_d_content_area_mm2": 10.771910921352307,
+      "mixed_service": {
+        "audited_pd_area_mm2": 10.771910921352307,
+        "energy_per_output_token_j": 0.035217318517210515,
+        "edp_j_s": 188555.77350712582,
+        "p95_tpot_cycles": 290581488.06300354,
+        "aggregate_output_tokens_per_second": 50.13676738414686
+      },
+      "backend_reused_from": null,
+      "fine_backend": {
+        "noc_packets": 3104,
+        "noc_cycle_change": 19,
+        "dram_requests": 192,
+        "dram_queue_retries": 0,
+        "joint_noc_dram_cycle_change": 56,
+        "joint_noc_dram_cycle_change_percent": 7.73394339681488e-05
+      },
+      "air_thermal": {
+        "average_power_w": 1.7656825063907913,
+        "max_temperature_c": 51.879999999999995,
+        "max_temperature_layer": "layer_8",
+        "sustained_output_tokens_per_second": 50.13676738414686,
+        "thermal_derating_required": false
+      }
+    },
+    {
+      "configuration": "p1_sa2_d4t8_fixed_prefill",
+      "coarse_roles": [
+        "energy_per_output_token_j"
+      ],
+      "p_d_content_area_mm2": 13.699304649971726,
+      "mixed_service": {
+        "audited_pd_area_mm2": 13.699304649971726,
+        "energy_per_output_token_j": 0.035115721552154984,
+        "edp_j_s": 193214.46449629447,
+        "p95_tpot_cycles": 299757671.24409485,
+        "aggregate_output_tokens_per_second": 48.78674457523614
+      },
+      "backend_reused_from": "p1_sa1_d4t8_fixed_prefill",
+      "fine_backend": {
+        "noc_packets": 2080,
+        "noc_cycle_change": 19,
+        "dram_requests": 192,
+        "dram_queue_retries": 0,
+        "joint_noc_dram_cycle_change": 56,
+        "joint_noc_dram_cycle_change_percent": 7.497659892941044e-05
+      },
+      "air_thermal": {
+        "average_power_w": 1.7131817379401002,
+        "max_temperature_c": 51.710000000000036,
+        "max_temperature_layer": "layer_8",
+        "sustained_output_tokens_per_second": 48.78674457523614,
+        "thermal_derating_required": false
+      }
+    },
+    {
+      "configuration": "p1_sa2_d8t16_fixed_prefill",
+      "coarse_roles": [
+        "edp_j_s"
+      ],
+      "p_d_content_area_mm2": 15.083910921352306,
+      "mixed_service": {
+        "audited_pd_area_mm2": 15.083910921352306,
+        "energy_per_output_token_j": 0.035204936371741526,
+        "edp_j_s": 188314.01637577664,
+        "p95_tpot_cycles": 290583502.7401581,
+        "aggregate_output_tokens_per_second": 50.18348251646676
+      },
+      "backend_reused_from": "p1_sa1_d8t16_fixed_prefill",
+      "fine_backend": {
+        "noc_packets": 3104,
+        "noc_cycle_change": 19,
+        "dram_requests": 192,
+        "dram_queue_retries": 0,
+        "joint_noc_dram_cycle_change": 56,
+        "joint_noc_dram_cycle_change_percent": 7.73394339681488e-05
+      },
+      "air_thermal": {
+        "average_power_w": 1.7667063089046156,
+        "max_temperature_c": 51.72000000000003,
+        "max_temperature_layer": "layer_7",
+        "sustained_output_tokens_per_second": 50.18348251646676,
+        "thermal_derating_required": false
+      }
+    },
+    {
+      "configuration": "p4_sa1_d12t16_fixed_prefill",
+      "coarse_roles": [],
+      "p_d_content_area_mm2": 34.64960270166712,
+      "mixed_service": {
+        "audited_pd_area_mm2": 34.64960270166712,
+        "energy_per_output_token_j": 0.055035159985262344,
+        "edp_j_s": 273242.18543784705,
+        "p95_tpot_cycles": 288646845.6377945,
+        "aggregate_output_tokens_per_second": 54.06701107665264
+      },
+      "backend_reused_from": null,
+      "fine_backend": {
+        "noc_packets": 3872,
+        "noc_cycle_change": 27,
+        "dram_requests": 192,
+        "dram_queue_retries": 0,
+        "joint_noc_dram_cycle_change": 64,
+        "joint_noc_dram_cycle_change_percent": 8.89629839351258e-05
+      },
+      "air_thermal": {
+        "average_power_w": 2.9755866045285293,
+        "max_temperature_c": 52.69,
+        "max_temperature_layer": "layer_7",
+        "sustained_output_tokens_per_second": 54.06701107665264,
+        "thermal_derating_required": false
+      }
+    },
+    {
+      "configuration": "p4_sa1_d16t16_fixed_prefill",
+      "coarse_roles": [],
+      "p_d_content_area_mm2": 35.7564979976877,
+      "mixed_service": {
+        "audited_pd_area_mm2": 35.7564979976877,
+        "energy_per_output_token_j": 0.05525208002661444,
+        "edp_j_s": 272675.2947967148,
+        "p95_tpot_cycles": 286867407.275589,
+        "aggregate_output_tokens_per_second": 54.39296327872323
+      },
+      "backend_reused_from": null,
+      "fine_backend": {
+        "noc_packets": 3616,
+        "noc_cycle_change": 35,
+        "dram_requests": 192,
+        "dram_queue_retries": 0,
+        "joint_noc_dram_cycle_change": 72,
+        "joint_noc_dram_cycle_change_percent": 0.0001007064881930475
+      },
+      "air_thermal": {
+        "average_power_w": 3.0053243599607162,
+        "max_temperature_c": 52.700000000000045,
+        "max_temperature_layer": "layer_7",
+        "sustained_output_tokens_per_second": 54.39296327872323,
+        "thermal_derating_required": false
+      }
+    },
+    {
+      "configuration": "p2_sa1_d8t16_fixed_prefill",
+      "coarse_roles": [],
+      "p_d_content_area_mm2": 18.36217641611705,
+      "mixed_service": {
+        "audited_pd_area_mm2": 18.36217641611705,
+        "energy_per_output_token_j": 0.041473885733649046,
+        "edp_j_s": 212160.63139067878,
+        "p95_tpot_cycles": 290583502.7401581,
+        "aggregate_output_tokens_per_second": 52.47468088697017
+      },
+      "backend_reused_from": "p1_sa1_d8t16_fixed_prefill",
+      "fine_backend": {
+        "noc_packets": 3104,
+        "noc_cycle_change": null,
+        "dram_requests": 192,
+        "dram_queue_retries": 0,
+        "joint_noc_dram_cycle_change": 56,
+        "joint_noc_dram_cycle_change_percent": 7.73394339681488e-05
+      },
+      "air_thermal": {
+        "average_power_w": 2.1763289190158983,
+        "max_temperature_c": 52.160000000000025,
+        "max_temperature_layer": "layer_7",
+        "sustained_output_tokens_per_second": 52.47468088697017,
+        "thermal_derating_required": false
+      }
+    }
+  ],
+  "recommendation": {
+    "configuration": "p4_sa1_d16t16_fixed_prefill",
+    "policy": "fixed P/D with Prefill-priority DRAM; throughput-first selection",
+    "status": "current throughput-first candidate, not a global optimum or frozen chip",
+    "nominal_logic_area_mm2": 83.2189979976877,
+    "reasons": [
+      "It provides the highest mixed-service throughput among the seven candidates with equivalent fine-backend and thermal coverage",
+      "P82 estimates 83.219 mm2 nominal logic area and 0.3845 Gb/mm2 per 32-Gb DRAM die at an 80-mm2 stack outline",
+      "Its P76\u2013P78 small-prefix joint timing sensitivity is only +72 cycles and all backend traffic is conserved",
+      "Its mixed-service Jetson-air HotSpot point remains below 85 C with unchanged sustained throughput"
+    ],
+    "quantified_comparison": {
+      "vs_p4_d12": {
+        "area_change_percent": 3.1945396475421273,
+        "energy_per_token_change_percent": 0.3941481071558339,
+        "throughput_change_percent": 0.6028670636304856
+      },
+      "vs_p1_d4": {
+        "area_change_percent": 280.9027120238971,
+        "edp_change_percent": 40.970011294119146,
+        "throughput_change_percent": 11.580755816063771
+      }
+    },
+    "alternatives": {
+      "p1_sa1_d8t16_fixed_prefill": "balanced low-area/low-energy alternative; retain for energy- or area-first studies",
+      "p1_sa1_d4t8_fixed_prefill": "smallest-area alternative with slightly lower energy/token but worse EDP and throughput",
+      "p1_sa2_d4t8_fixed_prefill": "lowest-energy alternative, with P80 backend-equivalence and thermal coverage",
+      "p1_sa2_d8t16_fixed_prefill": "lowest-EDP alternative, with P80 backend-equivalence and thermal coverage",
+      "p4_sa1_d12t16_fixed_prefill": "16-core layout/Pareto alternative, not an intrinsic optimum",
+      "p2_sa1_d8t16_fixed_prefill": "P2 Pareto alternative with a new 12-endpoint NoC and P81 thermal coverage"
+    }
+  },
+  "limitations": [
+    "P67/P68 contain interpolation and single-step Decode rank validation; they are not operation-level multi-request full-service replay",
+    "P76/P78 use small early prefixes and independent one-pass backend delays, not full-trace iterative BookSim2-Ramulator2 co-simulation",
+    "The Ramulator address map is subset-private and only one read plus one write flow per candidate is command-timed",
+    "HotSpot uses steady average service power, five logic bands and proxy P/D/uncore attribution; transient, temperature-dependent leakage and P&R are open",
+    "P80 reuses SA-invariant D-side backend evidence without new BookSim2/Ramulator2 runs; P8/P-only still lacks equivalent evaluation"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "evidence_status": "tile_event_hardware_path_validation",
+  "timing_mode": "tile_events",
+  "event_path": [
+    "offchip",
+    "global_sram_dma",
+    "noc",
+    "global_sram",
+    "local_dma",
+    "local_sram",
+    "register_file",
+    "compute",
+    "register_file",
+    "local_sram",
+    "global_sram_dma",
+    "offchip"
+  ],
+  "exact_byte_cases": [
+    {
+      "case": "one_gemm_tile",
+      "comparisons": {
+        "global_sram_read_bytes": {
+          "expected": 48,
+          "observed": 48,
+          "exact": true
+        },
+        "global_sram_write_bytes": {
+          "expected": 48,
+          "observed": 48,
+          "exact": true
+        },
+        "local_sram_read_bytes": {
+          "expected": 48,
+          "observed": 48,
+          "exact": true
+        },
+        "local_sram_write_bytes": {
+          "expected": 48,
+          "observed": 48,
+          "exact": true
+        },
+        "rf_read_bytes": {
+          "expected": 16,
+          "observed": 16,
+          "exact": true
+        },
+        "rf_write_bytes": {
+          "expected": 32,
+          "observed": 32,
+          "exact": true
+        },
+        "gemm_macs": {
+          "expected": 64,
+          "observed": 64,
+          "exact": true
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "two_k_folds",
+      "comparisons": {
+        "global_sram_read_bytes": {
+          "expected": 80,
+          "observed": 80,
+          "exact": true
+        },
+        "global_sram_write_bytes": {
+          "expected": 80,
+          "observed": 80,
+          "exact": true
+        },
+        "local_sram_read_bytes": {
+          "expected": 96,
+          "observed": 96,
+          "exact": true
+        },
+        "local_sram_write_bytes": {
+          "expected": 96,
+          "observed": 96,
+          "exact": true
+        },
+        "rf_read_bytes": {
+          "expected": 32,
+          "observed": 32,
+          "exact": true
+        },
+        "rf_write_bytes": {
+          "expected": 80,
+          "observed": 80,
+          "exact": true
+        },
+        "gemm_macs": {
+          "expected": 128,
+          "observed": 128,
+          "exact": true
+        }
+      },
+      "exact": true
+    }
+  ],
+  "double_buffer_overlap": {
+    "one_buffer_slot_ps": 136320,
+    "two_buffer_slots_ps": 105050,
+    "overlap_reduces_makespan": true
+  },
+  "streaming_residency": {
+    "semantic_input_bytes": 64,
+    "reuse_case_offchip_read_bytes": 64,
+    "reuse_case_hits": 16,
+    "reuse_case_misses": 32,
+    "reuse_case_load_misses": 16,
+    "reuse_case_output_reservations": 16,
+    "reuse_case_evictions": 0,
+    "first_compute_ps": 5520,
+    "last_region_fetch_ps": 18560,
+    "offchip_compute_overlap": true,
+    "first_output_write_ps": 18540,
+    "last_compute_ps": 32560,
+    "output_compute_overlap": true,
+    "constrained_capacity_bytes": 32,
+    "constrained_peak_resident_bytes": 32,
+    "constrained_capacity_stalls": 4,
+    "constrained_evictions": 24,
+    "constrained_offchip_read_bytes": 112,
+    "all_physical_addresses_in_bounds": true,
+    "all_checks_pass": true
+  },
+  "weight_buffer_refill": {
+    "semantic_weight_bytes": 32,
+    "offchip_weight_read_bytes": 64,
+    "capacity_bytes": 16,
+    "peak_resident_bytes": 16,
+    "capacity_stalls": 4,
+    "evictions": 12,
+    "all_physical_addresses_in_bounds": true,
+    "physical_sram_out_of_bounds_requests": 0,
+    "all_checks_pass": true
+  },
+  "contention_sensitivity": {
+    "makespan_ps": {
+      "relaxed": 61050,
+      "one_sram_bank": 172110,
+      "one_noc_credit": 137920,
+      "one_dma_outstanding": 118500,
+      "sixteen_byte_noc_link": 264540
+    },
+    "all_constraints_increase_makespan": true
+  },
+  "fused_attention_residency": {
+    "offchip_read_bytes": 48,
+    "offchip_write_bytes": 16,
+    "expected_offchip_read_bytes": 48,
+    "expected_offchip_write_bytes": 16,
+    "external_buffers": [
+      "K",
+      "O",
+      "Q",
+      "V"
+    ],
+    "expected_external_buffers": [
+      "K",
+      "O",
+      "Q",
+      "V"
+    ],
+    "gemm_macs": 128,
+    "expected_gemm_macs": 128,
+    "vector_elements": 88,
+    "local_result_peak_bytes": 24,
+    "local_result_capacity_stalls": 0,
+    "live_local_results_after_completion": 0,
+    "qk_issue_ps": 5030,
+    "qk_complete_ps": 15030,
+    "softmax_issue_ps": [
+      18030,
+      25530,
+      41530
+    ],
+    "softmax_complete_ps": [
+      22030,
+      37530,
+      53530
+    ],
+    "pv_issue_ps": 57530,
+    "no_materialized_attention_matrix": true,
+    "block_dependency_order_exact": true,
+    "compute_conservation_exact": true,
+    "offchip_traffic_exact": true
+  },
+  "blockwise_attention_capacity": {
+    "query_tokens": 8,
+    "head_dim": 4,
+    "q_block_size": 4,
+    "kv_block_size": 4,
+    "expected_gemm_macs": 512,
+    "ample_capacity_bytes": 1048576,
+    "ample_offchip_read_bytes": 96,
+    "ample_offchip_write_bytes": 32,
+    "ample_evictions": 0,
+    "constrained_capacity_bytes": 64,
+    "constrained_peak_resident_bytes": 64,
+    "constrained_offchip_read_bytes": 160,
+    "constrained_offchip_write_bytes": 32,
+    "constrained_evictions": 28,
+    "all_physical_addresses_in_bounds": true,
+    "observed_gemm_macs": 512,
+    "observed_vector_elements": 384,
+    "expected_vector_elements": 384,
+    "all_checks_pass": true
+  },
+  "all_checks_pass": true
+}
