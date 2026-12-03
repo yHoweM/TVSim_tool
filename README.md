@@ -54,6 +54,7 @@ TVSim2 当前工作题目为 **TVSim2.0: A Thermal-Aware Vertical Simulation Fra
 | `process/tvsim2_qwen35/notes/` | 按 P 编号的 Qwen3.5 阶段报告和互动记录 |
 | `process/tvsim2_qwen35/figures/candidates/` | 当前候选 Pareto 与面积分解图 |
 | `third_party/` | 外部工具、项目自有适配器、补丁和恢复说明 |
+| `hardware_intuition_composition_for_agent/` | AI 加速器领域 skill、2D/3D 项目评审规则与定期文献监测 |
 | `published paper/` | 已发表 TVSim/JSA 论文 PDF |
 
 各主要目录另有局部 README：[`tvsim_core`](tvsim_core/README.md)、[`model_validation`](model_validation/README.md)、[`simulator_tests`](simulator_tests/README.md)、[`third_party`](third_party/README.md)。

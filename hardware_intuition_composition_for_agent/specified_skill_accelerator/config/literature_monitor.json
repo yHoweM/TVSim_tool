@@ -1,0 +1,115 @@
+{
+  "lookback_days": 7,
+  "results_per_query": 100,
+  "crossref_results_per_query": 25,
+  "max_candidates": 30,
+  "request_timeout_seconds": 20,
+  "request_retries": 2,
+  "query_parallelism": 5,
+  "user_agent": "hardware-intuition-literature-monitor/1.0 (https://github.com/yHoweM/TVSim_tool)",
+  "venues": {
+    "DAC": [
+      "design automation conference",
+      "dac"
+    ],
+    "ISSCC": [
+      "international solid state circuits conference",
+      "isscc"
+    ],
+    "ISCA": [
+      "international symposium on computer architecture",
+      "isca"
+    ],
+    "JSSC": [
+      "ieee journal of solid state circuits",
+      "journal of solid state circuits",
+      "jssc"
+    ],
+    "MICRO": [
+      "international symposium on microarchitecture"
+    ],
+    "HPCA": [
+      "international symposium on high performance computer architecture",
+      "high performance computer architecture",
+      "hpca"
+    ],
+    "ASPLOS": [
+      "architectural support for programming languages and operating systems",
+      "asplos"
+    ],
+    "ICCAD": [
+      "international conference on computer aided design",
+      "iccad"
+    ],
+    "TCAD": [
+      "ieee transactions on computer aided design of integrated circuits and systems",
+      "transactions on computer aided design",
+      "tcad"
+    ],
+    "JSA": [
+      "journal of systems architecture"
+    ]
+  },
+  "queries": [
+    {
+      "topic": "LLM accelerator",
+      "query": "large language model accelerator",
+      "required_signals": ["large language model", "llm"],
+      "signals": ["large language model", "llm", "transformer", "accelerator", "npu", "pim", "pnm"]
+    },
+    {
+      "topic": "LLM inference and serving",
+      "query": "LLM inference serving hardware",
+      "required_signals": ["large language model", "llm"],
+      "signals": ["large language model", "llm", "inference", "serving", "prefill", "decode", "kv cache", "hardware"]
+    },
+    {
+      "topic": "Multimodal and diffusion acceleration",
+      "query": "multimodal diffusion transformer accelerator",
+      "required_signals": ["multimodal", "vision language", "diffusion", "dit", "video"],
+      "signals": ["multimodal", "vision language", "diffusion", "dit", "video", "accelerator"]
+    },
+    {
+      "topic": "Attention and sparsity",
+      "query": "attention sparse accelerator hardware",
+      "required_signals": ["attention", "sparse", "sparsity", "flashattention", "gqa"],
+      "signals": ["attention", "sparse", "sparsity", "flashattention", "gqa", "accelerator"]
+    },
+    {
+      "topic": "3D stacked memory",
+      "query": "3D stacked DRAM accelerator hybrid bonding",
+      "required_signals": ["3d", "stacked", "hybrid bonding", "monolithic"],
+      "signals": ["3d", "stacked", "dram", "hybrid bonding", "monolithic", "accelerator"]
+    },
+    {
+      "topic": "Near-memory and in-memory computing",
+      "query": "processing near memory PNM PIM AI accelerator",
+      "required_signals": ["processing near memory", "processing in memory", "pnm", "pim", "cim"],
+      "signals": ["processing near memory", "processing in memory", "pnm", "pim", "cim", "memory"]
+    },
+    {
+      "topic": "HBF and compute-enabled flash",
+      "query": "high bandwidth flash HBF LLM compute memory",
+      "required_signals": ["high bandwidth flash", "hbf", "flash"],
+      "signals": ["high bandwidth flash", "hbf", "flash", "llm", "compute"]
+    },
+    {
+      "topic": "Accelerator simulation and DSE",
+      "query": "accelerator simulator performance model design space exploration",
+      "required_signals": ["simulator", "simulation", "performance model", "design space exploration", "dse"],
+      "signals": ["simulator", "simulation", "performance model", "design space exploration", "dse", "accelerator"]
+    },
+    {
+      "topic": "Thermal-aware 2D and 3D architectures",
+      "query": "thermal aware 3D chiplet accelerator",
+      "required_signals": ["thermal", "temperature"],
+      "signals": ["thermal", "temperature", "3d", "chiplet", "accelerator"]
+    },
+    {
+      "topic": "Spiking transformer and SNN hardware",
+      "query": "spiking transformer SNN training accelerator",
+      "required_signals": ["spiking", "spike", "snn"],
+      "signals": ["spiking", "spike", "snn", "transformer", "training", "accelerator"]
+    }
+  ]
+}

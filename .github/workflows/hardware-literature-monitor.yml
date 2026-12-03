@@ -1,0 +1,40 @@
+name: Hardware literature monitor
+
+on:
+  schedule:
+    - cron: "17 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: Number of days to search, including the end date
+        required: false
+        default: "7"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  literature-monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search public scholarly metadata
+        env:
+          LOOKBACK_DAYS: ${{ inputs.lookback_days || '7' }}
+        run: |
+          python hardware_intuition_composition_for_agent/specified_skill_accelerator/scripts/literature_monitor.py \
+            --days "$LOOKBACK_DAYS" \
+            --output "$RUNNER_TEMP/hardware-literature.md"
+      - name: Create candidate digest issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Hardware literature candidates | $(date -u +%F)"
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$title" \
+            --body-file "$RUNNER_TEMP/hardware-literature.md"
