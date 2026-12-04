@@ -116,10 +116,11 @@ qwen_hw = load_hardware_config("dram3d_stack", target="tvsim2_qwen35")
 
 ## 当前 TVSim2 结果入口
 
-当前**吞吐优先**候选为 `p4_sa1_d16t16_fixed_prefill`：mixed 服务吞吐 **54.392963 token/s**，P82 标称 logic 面积 **83.218998 mm²**。`p1_sa1_d8t16_fixed_prefill` 保留为低面积、低能耗均衡备选。这些是当前探索范围内的候选，不是全局最优或冻结芯片。
+当前综合面积与能耗约束的**高吞吐推荐**为 `p4_sa1_d16t16_fixed_prefill`：mixed 服务吞吐 **54.392963 token/s**，P82 标称 logic 面积 **83.218998 mm²**。`p1_sa1_d8t16_fixed_prefill` 保留为低面积、低能耗均衡备选；P84 已补齐 `p8_sa2_d4t8_p_only_fair` 的专属后端与热证据，后者以 **55.209097 token/s** 作为当前 P67 服务模型的最高吞吐对照，但因面积和能耗代价不被推荐。这些是当前探索范围内的候选，不构成全 trace 闭环吞吐保证，也不是全局最优或冻结芯片。
 
 - [候选评估报告](process/tvsim2_qwen35/notes/p79_TVSIM2_最终候选评估包_20261202.md)
 - [uncore 重估与热敏感性](process/tvsim2_qwen35/notes/p82_Qwen35_uncore重估与高吞吐热敏感性_20261202.md)
+- [P8/P-only 精细与热评估](process/tvsim2_qwen35/notes/p84_Qwen35_P8Ponly完整精细与风冷评估_20261203.md)
 - [汇总证据 JSON](model_validation/evidence/tvsim2_qwen35/tvsim2_final_assessment/tvsim2_final_assessment_v1.json)
 - [研究推进与互动记录](process/tvsim2_qwen35/notes/TVSIM2_研究推进与互动记录_20261202.md)
 - [README 与命名一致性审计](process/tvsim2_qwen35/notes/p83_TVSIM_core_README与命名一致性审计_20261202.md)

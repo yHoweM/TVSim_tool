@@ -550,8 +550,8 @@ def build_qwen35_decode_graph(
     lm_tile_count: int | None = None,
 ) -> list[dict[str, Any]]:
     """Build a cached-Decode step, optionally overriding LM tiles per core."""
-    if batch not in {1, 2, 4, 8}:
-        raise ValueError("active batch/core count must be 1, 2, 4 or 8")
+    if batch not in {1, 2, 4, 8, 16, 32}:
+        raise ValueError("active batch/core count must be a power of two between 1 and 32")
     if history_tokens < 1 or kv_tile_tokens < 1:
         raise ValueError("history and KV tile lengths must be positive")
     builder = GraphBuilder()

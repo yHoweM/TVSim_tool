@@ -57,7 +57,10 @@ def _source_rows(p63: dict[str, Any], p66: dict[str, Any], mix: str) -> dict[str
     return rows
 
 
-def _areas(p63: dict[str, Any], name: str, p: int, sa: int, d: int, trees: int) -> dict[str, float]:
+def _areas(
+    p63: dict[str, Any], name: str, p: int, sa: int, d: int, trees: int,
+    outline_mm2: float = OUTLINE_MM2,
+) -> dict[str, float]:
     p_model = p63["area_model"][f"p{p}_sa{sa}"]
     p_parts = p_model["breakdown_mm2_per_core"]
     p_sram = p_parts["sram"] * p
@@ -68,11 +71,14 @@ def _areas(p63: dict[str, Any], name: str, p: int, sa: int, d: int, trees: int) 
     return {
         "P_Compute": p_compute, "P_SRAM": p_sram,
         "D_Compute": d_compute, "D_SRAM": d_sram,
-        "Uncore_NoC_MC": OUTLINE_MM2 - p_compute - p_sram - d_compute - d_sram,
+        "Uncore_NoC_MC": outline_mm2 - p_compute - p_sram - d_compute - d_sram,
     }
 
 
-def _powers(row: dict[str, Any], areas: dict[str, float], p: int, d_banks: int) -> dict[str, float]:
+def _powers(
+    row: dict[str, Any], areas: dict[str, float], p: int, d_banks: int,
+    p_only: bool = False,
+) -> dict[str, float]:
     time_s = row["makespan_s_at_500mhz"]
     dram_energy = row["dram_total_bytes"] * DRAM_PJ_PER_BYTE * 1e-12
     noc_energy = row["dram_total_bytes"] * NOC_DRAM_RATIO * NOC_PJ_PER_BYTE * 1e-12
@@ -82,8 +88,8 @@ def _powers(row: dict[str, Any], areas: dict[str, float], p: int, d_banks: int) 
     d_compute = areas["D_Compute"]
     p_banks = p * 67
     powers = {
-        "P_Compute": residual / time_s * p_compute / (p_compute + d_compute),
-        "D_Compute": residual / time_s * d_compute / (p_compute + d_compute),
+        "P_Compute": residual / time_s if p_only else residual / time_s * p_compute / (p_compute + d_compute),
+        "D_Compute": 0.0 if p_only else residual / time_s * d_compute / (p_compute + d_compute),
         "P_SRAM": row["static_energy_j"] / time_s * p_banks / (p_banks + d_banks),
         "D_SRAM": row["static_energy_j"] / time_s * d_banks / (p_banks + d_banks),
         "Uncore_NoC_MC": noc_energy / time_s,
@@ -94,8 +100,8 @@ def _powers(row: dict[str, Any], areas: dict[str, float], p: int, d_banks: int) 
     return powers
 
 
-def _logic_flp(areas: dict[str, float]) -> str:
-    side_mm = math.sqrt(OUTLINE_MM2)
+def _logic_flp(areas: dict[str, float], outline_mm2: float = OUTLINE_MM2) -> str:
+    side_mm = math.sqrt(outline_mm2)
     side_m = side_mm * 1e-3
     y = 0.0
     lines = []
@@ -107,20 +113,23 @@ def _logic_flp(areas: dict[str, float]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _run_point(name: str, mix: str, row: dict[str, Any], areas: dict[str, float],
-               p: int, d_banks: int, thermal: ThermalRCConfig) -> dict[str, Any]:
+def _run_point(
+    name: str, mix: str, row: dict[str, Any], areas: dict[str, float],
+    p: int, d_banks: int, thermal: ThermalRCConfig,
+    outline_mm2: float = OUTLINE_MM2, p_only: bool = False,
+) -> dict[str, Any]:
     point = WORK / name / mix
     point.mkdir(parents=True, exist_ok=True)
-    powers = _powers(row, areas, p, d_banks)
+    powers = _powers(row, areas, p, d_banks, p_only=p_only)
     names = [f"DRAM_die{die}" for die in reversed(range(4))]
     names += ["P_Compute", "D_Compute", "P_SRAM", "D_SRAM", "Uncore_NoC_MC"]
     (point / "power.ptrace").write_text(
         "\t".join(names) + "\n" + "\t".join(f"{powers[name]:.9e}" for name in names) + "\n",
         encoding="utf-8",
     )
-    (point / "logic.flp").write_text(_logic_flp(areas), encoding="utf-8")
+    (point / "logic.flp").write_text(_logic_flp(areas, outline_mm2), encoding="utf-8")
     (point / "stack.lcf").write_text(render_lcf(thermal), encoding="utf-8")
-    side_m = math.sqrt(OUTLINE_MM2 * 1e-6)
+    side_m = math.sqrt(outline_mm2 * 1e-6)
     for die in range(4):
         (point / f"dram_die{die}.flp").write_text(render_flp_single_block(f"DRAM_die{die}", side_m), encoding="utf-8")
         (point / f"hb_{die}.flp").write_text(render_flp_single_block(f"HB_{die}", side_m), encoding="utf-8")
@@ -153,6 +162,8 @@ def _run_point(name: str, mix: str, row: dict[str, Any], areas: dict[str, float]
     max_temp = max(temperatures.values())
     return {
         "configuration": name, "scenario": mix,
+        "stack_outline_mm2": outline_mm2,
+        "compute_policy": "p_only" if p_only else "fixed_or_shared_pd",
         "service_makespan_s": row["makespan_s_at_500mhz"],
         "service_energy_j": row["energy_j"],
         "average_power_w": row["energy_j"] / row["makespan_s_at_500mhz"],

@@ -1,0 +1,1395 @@
+{
+  "schema": "tvsim.qwen35_fulltrace_noc_fixed_point.v1",
+  "scope": {
+    "status": "all flows of a reduced four-operation dependency graph are reinjected until the NoC delay map reaches a fixed point",
+    "graph": "two P cores; XLoad -> broadcast input_projection -> XStore -> XLoad; every operation executes on both cores",
+    "backend": "real paced BookSim2 over a four-node anynet with 256-B single-flit packets",
+    "coverage": "full trace of this reduced graph only; not the production Qwen3.5-9B trace, DRAM co-simulation, service replay or candidate ranking",
+    "update_rule": "new_extra = max(0, BookSim completion - (current start + leaf occupancy)); replace rather than accumulate the previous extra delay"
+  },
+  "input_sha256": {
+    "P84": "de000b58ef511bb9cbe553f8a4a82ce794fa8a7deba28ca77081b1cdd8648d2d",
+    "P84_flows": "c8afe50bf83f00de9140eadcec97e25bbd773ceac9eb55d24a92d357c7903bb3"
+  },
+  "network": {
+    "rows": 2,
+    "columns": 3,
+    "total_nodes": 5,
+    "router_links": 5
+  },
+  "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/reduced_2p_anynet.net",
+  "production_context": {
+    "flow_count": 94240,
+    "packet_count": 223901184,
+    "baseline_cycles": 71232137,
+    "status": "not simulated in P85"
+  },
+  "reduced_trace": {
+    "operations_per_core": 4,
+    "flow_count": 8,
+    "packet_count": 640,
+    "noc_leaf_bytes": 163840,
+    "flow_types": [
+      "dram_read",
+      "dram_write"
+    ],
+    "broadcast_flow_count": 2
+  },
+  "baseline_cycles": 1024,
+  "fixed_point_cycles": 1191,
+  "cycle_change": 167,
+  "iterations": [
+    {
+      "iteration": 0,
+      "input_delays": [],
+      "updated_delays": [
+        {
+          "core": 0,
+          "op_id": 0,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 1,
+          "delay_cycles": 75
+        },
+        {
+          "core": 0,
+          "op_id": 2,
+          "delay_cycles": 81
+        },
+        {
+          "core": 0,
+          "op_id": 3,
+          "delay_cycles": 123
+        },
+        {
+          "core": 1,
+          "op_id": 0,
+          "delay_cycles": 39
+        },
+        {
+          "core": 1,
+          "op_id": 1,
+          "delay_cycles": 359
+        },
+        {
+          "core": 1,
+          "op_id": 2,
+          "delay_cycles": 43
+        },
+        {
+          "core": 1,
+          "op_id": 3,
+          "delay_cycles": 135
+        }
+      ],
+      "makespan_cycles": 1024,
+      "flow_count": 8,
+      "packet_count": 640,
+      "noc_leaf_bytes": 163840,
+      "dram_total_bytes": 131072,
+      "operation_count": 8,
+      "flows": [
+        {
+          "flow_id": "f00000000",
+          "op_id": 0,
+          "op_name": "Stage0_XLoad",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 0,
+          "finish_cycle": 128,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000001",
+          "op_id": 0,
+          "op_name": "Stage0_XLoad",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 128,
+          "finish_cycle": 256,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000002",
+          "op_id": 1,
+          "op_name": "Stage1_SharedWeight",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 32768,
+          "packet_count_256B": 128,
+          "start_cycle": 256,
+          "finish_cycle": 512,
+          "leaf_occupancy_cycles": 256
+        },
+        {
+          "flow_id": "f00000003",
+          "op_id": 1,
+          "op_name": "Stage1_SharedWeight",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 32768,
+          "packet_count_256B": 128,
+          "start_cycle": 256,
+          "finish_cycle": 512,
+          "leaf_occupancy_cycles": 256
+        },
+        {
+          "flow_id": "f00000004",
+          "op_id": 2,
+          "op_name": "Stage2_XStore",
+          "core": 0,
+          "flow_type": "dram_write",
+          "source": 0,
+          "destination": 4,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 512,
+          "finish_cycle": 640,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000005",
+          "op_id": 2,
+          "op_name": "Stage2_XStore",
+          "core": 1,
+          "flow_type": "dram_write",
+          "source": 1,
+          "destination": 4,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 640,
+          "finish_cycle": 768,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000006",
+          "op_id": 3,
+          "op_name": "Stage3_XLoad",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 768,
+          "finish_cycle": 896,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000007",
+          "op_id": 3,
+          "op_name": "Stage3_XLoad",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 896,
+          "finish_cycle": 1024,
+          "leaf_occupancy_cycles": 128
+        }
+      ],
+      "flow_results": [
+        {
+          "flow_id": "f00000000",
+          "core": 0,
+          "op_id": 0,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 0,
+          "booksim_first_injection_cycle": 0,
+          "ideal_finish_cycle": 128,
+          "previous_extra_delay_cycles": 0,
+          "booksim_completion_cycle": 155,
+          "updated_extra_delay_cycles": 27
+        },
+        {
+          "flow_id": "f00000001",
+          "core": 1,
+          "op_id": 0,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 128,
+          "booksim_first_injection_cycle": 128,
+          "ideal_finish_cycle": 256,
+          "previous_extra_delay_cycles": 0,
+          "booksim_completion_cycle": 295,
+          "updated_extra_delay_cycles": 39
+        },
+        {
+          "flow_id": "f00000002",
+          "core": 0,
+          "op_id": 1,
+          "flow_type": "dram_read",
+          "packets": 128,
+          "start_cycle": 256,
+          "booksim_first_injection_cycle": 256,
+          "ideal_finish_cycle": 512,
+          "previous_extra_delay_cycles": 0,
+          "booksim_completion_cycle": 587,
+          "updated_extra_delay_cycles": 75
+        },
+        {
+          "flow_id": "f00000003",
+          "core": 1,
+          "op_id": 1,
+          "flow_type": "dram_read",
+          "packets": 128,
+          "start_cycle": 256,
+          "booksim_first_injection_cycle": 511,
+          "ideal_finish_cycle": 512,
+          "previous_extra_delay_cycles": 0,
+          "booksim_completion_cycle": 871,
+          "updated_extra_delay_cycles": 359
+        },
+        {
+          "flow_id": "f00000004",
+          "core": 0,
+          "op_id": 2,
+          "flow_type": "dram_write",
+          "packets": 64,
+          "start_cycle": 512,
+          "booksim_first_injection_cycle": 512,
+          "ideal_finish_cycle": 640,
+          "previous_extra_delay_cycles": 0,
+          "booksim_completion_cycle": 721,
+          "updated_extra_delay_cycles": 81
+        },
+        {
+          "flow_id": "f00000005",
+          "core": 1,
+          "op_id": 2,
+          "flow_type": "dram_write",
+          "packets": 64,
+          "start_cycle": 640,
+          "booksim_first_injection_cycle": 640,
+          "ideal_finish_cycle": 768,
+          "previous_extra_delay_cycles": 0,
+          "booksim_completion_cycle": 811,
+          "updated_extra_delay_cycles": 43
+        },
+        {
+          "flow_id": "f00000006",
+          "core": 0,
+          "op_id": 3,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 768,
+          "booksim_first_injection_cycle": 768,
+          "ideal_finish_cycle": 896,
+          "previous_extra_delay_cycles": 0,
+          "booksim_completion_cycle": 1019,
+          "updated_extra_delay_cycles": 123
+        },
+        {
+          "flow_id": "f00000007",
+          "core": 1,
+          "op_id": 3,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 896,
+          "booksim_first_injection_cycle": 896,
+          "ideal_finish_cycle": 1024,
+          "previous_extra_delay_cycles": 0,
+          "booksim_completion_cycle": 1159,
+          "updated_extra_delay_cycles": 135
+        }
+      ],
+      "booksim": {
+        "label": "fulltrace_iter00",
+        "flow_count": 8,
+        "scheduled_packets": 640,
+        "injected_packets_derived": 640,
+        "accepted_packets_derived": 640,
+        "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+        "sample_period_cycles": 2688,
+        "last_scheduled_start_cycle": 896,
+        "packet_latency_average_cycles": 79.2,
+        "network_latency_average_cycles": 16.3625,
+        "injected_packet_rate_average": 0.047619,
+        "accepted_packet_rate_average": 0.047619,
+        "hops_average": 2.5,
+        "return_code": 255,
+        "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter00.trace",
+        "trace_sha256": "f647b4c93bc7782720df2a744088854fb78f5a32bcb20ecc127ce1bc972ba577",
+        "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter00.cfg",
+        "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter00.log",
+        "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter00_completions.csv",
+        "completion_sha256": "01c64135fb4d9c93a185f7d54a1a29ba2904d06bcc709fbed396b587944502e0"
+      },
+      "fixed_point": false
+    },
+    {
+      "iteration": 1,
+      "input_delays": [
+        {
+          "core": 0,
+          "op_id": 0,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 1,
+          "delay_cycles": 75
+        },
+        {
+          "core": 0,
+          "op_id": 2,
+          "delay_cycles": 81
+        },
+        {
+          "core": 0,
+          "op_id": 3,
+          "delay_cycles": 123
+        },
+        {
+          "core": 1,
+          "op_id": 0,
+          "delay_cycles": 39
+        },
+        {
+          "core": 1,
+          "op_id": 1,
+          "delay_cycles": 359
+        },
+        {
+          "core": 1,
+          "op_id": 2,
+          "delay_cycles": 43
+        },
+        {
+          "core": 1,
+          "op_id": 3,
+          "delay_cycles": 135
+        }
+      ],
+      "updated_delays": [
+        {
+          "core": 0,
+          "op_id": 0,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 1,
+          "delay_cycles": 43
+        },
+        {
+          "core": 0,
+          "op_id": 2,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 3,
+          "delay_cycles": 63
+        },
+        {
+          "core": 1,
+          "op_id": 0,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 1,
+          "delay_cycles": 327
+        },
+        {
+          "core": 1,
+          "op_id": 2,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 3,
+          "delay_cycles": 23
+        }
+      ],
+      "makespan_cycles": 1547,
+      "flow_count": 8,
+      "packet_count": 640,
+      "noc_leaf_bytes": 163840,
+      "dram_total_bytes": 131072,
+      "operation_count": 8,
+      "flows": [
+        {
+          "flow_id": "f00000000",
+          "op_id": 0,
+          "op_name": "Stage0_XLoad",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 0,
+          "finish_cycle": 155,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000001",
+          "op_id": 0,
+          "op_name": "Stage0_XLoad",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 155,
+          "finish_cycle": 322,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000002",
+          "op_id": 1,
+          "op_name": "Stage1_SharedWeight",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 32768,
+          "packet_count_256B": 128,
+          "start_cycle": 322,
+          "finish_cycle": 653,
+          "leaf_occupancy_cycles": 256
+        },
+        {
+          "flow_id": "f00000003",
+          "op_id": 1,
+          "op_name": "Stage1_SharedWeight",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 32768,
+          "packet_count_256B": 128,
+          "start_cycle": 322,
+          "finish_cycle": 937,
+          "leaf_occupancy_cycles": 256
+        },
+        {
+          "flow_id": "f00000004",
+          "op_id": 2,
+          "op_name": "Stage2_XStore",
+          "core": 0,
+          "flow_type": "dram_write",
+          "source": 0,
+          "destination": 4,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 653,
+          "finish_cycle": 862,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000005",
+          "op_id": 3,
+          "op_name": "Stage3_XLoad",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 862,
+          "finish_cycle": 1113,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000006",
+          "op_id": 2,
+          "op_name": "Stage2_XStore",
+          "core": 1,
+          "flow_type": "dram_write",
+          "source": 1,
+          "destination": 4,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 1113,
+          "finish_cycle": 1284,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000007",
+          "op_id": 3,
+          "op_name": "Stage3_XLoad",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 1284,
+          "finish_cycle": 1547,
+          "leaf_occupancy_cycles": 128
+        }
+      ],
+      "flow_results": [
+        {
+          "flow_id": "f00000000",
+          "core": 0,
+          "op_id": 0,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 0,
+          "booksim_first_injection_cycle": 0,
+          "ideal_finish_cycle": 128,
+          "previous_extra_delay_cycles": 27,
+          "booksim_completion_cycle": 155,
+          "updated_extra_delay_cycles": 27
+        },
+        {
+          "flow_id": "f00000001",
+          "core": 1,
+          "op_id": 0,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 155,
+          "booksim_first_injection_cycle": 155,
+          "ideal_finish_cycle": 283,
+          "previous_extra_delay_cycles": 39,
+          "booksim_completion_cycle": 306,
+          "updated_extra_delay_cycles": 23
+        },
+        {
+          "flow_id": "f00000002",
+          "core": 0,
+          "op_id": 1,
+          "flow_type": "dram_read",
+          "packets": 128,
+          "start_cycle": 322,
+          "booksim_first_injection_cycle": 322,
+          "ideal_finish_cycle": 578,
+          "previous_extra_delay_cycles": 75,
+          "booksim_completion_cycle": 621,
+          "updated_extra_delay_cycles": 43
+        },
+        {
+          "flow_id": "f00000003",
+          "core": 1,
+          "op_id": 1,
+          "flow_type": "dram_read",
+          "packets": 128,
+          "start_cycle": 322,
+          "booksim_first_injection_cycle": 577,
+          "ideal_finish_cycle": 578,
+          "previous_extra_delay_cycles": 359,
+          "booksim_completion_cycle": 905,
+          "updated_extra_delay_cycles": 327
+        },
+        {
+          "flow_id": "f00000004",
+          "core": 0,
+          "op_id": 2,
+          "flow_type": "dram_write",
+          "packets": 64,
+          "start_cycle": 653,
+          "booksim_first_injection_cycle": 653,
+          "ideal_finish_cycle": 781,
+          "previous_extra_delay_cycles": 81,
+          "booksim_completion_cycle": 808,
+          "updated_extra_delay_cycles": 27
+        },
+        {
+          "flow_id": "f00000005",
+          "core": 0,
+          "op_id": 3,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 862,
+          "booksim_first_injection_cycle": 862,
+          "ideal_finish_cycle": 990,
+          "previous_extra_delay_cycles": 123,
+          "booksim_completion_cycle": 1053,
+          "updated_extra_delay_cycles": 63
+        },
+        {
+          "flow_id": "f00000006",
+          "core": 1,
+          "op_id": 2,
+          "flow_type": "dram_write",
+          "packets": 64,
+          "start_cycle": 1113,
+          "booksim_first_injection_cycle": 1113,
+          "ideal_finish_cycle": 1241,
+          "previous_extra_delay_cycles": 43,
+          "booksim_completion_cycle": 1264,
+          "updated_extra_delay_cycles": 23
+        },
+        {
+          "flow_id": "f00000007",
+          "core": 1,
+          "op_id": 3,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 1284,
+          "booksim_first_injection_cycle": 1284,
+          "ideal_finish_cycle": 1412,
+          "previous_extra_delay_cycles": 135,
+          "booksim_completion_cycle": 1435,
+          "updated_extra_delay_cycles": 23
+        }
+      ],
+      "booksim": {
+        "label": "fulltrace_iter01",
+        "flow_count": 8,
+        "scheduled_packets": 640,
+        "injected_packets_derived": 640,
+        "accepted_packets_derived": 640,
+        "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+        "sample_period_cycles": 3076,
+        "last_scheduled_start_cycle": 1284,
+        "packet_latency_average_cycles": 45.6,
+        "network_latency_average_cycles": 15.625,
+        "injected_packet_rate_average": 0.0416125,
+        "accepted_packet_rate_average": 0.0416125,
+        "hops_average": 2.5,
+        "return_code": 255,
+        "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter01.trace",
+        "trace_sha256": "76c5636ff4a913ea1d4baffff2cdd6352fa852b4e749d2ff883fa66ca3b6bfaa",
+        "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter01.cfg",
+        "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter01.log",
+        "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter01_completions.csv",
+        "completion_sha256": "8607c3a2972b96324d181541632d8700ad3560675097f78db8abcceb835c4c83"
+      },
+      "fixed_point": false
+    },
+    {
+      "iteration": 2,
+      "input_delays": [
+        {
+          "core": 0,
+          "op_id": 0,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 1,
+          "delay_cycles": 43
+        },
+        {
+          "core": 0,
+          "op_id": 2,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 3,
+          "delay_cycles": 63
+        },
+        {
+          "core": 1,
+          "op_id": 0,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 1,
+          "delay_cycles": 327
+        },
+        {
+          "core": 1,
+          "op_id": 2,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 3,
+          "delay_cycles": 23
+        }
+      ],
+      "updated_delays": [
+        {
+          "core": 0,
+          "op_id": 0,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 1,
+          "delay_cycles": 43
+        },
+        {
+          "core": 0,
+          "op_id": 2,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 3,
+          "delay_cycles": 149
+        },
+        {
+          "core": 1,
+          "op_id": 0,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 1,
+          "delay_cycles": 327
+        },
+        {
+          "core": 1,
+          "op_id": 2,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 3,
+          "delay_cycles": 23
+        }
+      ],
+      "makespan_cycles": 1191,
+      "flow_count": 8,
+      "packet_count": 640,
+      "noc_leaf_bytes": 163840,
+      "dram_total_bytes": 131072,
+      "operation_count": 8,
+      "flows": [
+        {
+          "flow_id": "f00000000",
+          "op_id": 0,
+          "op_name": "Stage0_XLoad",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 0,
+          "finish_cycle": 155,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000001",
+          "op_id": 0,
+          "op_name": "Stage0_XLoad",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 155,
+          "finish_cycle": 306,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000002",
+          "op_id": 1,
+          "op_name": "Stage1_SharedWeight",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 32768,
+          "packet_count_256B": 128,
+          "start_cycle": 306,
+          "finish_cycle": 605,
+          "leaf_occupancy_cycles": 256
+        },
+        {
+          "flow_id": "f00000003",
+          "op_id": 1,
+          "op_name": "Stage1_SharedWeight",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 32768,
+          "packet_count_256B": 128,
+          "start_cycle": 306,
+          "finish_cycle": 889,
+          "leaf_occupancy_cycles": 256
+        },
+        {
+          "flow_id": "f00000004",
+          "op_id": 2,
+          "op_name": "Stage2_XStore",
+          "core": 0,
+          "flow_type": "dram_write",
+          "source": 0,
+          "destination": 4,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 605,
+          "finish_cycle": 760,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000005",
+          "op_id": 3,
+          "op_name": "Stage3_XLoad",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 760,
+          "finish_cycle": 951,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000006",
+          "op_id": 2,
+          "op_name": "Stage2_XStore",
+          "core": 1,
+          "flow_type": "dram_write",
+          "source": 1,
+          "destination": 4,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 889,
+          "finish_cycle": 1040,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000007",
+          "op_id": 3,
+          "op_name": "Stage3_XLoad",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 1040,
+          "finish_cycle": 1191,
+          "leaf_occupancy_cycles": 128
+        }
+      ],
+      "flow_results": [
+        {
+          "flow_id": "f00000000",
+          "core": 0,
+          "op_id": 0,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 0,
+          "booksim_first_injection_cycle": 0,
+          "ideal_finish_cycle": 128,
+          "previous_extra_delay_cycles": 27,
+          "booksim_completion_cycle": 155,
+          "updated_extra_delay_cycles": 27
+        },
+        {
+          "flow_id": "f00000001",
+          "core": 1,
+          "op_id": 0,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 155,
+          "booksim_first_injection_cycle": 155,
+          "ideal_finish_cycle": 283,
+          "previous_extra_delay_cycles": 23,
+          "booksim_completion_cycle": 306,
+          "updated_extra_delay_cycles": 23
+        },
+        {
+          "flow_id": "f00000002",
+          "core": 0,
+          "op_id": 1,
+          "flow_type": "dram_read",
+          "packets": 128,
+          "start_cycle": 306,
+          "booksim_first_injection_cycle": 306,
+          "ideal_finish_cycle": 562,
+          "previous_extra_delay_cycles": 43,
+          "booksim_completion_cycle": 605,
+          "updated_extra_delay_cycles": 43
+        },
+        {
+          "flow_id": "f00000003",
+          "core": 1,
+          "op_id": 1,
+          "flow_type": "dram_read",
+          "packets": 128,
+          "start_cycle": 306,
+          "booksim_first_injection_cycle": 561,
+          "ideal_finish_cycle": 562,
+          "previous_extra_delay_cycles": 327,
+          "booksim_completion_cycle": 889,
+          "updated_extra_delay_cycles": 327
+        },
+        {
+          "flow_id": "f00000004",
+          "core": 0,
+          "op_id": 2,
+          "flow_type": "dram_write",
+          "packets": 64,
+          "start_cycle": 605,
+          "booksim_first_injection_cycle": 605,
+          "ideal_finish_cycle": 733,
+          "previous_extra_delay_cycles": 27,
+          "booksim_completion_cycle": 760,
+          "updated_extra_delay_cycles": 27
+        },
+        {
+          "flow_id": "f00000005",
+          "core": 0,
+          "op_id": 3,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 760,
+          "booksim_first_injection_cycle": 760,
+          "ideal_finish_cycle": 888,
+          "previous_extra_delay_cycles": 63,
+          "booksim_completion_cycle": 1037,
+          "updated_extra_delay_cycles": 149
+        },
+        {
+          "flow_id": "f00000006",
+          "core": 1,
+          "op_id": 2,
+          "flow_type": "dram_write",
+          "packets": 64,
+          "start_cycle": 889,
+          "booksim_first_injection_cycle": 889,
+          "ideal_finish_cycle": 1017,
+          "previous_extra_delay_cycles": 23,
+          "booksim_completion_cycle": 1040,
+          "updated_extra_delay_cycles": 23
+        },
+        {
+          "flow_id": "f00000007",
+          "core": 1,
+          "op_id": 3,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 1040,
+          "booksim_first_injection_cycle": 1040,
+          "ideal_finish_cycle": 1168,
+          "previous_extra_delay_cycles": 23,
+          "booksim_completion_cycle": 1191,
+          "updated_extra_delay_cycles": 23
+        }
+      ],
+      "booksim": {
+        "label": "fulltrace_iter02",
+        "flow_count": 8,
+        "scheduled_packets": 640,
+        "injected_packets_derived": 640,
+        "accepted_packets_derived": 640,
+        "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+        "sample_period_cycles": 2832,
+        "last_scheduled_start_cycle": 1040,
+        "packet_latency_average_cycles": 54.2,
+        "network_latency_average_cycles": 15.625,
+        "injected_packet_rate_average": 0.0451977,
+        "accepted_packet_rate_average": 0.0451977,
+        "hops_average": 2.5,
+        "return_code": 255,
+        "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter02.trace",
+        "trace_sha256": "94833d7a48d934ba2b2be1428ff986cc2a12cddc4a12fb122d5a5254138ac440",
+        "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter02.cfg",
+        "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter02.log",
+        "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter02_completions.csv",
+        "completion_sha256": "3adbb63be792702b44a57c7ba6c1b16c4fbd328995aaf38870f42103ea695ef7"
+      },
+      "fixed_point": false
+    },
+    {
+      "iteration": 3,
+      "input_delays": [
+        {
+          "core": 0,
+          "op_id": 0,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 1,
+          "delay_cycles": 43
+        },
+        {
+          "core": 0,
+          "op_id": 2,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 3,
+          "delay_cycles": 149
+        },
+        {
+          "core": 1,
+          "op_id": 0,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 1,
+          "delay_cycles": 327
+        },
+        {
+          "core": 1,
+          "op_id": 2,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 3,
+          "delay_cycles": 23
+        }
+      ],
+      "updated_delays": [
+        {
+          "core": 0,
+          "op_id": 0,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 1,
+          "delay_cycles": 43
+        },
+        {
+          "core": 0,
+          "op_id": 2,
+          "delay_cycles": 27
+        },
+        {
+          "core": 0,
+          "op_id": 3,
+          "delay_cycles": 149
+        },
+        {
+          "core": 1,
+          "op_id": 0,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 1,
+          "delay_cycles": 327
+        },
+        {
+          "core": 1,
+          "op_id": 2,
+          "delay_cycles": 23
+        },
+        {
+          "core": 1,
+          "op_id": 3,
+          "delay_cycles": 23
+        }
+      ],
+      "makespan_cycles": 1191,
+      "flow_count": 8,
+      "packet_count": 640,
+      "noc_leaf_bytes": 163840,
+      "dram_total_bytes": 131072,
+      "operation_count": 8,
+      "flows": [
+        {
+          "flow_id": "f00000000",
+          "op_id": 0,
+          "op_name": "Stage0_XLoad",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 0,
+          "finish_cycle": 155,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000001",
+          "op_id": 0,
+          "op_name": "Stage0_XLoad",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 155,
+          "finish_cycle": 306,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000002",
+          "op_id": 1,
+          "op_name": "Stage1_SharedWeight",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 32768,
+          "packet_count_256B": 128,
+          "start_cycle": 306,
+          "finish_cycle": 605,
+          "leaf_occupancy_cycles": 256
+        },
+        {
+          "flow_id": "f00000003",
+          "op_id": 1,
+          "op_name": "Stage1_SharedWeight",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 32768,
+          "packet_count_256B": 128,
+          "start_cycle": 306,
+          "finish_cycle": 889,
+          "leaf_occupancy_cycles": 256
+        },
+        {
+          "flow_id": "f00000004",
+          "op_id": 2,
+          "op_name": "Stage2_XStore",
+          "core": 0,
+          "flow_type": "dram_write",
+          "source": 0,
+          "destination": 4,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 605,
+          "finish_cycle": 760,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000005",
+          "op_id": 3,
+          "op_name": "Stage3_XLoad",
+          "core": 0,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 0,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 760,
+          "finish_cycle": 1037,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000006",
+          "op_id": 2,
+          "op_name": "Stage2_XStore",
+          "core": 1,
+          "flow_type": "dram_write",
+          "source": 1,
+          "destination": 4,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 889,
+          "finish_cycle": 1040,
+          "leaf_occupancy_cycles": 128
+        },
+        {
+          "flow_id": "f00000007",
+          "op_id": 3,
+          "op_name": "Stage3_XLoad",
+          "core": 1,
+          "flow_type": "dram_read",
+          "source": 4,
+          "destination": 1,
+          "bytes": 16384,
+          "packet_count_256B": 64,
+          "start_cycle": 1040,
+          "finish_cycle": 1191,
+          "leaf_occupancy_cycles": 128
+        }
+      ],
+      "flow_results": [
+        {
+          "flow_id": "f00000000",
+          "core": 0,
+          "op_id": 0,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 0,
+          "booksim_first_injection_cycle": 0,
+          "ideal_finish_cycle": 128,
+          "previous_extra_delay_cycles": 27,
+          "booksim_completion_cycle": 155,
+          "updated_extra_delay_cycles": 27
+        },
+        {
+          "flow_id": "f00000001",
+          "core": 1,
+          "op_id": 0,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 155,
+          "booksim_first_injection_cycle": 155,
+          "ideal_finish_cycle": 283,
+          "previous_extra_delay_cycles": 23,
+          "booksim_completion_cycle": 306,
+          "updated_extra_delay_cycles": 23
+        },
+        {
+          "flow_id": "f00000002",
+          "core": 0,
+          "op_id": 1,
+          "flow_type": "dram_read",
+          "packets": 128,
+          "start_cycle": 306,
+          "booksim_first_injection_cycle": 306,
+          "ideal_finish_cycle": 562,
+          "previous_extra_delay_cycles": 43,
+          "booksim_completion_cycle": 605,
+          "updated_extra_delay_cycles": 43
+        },
+        {
+          "flow_id": "f00000003",
+          "core": 1,
+          "op_id": 1,
+          "flow_type": "dram_read",
+          "packets": 128,
+          "start_cycle": 306,
+          "booksim_first_injection_cycle": 561,
+          "ideal_finish_cycle": 562,
+          "previous_extra_delay_cycles": 327,
+          "booksim_completion_cycle": 889,
+          "updated_extra_delay_cycles": 327
+        },
+        {
+          "flow_id": "f00000004",
+          "core": 0,
+          "op_id": 2,
+          "flow_type": "dram_write",
+          "packets": 64,
+          "start_cycle": 605,
+          "booksim_first_injection_cycle": 605,
+          "ideal_finish_cycle": 733,
+          "previous_extra_delay_cycles": 27,
+          "booksim_completion_cycle": 760,
+          "updated_extra_delay_cycles": 27
+        },
+        {
+          "flow_id": "f00000005",
+          "core": 0,
+          "op_id": 3,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 760,
+          "booksim_first_injection_cycle": 760,
+          "ideal_finish_cycle": 888,
+          "previous_extra_delay_cycles": 149,
+          "booksim_completion_cycle": 1037,
+          "updated_extra_delay_cycles": 149
+        },
+        {
+          "flow_id": "f00000006",
+          "core": 1,
+          "op_id": 2,
+          "flow_type": "dram_write",
+          "packets": 64,
+          "start_cycle": 889,
+          "booksim_first_injection_cycle": 889,
+          "ideal_finish_cycle": 1017,
+          "previous_extra_delay_cycles": 23,
+          "booksim_completion_cycle": 1040,
+          "updated_extra_delay_cycles": 23
+        },
+        {
+          "flow_id": "f00000007",
+          "core": 1,
+          "op_id": 3,
+          "flow_type": "dram_read",
+          "packets": 64,
+          "start_cycle": 1040,
+          "booksim_first_injection_cycle": 1040,
+          "ideal_finish_cycle": 1168,
+          "previous_extra_delay_cycles": 23,
+          "booksim_completion_cycle": 1191,
+          "updated_extra_delay_cycles": 23
+        }
+      ],
+      "booksim": {
+        "label": "fulltrace_iter03",
+        "flow_count": 8,
+        "scheduled_packets": 640,
+        "injected_packets_derived": 640,
+        "accepted_packets_derived": 640,
+        "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+        "sample_period_cycles": 2832,
+        "last_scheduled_start_cycle": 1040,
+        "packet_latency_average_cycles": 54.2,
+        "network_latency_average_cycles": 15.625,
+        "injected_packet_rate_average": 0.0451977,
+        "accepted_packet_rate_average": 0.0451977,
+        "hops_average": 2.5,
+        "return_code": 255,
+        "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter03.trace",
+        "trace_sha256": "94833d7a48d934ba2b2be1428ff986cc2a12cddc4a12fb122d5a5254138ac440",
+        "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter03.cfg",
+        "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter03.log",
+        "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_fulltrace_noc_fixed_point/artifacts/fulltrace_iter03_completions.csv",
+        "completion_sha256": "3adbb63be792702b44a57c7ba6c1b16c4fbd328995aaf38870f42103ea695ef7"
+      },
+      "fixed_point": true
+    }
+  ],
+  "fixed_point_delays": [
+    {
+      "core": 0,
+      "op_id": 0,
+      "delay_cycles": 27
+    },
+    {
+      "core": 0,
+      "op_id": 1,
+      "delay_cycles": 43
+    },
+    {
+      "core": 0,
+      "op_id": 2,
+      "delay_cycles": 27
+    },
+    {
+      "core": 0,
+      "op_id": 3,
+      "delay_cycles": 149
+    },
+    {
+      "core": 1,
+      "op_id": 0,
+      "delay_cycles": 23
+    },
+    {
+      "core": 1,
+      "op_id": 1,
+      "delay_cycles": 327
+    },
+    {
+      "core": 1,
+      "op_id": 2,
+      "delay_cycles": 23
+    },
+    {
+      "core": 1,
+      "op_id": 3,
+      "delay_cycles": 23
+    }
+  ],
+  "fixed_point_event_replay_verified": true,
+  "limitations": [
+    "The reduced graph validates complete-trace reinjection and fixed-point mechanics, not production-scale latency",
+    "Only NoC completion delays are iterated; Ramulator2 and simultaneous NoC/DRAM backpressure remain open",
+    "BookSim2 uses a paced packet envelope and one 256-B flit per packet rather than beat-level RTL coupling",
+    "No thermal, energy, area, sustained-service or cross-candidate conclusion is produced"
+  ]
+}

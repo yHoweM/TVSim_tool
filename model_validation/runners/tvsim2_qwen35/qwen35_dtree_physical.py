@@ -106,8 +106,8 @@ def dtree_sram_organization(core_count: int, batch: int = 8) -> dict[str, Any]:
     """Partition one GDN-layer and one GQA-layer working set across D cores."""
     if core_count not in {1, 2, 4, 8, 12, 16}:
         raise ValueError("D core count must be 1, 2, 4, 8, 12 or 16")
-    if batch not in {1, 2, 4, 8}:
-        raise ValueError("batch must be 1, 2, 4 or 8")
+    if batch not in {1, 2, 4, 8, 16, 32}:
+        raise ValueError("batch must be a power of two between 1 and 32")
     cores = []
     for core in range(core_count):
         gdn_heads = len(range(core, GDN_HEADS, core_count))
@@ -133,10 +133,12 @@ def dtree_sram_organization(core_count: int, batch: int = 8) -> dict[str, Any]:
                 "private_fragmentation_kib": banks * BANK_KIB - required_kib,
             }
         )
-    # X + QKV + Z + Y = (4 + 8 + 4 + 4) KiB per batch.  Four striped
-    # 64-KiB/1024-bit banks are provisioned for the maximum B=8 working set.
+    # X + QKV + Z + Y require 20 KiB/batch. Grouped Decode scales the
+    # provisioned 64-KiB banks without increasing the exposed transport rate.
     shared_required_kib = 20 * batch
-    assert shared_required_kib <= SHARED_ACTIVATION_KIB
+    shared_activation_banks = SHARED_ACTIVATION_BANKS * max(1, batch // 8)
+    shared_activation_kib = shared_activation_banks * BANK_KIB
+    assert shared_required_kib <= shared_activation_kib
     private_banks = sum(core["private_banks"] for core in cores)
     return {
         "scope": "one GDN layer plus one GQA layer working set; persistent state/KV remain in DRAM between layers",
@@ -147,13 +149,13 @@ def dtree_sram_organization(core_count: int, batch: int = 8) -> dict[str, Any]:
         "private_required_kib": sum(core["private_required_kib"] for core in cores),
         "private_banks": private_banks,
         "shared_activation_required_kib": shared_required_kib,
-        "shared_activation_capacity_kib": SHARED_ACTIVATION_KIB,
-        "shared_activation_banks": SHARED_ACTIVATION_BANKS,
-        "shared_activation_raw_read_bytes_per_cycle": SHARED_ACTIVATION_BANKS * 1024 // 8,
+        "shared_activation_capacity_kib": shared_activation_kib,
+        "shared_activation_banks": shared_activation_banks,
+        "shared_activation_raw_read_bytes_per_cycle": shared_activation_banks * 1024 // 8,
         "shared_activation_read_bytes_per_cycle": 256,
-        "shared_activation_bandwidth_note": "raw striped read capability is 512 B/cycle; only 256 B/cycle is exposed to the P44 activation path, reserving write/margin",
-        "total_banks": private_banks + SHARED_ACTIVATION_BANKS,
-        "total_capacity_kib": (private_banks + SHARED_ACTIVATION_BANKS) * BANK_KIB,
+        "shared_activation_bandwidth_note": "raw striped read capability scales with banks; only 256 B/cycle is exposed to the activation path in every group-size configuration",
+        "total_banks": private_banks + shared_activation_banks,
+        "total_capacity_kib": (private_banks + shared_activation_banks) * BANK_KIB,
         "lifetime": "state/KV buffers are reused across batches; full-width activation is shared rather than replicated per D core",
         "limitation": "capacity/bank-striping proxy; per-bank write scheduling, address mapping and NoC topology are not closed",
     }

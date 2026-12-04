@@ -1,0 +1,9 @@
+flow_id,expected_packets,accepted_packets,first_injection_cycle,completion_cycle
+0,64,64,0,155
+1,64,64,195,346
+2,128,128,400,699
+3,128,128,655,983
+4,64,64,1089,1244
+5,64,64,1357,1512
+6,64,64,1692,1843
+7,64,64,2225,2376

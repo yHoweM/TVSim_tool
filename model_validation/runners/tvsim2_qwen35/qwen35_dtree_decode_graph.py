@@ -10,13 +10,16 @@ from __future__ import annotations
 
 from copy import deepcopy
 from math import ceil
+import re
 from typing import Any
 
 from model_validation.runners.tvsim2_qwen35.qwen35_decode_graph import (
     BODY_LAYERS,
+    GQA_HEAD_DIM,
     HIDDEN,
     LM_HEAD_LOGICAL_TILES,
     build_qwen35_decode_graph,
+    decode_softmax_cycles,
     independent_decode_macs_per_core,
 )
 
@@ -48,8 +51,8 @@ def build_dtree_decode_graph(
     history_tokens: int = 1024,
     trees: int = 16,
 ) -> list[dict[str, Any]]:
-    if batch not in {1, 2, 4, 8}:
-        raise ValueError("batch must be 1, 2, 4 or 8")
+    if batch not in {1, 2, 4, 8, 16, 32}:
+        raise ValueError("batch must be a power of two between 1 and 32")
     if trees not in {1, 2, 4, 8, 16, 32, 64}:
         raise ValueError("trees must be a power of two between 1 and 64")
     source = build_qwen35_decode_graph(
@@ -143,6 +146,108 @@ def build_dtree_decode_graph(
                     for consumer in previous_consumers:
                         _add_dependency(ops, load, consumer)
     return ops
+
+
+def _resize_partial_tile(op: dict[str, Any], tokens: int, trees: int) -> None:
+    kind = op["kind"]
+    if kind == "kv_read":
+        op["kv_tokens"] = tokens
+        op["external_transfer_kib"] = 2 * tokens * GQA_HEAD_DIM / 1024
+        for traffic in op.get("extra_port_traffic", []):
+            if traffic["reason"] == "gqa_kv_port":
+                traffic["write_kib"] = 2 * tokens * GQA_HEAD_DIM / 1024
+    elif kind == "decode_gqa_qk":
+        op["mac_count"] = tokens * op["gemm_k"]
+        op["gemm_n"] = tokens
+        op["duration"] = dtree_gemv_cycles(op["gemm_n"], op["gemm_k"], 1, trees)
+        for traffic in op.get("extra_port_traffic", []):
+            if traffic["reason"] == "gqa_k_port":
+                traffic["read_kib"] = tokens * GQA_HEAD_DIM / 1024
+            elif traffic["reason"] == "gqa_score_port":
+                traffic["write_kib"] = tokens * 2 / 1024
+    elif kind == "decode_gqa_softmax":
+        op["duration"] = decode_softmax_cycles(tokens)
+        for traffic in op.get("extra_port_traffic", []):
+            if traffic["reason"] == "gqa_score_port":
+                traffic["read_kib"] = tokens * 2 / 1024
+                traffic["write_kib"] = tokens / 1024
+    elif kind == "decode_gqa_pv":
+        op["mac_count"] = tokens * op["gemm_n"]
+        op["gemm_k"] = tokens
+        op["duration"] = dtree_gemv_cycles(op["gemm_n"], op["gemm_k"], 1, trees)
+        for traffic in op.get("extra_port_traffic", []):
+            if traffic["reason"] == "gqa_v_port":
+                traffic["read_kib"] = tokens * 128 / 1024
+            elif traffic["reason"] == "gqa_context_port":
+                traffic["read_kib"] = tokens / 1024
+    else:
+        raise ValueError(f"unsupported partial-tile operation: {kind}")
+
+
+def build_variable_history_dtree_decode_graph(
+    history_tokens: tuple[int, int] = (1024, 1152),
+    trees: int = 16,
+) -> list[dict[str, Any]]:
+    """Build two B8 requests with request-private whole or partial GQA KV tiles."""
+    if len(history_tokens) != 2 or any(history < 1 for history in history_tokens):
+        raise ValueError("variable-history grouping requires two positive histories")
+    batch_per_request = 8
+    batch = 16
+    maximum = max(history_tokens)
+    source = build_dtree_decode_graph(batch=batch, history_tokens=maximum, trees=trees)
+    removed: set[int] = set()
+    for op in source:
+        batch_index = op.get("dtree_batch_index")
+        if batch_index is None:
+            continue
+        request_index = batch_index // batch_per_request
+        history = history_tokens[request_index]
+        op["dtree_request_index"] = request_index
+        op["dtree_history_tokens"] = history
+        tile_limit = ceil(history / 128)
+        if op["kind"] == "kv_read":
+            tile = op["kv_tile"]
+            if tile >= tile_limit:
+                removed.add(op["id"])
+            elif tile == tile_limit - 1:
+                tokens = history - tile * 128
+                if op["kv_tokens"] != tokens:
+                    _resize_partial_tile(op, tokens, trees)
+        elif op["kind"] in {"decode_gqa_qk", "decode_gqa_softmax", "decode_gqa_pv"} and "_current" not in op["name"]:
+            match = re.search(r"_t(\d+)(?:_|$)", op["name"])
+            assert match is not None
+            tile = int(match.group(1))
+            if tile >= tile_limit:
+                removed.add(op["id"])
+            elif tile == tile_limit - 1:
+                tokens = history - tile * 128
+                old_tokens = op["gemm_n"] if op["kind"] == "decode_gqa_qk" else op.get("gemm_k")
+                if op["kind"] == "decode_gqa_softmax" or old_tokens != tokens:
+                    _resize_partial_tile(op, tokens, trees)
+    kept = [op for op in source if op["id"] not in removed]
+    by_name = {op["name"]: op["id"] for op in kept}
+    for op in kept:
+        op["deps"].difference_update(removed)
+        if op["kind"] != "decode_gqa_qk" or "_current" not in op["name"]:
+            continue
+        history = op["dtree_history_tokens"]
+        if history == maximum:
+            continue
+        layer = int(op["name"].split("_")[0][1:])
+        head = int(re.search(r"_h(\d+)(?:_|$)", op["name"]).group(1))
+        previous_name = f"L{layer}_PV_h{head}_t{ceil(history / 128) - 1}_n1_b{op['dtree_batch_index']}"
+        op["deps"].add(by_name[previous_name])
+    mapping = {op["id"]: index for index, op in enumerate(kept)}
+    for op in kept:
+        old_deps = set(op["deps"])
+        op["id"] = mapping[op["id"]]
+        op["deps"] = {mapping[dep] for dep in old_deps}
+        op["succs"] = []
+        op["dtree_request_histories"] = history_tokens
+    for op in kept:
+        for dep in op["deps"]:
+            kept[dep]["succs"].append(op["id"])
+    return kept
 
 
 def independent_dtree_macs(batch: int, history_tokens: int) -> dict[str, int]:

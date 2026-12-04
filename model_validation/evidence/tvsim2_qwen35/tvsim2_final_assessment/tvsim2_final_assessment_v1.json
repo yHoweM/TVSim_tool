@@ -3,7 +3,7 @@
   "title": "TVSim2.0: A Thermal-Aware Vertical Simulation Framework for Design Space Exploration of Memory-Stacked Edge Accelerators",
   "scope": {
     "workload": "Qwen3.5-9B, B8, Lin=1024, short/mixed/long Lout service mixes, FP8/BF16, 500 MHz",
-    "selection": "current throughput-first candidate within the explored P67 space and seven configurations with P76\u2013P82 coverage",
+    "selection": "high-throughput candidate with area/energy tradeoffs within the explored P67 space and eight configurations with P76\u2013P84 coverage",
     "not_claimed": "global optimum, full-trace iterative co-simulation, measured silicon power, complete logic die or thermal signoff"
   },
   "evidence_index": {
@@ -38,6 +38,10 @@
     "P82_uncore_reevaluation": {
       "path": "model_validation/evidence/tvsim2_qwen35/qwen35_uncore_reevaluation/qwen35_uncore_reevaluation_v1.json",
       "sha256": "e2e6cb925e00a157d158e5a360718f86eb23249e55545a803fdeacb21ae53cf3"
+    },
+    "P84_p8_ponly_evaluation": {
+      "path": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/qwen35_p8_ponly_evaluation_v1.json",
+      "sha256": "de000b58ef511bb9cbe553f8a4a82ce794fa8a7deba28ca77081b1cdd8648d2d"
     }
   },
   "coverage_checklist": {
@@ -143,7 +147,7 @@
         "p95_tpot_cycles": 285811518.39369965,
         "aggregate_output_tokens_per_second": 55.20909663533228
       },
-      "detailed_backend_and_thermal_coverage": false
+      "detailed_backend_and_thermal_coverage": true
     },
     {
       "configuration": "p2_sa1_d8t16_fixed_prefill",
@@ -395,18 +399,50 @@
         "sustained_output_tokens_per_second": 52.47468088697017,
         "thermal_derating_required": false
       }
+    },
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "coarse_roles": [
+        "aggregate_output_tokens_per_second",
+        "p95_tpot_cycles"
+      ],
+      "p_d_content_area_mm2": 97.01516311332493,
+      "mixed_service": {
+        "audited_pd_area_mm2": 97.01516311332493,
+        "energy_per_output_token_j": 0.12950609720065448,
+        "edp_j_s": 629679.3531410546,
+        "p95_tpot_cycles": 285811518.39369965,
+        "aggregate_output_tokens_per_second": 55.20909663533228
+      },
+      "backend_reused_from": null,
+      "fine_backend": {
+        "noc_packets": 2176,
+        "noc_cycle_change": null,
+        "dram_requests": 192,
+        "dram_queue_retries": 0,
+        "joint_noc_dram_cycle_change": 776,
+        "joint_noc_dram_cycle_change_percent": 0.0010893959281332855
+      },
+      "air_thermal": {
+        "average_power_w": 7.149914635215668,
+        "max_temperature_c": 55.55000000000001,
+        "max_temperature_layer": "layer_7",
+        "sustained_output_tokens_per_second": 55.20909663533228,
+        "thermal_derating_required": false
+      }
     }
   ],
   "recommendation": {
     "configuration": "p4_sa1_d16t16_fixed_prefill",
-    "policy": "fixed P/D with Prefill-priority DRAM; throughput-first selection",
-    "status": "current throughput-first candidate, not a global optimum or frozen chip",
+    "policy": "fixed P/D with Prefill-priority DRAM; high-throughput selection with explicit area/energy tradeoffs",
+    "status": "current high-throughput recommendation under the P67 service model; not a global optimum, frozen chip or full-trace throughput guarantee",
     "nominal_logic_area_mm2": 83.2189979976877,
     "reasons": [
-      "It provides the highest mixed-service throughput among the seven candidates with equivalent fine-backend and thermal coverage",
-      "P82 estimates 83.219 mm2 nominal logic area and 0.3845 Gb/mm2 per 32-Gb DRAM die at an 80-mm2 stack outline",
+      "It provides the highest mixed-service throughput under the P67 model among the fixed-PD candidates with equivalent fine-backend and thermal coverage",
+      "P82 estimates 83.219 mm2 nominal logic/stack outline and 0.3845 Gb/mm2 per 32-Gb DRAM die",
       "Its P76\u2013P78 small-prefix joint timing sensitivity is only +72 cycles and all backend traffic is conserved",
-      "Its mixed-service Jetson-air HotSpot point remains below 85 C with unchanged sustained throughput"
+      "Its mixed-service Jetson-air HotSpot point remains below 85 C with unchanged sustained throughput",
+      "P84 leaves P8/P-only as the highest-throughput reference under the current P67 service model, but its +1.500% throughput costs +171.322% P+D area and +134.391% energy/token"
     ],
     "quantified_comparison": {
       "vs_p4_d12": {
@@ -418,6 +454,11 @@
         "area_change_percent": 280.9027120238971,
         "edp_change_percent": 40.970011294119146,
         "throughput_change_percent": 11.580755816063771
+      },
+      "vs_p8_ponly": {
+        "throughput_change_percent": 1.500439224880945,
+        "area_change_percent": 171.3217695972315,
+        "energy_per_token_change_percent": 134.3913516708738
       }
     },
     "alternatives": {
@@ -426,7 +467,8 @@
       "p1_sa2_d4t8_fixed_prefill": "lowest-energy alternative, with P80 backend-equivalence and thermal coverage",
       "p1_sa2_d8t16_fixed_prefill": "lowest-EDP alternative, with P80 backend-equivalence and thermal coverage",
       "p4_sa1_d12t16_fixed_prefill": "16-core layout/Pareto alternative, not an intrinsic optimum",
-      "p2_sa1_d8t16_fixed_prefill": "P2 Pareto alternative with a new 12-endpoint NoC and P81 thermal coverage"
+      "p2_sa1_d8t16_fixed_prefill": "P2 Pareto alternative with a new 12-endpoint NoC and P81 thermal coverage",
+      "p8_sa2_d4t8_p_only_fair": "highest-throughput reference under the current P67 service model with P84 backend/thermal coverage; not recommended at current area/energy cost"
     }
   },
   "limitations": [
@@ -434,6 +476,6 @@
     "P76/P78 use small early prefixes and independent one-pass backend delays, not full-trace iterative BookSim2-Ramulator2 co-simulation",
     "The Ramulator address map is subset-private and only one read plus one write flow per candidate is command-timed",
     "HotSpot uses steady average service power, five logic bands and proxy P/D/uncore attribution; transient, temperature-dependent leakage and P&R are open",
-    "P80 reuses SA-invariant D-side backend evidence without new BookSim2/Ramulator2 runs; P8/P-only still lacks equivalent evaluation"
+    "P80 reuses SA-invariant D-side backend evidence; P84 covers P8/P-only with a small-prefix one-pass backend and steady thermal proxy, not full-service replay"
   ]
 }

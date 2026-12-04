@@ -1,0 +1,811 @@
+{
+  "configuration": "d16_g2_b16_h1025_h1152",
+  "request_histories": [
+    1025,
+    1152
+  ],
+  "effective_batch": 16,
+  "cycles": 80417657,
+  "time_s": 0.160835314,
+  "aggregate_output_tokens_per_second": 99.48064017831308,
+  "dynamic_energy_j": 0.16977449240867953,
+  "active_energy_j": 0.22762367440973588,
+  "dynamic_average_power_w": 1.0555796994227247,
+  "dram_weight_bytes": 7935623168,
+  "dram_private_bytes": {
+    "dram_x_bytes": 2162688,
+    "dram_state_read_bytes": 814743552,
+    "dram_kv_read_bytes": 285343744,
+    "dram_write_bytes": 817102848
+  },
+  "dram_total_bytes": 9854976000,
+  "total_padded_macs": 128716374016,
+  "dtree_mac_utilization": 0.09769277411302843,
+  "shared_activation": {
+    "read_bytes": 992739328,
+    "write_bytes": 12648448,
+    "total_bytes": 1005387776,
+    "producer_store_events": 68481,
+    "bank_read_bytes": {
+      "0": 124092416,
+      "1": 124092416,
+      "2": 124092416,
+      "3": 124092416,
+      "4": 124092416,
+      "5": 124092416,
+      "6": 124092416,
+      "7": 124092416
+    },
+    "bank_write_bytes": {
+      "0": 1581056,
+      "1": 1581056,
+      "2": 1581056,
+      "3": 1581056,
+      "4": 1581056,
+      "5": 1581056,
+      "6": 1581056,
+      "7": 1581056
+    },
+    "bank_count": 8,
+    "bank_interleave_bytes": 128,
+    "effective_batch": 16,
+    "used_capacity_bytes": 458752,
+    "provisioned_capacity_bytes": 524288,
+    "transport": "one serialized 256-B/cycle read or write stream; no same-cycle shared-store read/write",
+    "regions_bytes": {
+      "X": [
+        0,
+        65536
+      ],
+      "Y": [
+        65536,
+        65536
+      ],
+      "GQA_context": [
+        131072,
+        65536
+      ],
+      "attention_residual": [
+        196608,
+        65536
+      ],
+      "FFN_H_or_LM_input": [
+        262144,
+        196608
+      ]
+    }
+  },
+  "sram_organization": {
+    "scope": "one GDN layer plus one GQA layer working set; persistent state/KV remain in DRAM between layers",
+    "bank_contract": "64 KiB, 1024-bit, 1RW calibrated CACTI7 proxy",
+    "batch": 16,
+    "core_count": 16,
+    "per_core": [
+      {
+        "core": 0,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 24,
+        "kv_groups": 1,
+        "kv_buffer_kib": 130,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 318,
+        "private_banks": 5,
+        "private_capacity_kib": 320,
+        "private_fragmentation_kib": 2
+      },
+      {
+        "core": 1,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 1,
+        "kv_buffer_kib": 130,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 294,
+        "private_banks": 5,
+        "private_capacity_kib": 320,
+        "private_fragmentation_kib": 26
+      },
+      {
+        "core": 2,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 1,
+        "kv_buffer_kib": 130,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 294,
+        "private_banks": 5,
+        "private_capacity_kib": 320,
+        "private_fragmentation_kib": 26
+      },
+      {
+        "core": 3,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 1,
+        "kv_buffer_kib": 130,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 294,
+        "private_banks": 5,
+        "private_capacity_kib": 320,
+        "private_fragmentation_kib": 26
+      },
+      {
+        "core": 4,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 5,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 6,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 7,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 8,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 9,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 10,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 11,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 12,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 13,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 14,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      },
+      {
+        "core": 15,
+        "gdn_heads": 2,
+        "gdn_state_kib": 128,
+        "conv_history_kib": 0,
+        "kv_groups": 0,
+        "kv_buffer_kib": 0,
+        "weight_fifo_kib": 32,
+        "stream_tile_buffer_kib": 4,
+        "private_required_kib": 164,
+        "private_banks": 3,
+        "private_capacity_kib": 192,
+        "private_fragmentation_kib": 28
+      }
+    ],
+    "private_required_kib": 3168,
+    "private_banks": 56,
+    "shared_activation_required_kib": 320,
+    "shared_activation_capacity_kib": 512,
+    "shared_activation_banks": 8,
+    "shared_activation_raw_read_bytes_per_cycle": 1024,
+    "shared_activation_read_bytes_per_cycle": 256,
+    "shared_activation_bandwidth_note": "raw striped read capability scales with banks; only 256 B/cycle is exposed to the activation path in every group-size configuration",
+    "total_banks": 64,
+    "total_capacity_kib": 4096,
+    "lifetime": "state/KV buffers are reused across batches; full-width activation is shared rather than replicated per D core",
+    "limitation": "capacity/bank-striping proxy; per-bank write scheduling, address mapping and NoC topology are not closed"
+  },
+  "area": {
+    "scope": "D-side audited area only; excludes P cores, NoC, DMA, PHY, controller and P&R overhead",
+    "core_count": 16,
+    "trees_per_core": 16,
+    "total_trees": 256,
+    "sram_banks": 64,
+    "breakdown_mm2": {
+      "sram": 1.4077888502493077,
+      "dtree": 2.2216878028799996,
+      "vector": 0.9876573647999999,
+      "sfu": 0.8502888038399999,
+      "regfile": 0.016
+    },
+    "total_mm2": 5.483422821769307
+  },
+  "operation_count": 343663,
+  "partial_tile_audit": {
+    "tile_index": 8,
+    "operation_counts": {
+      "kv_read": 512,
+      "decode_gqa_qk": 2048,
+      "decode_gqa_softmax": 2048,
+      "decode_gqa_pv": 4096
+    },
+    "short_request_token_histogram": {
+      "1": 3328
+    },
+    "long_request_token_histogram": {
+      "128": 3328
+    },
+    "short_request_dtree_durations": {
+      "decode_gqa_qk": [
+        11
+      ],
+      "decode_gqa_pv": [
+        15
+      ]
+    }
+  },
+  "serial_g1_baseline": {
+    "cycles": 143118680,
+    "dynamic_energy_j": 0.2765664647916453,
+    "dram_total_bytes": 17790599168
+  },
+  "speedup_vs_serial_g1": 1.7796922384843916,
+  "dynamic_energy_reduction_vs_serial_g1": 0.38613492949486417,
+  "dram_reduction_vs_serial_g1": 0.4460571053882113,
+  "cycle_ratio_vs_same_history_g2_max": 0.9984410357763069,
+  "artifact": "model_validation/evidence/tvsim2_qwen35/qwen35_partial_history_group/g2_b16_h1025_h1152.json",
+  "event": {
+    "makespan_cycles_per_gdn_layer": 80417657,
+    "core_count": 16,
+    "delivery": "n_head_partition",
+    "dram_bytes_per_cycle": 128,
+    "aggregate_dram_gbps": 64.0,
+    "noc_bytes_per_cycle_per_core": 256,
+    "dma_bytes_per_cycle_per_core": 256,
+    "activation_bytes_per_cycle_shared": 256,
+    "leaf_fifo_kib_per_core": 32,
+    "port_model": "1rw",
+    "noc_completion_latency_cycles": 0,
+    "noc_completion_latency_by_op": {},
+    "external_completion_latency_by_op": {},
+    "trace_events": [],
+    "operation_count": 343663,
+    "dram_weight_bytes": 7935623168,
+    "dram_x_bytes": 2162688,
+    "dram_state_read_bytes": 814743552,
+    "dram_kv_read_bytes": 285343744,
+    "dram_write_bytes": 817102848,
+    "write_bytes_by_kind": {
+      "gdn_state_store": 814743552,
+      "x_store": 2097152,
+      "kv_store": 262144
+    },
+    "dram_read_bytes": 9037873152,
+    "dram_total_bytes": 9854976000,
+    "noc_external_bytes": 9854976000,
+    "noc_activation_bytes": 1005387776,
+    "noc_leaf_bytes": 10860363776,
+    "shared_activation_read_bytes": 992739328,
+    "shared_activation_write_bytes": 12648448,
+    "shared_activation_bank_read_bytes": {
+      "0": 124092416,
+      "1": 124092416,
+      "2": 124092416,
+      "3": 124092416,
+      "4": 124092416,
+      "5": 124092416,
+      "6": 124092416,
+      "7": 124092416
+    },
+    "shared_activation_bank_write_bytes": {
+      "0": 1581056,
+      "1": 1581056,
+      "2": 1581056,
+      "3": 1581056,
+      "4": 1581056,
+      "5": 1581056,
+      "6": 1581056,
+      "7": 1581056
+    },
+    "dram_busy_cycles": 76992000,
+    "dram_utilization": 0.957401681076085,
+    "activation_noc_busy_cycles": 3960064,
+    "activation_noc_utilization": 0.0492437127333864,
+    "fifo_throttle_cycles": 61997056,
+    "stall_cycles_total": {
+      "dma_dram": 186343046,
+      "dma_activation_noc": 39232876,
+      "sa_dram": 657826142,
+      "vec_local_bank": 13256330,
+      "dma_local_bank": 509534,
+      "dma_noc": 977688
+    },
+    "completion_spread_cycles": 65297,
+    "per_core": [
+      {
+        "core": 0,
+        "completion_cycle": 80369846,
+        "sa_busy_cycles": 9893158,
+        "vector_busy_cycles": 1089568,
+        "dma_busy_cycles": 2044928,
+        "noc_leaf_busy_cycles": 9537408,
+        "dma_stream_busy_cycles": 9276160,
+        "operation_count": 25826,
+        "mac_count": 8044773376,
+        "stall_cycles": {
+          "dma_dram": 14748108,
+          "dma_activation_noc": 2681743,
+          "sa_dram": 39862322,
+          "vec_local_bank": 1005512,
+          "dma_local_bank": 32077,
+          "dma_noc": 74063
+        }
+      },
+      {
+        "core": 1,
+        "completion_cycle": 80373942,
+        "sa_busy_cycles": 9893157,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1832960,
+        "noc_leaf_busy_cycles": 9340032,
+        "dma_stream_busy_cycles": 9093376,
+        "operation_count": 22111,
+        "mac_count": 8044773376,
+        "stall_cycles": {
+          "dma_activation_noc": 2299904,
+          "dma_noc": 34425,
+          "sa_dram": 38232226,
+          "vec_local_bank": 786432,
+          "dma_local_bank": 31333,
+          "dma_dram": 1800210
+        }
+      },
+      {
+        "core": 2,
+        "completion_cycle": 80378589,
+        "sa_busy_cycles": 9893157,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1832960,
+        "noc_leaf_busy_cycles": 9340032,
+        "dma_stream_busy_cycles": 9093376,
+        "operation_count": 22111,
+        "mac_count": 8044773376,
+        "stall_cycles": {
+          "dma_dram": 5720268,
+          "dma_activation_noc": 2167661,
+          "sa_dram": 39134160,
+          "dma_noc": 42952,
+          "vec_local_bank": 820210,
+          "dma_local_bank": 32683
+        }
+      },
+      {
+        "core": 3,
+        "completion_cycle": 80382685,
+        "sa_busy_cycles": 9893157,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1832960,
+        "noc_leaf_busy_cycles": 9340032,
+        "dma_stream_busy_cycles": 9093376,
+        "operation_count": 22111,
+        "mac_count": 8044773376,
+        "stall_cycles": {
+          "dma_dram": 6459680,
+          "dma_activation_noc": 2375422,
+          "sa_dram": 40375900,
+          "vec_local_bank": 797542,
+          "dma_local_bank": 30665,
+          "dma_noc": 112808
+        }
+      },
+      {
+        "core": 4,
+        "completion_cycle": 80387332,
+        "sa_busy_cycles": 9893157,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1275648,
+        "noc_leaf_busy_cycles": 8782720,
+        "dma_stream_busy_cycles": 8536064,
+        "operation_count": 20959,
+        "mac_count": 8044773376,
+        "stall_cycles": {
+          "dma_dram": 3120758,
+          "dma_activation_noc": 2511385,
+          "sa_dram": 40652738,
+          "vec_local_bank": 819140,
+          "dma_local_bank": 30877,
+          "dma_noc": 95331
+        }
+      },
+      {
+        "core": 5,
+        "completion_cycle": 80391428,
+        "sa_busy_cycles": 9893157,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1275648,
+        "noc_leaf_busy_cycles": 8782720,
+        "dma_stream_busy_cycles": 8536064,
+        "operation_count": 20959,
+        "mac_count": 8044773376,
+        "stall_cycles": {
+          "dma_dram": 6806664,
+          "dma_activation_noc": 2512521,
+          "sa_dram": 39918018,
+          "dma_noc": 50628,
+          "vec_local_bank": 786432,
+          "dma_local_bank": 32895
+        }
+      },
+      {
+        "core": 6,
+        "completion_cycle": 80396075,
+        "sa_busy_cycles": 9893157,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1275648,
+        "noc_leaf_busy_cycles": 8782720,
+        "dma_stream_busy_cycles": 8536064,
+        "operation_count": 20959,
+        "mac_count": 8044773376,
+        "stall_cycles": {
+          "dma_dram": 8264513,
+          "dma_activation_noc": 2411112,
+          "sa_dram": 42356162,
+          "vec_local_bank": 794624,
+          "dma_local_bank": 32285,
+          "dma_noc": 9936
+        }
+      },
+      {
+        "core": 7,
+        "completion_cycle": 80400171,
+        "sa_busy_cycles": 9893157,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1275648,
+        "noc_leaf_busy_cycles": 8782720,
+        "dma_stream_busy_cycles": 8536064,
+        "operation_count": 20959,
+        "mac_count": 8044773376,
+        "stall_cycles": {
+          "dma_dram": 17290406,
+          "dma_activation_noc": 2546344,
+          "sa_dram": 42594754,
+          "vec_local_bank": 876544,
+          "dma_local_bank": 32760,
+          "dma_noc": 67846
+        }
+      },
+      {
+        "core": 8,
+        "completion_cycle": 80404818,
+        "sa_busy_cycles": 9897253,
+        "vector_busy_cycles": 866752,
+        "dma_busy_cycles": 1275648,
+        "noc_leaf_busy_cycles": 8786816,
+        "dma_stream_busy_cycles": 8540160,
+        "operation_count": 20960,
+        "mac_count": 8048967680,
+        "stall_cycles": {
+          "dma_dram": 17323405,
+          "dma_activation_noc": 2513208,
+          "sa_dram": 41302985,
+          "dma_noc": 113662,
+          "vec_local_bank": 786432,
+          "dma_local_bank": 30856
+        }
+      },
+      {
+        "core": 9,
+        "completion_cycle": 80408914,
+        "sa_busy_cycles": 9897253,
+        "vector_busy_cycles": 866752,
+        "dma_busy_cycles": 1275648,
+        "noc_leaf_busy_cycles": 8786816,
+        "dma_stream_busy_cycles": 8540160,
+        "operation_count": 20960,
+        "mac_count": 8048967680,
+        "stall_cycles": {
+          "dma_dram": 7530787,
+          "dma_activation_noc": 2490736,
+          "sa_dram": 41541321,
+          "vec_local_bank": 810978,
+          "dma_local_bank": 32355,
+          "dma_noc": 40083
+        }
+      },
+      {
+        "core": 10,
+        "completion_cycle": 80413561,
+        "sa_busy_cycles": 9897253,
+        "vector_busy_cycles": 866752,
+        "dma_busy_cycles": 1275648,
+        "noc_leaf_busy_cycles": 8786816,
+        "dma_stream_busy_cycles": 8540160,
+        "operation_count": 20960,
+        "mac_count": 8048967680,
+        "stall_cycles": {
+          "dma_dram": 18900983,
+          "dma_activation_noc": 2325732,
+          "sa_dram": 41748937,
+          "vec_local_bank": 876544,
+          "dma_local_bank": 32818,
+          "dma_noc": 14033
+        }
+      },
+      {
+        "core": 11,
+        "completion_cycle": 80417657,
+        "sa_busy_cycles": 9897253,
+        "vector_busy_cycles": 866752,
+        "dma_busy_cycles": 1275648,
+        "noc_leaf_busy_cycles": 8786816,
+        "dma_stream_busy_cycles": 8540160,
+        "operation_count": 20960,
+        "mac_count": 8048967680,
+        "stall_cycles": {
+          "dma_dram": 12220353,
+          "dma_activation_noc": 2408936,
+          "sa_dram": 40689865,
+          "dma_noc": 59637,
+          "dma_local_bank": 32744,
+          "vec_local_bank": 794624
+        }
+      },
+      {
+        "core": 12,
+        "completion_cycle": 80352360,
+        "sa_busy_cycles": 9889054,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1275136,
+        "noc_leaf_busy_cycles": 8778368,
+        "dma_stream_busy_cycles": 8531968,
+        "operation_count": 20957,
+        "mac_count": 8040579072,
+        "stall_cycles": {
+          "dma_dram": 20823544,
+          "dma_activation_noc": 2501654,
+          "sa_dram": 41468617,
+          "vec_local_bank": 876544,
+          "dma_local_bank": 29797,
+          "dma_noc": 64333
+        }
+      },
+      {
+        "core": 13,
+        "completion_cycle": 80356456,
+        "sa_busy_cycles": 9889054,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1275136,
+        "noc_leaf_busy_cycles": 8778368,
+        "dma_stream_busy_cycles": 8531968,
+        "operation_count": 20957,
+        "mac_count": 8040579072,
+        "stall_cycles": {
+          "dma_dram": 21405075,
+          "dma_activation_noc": 2490436,
+          "sa_dram": 42328528,
+          "vec_local_bank": 835554,
+          "dma_local_bank": 31198,
+          "dma_noc": 50974
+        }
+      },
+      {
+        "core": 14,
+        "completion_cycle": 80361103,
+        "sa_busy_cycles": 9889054,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1275136,
+        "noc_leaf_busy_cycles": 8778368,
+        "dma_stream_busy_cycles": 8531968,
+        "operation_count": 20957,
+        "mac_count": 8040579072,
+        "stall_cycles": {
+          "dma_dram": 10388726,
+          "dma_activation_noc": 2548068,
+          "sa_dram": 43152336,
+          "vec_local_bank": 802786,
+          "dma_local_bank": 31347,
+          "dma_noc": 23054
+        }
+      },
+      {
+        "core": 15,
+        "completion_cycle": 80365199,
+        "sa_busy_cycles": 9889054,
+        "vector_busy_cycles": 866720,
+        "dma_busy_cycles": 1275136,
+        "noc_leaf_busy_cycles": 8778368,
+        "dma_stream_busy_cycles": 8531968,
+        "operation_count": 20957,
+        "mac_count": 8040579072,
+        "stall_cycles": {
+          "dma_dram": 13539566,
+          "dma_activation_noc": 2448014,
+          "sa_dram": 42467273,
+          "dma_noc": 123923,
+          "dma_local_bank": 32844,
+          "vec_local_bank": 786432
+        }
+      }
+    ]
+  },
+  "traffic_contract": {
+    "body_weight_kib": 6756352,
+    "lm_head_weight_kib": 993280,
+    "activation_read_kib": 2112,
+    "gdn_state_read_kib": 795648.0,
+    "gqa_kv_read_kib": 278656.0,
+    "checkpoint_write_kib": 2048,
+    "gqa_kv_append_kib": 256,
+    "gdn_state_write_kib": 795648.0,
+    "external_noc_leaf_kib": 9624000.0,
+    "linear_activation_input_kib": 981824.0,
+    "noc_leaf_total_kib": 10605824.0
+  },
+  "mac_audit": {
+    "graph": {
+      "gdn_linear": 83852525568,
+      "gdn_recurrent": 603979776,
+      "gqa_linear": 26843545600,
+      "gqa_attention": 1142423552,
+      "lm_head_padded": 16273899520,
+      "body": 112442474496,
+      "total_padded": 128716374016
+    },
+    "independent": {
+      "total": 128716374016
+    }
+  },
+  "expected_private_bytes": {
+    "dram_x_bytes": 2162688,
+    "dram_state_read_bytes": 814743552,
+    "dram_kv_read_bytes": 285343744,
+    "dram_write_bytes": 817102848
+  },
+  "energy_breakdown_j": {
+    "dtree_linear_fp8": 0.0246044688384,
+    "dtree_lm_head_fp8": 0.0035802578944,
+    "dtree_gdn_recurrence": 0.00013287555072,
+    "fp32_vector": 0.00010223616,
+    "fp32_exp_sfu": 2.4576e-08,
+    "bf16_add": 2.4248576e-06,
+    "bf16_mul": 1.012064256e-05,
+    "bf16_compare": 4.15695872e-07,
+    "bf16_exp_recip_sfu": 1.4542617600000001e-05,
+    "bf16_narrow": 1.28512e-06,
+    "sram_read": 0.0009172057646752,
+    "sram_write": 0.0013239626696760001,
+    "dram_body_weight": 0.036529703485440004,
+    "dram_lm_head_weight": 0.0053703868416,
+    "dram_activation_read": 1.141899264e-05,
+    "dram_gdn_state_read": 0.00430184595456,
+    "dram_gqa_kv_read": 0.0015066149683200002,
+    "dram_write_gdn_state_store": 0.00430184595456,
+    "dram_write_x_store": 1.107296256e-05,
+    "dram_write_kv_store": 1.38412032e-06,
+    "noc_body_weight": 0.055348035584,
+    "noc_lm_head_weight": 0.00813694976,
+    "noc_activation_checkpoint": 3.407872e-05,
+    "noc_gdn_state": 0.013035896832,
+    "noc_gqa_kv": 0.002284847104,
+    "noc_linear_activation_input": 0.008043102207999999,
+    "sram_leakage": 0.9652334507285664,
+    "extra_noc_producer_write": 0.000101187584,
+    "extra_shared_sram_read": 6.405852164096e-05,
+    "extra_shared_sram_write": 1.426260736e-06,
+    "extra_producer_local_read": 8.161667993600001e-07
+  }
+}

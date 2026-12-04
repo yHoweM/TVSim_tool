@@ -23,6 +23,7 @@ from model_validation.runners.tvsim2_qwen35.qwen35_decode_graph import (
 )
 from model_validation.runners.tvsim2_qwen35.qwen35_dtree_decode_graph import (
     build_dtree_decode_graph,
+    build_variable_history_dtree_decode_graph,
 )
 
 HEAD_NAME = re.compile(r"_h(?P<head>\d+)(?:_|$)")
@@ -68,16 +69,25 @@ def build_dtree_partition_graph(
     trees_per_core: int = 16,
     core_count: int = 2,
     activation_model: str = "ideal",
+    request_histories: tuple[int, int] | None = None,
 ) -> list[dict[str, Any]]:
     if core_count not in {1, 2, 4, 8, 12, 16}:
         raise ValueError("D core count must be 1, 2, 4, 8, 12 or 16")
     if activation_model not in {"ideal", "explicit"}:
         raise ValueError("activation_model must be ideal or explicit")
-    source = build_dtree_decode_graph(
-        batch=batch,
-        history_tokens=history_tokens,
-        trees=trees_per_core,
-    )
+    if request_histories is None:
+        source = build_dtree_decode_graph(
+            batch=batch,
+            history_tokens=history_tokens,
+            trees=trees_per_core,
+        )
+    else:
+        if batch != 8 * len(request_histories):
+            raise ValueError("variable-history batch must equal eight per request")
+        source = build_variable_history_dtree_decode_graph(
+            history_tokens=request_histories,
+            trees=trees_per_core,
+        )
     ops: list[dict[str, Any]] = []
     clones: dict[int, list[int]] = {}
     linear_cursor = 0

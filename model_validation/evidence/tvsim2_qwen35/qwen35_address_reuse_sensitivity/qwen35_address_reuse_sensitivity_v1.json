@@ -1,0 +1,768 @@
+{
+  "schema": "tvsim.qwen35_address_reuse_sensitivity.v1",
+  "scope": {
+    "status": "P89 final-iteration request issue phases are preserved while addresses are remapped and Ramulator2 is rerun once per read/write stage",
+    "weight_reuse": "request-local op IDs 1/5/9 share one 32-KiB weight region across all three sequential requests",
+    "private_buffers": "each core has distinct 16-KiB x0, x3 and xstore regions reused across its sequential requests; regions do not overlap",
+    "channels": "32-B cacheline round-robin over five channels using the mapped address",
+    "coverage": "one-pass address sensitivity only; no event reinjection, new fixed point, production tensor map or candidate ranking"
+  },
+  "input_sha256": {
+    "P89": "2ebc7fea1df6612790229005f5ea36d3dabd58e7e06c001b9fcc7939fe565f82"
+  },
+  "p89_fixed_point_cycles": 7811,
+  "regions": [
+    {
+      "region": [
+        "weight"
+      ],
+      "base": 0,
+      "bytes": 32768
+    },
+    {
+      "region": [
+        "x0",
+        0
+      ],
+      "base": 32768,
+      "bytes": 16384
+    },
+    {
+      "region": [
+        "x3",
+        0
+      ],
+      "base": 49152,
+      "bytes": 16384
+    },
+    {
+      "region": [
+        "xstore",
+        0
+      ],
+      "base": 65536,
+      "bytes": 16384
+    },
+    {
+      "region": [
+        "x0",
+        1
+      ],
+      "base": 81920,
+      "bytes": 16384
+    },
+    {
+      "region": [
+        "x3",
+        1
+      ],
+      "base": 98304,
+      "bytes": 16384
+    },
+    {
+      "region": [
+        "xstore",
+        1
+      ],
+      "base": 114688,
+      "bytes": 16384
+    }
+  ],
+  "address_footprint_bytes": 131072,
+  "p89_packed_footprint_bytes": 393216,
+  "request_count": 12288,
+  "unique_address_count": 4096,
+  "p89_unique_address_count": 12288,
+  "read": {
+    "stage": "read",
+    "request_count": 9216,
+    "unique_address_count": 3072,
+    "unique_original_address_count": 9216,
+    "request_file": "model_validation/evidence/tvsim2_qwen35/qwen35_address_reuse_sensitivity/artifacts/mapped_read_requests.jsonl",
+    "request_sha256": "78e5ee1a27b9921670494b7052c2897aedc8d9ab928713211be6a3bb44ee16b1",
+    "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_address_reuse_sensitivity/artifacts/mapped_read_completions.jsonl",
+    "completion_sha256": "8e495e5bfdc502b5d6ddeafb4bdf7d23cb1606a483a55c8d2d629934583979e8",
+    "queue_retries": 2648,
+    "p89_queue_retries": 2648,
+    "per_channel": [
+      {
+        "channel": 0,
+        "final_memory_cycle": 12256,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 149,
+          "cas_issued": 17,
+          "cas_skipped": 1828,
+          "cycles": 12256,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 1845,
+          "num_read_reqs_served": 1845,
+          "num_write_reqs": 0,
+          "num_write_reqs_served": 0,
+          "read_row_conflicts": 86,
+          "read_row_hits": 1696,
+          "read_row_misses": 63,
+          "row_conflicts": 86,
+          "row_hits": 1696,
+          "row_misses": 63,
+          "total_num_read_requests": 1845,
+          "total_num_write_requests": 0,
+          "write_row_conflicts": 0,
+          "write_row_hits": 0,
+          "write_row_misses": 0
+        },
+        "command_metrics": {
+          "avg_read_latency": 68.639023,
+          "queue_len_avg": 7.296018,
+          "read_latency": 126639.0,
+          "read_queue_len_avg": 7.288349,
+          "read_throughput_MBps": 3853.785889,
+          "total_throughput_MBps": 3853.785889,
+          "write_queue_len_avg": 0.0,
+          "write_throughput_MBps": 0.0
+        }
+      },
+      {
+        "channel": 1,
+        "final_memory_cycle": 12256,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 149,
+          "cas_issued": 17,
+          "cas_skipped": 1828,
+          "cycles": 12256,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 1845,
+          "num_read_reqs_served": 1845,
+          "num_write_reqs": 0,
+          "num_write_reqs_served": 0,
+          "read_row_conflicts": 86,
+          "read_row_hits": 1696,
+          "read_row_misses": 63,
+          "row_conflicts": 86,
+          "row_hits": 1696,
+          "row_misses": 63,
+          "total_num_read_requests": 1845,
+          "total_num_write_requests": 0,
+          "write_row_conflicts": 0,
+          "write_row_hits": 0,
+          "write_row_misses": 0
+        },
+        "command_metrics": {
+          "avg_read_latency": 68.567482,
+          "queue_len_avg": 7.284922,
+          "read_latency": 126507.0,
+          "read_queue_len_avg": 7.277089,
+          "read_throughput_MBps": 3853.785889,
+          "total_throughput_MBps": 3853.785889,
+          "write_queue_len_avg": 0.0,
+          "write_throughput_MBps": 0.0
+        }
+      },
+      {
+        "channel": 2,
+        "final_memory_cycle": 12256,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 149,
+          "cas_issued": 17,
+          "cas_skipped": 1828,
+          "cycles": 12256,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 1845,
+          "num_read_reqs_served": 1845,
+          "num_write_reqs": 0,
+          "num_write_reqs_served": 0,
+          "read_row_conflicts": 86,
+          "read_row_hits": 1696,
+          "read_row_misses": 63,
+          "row_conflicts": 86,
+          "row_hits": 1696,
+          "row_misses": 63,
+          "total_num_read_requests": 1845,
+          "total_num_write_requests": 0,
+          "write_row_conflicts": 0,
+          "write_row_hits": 0,
+          "write_row_misses": 0
+        },
+        "command_metrics": {
+          "avg_read_latency": 69.022224,
+          "queue_len_avg": 7.353215,
+          "read_latency": 127346.0,
+          "read_queue_len_avg": 7.345545,
+          "read_throughput_MBps": 3853.785889,
+          "total_throughput_MBps": 3853.785889,
+          "write_queue_len_avg": 0.0,
+          "write_throughput_MBps": 0.0
+        }
+      },
+      {
+        "channel": 3,
+        "final_memory_cycle": 12256,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 149,
+          "cas_issued": 17,
+          "cas_skipped": 1825,
+          "cycles": 12256,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 1842,
+          "num_read_reqs_served": 1842,
+          "num_write_reqs": 0,
+          "num_write_reqs_served": 0,
+          "read_row_conflicts": 86,
+          "read_row_hits": 1693,
+          "read_row_misses": 63,
+          "row_conflicts": 86,
+          "row_hits": 1693,
+          "row_misses": 63,
+          "total_num_read_requests": 1842,
+          "total_num_write_requests": 0,
+          "write_row_conflicts": 0,
+          "write_row_hits": 0,
+          "write_row_misses": 0
+        },
+        "command_metrics": {
+          "avg_read_latency": 68.856674,
+          "queue_len_avg": 7.316743,
+          "read_latency": 126834.0,
+          "read_queue_len_avg": 7.30891,
+          "read_throughput_MBps": 3847.519531,
+          "total_throughput_MBps": 3847.519531,
+          "write_queue_len_avg": 0.0,
+          "write_throughput_MBps": 0.0
+        }
+      },
+      {
+        "channel": 4,
+        "final_memory_cycle": 12252,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 149,
+          "cas_issued": 17,
+          "cas_skipped": 1822,
+          "cycles": 12252,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 1839,
+          "num_read_reqs_served": 1839,
+          "num_write_reqs": 0,
+          "num_write_reqs_served": 0,
+          "read_row_conflicts": 86,
+          "read_row_hits": 1690,
+          "read_row_misses": 63,
+          "row_conflicts": 86,
+          "row_hits": 1690,
+          "row_misses": 63,
+          "total_num_read_requests": 1839,
+          "total_num_write_requests": 0,
+          "write_row_conflicts": 0,
+          "write_row_hits": 0,
+          "write_row_misses": 0
+        },
+        "command_metrics": {
+          "avg_read_latency": 68.635674,
+          "queue_len_avg": 7.273751,
+          "read_latency": 126221.0,
+          "read_queue_len_avg": 7.266079,
+          "read_throughput_MBps": 3842.507568,
+          "total_throughput_MBps": 3842.507568,
+          "write_queue_len_avg": 0.0,
+          "write_throughput_MBps": 0.0
+        }
+      }
+    ],
+    "flows": [
+      {
+        "flow_id": "f00000000",
+        "op_id": 0,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "x0",
+          0
+        ],
+        "p89_completion_global_cycle": 165,
+        "mapped_completion_global_cycle": 165,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000001",
+        "op_id": 0,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "x0",
+          1
+        ],
+        "p89_completion_global_cycle": 485,
+        "mapped_completion_global_cycle": 485,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000002",
+        "op_id": 1,
+        "core": 0,
+        "requests": 1024,
+        "region": [
+          "weight"
+        ],
+        "p89_completion_global_cycle": 940,
+        "mapped_completion_global_cycle": 940,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000006",
+        "op_id": 3,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "x3",
+          0
+        ],
+        "p89_completion_global_cycle": 2177,
+        "mapped_completion_global_cycle": 2177,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000007",
+        "op_id": 3,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "x3",
+          1
+        ],
+        "p89_completion_global_cycle": 2498,
+        "mapped_completion_global_cycle": 2498,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000008",
+        "op_id": 4,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "x0",
+          0
+        ],
+        "p89_completion_global_cycle": 2825,
+        "mapped_completion_global_cycle": 2824,
+        "completion_delta_cycles": -1
+      },
+      {
+        "flow_id": "f00000009",
+        "op_id": 4,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "x0",
+          1
+        ],
+        "p89_completion_global_cycle": 3155,
+        "mapped_completion_global_cycle": 3155,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000010",
+        "op_id": 5,
+        "core": 0,
+        "requests": 1024,
+        "region": [
+          "weight"
+        ],
+        "p89_completion_global_cycle": 3610,
+        "mapped_completion_global_cycle": 3610,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000014",
+        "op_id": 7,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "x3",
+          0
+        ],
+        "p89_completion_global_cycle": 4662,
+        "mapped_completion_global_cycle": 4662,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000015",
+        "op_id": 7,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "x3",
+          1
+        ],
+        "p89_completion_global_cycle": 4983,
+        "mapped_completion_global_cycle": 4983,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000016",
+        "op_id": 8,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "x0",
+          0
+        ],
+        "p89_completion_global_cycle": 5309,
+        "mapped_completion_global_cycle": 5309,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000017",
+        "op_id": 8,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "x0",
+          1
+        ],
+        "p89_completion_global_cycle": 5639,
+        "mapped_completion_global_cycle": 5639,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000018",
+        "op_id": 9,
+        "core": 0,
+        "requests": 1024,
+        "region": [
+          "weight"
+        ],
+        "p89_completion_global_cycle": 6268,
+        "mapped_completion_global_cycle": 6268,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000022",
+        "op_id": 11,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "x3",
+          0
+        ],
+        "p89_completion_global_cycle": 7330,
+        "mapped_completion_global_cycle": 7331,
+        "completion_delta_cycles": 1
+      },
+      {
+        "flow_id": "f00000023",
+        "op_id": 11,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "x3",
+          1
+        ],
+        "p89_completion_global_cycle": 7660,
+        "mapped_completion_global_cycle": 7660,
+        "completion_delta_cycles": 0
+      }
+    ]
+  },
+  "write": {
+    "stage": "write",
+    "request_count": 3072,
+    "unique_address_count": 1024,
+    "unique_original_address_count": 3072,
+    "request_file": "model_validation/evidence/tvsim2_qwen35/qwen35_address_reuse_sensitivity/artifacts/mapped_write_requests.jsonl",
+    "request_sha256": "67bb9d4dac277255d6d96a7d584f0eb4cca973b806ac2cbea18d7f31839ffad5",
+    "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_address_reuse_sensitivity/artifacts/mapped_write_completions.jsonl",
+    "completion_sha256": "ab7709524e6fad7132a4ac0b443fd951afe2c6622d66d91fedd8c925e9fa1c5e",
+    "queue_retries": 0,
+    "p89_queue_retries": 0,
+    "per_channel": [
+      {
+        "channel": 0,
+        "final_memory_cycle": 11449,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 48,
+          "cas_issued": 6,
+          "cas_skipped": 609,
+          "cycles": 11449,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 0,
+          "num_read_reqs_served": 0,
+          "num_write_reqs": 615,
+          "num_write_reqs_served": 615,
+          "read_row_conflicts": 0,
+          "read_row_hits": 0,
+          "read_row_misses": 0,
+          "row_conflicts": 0,
+          "row_hits": 567,
+          "row_misses": 48,
+          "total_num_read_requests": 0,
+          "total_num_write_requests": 615,
+          "write_row_conflicts": 0,
+          "write_row_hits": 567,
+          "write_row_misses": 48
+        },
+        "command_metrics": {
+          "avg_read_latency": 0.0,
+          "queue_len_avg": 1.509914,
+          "read_latency": 0.0,
+          "read_queue_len_avg": 0.0,
+          "read_throughput_MBps": 0.0,
+          "total_throughput_MBps": 1375.141968,
+          "write_queue_len_avg": 1.507293,
+          "write_throughput_MBps": 1375.141968
+        }
+      },
+      {
+        "channel": 1,
+        "final_memory_cycle": 11445,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 48,
+          "cas_issued": 6,
+          "cas_skipped": 606,
+          "cycles": 11445,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 0,
+          "num_read_reqs_served": 0,
+          "num_write_reqs": 612,
+          "num_write_reqs_served": 612,
+          "read_row_conflicts": 0,
+          "read_row_hits": 0,
+          "read_row_misses": 0,
+          "row_conflicts": 0,
+          "row_hits": 564,
+          "row_misses": 48,
+          "total_num_read_requests": 0,
+          "total_num_write_requests": 612,
+          "write_row_conflicts": 0,
+          "write_row_hits": 564,
+          "write_row_misses": 48
+        },
+        "command_metrics": {
+          "avg_read_latency": 0.0,
+          "queue_len_avg": 1.478025,
+          "read_latency": 0.0,
+          "read_queue_len_avg": 0.0,
+          "read_throughput_MBps": 0.0,
+          "total_throughput_MBps": 1368.912231,
+          "write_queue_len_avg": 1.475404,
+          "write_throughput_MBps": 1368.912231
+        }
+      },
+      {
+        "channel": 2,
+        "final_memory_cycle": 11447,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 48,
+          "cas_issued": 6,
+          "cas_skipped": 606,
+          "cycles": 11447,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 0,
+          "num_read_reqs_served": 0,
+          "num_write_reqs": 612,
+          "num_write_reqs_served": 612,
+          "read_row_conflicts": 0,
+          "read_row_hits": 0,
+          "read_row_misses": 0,
+          "row_conflicts": 0,
+          "row_hits": 564,
+          "row_misses": 48,
+          "total_num_read_requests": 0,
+          "total_num_write_requests": 612,
+          "write_row_conflicts": 0,
+          "write_row_hits": 564,
+          "write_row_misses": 48
+        },
+        "command_metrics": {
+          "avg_read_latency": 0.0,
+          "queue_len_avg": 1.487202,
+          "read_latency": 0.0,
+          "read_queue_len_avg": 0.0,
+          "read_throughput_MBps": 0.0,
+          "total_throughput_MBps": 1368.672974,
+          "write_queue_len_avg": 1.484581,
+          "write_throughput_MBps": 1368.672974
+        }
+      },
+      {
+        "channel": 3,
+        "final_memory_cycle": 11448,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 48,
+          "cas_issued": 6,
+          "cas_skipped": 609,
+          "cycles": 11448,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 0,
+          "num_read_reqs_served": 0,
+          "num_write_reqs": 615,
+          "num_write_reqs_served": 615,
+          "read_row_conflicts": 0,
+          "read_row_hits": 0,
+          "read_row_misses": 0,
+          "row_conflicts": 0,
+          "row_hits": 567,
+          "row_misses": 48,
+          "total_num_read_requests": 0,
+          "total_num_write_requests": 615,
+          "write_row_conflicts": 0,
+          "write_row_hits": 567,
+          "write_row_misses": 48
+        },
+        "command_metrics": {
+          "avg_read_latency": 0.0,
+          "queue_len_avg": 1.528215,
+          "read_latency": 0.0,
+          "read_queue_len_avg": 0.0,
+          "read_throughput_MBps": 0.0,
+          "total_throughput_MBps": 1375.262085,
+          "write_queue_len_avg": 1.525594,
+          "write_throughput_MBps": 1375.262085
+        }
+      },
+      {
+        "channel": 4,
+        "final_memory_cycle": 11449,
+        "command_stats": {
+          "act2_deadline_forced": 0,
+          "act2_deferred": 48,
+          "cas_issued": 6,
+          "cas_skipped": 612,
+          "cycles": 11449,
+          "num_maintenance_reqs": 3,
+          "num_maintenance_reqs_served": 3,
+          "num_read_reqs": 0,
+          "num_read_reqs_served": 0,
+          "num_write_reqs": 618,
+          "num_write_reqs_served": 618,
+          "read_row_conflicts": 0,
+          "read_row_hits": 0,
+          "read_row_misses": 0,
+          "row_conflicts": 0,
+          "row_hits": 570,
+          "row_misses": 48,
+          "total_num_read_requests": 0,
+          "total_num_write_requests": 618,
+          "write_row_conflicts": 0,
+          "write_row_hits": 570,
+          "write_row_misses": 48
+        },
+        "command_metrics": {
+          "avg_read_latency": 0.0,
+          "queue_len_avg": 1.540571,
+          "read_latency": 0.0,
+          "read_queue_len_avg": 0.0,
+          "read_throughput_MBps": 0.0,
+          "total_throughput_MBps": 1381.849976,
+          "write_queue_len_avg": 1.537951,
+          "write_throughput_MBps": 1381.849976
+        }
+      }
+    ],
+    "flows": [
+      {
+        "flow_id": "f00000004",
+        "op_id": 2,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "xstore",
+          0
+        ],
+        "p89_completion_global_cycle": 1548,
+        "mapped_completion_global_cycle": 1548,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000005",
+        "op_id": 2,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "xstore",
+          1
+        ],
+        "p89_completion_global_cycle": 1828,
+        "mapped_completion_global_cycle": 1828,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000012",
+        "op_id": 6,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "xstore",
+          0
+        ],
+        "p89_completion_global_cycle": 4218,
+        "mapped_completion_global_cycle": 4218,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000013",
+        "op_id": 6,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "xstore",
+          1
+        ],
+        "p89_completion_global_cycle": 4498,
+        "mapped_completion_global_cycle": 4498,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000020",
+        "op_id": 10,
+        "core": 0,
+        "requests": 512,
+        "region": [
+          "xstore",
+          0
+        ],
+        "p89_completion_global_cycle": 6876,
+        "mapped_completion_global_cycle": 6876,
+        "completion_delta_cycles": 0
+      },
+      {
+        "flow_id": "f00000021",
+        "op_id": 10,
+        "core": 1,
+        "requests": 512,
+        "region": [
+          "xstore",
+          1
+        ],
+        "p89_completion_global_cycle": 7156,
+        "mapped_completion_global_cycle": 7156,
+        "completion_delta_cycles": 0
+      }
+    ]
+  },
+  "completion_delta_min_cycles": -1,
+  "completion_delta_max_cycles": 1,
+  "completion_delta_mean_cycles": 0.0,
+  "changed_flow_count": 2,
+  "limitations": [
+    "Request issue phases are frozen from P89; mapped completions are not fed back into the event scheduler or iterated to a new fixed point",
+    "The static regions demonstrate explicit reuse rules but are not a compiler-generated or final physical tensor allocation",
+    "Five independent cacheline-interleaved channels remain an abstract controller/PHY model",
+    "No production Qwen latency, throughput, energy, thermal or candidate-ranking conclusion is produced"
+  ]
+}

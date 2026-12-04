@@ -1,0 +1,811 @@
+{
+  "schema": "tvsim.qwen35_grouped_decode_service.v1",
+  "scope": {
+    "application_target": "small-edge vehicle/robot/mobile concurrency sensitivity; four synthetic B8 request objects, at most 32 independent sequences",
+    "trace_assumption": "decode-ready arrivals at 0, 0.20, 0.75 and 1.25 times the P95 G1 step; this is a synthetic assumption, not a measured arrival trace",
+    "costs": "P95 fixed-D16 real operation-level G1/G2/G4 cycles, traffic and dynamic energy at history=1024",
+    "scheduling": "non-preemptive FCFS decode-ready queue; groups form at dispatch boundaries up to the configured cap and oldest-request timeout; zero timeout still groups requests queued during a busy step",
+    "partial_groups": "when three requests are ready, G2 dispatches first because P95 supplies audited G1/G2/G4 costs but no G3 cost",
+    "coverage": "one grouped Decode step per request; asynchronous group formation and D-side phase occupancy",
+    "not_covered": "Prefill, P-side utilization, P/D DRAM contention, multiple token steps, full Lout, TTFT, TPOT, QoS and thermal feedback"
+  },
+  "input_sha256": {
+    "P95": "689c909e36a91bdc52fecac7612e142c74b2c1868726ad4060a240738d3c0993"
+  },
+  "trace": [
+    {
+      "request_id": "r0",
+      "ready_cycle": 0.0,
+      "batch": 8,
+      "history_tokens": 1024
+    },
+    {
+      "request_id": "r1",
+      "ready_cycle": 14298979.4,
+      "batch": 8,
+      "history_tokens": 1024
+    },
+    {
+      "request_id": "r2",
+      "ready_cycle": 53621172.75,
+      "batch": 8,
+      "history_tokens": 1024
+    },
+    {
+      "request_id": "r3",
+      "ready_cycle": 89368621.25,
+      "batch": 8,
+      "history_tokens": 1024
+    }
+  ],
+  "group_costs": {
+    "1": {
+      "cycles": 71494897,
+      "dram_weight_bytes": 7935623168,
+      "dram_private_bytes": 951222272,
+      "dynamic_energy_j": 0.13816002031256466
+    },
+    "2": {
+      "cycles": 80288471,
+      "dram_weight_bytes": 7935623168,
+      "dram_private_bytes": 1902444544,
+      "dynamic_energy_j": 0.16952806824216354
+    },
+    "4": {
+      "cycles": 107474213,
+      "dram_weight_bytes": 7935623168,
+      "dram_private_bytes": 3804889088,
+      "dynamic_energy_j": 0.23226416410136128
+    }
+  },
+  "results": [
+    {
+      "max_group_size": 1,
+      "formation_timeout_cycles": 0.0,
+      "requests": [
+        {
+          "request_id": "r0",
+          "ready_cycle": 0.0,
+          "group_id": 0,
+          "group_size": 1,
+          "start_cycle": 0.0,
+          "completion_cycle": 71494897.0,
+          "ready_to_start_wait_cycles": 0.0,
+          "ready_to_completion_cycles": 71494897.0
+        },
+        {
+          "request_id": "r1",
+          "ready_cycle": 14298979.4,
+          "group_id": 1,
+          "group_size": 1,
+          "start_cycle": 71494897.0,
+          "completion_cycle": 142989794.0,
+          "ready_to_start_wait_cycles": 57195917.6,
+          "ready_to_completion_cycles": 128690814.6
+        },
+        {
+          "request_id": "r2",
+          "ready_cycle": 53621172.75,
+          "group_id": 2,
+          "group_size": 1,
+          "start_cycle": 142989794.0,
+          "completion_cycle": 214484691.0,
+          "ready_to_start_wait_cycles": 89368621.25,
+          "ready_to_completion_cycles": 160863518.25
+        },
+        {
+          "request_id": "r3",
+          "ready_cycle": 89368621.25,
+          "group_id": 3,
+          "group_size": 1,
+          "start_cycle": 214484691.0,
+          "completion_cycle": 285979588.0,
+          "ready_to_start_wait_cycles": 125116069.75,
+          "ready_to_completion_cycles": 196610966.75
+        }
+      ],
+      "events": [
+        {
+          "group_id": 0,
+          "request_ids": [
+            "r0"
+          ],
+          "group_size": 1,
+          "effective_batch": 8,
+          "ready_cycles": [
+            0.0
+          ],
+          "start_cycle": 0.0,
+          "end_cycle": 71494897.0,
+          "cycles": 71494897,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 951222272,
+          "dynamic_energy_j": 0.13816002031256466
+        },
+        {
+          "group_id": 1,
+          "request_ids": [
+            "r1"
+          ],
+          "group_size": 1,
+          "effective_batch": 8,
+          "ready_cycles": [
+            14298979.4
+          ],
+          "start_cycle": 71494897.0,
+          "end_cycle": 142989794.0,
+          "cycles": 71494897,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 951222272,
+          "dynamic_energy_j": 0.13816002031256466
+        },
+        {
+          "group_id": 2,
+          "request_ids": [
+            "r2"
+          ],
+          "group_size": 1,
+          "effective_batch": 8,
+          "ready_cycles": [
+            53621172.75
+          ],
+          "start_cycle": 142989794.0,
+          "end_cycle": 214484691.0,
+          "cycles": 71494897,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 951222272,
+          "dynamic_energy_j": 0.13816002031256466
+        },
+        {
+          "group_id": 3,
+          "request_ids": [
+            "r3"
+          ],
+          "group_size": 1,
+          "effective_batch": 8,
+          "ready_cycles": [
+            89368621.25
+          ],
+          "start_cycle": 214484691.0,
+          "end_cycle": 285979588.0,
+          "cycles": 71494897,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 951222272,
+          "dynamic_energy_j": 0.13816002031256466
+        }
+      ],
+      "group_count": 4,
+      "average_group_size": 1.0,
+      "makespan_cycles": 285979588.0,
+      "makespan_s_at_500mhz": 0.571959176,
+      "output_tokens": 32,
+      "aggregate_output_tokens_per_second": 55.94804899152453,
+      "average_ready_to_start_wait_cycles": 67920152.15,
+      "p95_ready_to_start_wait_cycles": 125116069.75,
+      "average_ready_to_completion_cycles": 139415049.15,
+      "p95_ready_to_completion_cycles": 196610966.75,
+      "group_formation_idle_cycles": 0.0,
+      "d_busy_cycles": 285979588,
+      "d_idle_cycles": 0.0,
+      "d_phase_utilization": 1.0,
+      "dram_weight_bytes": 31742492672,
+      "dram_private_bytes": 3804889088,
+      "dram_total_bytes": 35547381760,
+      "dram_weight_bytes_per_output_token": 991952896.0,
+      "dynamic_energy_j": 0.5526400812502587,
+      "dynamic_energy_per_output_token_j": 0.017270002539070583,
+      "model": "non-preemptive D-side grouped steps; arrivals may join only at a group dispatch boundary",
+      "configuration": "g1",
+      "formation_timeout_fraction_of_g1_step": 0.0,
+      "comparison_vs_g1": {
+        "makespan_reduction_percent": 0.0,
+        "throughput_increase_percent": 0.0,
+        "average_ready_to_completion_change_percent": 0.0,
+        "dynamic_energy_reduction_percent": 0.0
+      }
+    },
+    {
+      "max_group_size": 2,
+      "formation_timeout_cycles": 0.0,
+      "requests": [
+        {
+          "request_id": "r0",
+          "ready_cycle": 0.0,
+          "group_id": 0,
+          "group_size": 1,
+          "start_cycle": 0.0,
+          "completion_cycle": 71494897.0,
+          "ready_to_start_wait_cycles": 0.0,
+          "ready_to_completion_cycles": 71494897.0
+        },
+        {
+          "request_id": "r1",
+          "ready_cycle": 14298979.4,
+          "group_id": 1,
+          "group_size": 2,
+          "start_cycle": 71494897.0,
+          "completion_cycle": 151783368.0,
+          "ready_to_start_wait_cycles": 57195917.6,
+          "ready_to_completion_cycles": 137484388.6
+        },
+        {
+          "request_id": "r2",
+          "ready_cycle": 53621172.75,
+          "group_id": 1,
+          "group_size": 2,
+          "start_cycle": 71494897.0,
+          "completion_cycle": 151783368.0,
+          "ready_to_start_wait_cycles": 17873724.25,
+          "ready_to_completion_cycles": 98162195.25
+        },
+        {
+          "request_id": "r3",
+          "ready_cycle": 89368621.25,
+          "group_id": 2,
+          "group_size": 1,
+          "start_cycle": 151783368.0,
+          "completion_cycle": 223278265.0,
+          "ready_to_start_wait_cycles": 62414746.75,
+          "ready_to_completion_cycles": 133909643.75
+        }
+      ],
+      "events": [
+        {
+          "group_id": 0,
+          "request_ids": [
+            "r0"
+          ],
+          "group_size": 1,
+          "effective_batch": 8,
+          "ready_cycles": [
+            0.0
+          ],
+          "start_cycle": 0.0,
+          "end_cycle": 71494897.0,
+          "cycles": 71494897,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 951222272,
+          "dynamic_energy_j": 0.13816002031256466
+        },
+        {
+          "group_id": 1,
+          "request_ids": [
+            "r1",
+            "r2"
+          ],
+          "group_size": 2,
+          "effective_batch": 16,
+          "ready_cycles": [
+            14298979.4,
+            53621172.75
+          ],
+          "start_cycle": 71494897.0,
+          "end_cycle": 151783368.0,
+          "cycles": 80288471,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 1902444544,
+          "dynamic_energy_j": 0.16952806824216354
+        },
+        {
+          "group_id": 2,
+          "request_ids": [
+            "r3"
+          ],
+          "group_size": 1,
+          "effective_batch": 8,
+          "ready_cycles": [
+            89368621.25
+          ],
+          "start_cycle": 151783368.0,
+          "end_cycle": 223278265.0,
+          "cycles": 71494897,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 951222272,
+          "dynamic_energy_j": 0.13816002031256466
+        }
+      ],
+      "group_count": 3,
+      "average_group_size": 1.3333333333333333,
+      "makespan_cycles": 223278265.0,
+      "makespan_s_at_500mhz": 0.44655653,
+      "output_tokens": 32,
+      "aggregate_output_tokens_per_second": 71.65946044949784,
+      "average_ready_to_start_wait_cycles": 34371097.15,
+      "p95_ready_to_start_wait_cycles": 62414746.75,
+      "average_ready_to_completion_cycles": 110262781.15,
+      "p95_ready_to_completion_cycles": 137484388.6,
+      "group_formation_idle_cycles": 0.0,
+      "d_busy_cycles": 223278265,
+      "d_idle_cycles": 0.0,
+      "d_phase_utilization": 1.0,
+      "dram_weight_bytes": 23806869504,
+      "dram_private_bytes": 3804889088,
+      "dram_total_bytes": 27611758592,
+      "dram_weight_bytes_per_output_token": 743964672.0,
+      "dynamic_energy_j": 0.44584810886729287,
+      "dynamic_energy_per_output_token_j": 0.013932753402102902,
+      "model": "non-preemptive D-side grouped steps; arrivals may join only at a group dispatch boundary",
+      "configuration": "g2_nowait",
+      "formation_timeout_fraction_of_g1_step": 0.0,
+      "comparison_vs_g1": {
+        "makespan_reduction_percent": 21.925104318983767,
+        "throughput_increase_percent": 28.08214359781054,
+        "average_ready_to_completion_change_percent": -20.910416901000673,
+        "dynamic_energy_reduction_percent": 19.323964367797252
+      }
+    },
+    {
+      "max_group_size": 2,
+      "formation_timeout_cycles": 17873724.25,
+      "requests": [
+        {
+          "request_id": "r0",
+          "ready_cycle": 0.0,
+          "group_id": 0,
+          "group_size": 2,
+          "start_cycle": 14298979.4,
+          "completion_cycle": 94587450.4,
+          "ready_to_start_wait_cycles": 14298979.4,
+          "ready_to_completion_cycles": 94587450.4
+        },
+        {
+          "request_id": "r1",
+          "ready_cycle": 14298979.4,
+          "group_id": 0,
+          "group_size": 2,
+          "start_cycle": 14298979.4,
+          "completion_cycle": 94587450.4,
+          "ready_to_start_wait_cycles": 0.0,
+          "ready_to_completion_cycles": 80288471.0
+        },
+        {
+          "request_id": "r2",
+          "ready_cycle": 53621172.75,
+          "group_id": 1,
+          "group_size": 2,
+          "start_cycle": 94587450.4,
+          "completion_cycle": 174875921.4,
+          "ready_to_start_wait_cycles": 40966277.650000006,
+          "ready_to_completion_cycles": 121254748.65
+        },
+        {
+          "request_id": "r3",
+          "ready_cycle": 89368621.25,
+          "group_id": 1,
+          "group_size": 2,
+          "start_cycle": 94587450.4,
+          "completion_cycle": 174875921.4,
+          "ready_to_start_wait_cycles": 5218829.150000006,
+          "ready_to_completion_cycles": 85507300.15
+        }
+      ],
+      "events": [
+        {
+          "group_id": 0,
+          "request_ids": [
+            "r0",
+            "r1"
+          ],
+          "group_size": 2,
+          "effective_batch": 16,
+          "ready_cycles": [
+            0.0,
+            14298979.4
+          ],
+          "start_cycle": 14298979.4,
+          "end_cycle": 94587450.4,
+          "cycles": 80288471,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 1902444544,
+          "dynamic_energy_j": 0.16952806824216354
+        },
+        {
+          "group_id": 1,
+          "request_ids": [
+            "r2",
+            "r3"
+          ],
+          "group_size": 2,
+          "effective_batch": 16,
+          "ready_cycles": [
+            53621172.75,
+            89368621.25
+          ],
+          "start_cycle": 94587450.4,
+          "end_cycle": 174875921.4,
+          "cycles": 80288471,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 1902444544,
+          "dynamic_energy_j": 0.16952806824216354
+        }
+      ],
+      "group_count": 2,
+      "average_group_size": 2.0,
+      "makespan_cycles": 174875921.4,
+      "makespan_s_at_500mhz": 0.3497518428,
+      "output_tokens": 32,
+      "aggregate_output_tokens_per_second": 91.49344216121455,
+      "average_ready_to_start_wait_cycles": 15121021.550000003,
+      "p95_ready_to_start_wait_cycles": 40966277.650000006,
+      "average_ready_to_completion_cycles": 95409492.55000001,
+      "p95_ready_to_completion_cycles": 121254748.65,
+      "group_formation_idle_cycles": 14298979.4,
+      "d_busy_cycles": 160576942,
+      "d_idle_cycles": 14298979.400000006,
+      "d_phase_utilization": 0.9182335722063564,
+      "dram_weight_bytes": 15871246336,
+      "dram_private_bytes": 3804889088,
+      "dram_total_bytes": 19676135424,
+      "dram_weight_bytes_per_output_token": 495976448.0,
+      "dynamic_energy_j": 0.3390561364843271,
+      "dynamic_energy_per_output_token_j": 0.010595504265135221,
+      "model": "non-preemptive D-side grouped steps; arrivals may join only at a group dispatch boundary",
+      "configuration": "g2_w025",
+      "formation_timeout_fraction_of_g1_step": 0.25,
+      "comparison_vs_g1": {
+        "makespan_reduction_percent": 38.85020863796754,
+        "throughput_increase_percent": 63.53285558728727,
+        "average_ready_to_completion_change_percent": -31.56442354559109,
+        "dynamic_energy_reduction_percent": 38.647928735594505
+      }
+    },
+    {
+      "max_group_size": 4,
+      "formation_timeout_cycles": 0.0,
+      "requests": [
+        {
+          "request_id": "r0",
+          "ready_cycle": 0.0,
+          "group_id": 0,
+          "group_size": 1,
+          "start_cycle": 0.0,
+          "completion_cycle": 71494897.0,
+          "ready_to_start_wait_cycles": 0.0,
+          "ready_to_completion_cycles": 71494897.0
+        },
+        {
+          "request_id": "r1",
+          "ready_cycle": 14298979.4,
+          "group_id": 1,
+          "group_size": 2,
+          "start_cycle": 71494897.0,
+          "completion_cycle": 151783368.0,
+          "ready_to_start_wait_cycles": 57195917.6,
+          "ready_to_completion_cycles": 137484388.6
+        },
+        {
+          "request_id": "r2",
+          "ready_cycle": 53621172.75,
+          "group_id": 1,
+          "group_size": 2,
+          "start_cycle": 71494897.0,
+          "completion_cycle": 151783368.0,
+          "ready_to_start_wait_cycles": 17873724.25,
+          "ready_to_completion_cycles": 98162195.25
+        },
+        {
+          "request_id": "r3",
+          "ready_cycle": 89368621.25,
+          "group_id": 2,
+          "group_size": 1,
+          "start_cycle": 151783368.0,
+          "completion_cycle": 223278265.0,
+          "ready_to_start_wait_cycles": 62414746.75,
+          "ready_to_completion_cycles": 133909643.75
+        }
+      ],
+      "events": [
+        {
+          "group_id": 0,
+          "request_ids": [
+            "r0"
+          ],
+          "group_size": 1,
+          "effective_batch": 8,
+          "ready_cycles": [
+            0.0
+          ],
+          "start_cycle": 0.0,
+          "end_cycle": 71494897.0,
+          "cycles": 71494897,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 951222272,
+          "dynamic_energy_j": 0.13816002031256466
+        },
+        {
+          "group_id": 1,
+          "request_ids": [
+            "r1",
+            "r2"
+          ],
+          "group_size": 2,
+          "effective_batch": 16,
+          "ready_cycles": [
+            14298979.4,
+            53621172.75
+          ],
+          "start_cycle": 71494897.0,
+          "end_cycle": 151783368.0,
+          "cycles": 80288471,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 1902444544,
+          "dynamic_energy_j": 0.16952806824216354
+        },
+        {
+          "group_id": 2,
+          "request_ids": [
+            "r3"
+          ],
+          "group_size": 1,
+          "effective_batch": 8,
+          "ready_cycles": [
+            89368621.25
+          ],
+          "start_cycle": 151783368.0,
+          "end_cycle": 223278265.0,
+          "cycles": 71494897,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 951222272,
+          "dynamic_energy_j": 0.13816002031256466
+        }
+      ],
+      "group_count": 3,
+      "average_group_size": 1.3333333333333333,
+      "makespan_cycles": 223278265.0,
+      "makespan_s_at_500mhz": 0.44655653,
+      "output_tokens": 32,
+      "aggregate_output_tokens_per_second": 71.65946044949784,
+      "average_ready_to_start_wait_cycles": 34371097.15,
+      "p95_ready_to_start_wait_cycles": 62414746.75,
+      "average_ready_to_completion_cycles": 110262781.15,
+      "p95_ready_to_completion_cycles": 137484388.6,
+      "group_formation_idle_cycles": 0.0,
+      "d_busy_cycles": 223278265,
+      "d_idle_cycles": 0.0,
+      "d_phase_utilization": 1.0,
+      "dram_weight_bytes": 23806869504,
+      "dram_private_bytes": 3804889088,
+      "dram_total_bytes": 27611758592,
+      "dram_weight_bytes_per_output_token": 743964672.0,
+      "dynamic_energy_j": 0.44584810886729287,
+      "dynamic_energy_per_output_token_j": 0.013932753402102902,
+      "model": "non-preemptive D-side grouped steps; arrivals may join only at a group dispatch boundary",
+      "configuration": "g4_nowait",
+      "formation_timeout_fraction_of_g1_step": 0.0,
+      "comparison_vs_g1": {
+        "makespan_reduction_percent": 21.925104318983767,
+        "throughput_increase_percent": 28.08214359781054,
+        "average_ready_to_completion_change_percent": -20.910416901000673,
+        "dynamic_energy_reduction_percent": 19.323964367797252
+      }
+    },
+    {
+      "max_group_size": 4,
+      "formation_timeout_cycles": 17873724.25,
+      "requests": [
+        {
+          "request_id": "r0",
+          "ready_cycle": 0.0,
+          "group_id": 0,
+          "group_size": 2,
+          "start_cycle": 17873724.25,
+          "completion_cycle": 98162195.25,
+          "ready_to_start_wait_cycles": 17873724.25,
+          "ready_to_completion_cycles": 98162195.25
+        },
+        {
+          "request_id": "r1",
+          "ready_cycle": 14298979.4,
+          "group_id": 0,
+          "group_size": 2,
+          "start_cycle": 17873724.25,
+          "completion_cycle": 98162195.25,
+          "ready_to_start_wait_cycles": 3574744.8499999996,
+          "ready_to_completion_cycles": 83863215.85
+        },
+        {
+          "request_id": "r2",
+          "ready_cycle": 53621172.75,
+          "group_id": 1,
+          "group_size": 2,
+          "start_cycle": 98162195.25,
+          "completion_cycle": 178450666.25,
+          "ready_to_start_wait_cycles": 44541022.5,
+          "ready_to_completion_cycles": 124829493.5
+        },
+        {
+          "request_id": "r3",
+          "ready_cycle": 89368621.25,
+          "group_id": 1,
+          "group_size": 2,
+          "start_cycle": 98162195.25,
+          "completion_cycle": 178450666.25,
+          "ready_to_start_wait_cycles": 8793574.0,
+          "ready_to_completion_cycles": 89082045.0
+        }
+      ],
+      "events": [
+        {
+          "group_id": 0,
+          "request_ids": [
+            "r0",
+            "r1"
+          ],
+          "group_size": 2,
+          "effective_batch": 16,
+          "ready_cycles": [
+            0.0,
+            14298979.4
+          ],
+          "start_cycle": 17873724.25,
+          "end_cycle": 98162195.25,
+          "cycles": 80288471,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 1902444544,
+          "dynamic_energy_j": 0.16952806824216354
+        },
+        {
+          "group_id": 1,
+          "request_ids": [
+            "r2",
+            "r3"
+          ],
+          "group_size": 2,
+          "effective_batch": 16,
+          "ready_cycles": [
+            53621172.75,
+            89368621.25
+          ],
+          "start_cycle": 98162195.25,
+          "end_cycle": 178450666.25,
+          "cycles": 80288471,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 1902444544,
+          "dynamic_energy_j": 0.16952806824216354
+        }
+      ],
+      "group_count": 2,
+      "average_group_size": 2.0,
+      "makespan_cycles": 178450666.25,
+      "makespan_s_at_500mhz": 0.3569013325,
+      "output_tokens": 32,
+      "aggregate_output_tokens_per_second": 89.66063470777318,
+      "average_ready_to_start_wait_cycles": 18695766.4,
+      "p95_ready_to_start_wait_cycles": 44541022.5,
+      "average_ready_to_completion_cycles": 98984237.4,
+      "p95_ready_to_completion_cycles": 124829493.5,
+      "group_formation_idle_cycles": 17873724.25,
+      "d_busy_cycles": 160576942,
+      "d_idle_cycles": 17873724.25,
+      "d_phase_utilization": 0.8998394086970801,
+      "dram_weight_bytes": 15871246336,
+      "dram_private_bytes": 3804889088,
+      "dram_total_bytes": 19676135424,
+      "dram_weight_bytes_per_output_token": 495976448.0,
+      "dynamic_energy_j": 0.3390561364843271,
+      "dynamic_energy_per_output_token_j": 0.010595504265135221,
+      "model": "non-preemptive D-side grouped steps; arrivals may join only at a group dispatch boundary",
+      "configuration": "g4_w025",
+      "formation_timeout_fraction_of_g1_step": 0.25,
+      "comparison_vs_g1": {
+        "makespan_reduction_percent": 37.60020863796755,
+        "throughput_increase_percent": 60.25694608467171,
+        "average_ready_to_completion_change_percent": -29.000320981488535,
+        "dynamic_energy_reduction_percent": 38.647928735594505
+      }
+    },
+    {
+      "max_group_size": 4,
+      "formation_timeout_cycles": 142989794.0,
+      "requests": [
+        {
+          "request_id": "r0",
+          "ready_cycle": 0.0,
+          "group_id": 0,
+          "group_size": 4,
+          "start_cycle": 89368621.25,
+          "completion_cycle": 196842834.25,
+          "ready_to_start_wait_cycles": 89368621.25,
+          "ready_to_completion_cycles": 196842834.25
+        },
+        {
+          "request_id": "r1",
+          "ready_cycle": 14298979.4,
+          "group_id": 0,
+          "group_size": 4,
+          "start_cycle": 89368621.25,
+          "completion_cycle": 196842834.25,
+          "ready_to_start_wait_cycles": 75069641.85,
+          "ready_to_completion_cycles": 182543854.85
+        },
+        {
+          "request_id": "r2",
+          "ready_cycle": 53621172.75,
+          "group_id": 0,
+          "group_size": 4,
+          "start_cycle": 89368621.25,
+          "completion_cycle": 196842834.25,
+          "ready_to_start_wait_cycles": 35747448.5,
+          "ready_to_completion_cycles": 143221661.5
+        },
+        {
+          "request_id": "r3",
+          "ready_cycle": 89368621.25,
+          "group_id": 0,
+          "group_size": 4,
+          "start_cycle": 89368621.25,
+          "completion_cycle": 196842834.25,
+          "ready_to_start_wait_cycles": 0.0,
+          "ready_to_completion_cycles": 107474213.0
+        }
+      ],
+      "events": [
+        {
+          "group_id": 0,
+          "request_ids": [
+            "r0",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "group_size": 4,
+          "effective_batch": 32,
+          "ready_cycles": [
+            0.0,
+            14298979.4,
+            53621172.75,
+            89368621.25
+          ],
+          "start_cycle": 89368621.25,
+          "end_cycle": 196842834.25,
+          "cycles": 107474213,
+          "dram_weight_bytes": 7935623168,
+          "dram_private_bytes": 3804889088,
+          "dynamic_energy_j": 0.23226416410136128
+        }
+      ],
+      "group_count": 1,
+      "average_group_size": 4.0,
+      "makespan_cycles": 196842834.25,
+      "makespan_s_at_500mhz": 0.3936856685,
+      "output_tokens": 32,
+      "aggregate_output_tokens_per_second": 81.2831214352422,
+      "average_ready_to_start_wait_cycles": 50046427.9,
+      "p95_ready_to_start_wait_cycles": 89368621.25,
+      "average_ready_to_completion_cycles": 157520640.9,
+      "p95_ready_to_completion_cycles": 196842834.25,
+      "group_formation_idle_cycles": 89368621.25,
+      "d_busy_cycles": 107474213,
+      "d_idle_cycles": 89368621.25,
+      "d_phase_utilization": 0.5459899691522553,
+      "dram_weight_bytes": 7935623168,
+      "dram_private_bytes": 3804889088,
+      "dram_total_bytes": 11740512256,
+      "dram_weight_bytes_per_output_token": 247988224.0,
+      "dynamic_energy_j": 0.23226416410136128,
+      "dynamic_energy_per_output_token_j": 0.00725825512816754,
+      "model": "non-preemptive D-side grouped steps; arrivals may join only at a group dispatch boundary",
+      "configuration": "g4_w200",
+      "formation_timeout_fraction_of_g1_step": 2.0,
+      "comparison_vs_g1": {
+        "makespan_reduction_percent": 31.168921660940363,
+        "throughput_increase_percent": 45.283209871278316,
+        "average_ready_to_completion_change_percent": 12.986827362173624,
+        "dynamic_energy_reduction_percent": 57.97189310339177
+      }
+    }
+  ],
+  "summary": {
+    "highest_throughput_configuration": "g2_w025",
+    "lowest_average_ready_to_completion_configuration": "g2_w025",
+    "lowest_energy_configuration": "g4_w200",
+    "full_g4_group_count": 1
+  },
+  "limitations": [
+    "Four synthetic decode-ready arrivals expose formation-wait mechanics but do not represent a measured vehicle, robot or mobile workload",
+    "One Decode step per request cannot establish steady-state throughput, TPOT, full-service completion or QoS",
+    "P-side Prefill and utilization are excluded; D phase utilization is busy time divided by trace makespan, not D-tree MAC utilization",
+    "All costs remain at history=1024 and use P95 synchronized grouped graphs; variable-history mixing and dynamic mid-step join are not modeled",
+    "The comparison does not add SRAM leakage, group-formation control energy or physical timing closure"
+  ]
+}

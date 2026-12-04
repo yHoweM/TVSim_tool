@@ -1,0 +1,402 @@
+{
+  "schema": "tvsim.qwen35_variable_history_group.v1",
+  "scope": {
+    "hardware": "fixed D16/T16, 64 GB/s DRAM and serialized 256 B/cycle shared activation transport",
+    "workload": "two independent B8 requests with histories 1024 and 1152, both 128-token aligned",
+    "graph": "start from the B16/max-history graph and remove request-private whole KV tiles for the shorter request; shared linear tiles and layer barriers remain unchanged",
+    "weight_reuse": "one global weight stream serves both requests; GQA KV traffic and attention MACs follow each request's own history",
+    "validation": "graph MACs equal the sum of independent B8 histories; every private DRAM field equals the sum of two audited request contributions; weights remain constant",
+    "not_covered": "partial KV tiles, G4, full Lout cost maps, asynchronous mixed-service integration, TTFT/TPOT and silicon measurement"
+  },
+  "input_sha256": {
+    "P66": "4a3c191ede6b1c0096ef96009725b37883db039603f4d1fe63bc0b61af40a087",
+    "P95": "689c909e36a91bdc52fecac7612e142c74b2c1868726ad4060a240738d3c0993",
+    "P97": "2973c9c4659ec15445f58a00972bea4836bef8a4069a40fc6192434869385e4b"
+  },
+  "result": {
+    "configuration": "d16_g2_b16_h1024_h1152",
+    "request_count": 2,
+    "batch_per_request": 8,
+    "effective_batch": 16,
+    "request_histories": [
+      1024,
+      1152
+    ],
+    "cycles": 80415851,
+    "time_s": 0.160831702,
+    "aggregate_output_tokens_per_second": 99.48287434028398,
+    "dynamic_energy_j": 0.16977236052311845,
+    "active_energy_j": 0.2276202433614462,
+    "dynamic_energy_per_output_token_j": 0.010610772532694903,
+    "active_energy_per_output_token_j": 0.014226265210090388,
+    "dynamic_average_power_w": 1.055590150523424,
+    "active_average_power_w": 1.4152697542269759,
+    "dram_weight_bytes": 7935623168,
+    "dram_private_bytes": {
+      "dram_x_bytes": 2162688,
+      "dram_state_read_bytes": 814743552,
+      "dram_kv_read_bytes": 285212672,
+      "dram_write_bytes": 817102848
+    },
+    "dram_total_bytes": 9854844928,
+    "noc_leaf_bytes": 10860232704,
+    "total_padded_macs": 128715849728,
+    "dtree_mac_utilization": 0.09769457019114304,
+    "shared_activation": {
+      "read_bytes": 992739328,
+      "write_bytes": 12648448,
+      "total_bytes": 1005387776,
+      "producer_store_events": 68481,
+      "bank_read_bytes": {
+        "0": 124092416,
+        "1": 124092416,
+        "2": 124092416,
+        "3": 124092416,
+        "4": 124092416,
+        "5": 124092416,
+        "6": 124092416,
+        "7": 124092416
+      },
+      "bank_write_bytes": {
+        "0": 1581056,
+        "1": 1581056,
+        "2": 1581056,
+        "3": 1581056,
+        "4": 1581056,
+        "5": 1581056,
+        "6": 1581056,
+        "7": 1581056
+      },
+      "bank_count": 8,
+      "bank_interleave_bytes": 128,
+      "effective_batch": 16,
+      "used_capacity_bytes": 458752,
+      "provisioned_capacity_bytes": 524288,
+      "transport": "one serialized 256-B/cycle read or write stream; no same-cycle shared-store read/write",
+      "regions_bytes": {
+        "X": [
+          0,
+          65536
+        ],
+        "Y": [
+          65536,
+          65536
+        ],
+        "GQA_context": [
+          131072,
+          65536
+        ],
+        "attention_residual": [
+          196608,
+          65536
+        ],
+        "FFN_H_or_LM_input": [
+          262144,
+          196608
+        ]
+      }
+    },
+    "sram_organization": {
+      "scope": "one GDN layer plus one GQA layer working set; persistent state/KV remain in DRAM between layers",
+      "bank_contract": "64 KiB, 1024-bit, 1RW calibrated CACTI7 proxy",
+      "batch": 16,
+      "core_count": 16,
+      "per_core": [
+        {
+          "core": 0,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 24,
+          "kv_groups": 1,
+          "kv_buffer_kib": 130,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 318,
+          "private_banks": 5,
+          "private_capacity_kib": 320,
+          "private_fragmentation_kib": 2
+        },
+        {
+          "core": 1,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 1,
+          "kv_buffer_kib": 130,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 294,
+          "private_banks": 5,
+          "private_capacity_kib": 320,
+          "private_fragmentation_kib": 26
+        },
+        {
+          "core": 2,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 1,
+          "kv_buffer_kib": 130,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 294,
+          "private_banks": 5,
+          "private_capacity_kib": 320,
+          "private_fragmentation_kib": 26
+        },
+        {
+          "core": 3,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 1,
+          "kv_buffer_kib": 130,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 294,
+          "private_banks": 5,
+          "private_capacity_kib": 320,
+          "private_fragmentation_kib": 26
+        },
+        {
+          "core": 4,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 5,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 6,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 7,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 8,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 9,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 10,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 11,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 12,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 13,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 14,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 15,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        }
+      ],
+      "private_required_kib": 3168,
+      "private_banks": 56,
+      "shared_activation_required_kib": 320,
+      "shared_activation_capacity_kib": 512,
+      "shared_activation_banks": 8,
+      "shared_activation_raw_read_bytes_per_cycle": 1024,
+      "shared_activation_read_bytes_per_cycle": 256,
+      "shared_activation_bandwidth_note": "raw striped read capability scales with banks; only 256 B/cycle is exposed to the activation path in every group-size configuration",
+      "total_banks": 64,
+      "total_capacity_kib": 4096,
+      "lifetime": "state/KV buffers are reused across batches; full-width activation is shared rather than replicated per D core",
+      "limitation": "capacity/bank-striping proxy; per-bank write scheduling, address mapping and NoC topology are not closed"
+    },
+    "area": {
+      "scope": "D-side audited area only; excludes P cores, NoC, DMA, PHY, controller and P&R overhead",
+      "core_count": 16,
+      "trees_per_core": 16,
+      "total_trees": 256,
+      "sram_banks": 64,
+      "breakdown_mm2": {
+        "sram": 1.4077888502493077,
+        "dtree": 2.2216878028799996,
+        "vector": 0.9876573647999999,
+        "sfu": 0.8502888038399999,
+        "regfile": 0.016
+      },
+      "total_mm2": 5.483422821769307
+    },
+    "operation_count": 339311,
+    "serial_g1_baseline": {
+      "cycles": 143119006,
+      "dynamic_energy_j": 0.27656433290608423,
+      "active_energy_j": 0.3731085225768184,
+      "dram_total_bytes": 17790468096
+    },
+    "speedup_vs_serial_g1": 1.7797362612005436,
+    "dynamic_energy_reduction_vs_serial_g1": 0.3861379060011698,
+    "active_energy_reduction_vs_serial_g1": 0.38993555604299546,
+    "dram_reduction_vs_serial_g1": 0.44606039173214573,
+    "same_history_g2_min": {
+      "histories": [
+        1024,
+        1024
+      ],
+      "cycles": 80288471,
+      "dynamic_energy_j": 0.16952806824216354
+    },
+    "same_history_g2_max": {
+      "histories": [
+        1152,
+        1152
+      ],
+      "cycles": 80543221,
+      "dynamic_energy_j": 0.17001665280407335
+    },
+    "cycle_ratio_vs_same_history_g2_max": 0.9984186130326226,
+    "artifact": "model_validation/evidence/tvsim2_qwen35/qwen35_variable_history_group/g2_b16_h1024_h1152.json"
+  },
+  "summary": {
+    "cycles": 80415851,
+    "speedup_vs_serial_g1": 1.7797362612005436,
+    "dynamic_energy_reduction_vs_serial_g1": 0.3861379060011698,
+    "dram_reduction_vs_serial_g1": 0.44606039173214573,
+    "dtree_mac_utilization": 0.09769457019114304,
+    "cycle_ratio_vs_same_history_g2_max": 0.9984186130326226
+  },
+  "limitations": [
+    "Only one 128-token-aligned history pair is replayed; no partial-tile generalization or full-service cost map is claimed",
+    "Shared layer barriers mean the longer request can dominate group completion even when the shorter request has less attention work",
+    "The experiment establishes one operation-level grouped step, not asynchronous mixed-service throughput or QoS",
+    "Power, area and energy use existing calibrated coefficients rather than silicon measurements"
+  ]
+}

@@ -125,6 +125,11 @@ class GlobalGDNScheduler:
         sa_count: int = 1,
         weight_bank_base: int = -1,
         weight_banks: tuple[int, ...] = (),
+        noc_completion_latency_by_core_op: dict[tuple[int, int], int] | None = None,
+        external_completion_latency_by_op: dict[int, int] | None = None,
+        external_completion_latency_by_core_op: dict[tuple[int, int], int] | None = None,
+        joint_completion_latency_by_core_op: dict[tuple[int, int], int] | None = None,
+        collect_trace: bool = False,
     ) -> None:
         if core_count < 1:
             raise ValueError("core count must be positive")
@@ -149,6 +154,30 @@ class GlobalGDNScheduler:
             for op in ops
         ):
             raise ValueError("P37 requires a non-resident P35 weight-stream graph")
+        noc_delays = dict(noc_completion_latency_by_core_op or {})
+        if any(
+            core < 0 or core >= core_count or op_id < 0 or op_id >= len(ops) or delay < 0
+            for (core, op_id), delay in noc_delays.items()
+        ):
+            raise ValueError("per-core operation NoC delays must be non-negative and refer to valid endpoints")
+        external_delays = dict(external_completion_latency_by_op or {})
+        if any(
+            op_id < 0 or op_id >= len(ops) or delay < 0
+            for op_id, delay in external_delays.items()
+        ):
+            raise ValueError("per-operation external delays must be non-negative and refer to valid ops")
+        external_core_delays = dict(external_completion_latency_by_core_op or {})
+        if any(
+            core < 0 or core >= core_count or op_id < 0 or op_id >= len(ops) or delay < 0
+            for (core, op_id), delay in external_core_delays.items()
+        ):
+            raise ValueError("per-core operation external delays must be non-negative and refer to valid endpoints")
+        joint_delays = dict(joint_completion_latency_by_core_op or {})
+        if any(
+            core < 0 or core >= core_count or op_id < 0 or op_id >= len(ops) or delay < 0
+            for (core, op_id), delay in joint_delays.items()
+        ):
+            raise ValueError("per-core operation joint delays must be non-negative and refer to valid endpoints")
         self.ops = ops
         self.core_count = core_count
         self.sa_count = sa_count
@@ -177,6 +206,12 @@ class GlobalGDNScheduler:
         self.fifo_throttle_cycles = 0
         self.shared_weight_operations = 0
         self.unicast_weight_operations = 0
+        self.noc_completion_latency_by_core_op = noc_delays
+        self.external_completion_latency_by_op = external_delays
+        self.external_completion_latency_by_core_op = external_core_delays
+        self.joint_completion_latency_by_core_op = joint_delays
+        self.collect_trace = collect_trace
+        self.trace_events: list[dict[str, Any]] = []
 
         qk_consumers: dict[int, int] = {}
         solve_by_job = {
@@ -342,9 +377,17 @@ class GlobalGDNScheduler:
         self,
         op: dict[str, Any],
         ports: list[tuple[tuple[Any, ...], int, int, str]],
+        core_id: int | None = None,
     ) -> int:
         transfer, _ = self._external_transfer_cycles(op)
-        service = max(op["duration"], transfer)
+        completion = transfer
+        if transfer and core_id is not None:
+            completion += self.noc_completion_latency_by_core_op.get((core_id, op["id"]), 0)
+            completion += self.external_completion_latency_by_core_op.get(
+                (core_id, op["id"]), self.external_completion_latency_by_op.get(op["id"], 0)
+            )
+            completion += self.joint_completion_latency_by_core_op.get((core_id, op["id"]), 0)
+        service = max(op["duration"], completion)
         for _, read, write, _ in ports:
             service = max(service, self._port_cycles(read, write))
         return service
@@ -401,6 +444,21 @@ class GlobalGDNScheduler:
         self.fifo_throttle_cycles += throttle
         self.rr_cursor = (core.core + 1) % self.core_count
 
+    def _record_start(
+        self, core: CoreState, op: dict[str, Any], engine: str, service: int
+    ) -> None:
+        if not self.collect_trace:
+            return
+        bytes_total = round(op.get("external_transfer_kib", 0) * 1024)
+        transfer, _ = self._external_transfer_cycles(op)
+        raw = ceil(bytes_total / min(self.dram_bpc, self.noc_bpc, self.dma_bpc)) if bytes_total else 0
+        self.trace_events.append({
+            "event": "start", "op_id": op["id"], "cycle": self.time,
+            "core": core.core, "engine": engine, "service_cycles": service,
+            "raw_transfer_cycles": raw, "leaf_occupancy_cycles": transfer,
+            "external_bytes": bytes_total, "activation_bytes": 0,
+        })
+
     def _free_sa_slots(self, core: CoreState) -> list[int]:
         return [slot for slot in range(self.sa_count) if ("sa", slot) not in core.running]
 
@@ -450,9 +508,14 @@ class GlobalGDNScheduler:
                 core.broadcast_block_reason = busy[1] if busy is not None else external_reason
                 return False
             port_plans.append(ports)
-        service = self._operation_service(op, port_plans[0])
-        for core, ports in zip(self.cores, port_plans, strict=True):
+        base_service = self._operation_service(op, port_plans[0])
+        services = [
+            self._operation_service(op, ports, core.core)
+            for core, ports in zip(self.cores, port_plans, strict=True)
+        ]
+        for core, ports, service in zip(self.cores, port_plans, services, strict=True):
             self._mark_started(core, op_id)
+            self._record_start(core, op, "sa", service)
             for bank, *_ in ports:
                 core.bank_busy[bank] = self.time + service
             slot = free_slots[core.core][0]
@@ -463,17 +526,17 @@ class GlobalGDNScheduler:
             return True
         self.shared_weight_operations += 1
         # Shared DRAM read once, then account each leaf delivery separately.
-        end = self.time + service
+        end = self.time + base_service
         self.dram_busy_until = end
-        self.dram_busy_cycles += service
+        self.dram_busy_cycles += base_service
         self.dram_weight_bytes += bytes_total
         _, throttle = self._external_transfer_cycles(op)
         self.fifo_throttle_cycles += throttle
         for core in self.cores:
             core.noc_busy_until = end
             core.dma_stream_busy_until = end
-            core.noc_busy_cycles += service
-            core.dma_stream_busy_cycles += service
+            core.noc_busy_cycles += base_service
+            core.dma_stream_busy_cycles += base_service
             self.noc_leaf_bytes += bytes_total
         return True
 
@@ -519,11 +582,13 @@ class GlobalGDNScheduler:
         op = self.ops[selected]
         self._mark_started(core, selected)
         self._admit_job(core, op, selected_plan)
-        service = self._operation_service(op, selected_ports)
+        service = self._operation_service(op, selected_ports, core.core)
+        self._record_start(core, op, engine, service)
         for bank, *_ in selected_ports:
             core.bank_busy[bank] = self.time + service
         if op.get("external_transfer_kib", 0):
-            self._occupy_external(core, op, service, shared_broadcast=False)
+            base_service = self._operation_service(op, selected_ports)
+            self._occupy_external(core, op, base_service, shared_broadcast=False)
             if op["kind"] in WEIGHT_KINDS:
                 self.unicast_weight_operations += 1
         core.running[(engine, slot)] = (self.time + service, selected)
@@ -536,6 +601,11 @@ class GlobalGDNScheduler:
         core.done.add(op_id)
         core.end_time = self.time
         op = self.ops[op_id]
+        if self.collect_trace:
+            self.trace_events.append({
+                "event": "finish", "op_id": op_id, "cycle": self.time,
+                "core": core.core, "engine": engine,
+            })
         if op["kind"] == "a_decay":
             qk_dep = next(dep for dep in op["deps"] if self.ops[dep]["kind"] == "qk")
             core.remaining_qk_consumers[qk_dep] -= 1
@@ -673,6 +743,26 @@ class GlobalGDNScheduler:
             "leaf_fifo_slots": self.fifo_slots,
             "port_model": self.port_model,
             "dram_arbitration": self.dram_arbitration,
+            "noc_completion_latency_by_core_op": [
+                {"core": core, "op_id": op_id, "delay_cycles": delay}
+                for (core, op_id), delay in sorted(self.noc_completion_latency_by_core_op.items())
+                if delay
+            ],
+            "external_completion_latency_by_op": {
+                op_id: delay for op_id, delay in sorted(self.external_completion_latency_by_op.items())
+                if delay
+            },
+            "external_completion_latency_by_core_op": [
+                {"core": core, "op_id": op_id, "delay_cycles": delay}
+                for (core, op_id), delay in sorted(self.external_completion_latency_by_core_op.items())
+                if delay
+            ],
+            "joint_completion_latency_by_core_op": [
+                {"core": core, "op_id": op_id, "delay_cycles": delay}
+                for (core, op_id), delay in sorted(self.joint_completion_latency_by_core_op.items())
+                if delay
+            ],
+            "trace_events": self.trace_events,
             "operation_count": target,
             "shared_weight_operations": self.shared_weight_operations,
             "unicast_weight_operations": self.unicast_weight_operations,

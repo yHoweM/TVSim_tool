@@ -1,0 +1,1600 @@
+{
+  "schema": "tvsim.qwen35_service_chain_replay.v1",
+  "scope": {
+    "status": "three complete four-operation request graphs are replayed as one dependent service chain on two P cores",
+    "dependency": "request 0 stages 0..3 -> request 1 stages 0..3 -> request 2 stages 0..3; all operations execute on both cores",
+    "backend": "P87 fixed-point per-core/op causal delay maps are replicated to each request-local op ID; no new BookSim2 or Ramulator2 run",
+    "coverage": "sequential multi-request scheduler replay only; not overlapping arrivals, production Qwen3.5-9B service or candidate ranking"
+  },
+  "input_sha256": {
+    "P87": "42b1635dcbaadbe605a233361d3556bbd29483efaeeab594174f21a10fda531a"
+  },
+  "request_count": 3,
+  "operations_per_core": 12,
+  "operation_count": 24,
+  "flow_count": 24,
+  "packet_count": 1920,
+  "noc_leaf_bytes": 491520,
+  "dram_total_bytes": 393216,
+  "cached_backend_request_count_per_request": 4096,
+  "cached_backend_request_count_total": 12288,
+  "baseline_cycles": 3072,
+  "feedback_cycles": 7947,
+  "cycle_change": 4875,
+  "isolated_p87_cycles": 2649,
+  "chain_vs_isolated_sum_cycles": 0,
+  "request_completions": [
+    {
+      "request_id": 0,
+      "first_start_cycle": 0,
+      "last_finish_cycle": 2649,
+      "operation_count": 8
+    },
+    {
+      "request_id": 1,
+      "first_start_cycle": 2649,
+      "last_finish_cycle": 5298,
+      "operation_count": 8
+    },
+    {
+      "request_id": 2,
+      "first_start_cycle": 5298,
+      "last_finish_cycle": 7947,
+      "operation_count": 8
+    }
+  ],
+  "replicated_noc_delays": [
+    {
+      "core": 0,
+      "op_id": 0,
+      "delay_cycles": 27
+    },
+    {
+      "core": 0,
+      "op_id": 1,
+      "delay_cycles": 43
+    },
+    {
+      "core": 0,
+      "op_id": 2,
+      "delay_cycles": 155
+    },
+    {
+      "core": 0,
+      "op_id": 3,
+      "delay_cycles": 27
+    },
+    {
+      "core": 0,
+      "op_id": 4,
+      "delay_cycles": 27
+    },
+    {
+      "core": 0,
+      "op_id": 5,
+      "delay_cycles": 43
+    },
+    {
+      "core": 0,
+      "op_id": 6,
+      "delay_cycles": 155
+    },
+    {
+      "core": 0,
+      "op_id": 7,
+      "delay_cycles": 27
+    },
+    {
+      "core": 0,
+      "op_id": 8,
+      "delay_cycles": 27
+    },
+    {
+      "core": 0,
+      "op_id": 9,
+      "delay_cycles": 43
+    },
+    {
+      "core": 0,
+      "op_id": 10,
+      "delay_cycles": 155
+    },
+    {
+      "core": 0,
+      "op_id": 11,
+      "delay_cycles": 27
+    },
+    {
+      "core": 1,
+      "op_id": 0,
+      "delay_cycles": 23
+    },
+    {
+      "core": 1,
+      "op_id": 1,
+      "delay_cycles": 327
+    },
+    {
+      "core": 1,
+      "op_id": 2,
+      "delay_cycles": 151
+    },
+    {
+      "core": 1,
+      "op_id": 3,
+      "delay_cycles": 23
+    },
+    {
+      "core": 1,
+      "op_id": 4,
+      "delay_cycles": 23
+    },
+    {
+      "core": 1,
+      "op_id": 5,
+      "delay_cycles": 327
+    },
+    {
+      "core": 1,
+      "op_id": 6,
+      "delay_cycles": 151
+    },
+    {
+      "core": 1,
+      "op_id": 7,
+      "delay_cycles": 23
+    },
+    {
+      "core": 1,
+      "op_id": 8,
+      "delay_cycles": 23
+    },
+    {
+      "core": 1,
+      "op_id": 9,
+      "delay_cycles": 327
+    },
+    {
+      "core": 1,
+      "op_id": 10,
+      "delay_cycles": 151
+    },
+    {
+      "core": 1,
+      "op_id": 11,
+      "delay_cycles": 23
+    }
+  ],
+  "replicated_dram_delays": [
+    {
+      "core": 0,
+      "op_id": 0,
+      "delay_cycles": 165
+    },
+    {
+      "core": 0,
+      "op_id": 1,
+      "delay_cycles": 304
+    },
+    {
+      "core": 0,
+      "op_id": 2,
+      "delay_cycles": 26
+    },
+    {
+      "core": 0,
+      "op_id": 3,
+      "delay_cycles": 349
+    },
+    {
+      "core": 0,
+      "op_id": 4,
+      "delay_cycles": 165
+    },
+    {
+      "core": 0,
+      "op_id": 5,
+      "delay_cycles": 304
+    },
+    {
+      "core": 0,
+      "op_id": 6,
+      "delay_cycles": 26
+    },
+    {
+      "core": 0,
+      "op_id": 7,
+      "delay_cycles": 349
+    },
+    {
+      "core": 0,
+      "op_id": 8,
+      "delay_cycles": 165
+    },
+    {
+      "core": 0,
+      "op_id": 9,
+      "delay_cycles": 304
+    },
+    {
+      "core": 0,
+      "op_id": 10,
+      "delay_cycles": 26
+    },
+    {
+      "core": 0,
+      "op_id": 11,
+      "delay_cycles": 349
+    },
+    {
+      "core": 1,
+      "op_id": 0,
+      "delay_cycles": 165
+    },
+    {
+      "core": 1,
+      "op_id": 1,
+      "delay_cycles": 304
+    },
+    {
+      "core": 1,
+      "op_id": 2,
+      "delay_cycles": 26
+    },
+    {
+      "core": 1,
+      "op_id": 3,
+      "delay_cycles": 166
+    },
+    {
+      "core": 1,
+      "op_id": 4,
+      "delay_cycles": 165
+    },
+    {
+      "core": 1,
+      "op_id": 5,
+      "delay_cycles": 304
+    },
+    {
+      "core": 1,
+      "op_id": 6,
+      "delay_cycles": 26
+    },
+    {
+      "core": 1,
+      "op_id": 7,
+      "delay_cycles": 166
+    },
+    {
+      "core": 1,
+      "op_id": 8,
+      "delay_cycles": 165
+    },
+    {
+      "core": 1,
+      "op_id": 9,
+      "delay_cycles": 304
+    },
+    {
+      "core": 1,
+      "op_id": 10,
+      "delay_cycles": 26
+    },
+    {
+      "core": 1,
+      "op_id": 11,
+      "delay_cycles": 166
+    }
+  ],
+  "baseline_event": {
+    "makespan_cycles_per_gdn_layer": 3072,
+    "core_count": 2,
+    "sa_count_per_core": 1,
+    "weight_bank_base": -1,
+    "weight_banks": [],
+    "delivery": "broadcast",
+    "dram_bytes_per_cycle": 128,
+    "aggregate_dram_gbps": 64.0,
+    "noc_bytes_per_cycle_per_core": 256,
+    "dma_bytes_per_cycle_per_core": 256,
+    "leaf_fifo_kib_per_core": 32,
+    "leaf_fifo_slots": 2,
+    "port_model": "1r1w",
+    "dram_arbitration": "round_robin",
+    "noc_completion_latency_by_core_op": [],
+    "external_completion_latency_by_op": {},
+    "external_completion_latency_by_core_op": [],
+    "trace_events": [
+      {
+        "event": "start",
+        "op_id": 0,
+        "cycle": 0,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 0,
+        "cycle": 128,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 0,
+        "cycle": 128,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 0,
+        "cycle": 256,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 1,
+        "cycle": 256,
+        "core": 0,
+        "engine": "sa",
+        "service_cycles": 256,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "start",
+        "op_id": 1,
+        "cycle": 256,
+        "core": 1,
+        "engine": "sa",
+        "service_cycles": 256,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 1,
+        "cycle": 512,
+        "core": 0,
+        "engine": "sa"
+      },
+      {
+        "event": "finish",
+        "op_id": 1,
+        "cycle": 512,
+        "core": 1,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 2,
+        "cycle": 512,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 2,
+        "cycle": 640,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 2,
+        "cycle": 640,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 2,
+        "cycle": 768,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 3,
+        "cycle": 768,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 3,
+        "cycle": 896,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 3,
+        "cycle": 896,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 3,
+        "cycle": 1024,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 4,
+        "cycle": 1024,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 4,
+        "cycle": 1152,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 4,
+        "cycle": 1152,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 4,
+        "cycle": 1280,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 5,
+        "cycle": 1280,
+        "core": 0,
+        "engine": "sa",
+        "service_cycles": 256,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "start",
+        "op_id": 5,
+        "cycle": 1280,
+        "core": 1,
+        "engine": "sa",
+        "service_cycles": 256,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 5,
+        "cycle": 1536,
+        "core": 0,
+        "engine": "sa"
+      },
+      {
+        "event": "finish",
+        "op_id": 5,
+        "cycle": 1536,
+        "core": 1,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 6,
+        "cycle": 1536,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 6,
+        "cycle": 1664,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 6,
+        "cycle": 1664,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 6,
+        "cycle": 1792,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 7,
+        "cycle": 1792,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 7,
+        "cycle": 1920,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 7,
+        "cycle": 1920,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 7,
+        "cycle": 2048,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 8,
+        "cycle": 2048,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 8,
+        "cycle": 2176,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 8,
+        "cycle": 2176,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 8,
+        "cycle": 2304,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 9,
+        "cycle": 2304,
+        "core": 0,
+        "engine": "sa",
+        "service_cycles": 256,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "start",
+        "op_id": 9,
+        "cycle": 2304,
+        "core": 1,
+        "engine": "sa",
+        "service_cycles": 256,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 9,
+        "cycle": 2560,
+        "core": 0,
+        "engine": "sa"
+      },
+      {
+        "event": "finish",
+        "op_id": 9,
+        "cycle": 2560,
+        "core": 1,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 10,
+        "cycle": 2560,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 10,
+        "cycle": 2688,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 10,
+        "cycle": 2688,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 10,
+        "cycle": 2816,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 11,
+        "cycle": 2816,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 11,
+        "cycle": 2944,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 11,
+        "cycle": 2944,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 128,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 11,
+        "cycle": 3072,
+        "core": 1,
+        "engine": "dma"
+      }
+    ],
+    "operation_count": 24,
+    "shared_weight_operations": 3,
+    "unicast_weight_operations": 0,
+    "dram_weight_bytes": 98304,
+    "dram_x_bytes": 196608,
+    "dram_state_read_bytes": 0,
+    "dram_kv_read_bytes": 0,
+    "dram_write_bytes": 98304,
+    "write_bytes_by_kind": {
+      "x_store": 98304
+    },
+    "dram_read_bytes": 294912,
+    "dram_total_bytes": 393216,
+    "noc_leaf_bytes": 491520,
+    "dram_busy_cycles": 3072,
+    "dram_utilization": 1.0,
+    "fifo_throttle_cycles": 0,
+    "stall_cycles_total": {
+      "sa_broadcast_sync": 384,
+      "dma_dram": 1792
+    },
+    "per_core": [
+      {
+        "core": 0,
+        "completion_cycle": 2944,
+        "sa_busy_cycles": 768,
+        "vector_busy_cycles": 0,
+        "dma_busy_cycles": 1152,
+        "noc_leaf_busy_cycles": 1920,
+        "dma_stream_busy_cycles": 1920,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "sa_broadcast_sync": 384,
+          "dma_dram": 640
+        }
+      },
+      {
+        "core": 1,
+        "completion_cycle": 3072,
+        "sa_busy_cycles": 768,
+        "vector_busy_cycles": 0,
+        "dma_busy_cycles": 1152,
+        "noc_leaf_busy_cycles": 1920,
+        "dma_stream_busy_cycles": 1920,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 1152
+        }
+      }
+    ]
+  },
+  "feedback_event": {
+    "makespan_cycles_per_gdn_layer": 7947,
+    "core_count": 2,
+    "sa_count_per_core": 1,
+    "weight_bank_base": -1,
+    "weight_banks": [],
+    "delivery": "broadcast",
+    "dram_bytes_per_cycle": 128,
+    "aggregate_dram_gbps": 64.0,
+    "noc_bytes_per_cycle_per_core": 256,
+    "dma_bytes_per_cycle_per_core": 256,
+    "leaf_fifo_kib_per_core": 32,
+    "leaf_fifo_slots": 2,
+    "port_model": "1r1w",
+    "dram_arbitration": "round_robin",
+    "noc_completion_latency_by_core_op": [
+      {
+        "core": 0,
+        "op_id": 0,
+        "delay_cycles": 27
+      },
+      {
+        "core": 0,
+        "op_id": 1,
+        "delay_cycles": 43
+      },
+      {
+        "core": 0,
+        "op_id": 2,
+        "delay_cycles": 155
+      },
+      {
+        "core": 0,
+        "op_id": 3,
+        "delay_cycles": 27
+      },
+      {
+        "core": 0,
+        "op_id": 4,
+        "delay_cycles": 27
+      },
+      {
+        "core": 0,
+        "op_id": 5,
+        "delay_cycles": 43
+      },
+      {
+        "core": 0,
+        "op_id": 6,
+        "delay_cycles": 155
+      },
+      {
+        "core": 0,
+        "op_id": 7,
+        "delay_cycles": 27
+      },
+      {
+        "core": 0,
+        "op_id": 8,
+        "delay_cycles": 27
+      },
+      {
+        "core": 0,
+        "op_id": 9,
+        "delay_cycles": 43
+      },
+      {
+        "core": 0,
+        "op_id": 10,
+        "delay_cycles": 155
+      },
+      {
+        "core": 0,
+        "op_id": 11,
+        "delay_cycles": 27
+      },
+      {
+        "core": 1,
+        "op_id": 0,
+        "delay_cycles": 23
+      },
+      {
+        "core": 1,
+        "op_id": 1,
+        "delay_cycles": 327
+      },
+      {
+        "core": 1,
+        "op_id": 2,
+        "delay_cycles": 151
+      },
+      {
+        "core": 1,
+        "op_id": 3,
+        "delay_cycles": 23
+      },
+      {
+        "core": 1,
+        "op_id": 4,
+        "delay_cycles": 23
+      },
+      {
+        "core": 1,
+        "op_id": 5,
+        "delay_cycles": 327
+      },
+      {
+        "core": 1,
+        "op_id": 6,
+        "delay_cycles": 151
+      },
+      {
+        "core": 1,
+        "op_id": 7,
+        "delay_cycles": 23
+      },
+      {
+        "core": 1,
+        "op_id": 8,
+        "delay_cycles": 23
+      },
+      {
+        "core": 1,
+        "op_id": 9,
+        "delay_cycles": 327
+      },
+      {
+        "core": 1,
+        "op_id": 10,
+        "delay_cycles": 151
+      },
+      {
+        "core": 1,
+        "op_id": 11,
+        "delay_cycles": 23
+      }
+    ],
+    "external_completion_latency_by_op": {},
+    "external_completion_latency_by_core_op": [
+      {
+        "core": 0,
+        "op_id": 0,
+        "delay_cycles": 165
+      },
+      {
+        "core": 0,
+        "op_id": 1,
+        "delay_cycles": 304
+      },
+      {
+        "core": 0,
+        "op_id": 2,
+        "delay_cycles": 26
+      },
+      {
+        "core": 0,
+        "op_id": 3,
+        "delay_cycles": 349
+      },
+      {
+        "core": 0,
+        "op_id": 4,
+        "delay_cycles": 165
+      },
+      {
+        "core": 0,
+        "op_id": 5,
+        "delay_cycles": 304
+      },
+      {
+        "core": 0,
+        "op_id": 6,
+        "delay_cycles": 26
+      },
+      {
+        "core": 0,
+        "op_id": 7,
+        "delay_cycles": 349
+      },
+      {
+        "core": 0,
+        "op_id": 8,
+        "delay_cycles": 165
+      },
+      {
+        "core": 0,
+        "op_id": 9,
+        "delay_cycles": 304
+      },
+      {
+        "core": 0,
+        "op_id": 10,
+        "delay_cycles": 26
+      },
+      {
+        "core": 0,
+        "op_id": 11,
+        "delay_cycles": 349
+      },
+      {
+        "core": 1,
+        "op_id": 0,
+        "delay_cycles": 165
+      },
+      {
+        "core": 1,
+        "op_id": 1,
+        "delay_cycles": 304
+      },
+      {
+        "core": 1,
+        "op_id": 2,
+        "delay_cycles": 26
+      },
+      {
+        "core": 1,
+        "op_id": 3,
+        "delay_cycles": 166
+      },
+      {
+        "core": 1,
+        "op_id": 4,
+        "delay_cycles": 165
+      },
+      {
+        "core": 1,
+        "op_id": 5,
+        "delay_cycles": 304
+      },
+      {
+        "core": 1,
+        "op_id": 6,
+        "delay_cycles": 26
+      },
+      {
+        "core": 1,
+        "op_id": 7,
+        "delay_cycles": 166
+      },
+      {
+        "core": 1,
+        "op_id": 8,
+        "delay_cycles": 165
+      },
+      {
+        "core": 1,
+        "op_id": 9,
+        "delay_cycles": 304
+      },
+      {
+        "core": 1,
+        "op_id": 10,
+        "delay_cycles": 26
+      },
+      {
+        "core": 1,
+        "op_id": 11,
+        "delay_cycles": 166
+      }
+    ],
+    "trace_events": [
+      {
+        "event": "start",
+        "op_id": 0,
+        "cycle": 0,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 320,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 0,
+        "cycle": 320,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 0,
+        "cycle": 320,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 316,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 0,
+        "cycle": 636,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 1,
+        "cycle": 636,
+        "core": 0,
+        "engine": "sa",
+        "service_cycles": 603,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "start",
+        "op_id": 1,
+        "cycle": 636,
+        "core": 1,
+        "engine": "sa",
+        "service_cycles": 887,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 1,
+        "cycle": 1239,
+        "core": 0,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 2,
+        "cycle": 1239,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 309,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 1,
+        "cycle": 1523,
+        "core": 1,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 2,
+        "cycle": 1523,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 305,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 2,
+        "cycle": 1548,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "finish",
+        "op_id": 2,
+        "cycle": 1828,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 3,
+        "cycle": 1828,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 504,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 3,
+        "cycle": 2332,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 3,
+        "cycle": 2332,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 317,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 3,
+        "cycle": 2649,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 4,
+        "cycle": 2649,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 320,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 4,
+        "cycle": 2969,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 4,
+        "cycle": 2969,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 316,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 4,
+        "cycle": 3285,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 5,
+        "cycle": 3285,
+        "core": 0,
+        "engine": "sa",
+        "service_cycles": 603,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "start",
+        "op_id": 5,
+        "cycle": 3285,
+        "core": 1,
+        "engine": "sa",
+        "service_cycles": 887,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 5,
+        "cycle": 3888,
+        "core": 0,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 6,
+        "cycle": 3888,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 309,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 5,
+        "cycle": 4172,
+        "core": 1,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 6,
+        "cycle": 4172,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 305,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 6,
+        "cycle": 4197,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "finish",
+        "op_id": 6,
+        "cycle": 4477,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 7,
+        "cycle": 4477,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 504,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 7,
+        "cycle": 4981,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 7,
+        "cycle": 4981,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 317,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 7,
+        "cycle": 5298,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 8,
+        "cycle": 5298,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 320,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 8,
+        "cycle": 5618,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 8,
+        "cycle": 5618,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 316,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 8,
+        "cycle": 5934,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 9,
+        "cycle": 5934,
+        "core": 0,
+        "engine": "sa",
+        "service_cycles": 603,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "start",
+        "op_id": 9,
+        "cycle": 5934,
+        "core": 1,
+        "engine": "sa",
+        "service_cycles": 887,
+        "raw_transfer_cycles": 256,
+        "leaf_occupancy_cycles": 256,
+        "external_bytes": 32768,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 9,
+        "cycle": 6537,
+        "core": 0,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 10,
+        "cycle": 6537,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 309,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 9,
+        "cycle": 6821,
+        "core": 1,
+        "engine": "sa"
+      },
+      {
+        "event": "start",
+        "op_id": 10,
+        "cycle": 6821,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 305,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 10,
+        "cycle": 6846,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "finish",
+        "op_id": 10,
+        "cycle": 7126,
+        "core": 1,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 11,
+        "cycle": 7126,
+        "core": 0,
+        "engine": "dma",
+        "service_cycles": 504,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 11,
+        "cycle": 7630,
+        "core": 0,
+        "engine": "dma"
+      },
+      {
+        "event": "start",
+        "op_id": 11,
+        "cycle": 7630,
+        "core": 1,
+        "engine": "dma",
+        "service_cycles": 317,
+        "raw_transfer_cycles": 128,
+        "leaf_occupancy_cycles": 128,
+        "external_bytes": 16384,
+        "activation_bytes": 0
+      },
+      {
+        "event": "finish",
+        "op_id": 11,
+        "cycle": 7947,
+        "core": 1,
+        "engine": "dma"
+      }
+    ],
+    "operation_count": 24,
+    "shared_weight_operations": 3,
+    "unicast_weight_operations": 0,
+    "dram_weight_bytes": 98304,
+    "dram_x_bytes": 196608,
+    "dram_state_read_bytes": 0,
+    "dram_kv_read_bytes": 0,
+    "dram_write_bytes": 98304,
+    "write_bytes_by_kind": {
+      "x_store": 98304
+    },
+    "dram_read_bytes": 294912,
+    "dram_total_bytes": 393216,
+    "noc_leaf_bytes": 491520,
+    "dram_busy_cycles": 3072,
+    "dram_utilization": 0.386560966402416,
+    "fifo_throttle_cycles": 0,
+    "stall_cycles_total": {
+      "sa_broadcast_sync": 948,
+      "dma_dram": 3946
+    },
+    "per_core": [
+      {
+        "core": 0,
+        "completion_cycle": 7630,
+        "sa_busy_cycles": 1809,
+        "vector_busy_cycles": 0,
+        "dma_busy_cycles": 3399,
+        "noc_leaf_busy_cycles": 1920,
+        "dma_stream_busy_cycles": 1920,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "sa_broadcast_sync": 948,
+          "dma_dram": 1474
+        }
+      },
+      {
+        "core": 1,
+        "completion_cycle": 7947,
+        "sa_busy_cycles": 2661,
+        "vector_busy_cycles": 0,
+        "dma_busy_cycles": 2814,
+        "noc_leaf_busy_cycles": 1920,
+        "dma_stream_busy_cycles": 1920,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 2472
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Backend delays are cached from the P87 single-request reduced graph and are not regenerated on the three-request trace",
+    "The chain models dependent sequential service without overlapping arrivals, queueing policy, CFG branches or variable Lout",
+    "The synthetic requests do not establish production Qwen latency, throughput, energy, thermal behavior or candidate ranking",
+    "Shared controller/PHY, final tensor addresses and beat/request-level backend coupling remain open"
+  ]
+}

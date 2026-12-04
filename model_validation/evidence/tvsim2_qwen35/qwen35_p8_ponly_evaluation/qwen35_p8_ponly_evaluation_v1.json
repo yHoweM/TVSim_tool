@@ -1,0 +1,741 @@
+{
+  "schema": "tvsim.qwen35_p8_ponly_evaluation.v1",
+  "scope": {
+    "candidate": "p8_sa2_d4t8_p_only_fair",
+    "event": "P49 P-only B8/h1024 anchor with SA2 and candidate-specific P-node endpoints",
+    "noc": "new 14-endpoint anynet and paced BookSim2 whole-flow prefix",
+    "dram": "one whole read flow and one whole write flow with real 32-B Ramulator2 requests",
+    "joint_feedback": "independent NoC and DRAM delays in one P-only scheduler run",
+    "thermal": "three P-only service-power HotSpot points at the P82 nominal outline"
+  },
+  "input_sha256": {
+    "P49_anchor": "4859a3db0b375f057af7a07a9e778d4dda411be8e0cf86a5755fd005be688cfe",
+    "P63": "641528ada5f0c4b8b79d5462955a436f51baee6ebe915176794a461b962e2e84",
+    "P67": "fc7f8259f56497bf4be7f8226f2e095aea6ea02b2222c0b9b6b15c7ae3b4418e",
+    "P82": "e2e6cb925e00a157d158e5a360718f86eb23249e55545a803fdeacb21ae53cf3"
+  },
+  "configuration": "p8_sa2_d4t8_p_only_fair",
+  "network": {
+    "rows": 4,
+    "columns": 4,
+    "total_nodes": 14,
+    "router_links": 20
+  },
+  "flow_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/artifacts/p8_ponly_noc_flows.jsonl",
+  "flow_sha256": "c8afe50bf83f00de9140eadcec97e25bbd773ceac9eb55d24a92d357c7903bb3",
+  "full_event_flow_count": 94240,
+  "full_event_noc_bytes": 57318703104.0,
+  "baseline_cycles": 71232137,
+  "noc_delays": [
+    {
+      "core": 0,
+      "op_id": 0,
+      "delay_cycles": 23
+    },
+    {
+      "core": 0,
+      "op_id": 2,
+      "delay_cycles": 436
+    },
+    {
+      "core": 1,
+      "op_id": 0,
+      "delay_cycles": 23
+    },
+    {
+      "core": 2,
+      "op_id": 0,
+      "delay_cycles": 31
+    },
+    {
+      "core": 3,
+      "op_id": 0,
+      "delay_cycles": 39
+    },
+    {
+      "core": 4,
+      "op_id": 0,
+      "delay_cycles": 35
+    },
+    {
+      "core": 5,
+      "op_id": 0,
+      "delay_cycles": 35
+    },
+    {
+      "core": 6,
+      "op_id": 0,
+      "delay_cycles": 43
+    },
+    {
+      "core": 7,
+      "op_id": 0,
+      "delay_cycles": 51
+    }
+  ],
+  "booksim": {
+    "label": "p8_ponly_paced_prefix",
+    "flow_count": 9,
+    "scheduled_packets": 2176,
+    "injected_packets_derived": 2176,
+    "accepted_packets_derived": 2176,
+    "count_derivation": "round(overall_packet_rate * sample_period * node_count)",
+    "sample_period_cycles": 7552,
+    "last_scheduled_start_cycle": 256,
+    "packet_latency_average_cycles": 293.382,
+    "network_latency_average_cycles": 25.864,
+    "injected_packet_rate_average": 0.0205811,
+    "accepted_packet_rate_average": 0.0205811,
+    "hops_average": 4.97059,
+    "return_code": 255,
+    "trace_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/artifacts/p8_ponly_paced_prefix.trace",
+    "trace_sha256": "f49f8e22cd068394e04a8e969d92586e95e719891468547afad8301339607a8f",
+    "config_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/artifacts/p8_ponly_paced_prefix.cfg",
+    "log_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/artifacts/p8_ponly_paced_prefix.log",
+    "network": {
+      "rows": 4,
+      "columns": 4,
+      "total_nodes": 14,
+      "router_links": 20
+    },
+    "network_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/artifacts/p8_ponly_anynet.net",
+    "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/artifacts/p8_ponly_paced_prefix_completions.csv",
+    "completion_sha256": "45af2ef2bc856bcf4d6fda0024d311b7a892a2f7e25752836049ea2cca158468",
+    "flow_results": [
+      {
+        "flow_id": "f00000000",
+        "core": 0,
+        "op_id": 0,
+        "baseline_finish_cycle": 32,
+        "booksim_completion_cycle": 55,
+        "extra_completion_delay_cycles": 23
+      },
+      {
+        "flow_id": "f00000001",
+        "core": 1,
+        "op_id": 0,
+        "baseline_finish_cycle": 64,
+        "booksim_completion_cycle": 87,
+        "extra_completion_delay_cycles": 23
+      },
+      {
+        "flow_id": "f00000002",
+        "core": 2,
+        "op_id": 0,
+        "baseline_finish_cycle": 96,
+        "booksim_completion_cycle": 127,
+        "extra_completion_delay_cycles": 31
+      },
+      {
+        "flow_id": "f00000003",
+        "core": 3,
+        "op_id": 0,
+        "baseline_finish_cycle": 128,
+        "booksim_completion_cycle": 167,
+        "extra_completion_delay_cycles": 39
+      },
+      {
+        "flow_id": "f00000004",
+        "core": 4,
+        "op_id": 0,
+        "baseline_finish_cycle": 160,
+        "booksim_completion_cycle": 195,
+        "extra_completion_delay_cycles": 35
+      },
+      {
+        "flow_id": "f00000005",
+        "core": 5,
+        "op_id": 0,
+        "baseline_finish_cycle": 192,
+        "booksim_completion_cycle": 227,
+        "extra_completion_delay_cycles": 35
+      },
+      {
+        "flow_id": "f00000006",
+        "core": 6,
+        "op_id": 0,
+        "baseline_finish_cycle": 224,
+        "booksim_completion_cycle": 267,
+        "extra_completion_delay_cycles": 43
+      },
+      {
+        "flow_id": "f00000007",
+        "core": 7,
+        "op_id": 0,
+        "baseline_finish_cycle": 256,
+        "booksim_completion_cycle": 307,
+        "extra_completion_delay_cycles": 51
+      },
+      {
+        "flow_id": "f00000008",
+        "core": 0,
+        "op_id": 2,
+        "baseline_finish_cycle": 4479,
+        "booksim_completion_cycle": 4915,
+        "extra_completion_delay_cycles": 436
+      }
+    ]
+  },
+  "dram": {
+    "source": "new real Ramulator2 run over five independent x16 LPDDR5-6400 channels",
+    "request_count": 192,
+    "request_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/artifacts/p8_ponly_dram_requests.jsonl",
+    "request_sha256": "e8162f08cb91992ce9150af1ce3fcc5a7e3e149865e3eed8b402dccc926b489e",
+    "completion_file": "model_validation/evidence/tvsim2_qwen35/qwen35_p8_ponly_evaluation/artifacts/p8_ponly_dram_completions.jsonl",
+    "completion_sha256": "0f7ae45880c17531b3d3b36ef0ebf292006db37b2cab3d2e63847465b580cae0",
+    "queue_retries": 0,
+    "flows": [
+      {
+        "flow_id": "f00000000",
+        "core": 0,
+        "op_id": 0,
+        "flow_type": "dram_read",
+        "requests": 128,
+        "baseline_finish_cycle": 32,
+        "ramulator_completion_global_cycle": 69,
+        "extra_completion_delay_cycles": 37,
+        "read_latency_memory_cycles_min": 36,
+        "read_latency_memory_cycles_mean": 48.0,
+        "read_latency_memory_cycles_max": 62
+      },
+      {
+        "flow_id": "f00009217",
+        "core": 1,
+        "op_id": 2125,
+        "flow_type": "dram_write",
+        "requests": 64,
+        "baseline_finish_cycle": 6394781,
+        "ramulator_completion_global_cycle": 6394806,
+        "extra_completion_delay_cycles": 25,
+        "read_latency_memory_cycles_min": null,
+        "read_latency_memory_cycles_mean": null,
+        "read_latency_memory_cycles_max": null
+      }
+    ]
+  },
+  "joint_feedback_cycles": 71232913,
+  "joint_cycle_change": 776,
+  "joint_cycle_change_percent": 0.0010893959281332855,
+  "joint_feedback_event": {
+    "makespan_cycles_per_gdn_layer": 71232913,
+    "core_count": 8,
+    "sa_count_per_core": 2,
+    "weight_bank_base": -1,
+    "weight_banks": [],
+    "delivery": "broadcast",
+    "dram_bytes_per_cycle": 128,
+    "aggregate_dram_gbps": 64.0,
+    "noc_bytes_per_cycle_per_core": 256,
+    "dma_bytes_per_cycle_per_core": 256,
+    "leaf_fifo_kib_per_core": 32,
+    "leaf_fifo_slots": 2,
+    "port_model": "1r1w",
+    "dram_arbitration": "round_robin",
+    "noc_completion_latency_by_core_op": [
+      {
+        "core": 0,
+        "op_id": 0,
+        "delay_cycles": 23
+      },
+      {
+        "core": 0,
+        "op_id": 2,
+        "delay_cycles": 436
+      },
+      {
+        "core": 1,
+        "op_id": 0,
+        "delay_cycles": 23
+      },
+      {
+        "core": 2,
+        "op_id": 0,
+        "delay_cycles": 31
+      },
+      {
+        "core": 3,
+        "op_id": 0,
+        "delay_cycles": 39
+      },
+      {
+        "core": 4,
+        "op_id": 0,
+        "delay_cycles": 35
+      },
+      {
+        "core": 5,
+        "op_id": 0,
+        "delay_cycles": 35
+      },
+      {
+        "core": 6,
+        "op_id": 0,
+        "delay_cycles": 43
+      },
+      {
+        "core": 7,
+        "op_id": 0,
+        "delay_cycles": 51
+      }
+    ],
+    "external_completion_latency_by_op": {
+      "0": 37,
+      "2125": 25
+    },
+    "trace_events": [],
+    "operation_count": 206592,
+    "shared_weight_operations": 11160,
+    "unicast_weight_operations": 0,
+    "dram_weight_bytes": 7937720320,
+    "dram_x_bytes": 1310720,
+    "dram_state_read_bytes": 407371776,
+    "dram_kv_read_bytes": 134217728.0,
+    "dram_write_bytes": 408551424,
+    "write_bytes_by_kind": {
+      "gdn_state_store": 407371776,
+      "x_store": 1048576,
+      "kv_store": 131072
+    },
+    "dram_read_bytes": 8480620544.0,
+    "dram_total_bytes": 8889171968.0,
+    "noc_leaf_bytes": 57318703104.0,
+    "dram_busy_cycles": 71172088,
+    "dram_utilization": 0.9991461110119139,
+    "fifo_throttle_cycles": 49152,
+    "stall_cycles_total": {
+      "sa_broadcast_sync": 460292088,
+      "dma_dram": 257572756,
+      "sa_weight_port": 309,
+      "dma_conv_history_port": 16437,
+      "sa_dram": 135589536,
+      "vec_gdn_recurrence_port": 6193152,
+      "vec_out_staging_port": 132039168,
+      "vec_ffn_control_port": 205406720,
+      "vec_gqa_q_port": 540544,
+      "sa_gqa_k_port": 2105280,
+      "vec_gqa_score_port": 2247616,
+      "sa_gqa_v_port": 2166848,
+      "vec_gqa_oacc_port": 2380672,
+      "sa_gqa_score_port": 49152,
+      "vec_gqa_context_port": 1264896,
+      "vec_gqa_gate_port": 588288,
+      "vec_gdn_qkv_port": 135136,
+      "vec_conv_history_port": 4159
+    },
+    "per_core": [
+      {
+        "core": 0,
+        "completion_cycle": 71232913,
+        "sa_busy_cycles": 58703568,
+        "vector_busy_cycles": 475368,
+        "dma_busy_cycles": 929237,
+        "noc_leaf_busy_cycles": 57472794,
+        "dma_stream_busy_cycles": 57472794,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "sa_broadcast_sync": 54716080,
+          "dma_dram": 50070254,
+          "sa_weight_port": 309,
+          "dma_conv_history_port": 4917,
+          "sa_dram": 16976510,
+          "vec_gdn_recurrence_port": 774144,
+          "vec_out_staging_port": 16504896,
+          "vec_ffn_control_port": 25675840,
+          "vec_gqa_q_port": 67568,
+          "sa_gqa_k_port": 263160,
+          "vec_gqa_score_port": 280952,
+          "sa_gqa_v_port": 270856,
+          "vec_gqa_oacc_port": 297584,
+          "sa_gqa_score_port": 6144,
+          "vec_gqa_context_port": 158112,
+          "vec_gqa_gate_port": 73536
+        }
+      },
+      {
+        "core": 1,
+        "completion_cycle": 71203303,
+        "sa_busy_cycles": 58703259,
+        "vector_busy_cycles": 475368,
+        "dma_busy_cycles": 929237,
+        "noc_leaf_busy_cycles": 57472794,
+        "dma_stream_busy_cycles": 57472794,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 15805652,
+          "sa_broadcast_sync": 60357700,
+          "sa_dram": 16920874,
+          "vec_gdn_qkv_port": 135136,
+          "vec_conv_history_port": 4159,
+          "vec_gdn_recurrence_port": 774144,
+          "vec_out_staging_port": 16504896,
+          "vec_ffn_control_port": 25675840,
+          "vec_gqa_q_port": 67568,
+          "sa_gqa_k_port": 263160,
+          "vec_gqa_score_port": 280952,
+          "sa_gqa_v_port": 270856,
+          "vec_gqa_oacc_port": 297584,
+          "sa_gqa_score_port": 6144,
+          "vec_gqa_context_port": 158112,
+          "vec_gqa_gate_port": 73536
+        }
+      },
+      {
+        "core": 2,
+        "completion_cycle": 71207533,
+        "sa_busy_cycles": 58703259,
+        "vector_busy_cycles": 475368,
+        "dma_busy_cycles": 929245,
+        "noc_leaf_busy_cycles": 57472794,
+        "dma_stream_busy_cycles": 57472794,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 16613211,
+          "sa_broadcast_sync": 59551642,
+          "sa_dram": 16928822,
+          "vec_gdn_recurrence_port": 774144,
+          "vec_out_staging_port": 16504896,
+          "vec_ffn_control_port": 25675840,
+          "vec_gqa_q_port": 67568,
+          "sa_gqa_k_port": 263160,
+          "vec_gqa_score_port": 280952,
+          "sa_gqa_v_port": 270856,
+          "vec_gqa_oacc_port": 297584,
+          "sa_gqa_score_port": 6144,
+          "vec_gqa_context_port": 158112,
+          "vec_gqa_gate_port": 73536
+        }
+      },
+      {
+        "core": 3,
+        "completion_cycle": 71211763,
+        "sa_busy_cycles": 58703259,
+        "vector_busy_cycles": 475368,
+        "dma_busy_cycles": 929253,
+        "noc_leaf_busy_cycles": 57472794,
+        "dma_stream_busy_cycles": 57472794,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 17015411,
+          "sa_broadcast_sync": 58745538,
+          "sa_dram": 16936770,
+          "vec_gdn_recurrence_port": 774144,
+          "vec_out_staging_port": 16504896,
+          "vec_ffn_control_port": 25675840,
+          "vec_gqa_q_port": 67568,
+          "sa_gqa_k_port": 263160,
+          "vec_gqa_score_port": 280952,
+          "sa_gqa_v_port": 270856,
+          "vec_gqa_oacc_port": 297584,
+          "sa_gqa_score_port": 6144,
+          "vec_gqa_context_port": 158112,
+          "vec_gqa_gate_port": 73536
+        }
+      },
+      {
+        "core": 4,
+        "completion_cycle": 71215993,
+        "sa_busy_cycles": 58703259,
+        "vector_busy_cycles": 475368,
+        "dma_busy_cycles": 929249,
+        "noc_leaf_busy_cycles": 57472794,
+        "dma_stream_busy_cycles": 57472794,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 17417623,
+          "sa_broadcast_sync": 57939442,
+          "sa_dram": 16944718,
+          "vec_gdn_recurrence_port": 774144,
+          "vec_out_staging_port": 16504896,
+          "vec_ffn_control_port": 25675840,
+          "vec_gqa_q_port": 67568,
+          "sa_gqa_k_port": 263160,
+          "vec_gqa_score_port": 280952,
+          "sa_gqa_v_port": 270856,
+          "vec_gqa_oacc_port": 297584,
+          "sa_gqa_score_port": 6144,
+          "vec_gqa_context_port": 158112,
+          "vec_gqa_gate_port": 73536
+        }
+      },
+      {
+        "core": 5,
+        "completion_cycle": 71220223,
+        "sa_busy_cycles": 58703259,
+        "vector_busy_cycles": 475368,
+        "dma_busy_cycles": 929249,
+        "noc_leaf_busy_cycles": 57472794,
+        "dma_stream_busy_cycles": 57472794,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 40522679,
+          "sa_broadcast_sync": 57133346,
+          "sa_dram": 16952666,
+          "vec_gdn_recurrence_port": 774144,
+          "vec_out_staging_port": 16504896,
+          "dma_conv_history_port": 2304,
+          "vec_ffn_control_port": 25675840,
+          "vec_gqa_q_port": 67568,
+          "sa_gqa_k_port": 263160,
+          "vec_gqa_score_port": 280952,
+          "sa_gqa_v_port": 270856,
+          "vec_gqa_oacc_port": 297584,
+          "sa_gqa_score_port": 6144,
+          "vec_gqa_context_port": 158112,
+          "vec_gqa_gate_port": 73536
+        }
+      },
+      {
+        "core": 6,
+        "completion_cycle": 71224453,
+        "sa_busy_cycles": 58703259,
+        "vector_busy_cycles": 475368,
+        "dma_busy_cycles": 929257,
+        "noc_leaf_busy_cycles": 57472794,
+        "dma_stream_busy_cycles": 57472794,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 50061775,
+          "sa_broadcast_sync": 56327234,
+          "sa_dram": 16960614,
+          "vec_gdn_recurrence_port": 774144,
+          "vec_out_staging_port": 16504896,
+          "dma_conv_history_port": 4608,
+          "vec_ffn_control_port": 25675840,
+          "vec_gqa_q_port": 67568,
+          "sa_gqa_k_port": 263160,
+          "vec_gqa_score_port": 280952,
+          "sa_gqa_v_port": 270856,
+          "vec_gqa_oacc_port": 297584,
+          "sa_gqa_score_port": 6144,
+          "vec_gqa_context_port": 158112,
+          "vec_gqa_gate_port": 73536
+        }
+      },
+      {
+        "core": 7,
+        "completion_cycle": 71228683,
+        "sa_busy_cycles": 58703259,
+        "vector_busy_cycles": 475368,
+        "dma_busy_cycles": 929265,
+        "noc_leaf_busy_cycles": 57472794,
+        "dma_stream_busy_cycles": 57472794,
+        "job_address_live_peak_kib": 0,
+        "peak_jobs": 0,
+        "peak_qk_tiles": 0,
+        "stall_cycles": {
+          "dma_dram": 50066151,
+          "sa_broadcast_sync": 55521106,
+          "sa_dram": 16968562,
+          "vec_gdn_recurrence_port": 774144,
+          "vec_out_staging_port": 16504896,
+          "dma_conv_history_port": 4608,
+          "vec_ffn_control_port": 25675840,
+          "vec_gqa_q_port": 67568,
+          "sa_gqa_k_port": 263160,
+          "vec_gqa_score_port": 280952,
+          "sa_gqa_v_port": 270856,
+          "vec_gqa_oacc_port": 297584,
+          "sa_gqa_score_port": 6144,
+          "vec_gqa_context_port": 158112,
+          "vec_gqa_gate_port": 73536
+        }
+      }
+    ]
+  },
+  "stack_outline_mm2": 138.12766299999998,
+  "thermal": [
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "scenario": "short",
+      "stack_outline_mm2": 138.12766299999998,
+      "compute_policy": "p_only",
+      "service_makespan_s": 149.64958694551166,
+      "service_energy_j": 1096.9299117098117,
+      "average_power_w": 7.329989571633169,
+      "power_breakdown_w": {
+        "P_Compute": 3.2051483624206005,
+        "D_Compute": 0.0,
+        "P_SRAM": 3.0008480860413322,
+        "D_SRAM": 0.2687326644216118,
+        "Uncore_NoC_MC": 0.5264226039942532,
+        "DRAM_die0": 0.08220946368884278,
+        "DRAM_die1": 0.08220946368884278,
+        "DRAM_die2": 0.08220946368884278,
+        "DRAM_die3": 0.08220946368884278
+      },
+      "max_temperature_c": 55.64000000000004,
+      "max_temperature_layer": "layer_8",
+      "temperatures_c": {
+        "layer_0": 55.59000000000003,
+        "layer_1": 55.60000000000002,
+        "layer_2": 55.60000000000002,
+        "layer_3": 55.60000000000002,
+        "layer_4": 55.610000000000014,
+        "layer_5": 55.620000000000005,
+        "layer_6": 55.620000000000005,
+        "layer_7": 55.629999999999995,
+        "layer_8": 55.64000000000004,
+        "layer_9": 55.28000000000003,
+        "layer_10": 55.28000000000003
+      },
+      "thermal_derating_required": false,
+      "sustained_output_tokens_per_second": 54.741213572361936,
+      "baseline_output_tokens_per_second": 54.741213572361936,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_air_thermal/artifacts/p8_sa2_d4t8_p_only_fair/short",
+      "command": [
+        "/home/yunhao.ma/ISA/simulator/TVSim_tool/third_party/hotspot/HotSpot/hotspot",
+        "-c",
+        "hotspot.config",
+        "-f",
+        "logic.flp",
+        "-p",
+        "power.ptrace",
+        "-model_type",
+        "grid",
+        "-grid_layer_file",
+        "stack.lcf",
+        "-grid_steady_file",
+        "out.steady",
+        "-grid_map_mode",
+        "avg"
+      ]
+    },
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "scenario": "mixed",
+      "stack_outline_mm2": 138.12766299999998,
+      "compute_policy": "p_only",
+      "service_makespan_s": 296.7626894571337,
+      "service_energy_j": 2121.827896535523,
+      "average_power_w": 7.149914635215668,
+      "power_breakdown_w": {
+        "P_Compute": 3.024266800092799,
+        "D_Compute": 0.0,
+        "P_SRAM": 3.0008480860413327,
+        "D_SRAM": 0.26873266442161187,
+        "Uncore_NoC_MC": 0.5269190914768739,
+        "DRAM_die0": 0.0822869982957627,
+        "DRAM_die1": 0.0822869982957627,
+        "DRAM_die2": 0.0822869982957627,
+        "DRAM_die3": 0.0822869982957627
+      },
+      "max_temperature_c": 55.55000000000001,
+      "max_temperature_layer": "layer_7",
+      "temperatures_c": {
+        "layer_0": 55.51000000000005,
+        "layer_1": 55.51000000000005,
+        "layer_2": 55.51000000000005,
+        "layer_3": 55.52000000000004,
+        "layer_4": 55.52000000000004,
+        "layer_5": 55.53000000000003,
+        "layer_6": 55.53000000000003,
+        "layer_7": 55.55000000000001,
+        "layer_8": 55.55000000000001,
+        "layer_9": 55.200000000000045,
+        "layer_10": 55.200000000000045
+      },
+      "thermal_derating_required": false,
+      "sustained_output_tokens_per_second": 55.20909663533228,
+      "baseline_output_tokens_per_second": 55.20909663533228,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_air_thermal/artifacts/p8_sa2_d4t8_p_only_fair/mixed",
+      "command": [
+        "/home/yunhao.ma/ISA/simulator/TVSim_tool/third_party/hotspot/HotSpot/hotspot",
+        "-c",
+        "hotspot.config",
+        "-f",
+        "logic.flp",
+        "-p",
+        "power.ptrace",
+        "-model_type",
+        "grid",
+        "-grid_layer_file",
+        "stack.lcf",
+        "-grid_steady_file",
+        "out.steady",
+        "-grid_map_mode",
+        "avg"
+      ]
+    },
+    {
+      "configuration": "p8_sa2_d4t8_p_only_fair",
+      "scenario": "long",
+      "stack_outline_mm2": 138.12766299999998,
+      "compute_policy": "p_only",
+      "service_makespan_s": 591.3914751360003,
+      "service_energy_j": 4173.31536909262,
+      "average_power_w": 7.056772957596146,
+      "power_breakdown_w": {
+        "P_Compute": 2.9307012560556838,
+        "D_Compute": 0.0,
+        "P_SRAM": 3.0008480860413322,
+        "D_SRAM": 0.2687326644216118,
+        "Uncore_NoC_MC": 0.5271799861096288,
+        "DRAM_die0": 0.08232774124197237,
+        "DRAM_die1": 0.08232774124197237,
+        "DRAM_die2": 0.08232774124197237,
+        "DRAM_die3": 0.08232774124197237
+      },
+      "max_temperature_c": 55.51000000000005,
+      "max_temperature_layer": "layer_8",
+      "temperatures_c": {
+        "layer_0": 55.460000000000036,
+        "layer_1": 55.47000000000003,
+        "layer_2": 55.47000000000003,
+        "layer_3": 55.47000000000003,
+        "layer_4": 55.48000000000002,
+        "layer_5": 55.49000000000001,
+        "layer_6": 55.49000000000001,
+        "layer_7": 55.5,
+        "layer_8": 55.51000000000005,
+        "layer_9": 55.160000000000025,
+        "layer_10": 55.160000000000025
+      },
+      "thermal_derating_required": false,
+      "sustained_output_tokens_per_second": 55.40830630415235,
+      "baseline_output_tokens_per_second": 55.40830630415235,
+      "artifact_dir": "model_validation/evidence/tvsim2_qwen35/qwen35_air_thermal/artifacts/p8_sa2_d4t8_p_only_fair/long",
+      "command": [
+        "/home/yunhao.ma/ISA/simulator/TVSim_tool/third_party/hotspot/HotSpot/hotspot",
+        "-c",
+        "hotspot.config",
+        "-f",
+        "logic.flp",
+        "-p",
+        "power.ptrace",
+        "-model_type",
+        "grid",
+        "-grid_layer_file",
+        "stack.lcf",
+        "-grid_steady_file",
+        "out.steady",
+        "-grid_map_mode",
+        "avg"
+      ]
+    }
+  ],
+  "comparison_vs_d16": {
+    "throughput_change_percent": 1.500439224880945,
+    "area_change_percent": 171.3217695972315,
+    "energy_per_token_change_percent": 134.3913516708738
+  },
+  "limitations": [
+    "Only an early whole-flow NoC prefix and one read plus one write DRAM flow are evaluated",
+    "NoC and DRAM delays are independent one-pass sensitivities, not iterative co-simulation",
+    "The P-only service ranking still uses P63/P67 integration rather than full multi-request trace replay",
+    "HotSpot uses steady average power, the P82 nominal outline and proxy uncore placement; transient, temperature-dependent leakage and P&R remain open"
+  ]
+}

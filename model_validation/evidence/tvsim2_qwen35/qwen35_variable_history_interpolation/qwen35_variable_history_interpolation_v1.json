@@ -1,0 +1,586 @@
+{
+  "schema": "tvsim.qwen35_variable_history_interpolation.v1",
+  "scope": {
+    "hardware": "fixed D16/T16, 64 GB/s DRAM and serialized 256 B/cycle shared activation transport",
+    "predictor": "cycles, DRAM bytes and dynamic energy of G2(h1,h2) are approximated by P97 equal-history G2(max(h1,h2)) with piecewise-linear max-history interpolation",
+    "validation": "five real variable-history pairs from P100-P104; no error fitting or correction; P104 1025/1153 is a new held-out event with two partial KV tiles",
+    "conservation": "the new event conserves one weight stream, additive private MACs and every private DRAM field",
+    "covered_envelope": "observed pairs only: histories 1024-1280, deltas 2-256, whole and partial tiles; not an arbitrary-history proof",
+    "not_covered": "G4, pairs outside the observed envelope, a fitted error correction, full-service multi-event grouping and QoS claims"
+  },
+  "input_sha256": {
+    "P66": "4a3c191ede6b1c0096ef96009725b37883db039603f4d1fe63bc0b61af40a087",
+    "P95": "689c909e36a91bdc52fecac7612e142c74b2c1868726ad4060a240738d3c0993",
+    "P97": "2973c9c4659ec15445f58a00972bea4836bef8a4069a40fc6192434869385e4b",
+    "P100": "0a47189f155a5074c8ac6414bf8f728b678eedf72401f933de3036a98e557972",
+    "P101": "b1901a95f88e8937913f970cb009e43ae4a19440ec1199eb30fdd24a931c968f",
+    "P102": "8f8693a89c7f8c2e08e2d69ed29ee0103139ea3ff1abd44c103a504a6d9e0e07",
+    "P103": "e81af27648483afe944f53faee9e681debead1db211a376f8466a92a86516718"
+  },
+  "held_out_result": {
+    "configuration": "d16_g2_b16_h1025_h1153",
+    "request_histories": [
+      1025,
+      1153
+    ],
+    "effective_batch": 16,
+    "cycles": 80424819,
+    "time_s": 0.160849638,
+    "dynamic_energy_j": 0.16977662429424062,
+    "dram_weight_bytes": 7935623168,
+    "dram_private_bytes": {
+      "dram_x_bytes": 2162688,
+      "dram_state_read_bytes": 814743552,
+      "dram_kv_read_bytes": 285474816,
+      "dram_write_bytes": 817102848
+    },
+    "dram_total_bytes": 9855107072,
+    "total_padded_macs": 128716898304,
+    "dtree_mac_utilization": 0.09768447225227825,
+    "shared_activation": {
+      "read_bytes": 992739328,
+      "write_bytes": 12648448,
+      "total_bytes": 1005387776,
+      "producer_store_events": 68481,
+      "bank_read_bytes": {
+        "0": 124092416,
+        "1": 124092416,
+        "2": 124092416,
+        "3": 124092416,
+        "4": 124092416,
+        "5": 124092416,
+        "6": 124092416,
+        "7": 124092416
+      },
+      "bank_write_bytes": {
+        "0": 1581056,
+        "1": 1581056,
+        "2": 1581056,
+        "3": 1581056,
+        "4": 1581056,
+        "5": 1581056,
+        "6": 1581056,
+        "7": 1581056
+      },
+      "bank_count": 8,
+      "bank_interleave_bytes": 128,
+      "effective_batch": 16,
+      "used_capacity_bytes": 458752,
+      "provisioned_capacity_bytes": 524288,
+      "transport": "one serialized 256-B/cycle read or write stream; no same-cycle shared-store read/write",
+      "regions_bytes": {
+        "X": [
+          0,
+          65536
+        ],
+        "Y": [
+          65536,
+          65536
+        ],
+        "GQA_context": [
+          131072,
+          65536
+        ],
+        "attention_residual": [
+          196608,
+          65536
+        ],
+        "FFN_H_or_LM_input": [
+          262144,
+          196608
+        ]
+      }
+    },
+    "sram_organization": {
+      "scope": "one GDN layer plus one GQA layer working set; persistent state/KV remain in DRAM between layers",
+      "bank_contract": "64 KiB, 1024-bit, 1RW calibrated CACTI7 proxy",
+      "batch": 16,
+      "core_count": 16,
+      "per_core": [
+        {
+          "core": 0,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 24,
+          "kv_groups": 1,
+          "kv_buffer_kib": 130,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 318,
+          "private_banks": 5,
+          "private_capacity_kib": 320,
+          "private_fragmentation_kib": 2
+        },
+        {
+          "core": 1,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 1,
+          "kv_buffer_kib": 130,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 294,
+          "private_banks": 5,
+          "private_capacity_kib": 320,
+          "private_fragmentation_kib": 26
+        },
+        {
+          "core": 2,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 1,
+          "kv_buffer_kib": 130,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 294,
+          "private_banks": 5,
+          "private_capacity_kib": 320,
+          "private_fragmentation_kib": 26
+        },
+        {
+          "core": 3,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 1,
+          "kv_buffer_kib": 130,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 294,
+          "private_banks": 5,
+          "private_capacity_kib": 320,
+          "private_fragmentation_kib": 26
+        },
+        {
+          "core": 4,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 5,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 6,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 7,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 8,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 9,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 10,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 11,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 12,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 13,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 14,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        },
+        {
+          "core": 15,
+          "gdn_heads": 2,
+          "gdn_state_kib": 128,
+          "conv_history_kib": 0,
+          "kv_groups": 0,
+          "kv_buffer_kib": 0,
+          "weight_fifo_kib": 32,
+          "stream_tile_buffer_kib": 4,
+          "private_required_kib": 164,
+          "private_banks": 3,
+          "private_capacity_kib": 192,
+          "private_fragmentation_kib": 28
+        }
+      ],
+      "private_required_kib": 3168,
+      "private_banks": 56,
+      "shared_activation_required_kib": 320,
+      "shared_activation_capacity_kib": 512,
+      "shared_activation_banks": 8,
+      "shared_activation_raw_read_bytes_per_cycle": 1024,
+      "shared_activation_read_bytes_per_cycle": 256,
+      "shared_activation_bandwidth_note": "raw striped read capability scales with banks; only 256 B/cycle is exposed to the activation path in every group-size configuration",
+      "total_banks": 64,
+      "total_capacity_kib": 4096,
+      "lifetime": "state/KV buffers are reused across batches; full-width activation is shared rather than replicated per D core",
+      "limitation": "capacity/bank-striping proxy; per-bank write scheduling, address mapping and NoC topology are not closed"
+    },
+    "area": {
+      "scope": "D-side audited area only; excludes P cores, NoC, DMA, PHY, controller and P&R overhead",
+      "core_count": 16,
+      "trees_per_core": 16,
+      "total_trees": 256,
+      "sram_banks": 64,
+      "breakdown_mm2": {
+        "sram": 1.4077888502493077,
+        "dtree": 2.2216878028799996,
+        "vector": 0.9876573647999999,
+        "sfu": 0.8502888038399999,
+        "regfile": 0.016
+      },
+      "total_mm2": 5.483422821769307
+    },
+    "operation_count": 348015,
+    "partial_tile_audit": {
+      "short_request": {
+        "request_index": 0,
+        "history_tokens": 1025,
+        "tile_index": 8,
+        "tokens": 1,
+        "operation_counts": {
+          "kv_read": 256,
+          "decode_gqa_qk": 1024,
+          "decode_gqa_softmax": 1024,
+          "decode_gqa_pv": 2048
+        },
+        "token_histogram": {
+          "1": 3328
+        },
+        "dtree_durations": {
+          "decode_gqa_qk": [
+            11
+          ],
+          "decode_gqa_pv": [
+            15
+          ]
+        }
+      },
+      "long_request": {
+        "request_index": 1,
+        "history_tokens": 1153,
+        "tile_index": 9,
+        "tokens": 1,
+        "operation_counts": {
+          "kv_read": 256,
+          "decode_gqa_qk": 1024,
+          "decode_gqa_softmax": 1024,
+          "decode_gqa_pv": 2048
+        },
+        "token_histogram": {
+          "1": 3328
+        },
+        "dtree_durations": {
+          "decode_gqa_qk": [
+            11
+          ],
+          "decode_gqa_pv": [
+            15
+          ]
+        }
+      }
+    },
+    "serial_g1_baseline": {
+      "cycles": 143126260,
+      "dynamic_energy_j": 0.2765685966772064,
+      "dram_total_bytes": 17790730240
+    },
+    "speedup_vs_serial_g1": 1.779628002644308,
+    "dynamic_energy_reduction_vs_serial_g1": 0.38613195303444625,
+    "dram_reduction_vs_serial_g1": 0.4460538190927007,
+    "artifact": "model_validation/evidence/tvsim2_qwen35/qwen35_variable_history_interpolation/g2_b16_h1025_h1153.json"
+  },
+  "validation": [
+    {
+      "source": "P100",
+      "request_histories": [
+        1024,
+        1152
+      ],
+      "history_delta": 128,
+      "actual": {
+        "cycles": 80415851,
+        "dram_total_bytes": 9854844928,
+        "dynamic_energy_j": 0.16977236052311845
+      },
+      "predicted_from_equal_history_g2_max": {
+        "cycles": 80543221,
+        "dram_total_bytes": 9871622144,
+        "dynamic_energy_j": 0.17001665280407335
+      },
+      "prediction_error_percent": {
+        "cycles": 0.15838917130901464,
+        "dram_total_bytes": 0.17024332825705812,
+        "dynamic_energy_j": 0.14389402385768246
+      },
+      "absolute_prediction_error_percent": {
+        "cycles": 0.15838917130901464,
+        "dram_total_bytes": 0.17024332825705812,
+        "dynamic_energy_j": 0.14389402385768246
+      },
+      "artifact": "model_validation/evidence/tvsim2_qwen35/qwen35_variable_history_group/g2_b16_h1024_h1152.json"
+    },
+    {
+      "source": "P101",
+      "request_histories": [
+        1024,
+        1280
+      ],
+      "history_delta": 256,
+      "actual": {
+        "cycles": 80552533,
+        "dram_total_bytes": 9871622144,
+        "dynamic_energy_j": 0.17001665280407335
+      },
+      "predicted_from_equal_history_g2_max": {
+        "cycles": 80818671,
+        "dram_total_bytes": 9905176576,
+        "dynamic_energy_j": 0.17050523736598294
+      },
+      "prediction_error_percent": {
+        "cycles": 0.3303906036077109,
+        "dram_total_bytes": 0.3399079858460219,
+        "dynamic_energy_j": 0.2873745329362798
+      },
+      "absolute_prediction_error_percent": {
+        "cycles": 0.3303906036077109,
+        "dram_total_bytes": 0.3399079858460219,
+        "dynamic_energy_j": 0.2873745329362798
+      },
+      "artifact": "model_validation/evidence/tvsim2_qwen35/qwen35_variable_history_scaling/g2_b16_h1024_h1280.json"
+    },
+    {
+      "source": "P102",
+      "request_histories": [
+        1025,
+        1152
+      ],
+      "history_delta": 127,
+      "actual": {
+        "cycles": 80417657,
+        "dram_total_bytes": 9854976000,
+        "dynamic_energy_j": 0.16977449240867953
+      },
+      "predicted_from_equal_history_g2_max": {
+        "cycles": 80543221,
+        "dram_total_bytes": 9871622144,
+        "dynamic_energy_j": 0.17001665280407335
+      },
+      "prediction_error_percent": {
+        "cycles": 0.15613983879187998,
+        "dram_total_bytes": 0.1689110556940987,
+        "dynamic_energy_j": 0.1426365009007835
+      },
+      "absolute_prediction_error_percent": {
+        "cycles": 0.15613983879187998,
+        "dram_total_bytes": 0.1689110556940987,
+        "dynamic_energy_j": 0.1426365009007835
+      },
+      "artifact": "model_validation/evidence/tvsim2_qwen35/qwen35_partial_history_group/g2_b16_h1025_h1152.json"
+    },
+    {
+      "source": "P103",
+      "request_histories": [
+        1024,
+        1026
+      ],
+      "history_delta": 2,
+      "actual": {
+        "cycles": 80289055,
+        "dram_total_bytes": 9838329856,
+        "dynamic_energy_j": 0.1695321069024915
+      },
+      "predicted_from_equal_history_g2_max": {
+        "cycles": 80292869.91338582,
+        "dram_total_bytes": 9838592000.0,
+        "dynamic_energy_j": 0.1695361455628196
+      },
+      "prediction_error_percent": {
+        "cycles": 0.004751473766662073,
+        "dram_total_bytes": 0.0026645172893857705,
+        "dynamic_energy_j": 0.002382239212317394
+      },
+      "absolute_prediction_error_percent": {
+        "cycles": 0.004751473766662073,
+        "dram_total_bytes": 0.0026645172893857705,
+        "dynamic_energy_j": 0.002382239212317394
+      },
+      "artifact": "model_validation/evidence/tvsim2_qwen35/qwen35_variable_history_mixed_service/g2_b16_h1024_h1026.json"
+    },
+    {
+      "source": "P104 held-out",
+      "request_histories": [
+        1025,
+        1153
+      ],
+      "history_delta": 128,
+      "actual": {
+        "cycles": 80424819,
+        "dram_total_bytes": 9855107072,
+        "dynamic_energy_j": 0.16977662429424062
+      },
+      "predicted_from_equal_history_g2_max": {
+        "cycles": 80560189,
+        "dram_total_bytes": 9871884288,
+        "dynamic_energy_j": 0.17002091657519564
+      },
+      "prediction_error_percent": {
+        "cycles": 0.1683186877921461,
+        "dram_total_bytes": 0.17023879981645784,
+        "dynamic_energy_j": 0.14389041010240966
+      },
+      "absolute_prediction_error_percent": {
+        "cycles": 0.1683186877921461,
+        "dram_total_bytes": 0.17023879981645784,
+        "dynamic_energy_j": 0.14389041010240966
+      },
+      "artifact": "model_validation/evidence/tvsim2_qwen35/qwen35_variable_history_interpolation/g2_b16_h1025_h1153.json"
+    }
+  ],
+  "summary": {
+    "validated_pairs": 5,
+    "held_out_histories": [
+      1025,
+      1153
+    ],
+    "held_out_cycles": 80424819,
+    "held_out_speedup_vs_serial_g1": 1.779628002644308,
+    "held_out_dynamic_energy_reduction_vs_serial_g1": 0.38613195303444625,
+    "held_out_dram_reduction_vs_serial_g1": 0.4460538190927007,
+    "held_out_error_percent": {
+      "cycles": 0.1683186877921461,
+      "dram_total_bytes": 0.17023879981645784,
+      "dynamic_energy_j": 0.14389041010240966
+    },
+    "max_absolute_error_percent": {
+      "cycles": 0.3303906036077109,
+      "dram_total_bytes": 0.3399079858460219,
+      "dynamic_energy_j": 0.2873745329362798
+    }
+  },
+  "limitations": [
+    "Five pairs establish only the observed error envelope, not a universal arbitrary-history accuracy bound",
+    "The max-only predictor ignores the shorter history and is deliberately conservative for the sampled unequal pairs",
+    "No multi-event variable-history service is evaluated and no throughput, TPOT or energy-per-token benefit is claimed",
+    "Energy and area remain calibrated model estimates; DRAM remains the established event-derived aggregate proxy"
+  ]
+}
